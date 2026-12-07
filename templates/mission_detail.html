@@ -154,7 +154,7 @@
           {% if b.is_verified %}<span class="badge verified">vérifié</span>{% endif %}
           {% if b.revision_no and b.revision_no > 1 %}<span class="badge">révision {{ b.revision_no }}</span>{% endif %}
           <div class="bid-sub muted small mono">
-            ★ {{ '%.1f' % b.pilot_rating.avg }} ({{ b.pilot_rating.count }}){% if b.pilot_country %} · {{ b.pilot_country }}{% endif %}
+            ★ {{ '%.1f' % b.pilot_rating.avg }} ({{ b.pilot_rating.count }}){% if b.pilot_country %} · {% set _fl = country_flag(b.pilot_country) %}{% if _fl %}<span class="cflag" aria-hidden="true">{{ _fl }}</span> {% endif %}{{ b.pilot_country }}{% endif %}
           </div>
         </div>
         <div class="bid-price">

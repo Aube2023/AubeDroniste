@@ -471,6 +471,7 @@ def _inject_globals():
         "accents": i18n.ACCENTS,
         "slugify": seo.slugify,
         "country_name": lambda name: i18n.country_name(name, getattr(g, "lang", i18n.DEFAULT)),
+        "country_flag": geoip.flag_for_name,
         "country_options": _country_options,
         "auth_chip": lambda code: "FAA Part 107" if code == "FAA" else code.replace("_", " "),
         "og_locale": i18n.og_locale,

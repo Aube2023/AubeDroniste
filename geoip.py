@@ -127,6 +127,19 @@ def country_fr(code: str) -> str:
     return _NAMES.get((code or "").upper(), code or "")
 
 
+_ISO_OF_NAME: dict = {}
+
+
+def flag_for_name(name: str) -> str:
+    """Drapeau emoji depuis le nom francais du pays tel qu'il est enregistre
+    sur les comptes (« Sénégal » -> 🇸🇳) ; chaine vide si le pays est inconnu,
+    pour ne jamais afficher un drapeau faux."""
+    if not _ISO_OF_NAME:
+        _ISO_OF_NAME.update({v.casefold(): k for k, v in _NAMES.items() if len(k) == 2 and k.isalpha()})
+    code = _ISO_OF_NAME.get((name or "").strip().casefold(), "")
+    return flag(code) if code else ""
+
+
 def flag(code: str) -> str:
     """Drapeau emoji depuis le code ISO2 (indicateurs regionaux Unicode)."""
     code = (code or "").upper()

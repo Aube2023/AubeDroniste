@@ -289,3 +289,21 @@ def test_adresse_postale_partout(client):
     assert "Adresse postale : L'Aube Étoilée inc., " + ADDRESS in footer
     footer = unescape(client.get("/en/").data.decode()).split('<footer', 1)[1]
     assert "Mailing address: L'Aube Étoilée inc., " + ADDRESS in footer
+
+
+# ---------------------------------------------------------------------------
+# Drapeau du pays sur les fiches
+# ---------------------------------------------------------------------------
+
+def test_drapeau_pays():
+    import geoip
+    assert geoip.flag_for_name("Sénégal") == "🇸🇳"
+    assert geoip.flag_for_name("france") == "🇫🇷"
+    assert geoip.flag_for_name("Atlantide") == ""
+    assert geoip.flag_for_name("") == ""
+
+
+def test_drapeau_sur_fiche_pilote(make_user, app_ctx, client):
+    u = make_user("drapeau", role="pilot", country="Sénégal", city="Dakar", lat=14.7, lng=-17.4)
+    html = client.get(f"/pilotes/{u['id']}").data.decode()
+    assert "🇸🇳" in html

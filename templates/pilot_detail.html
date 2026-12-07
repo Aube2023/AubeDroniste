@@ -48,7 +48,7 @@
       <h1>{{ display_name }} <span class="kind-badge kind-{{ pilot.kind or 'pro' }}">{{ kind_label(pilot.kind or 'pro') }}</span> {% if pilot.is_verified %}<span class="badge verified">{{ t('tpl.verifie') }}</span>{% endif %}</h1>
       {% if org_named %}<div class="org-rep">{{ t('org.represented_by', name=pilot.full_name) }}</div>{% endif %}
       <div class="loc">
-        {{ pilot.country or '—' }}{% if pilot.city %} · {{ pilot.city }}{% endif %}
+        {% set _fl = country_flag(pilot.country) %}{% if _fl %}<span class="cflag" aria-hidden="true">{{ _fl }}</span> {% endif %}{{ pilot.country or '—' }}{% if pilot.city %} · {{ pilot.city }}{% endif %}
       </div>
       {% if trust %}
       <ul class="trust-row" aria-label="{{ t('tpl.reperes') }}">
@@ -208,9 +208,9 @@
     <h3 style="margin-top: 24px;">{{ t('tpl.territoires_operes') }}</h3>
     <ul class="chips" style="margin: 6px 0;">
       {% for terr in pilot.territories %}
-        <li class="tag">{{ terr.country }}{% if terr.region %} · {{ terr.region }}{% endif %}</li>
+        <li class="tag">{% set _fl = country_flag(terr.country) %}{% if _fl %}<span class="cflag" aria-hidden="true">{{ _fl }}</span> {% endif %}{{ terr.country }}{% if terr.region %} · {{ terr.region }}{% endif %}</li>
       {% else %}
-        <li class="muted">{{ pilot.country or '—' }}</li>
+        <li class="muted">{% set _fl = country_flag(pilot.country) %}{% if _fl %}<span class="cflag" aria-hidden="true">{{ _fl }}</span> {% endif %}{{ pilot.country or '—' }}</li>
       {% endfor %}
     </ul>
 
