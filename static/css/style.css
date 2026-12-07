@@ -3413,3 +3413,6 @@ form[data-drop-form].drag { outline: 2px dashed var(--amber); outline-offset: 2p
   display: flex; align-items: center; justify-content: center; text-decoration: none; }
 .deliv-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .deliv-ext { color: #fff; font-weight: 700; font-size: .9rem; }
+
+/* Inscription : promesse aux pilotes (gratuit, prix libres, argent retenu) */
+.pilot-promise { margin: 0 0 14px; padding: 10px 14px; border-left: 3px solid var(--amber); background: var(--amber-soft); border-radius: 6px; color: var(--ink); font-size: .95em; line-height: 1.5; }
