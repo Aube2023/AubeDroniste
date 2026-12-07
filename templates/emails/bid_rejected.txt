@@ -5,7 +5,7 @@ AubePilot · Devis refuse / Bid declined
 {{ client.full_name }} a refuse votre devis.
 
 Mission : {{ mission.title }} ({{ mission.country }}{% if mission.city %} - {{ mission.city }}{% endif %})
-Devis refuse : {{ bid.price|int }} {{ bid.currency }}{% if bid.revision_no and bid.revision_no > 1 %} (revision {{ bid.revision_no }}){% endif %}
+Devis refuse : {{ bid.price|money }} {{ bid.currency }}{% if bid.revision_no and bid.revision_no > 1 %} (revision {{ bid.revision_no }}){% endif %}
 {% if reason %}
 Retour du client :
 « {{ reason }} »
@@ -20,7 +20,7 @@ Reviser : {{ site_url }}/missions/{{ mission.id }}
 {{ client.full_name }} declined your bid.
 
 Mission: {{ mission.title }} ({{ mission.country }}{% if mission.city %} - {{ mission.city }}{% endif %})
-Declined bid: {{ bid.price|int }} {{ bid.currency }}{% if bid.revision_no and bid.revision_no > 1 %} (revision {{ bid.revision_no }}){% endif %}
+Declined bid: {{ bid.price|money }} {{ bid.currency }}{% if bid.revision_no and bid.revision_no > 1 %} (revision {{ bid.revision_no }}){% endif %}
 {% if reason %}
 Client feedback:
 « {{ reason }} »

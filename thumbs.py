@@ -121,6 +121,8 @@ def remove(rel: str) -> None:
             os.remove(path_for(name, w))
         except OSError:
             pass
+    import videos   # apercu et version allegee d'une video (videos.py)
+    videos.remove(name)
 
 
 def remove_matching(prefixes: tuple, folder: str = "") -> int:
@@ -128,6 +130,12 @@ def remove_matching(prefixes: tuple, folder: str = "") -> int:
     l'un des `prefixes` et le sous-dossier `folder` entier (suppression d'un
     compte). Retourne le nombre de fichiers retires."""
     removed = 0
+    if folder:   # apercus et versions allegees des videos (videos.py)
+        for sub in ("poster", "light"):
+            full = os.path.join(_root(), sub, folder)
+            if os.path.isdir(full):
+                removed += sum(len(f) for _, _, f in os.walk(full))
+                shutil.rmtree(full, ignore_errors=True)
     for w in WIDTHS:
         base = os.path.join(_root(), f"w{w}")
         if not os.path.isdir(base):

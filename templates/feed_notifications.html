@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ t('plus.notifications') }} | AubePilot{% endblock %}
+{% block content %}
+<div class="feed-wrap">
+  <header class="feed-head">
+    <h1>{{ t('plus.notifications') }}</h1>
+    <p class="muted"><a href="{{ url_for('feed_index') }}">← {{ t('feed.h1') }}</a></p>
+  </header>
+  {% if items %}
+  <ul class="notif-list">
+    {% for n in items %}
+    <li class="notif{% if n.id in unread %} unread{% endif %}">
+      <span class="fpost-av">
+        {% if n.avatar_path %}<img src="{{ thumb(n.avatar_path, 160) }}" alt="" width="40" height="40" loading="lazy">{% else %}<span class="fpost-initial">{{ n.actor_name[:1]|upper }}</span>{% endif %}
+      </span>
+      <div class="notif-body">
+        <div>
+          {% if n.role in ('pilot', 'both') %}<a href="{{ url_for('pilot_detail', user_id=n.actor_id) }}"><strong>{{ n.actor_name }}</strong></a>{% else %}<strong>{{ n.actor_name }}</strong>{% endif %}
+          {% if n.kind == 'like' %}{{ t('plus.notif_like') }}{% elif n.kind == 'comment' %}{{ t('plus.notif_comment') }}{% else %}{{ t('plus.notif_follow') }}{% endif %}
+        </div>
+        {% if n.kind == 'comment' and n.comment_body %}<div class="muted small" dir="auto">« {{ n.comment_body|truncate(140) }} »</div>
+        {% elif n.post_body %}<div class="muted small" dir="auto">{{ n.post_body|truncate(100) }}</div>{% endif %}
+        <div class="mono small muted"><time datetime="{{ n.created_at|replace(' ', 'T') }}Z">{{ n.created_at[:16] }}</time>
+          {% if n.post_id %} · <a href="{{ url_for('feed_post', post_id=n.post_id) }}{% if n.comment_id %}#comment-{{ n.comment_id }}{% endif %}">{{ t('plus.see_post') }} →</a>{% endif %}
+        </div>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="feed-empty">{{ t('plus.notif_empty') }}</p>
+  {% endif %}
+</div>
+{% endblock %}

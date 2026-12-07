@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Réservation #{{ booking.id }} · AubePilot{% endblock %}
 {% block content %}
+{% from "_upload.html" import dropzone, upload_attrs with context %}
 
 {% set is_client = current_user.id == booking.client_user_id %}
 {% set is_pilot  = current_user.id == booking.pilot_user_id %}
@@ -150,6 +151,10 @@
     versés au pilote qu'<strong>après votre validation</strong> de la livraison.
   </p>
 
+  {% if payment_expires_on %}
+  <p class="muted small">Sans paiement, cette réservation sera close automatiquement le <strong>{{ payment_expires_on }}</strong>. Vous n'en avez plus besoin ? Annulez-la gratuitement plus bas.</p>
+  {% endif %}
+
   <ol class="pay-steps">
     <li><span>1</span> Vous payez — les fonds sont bloqués en séquestre</li>
     <li><span>2</span> Le pilote réalise la mission et livre les fichiers</li>
@@ -201,6 +206,13 @@
   <h2 style="font-size: 1.3rem; margin: 0 0 6px;">En attente du paiement client</h2>
   <p class="muted">
     Votre offre a été acceptée. Le client doit régler la mission pour qu'elle soit confirmée. Vous serez notifié dès que c'est fait.
+  </p>
+
+  {% endif %}
+  {% if payment_expires_on %}
+  <p class="muted small">
+    {% if booking.payment_reminded_at %}Le client a été relancé le {{ booking.payment_reminded_at[:10] }}. {% else %}Le client sera relancé automatiquement s'il n'a pas payé sous 3 jours. {% endif %}
+    Sans paiement, la réservation sera close le <strong>{{ payment_expires_on }}</strong> et vous serez libre pour d'autres missions.
   </p>
   {% endif %}
 </div>
@@ -266,6 +278,15 @@
 </div>
 {% endif %}
 
+{% if booking.status == 'cancelled' %}
+<div class="card">
+  <h2 style="font-size: 1.3rem; margin: 0 0 6px;">Réservation annulée</h2>
+  <p class="muted">
+    {% if booking.cancelled_by == 'expired' %}Le paiement n'a pas été fait dans les délais : la réservation a été close automatiquement{% elif booking.cancelled_by == 'pilot' %}Le pilote s'est désisté{% elif booking.cancelled_by == 'client' %}Le client a annulé{% else %}Annulée{% endif %}{% if booking.cancelled_at %} le {{ booking.cancelled_at[:10] }}{% endif %}.
+  </p>
+</div>
+{% endif %}
+
 {% if booking.status == 'refunded' %}
 <div class="card">
   <h2 style="font-size: 1.3rem; margin: 0 0 6px;">↩ Mission remboursée</h2>
@@ -276,11 +297,22 @@
 {# ============ Livrables ============ #}
 
 {% if booking.status in ('funded','in_progress','completed','disputed') %}
-<section class="card">
-  <span class="eyebrow">Livrables</span>
-  <h2 style="font-size: 1.3rem; margin: 4px 0 12px;">
-    {% if deliverables %}{{ deliverables|length }} fichier(s) livré(s){% else %}Aucun livrable pour le moment{% endif %}
-  </h2>
+<section class="card" id="livrables">
+  <div class="row-between" style="align-items: baseline; gap: 10px; flex-wrap: wrap;">
+    <div>
+      <span class="eyebrow">Livrables</span>
+      <h2 style="font-size: 1.3rem; margin: 4px 0 12px;">
+        {% if deliverables %}{{ deliverables|length }} fichier(s) livré(s){% else %}Aucun livrable pour le moment{% endif %}
+      </h2>
+    </div>
+    {% if deliverables|length > 1 %}
+    {% set total_mb = (deliverables|sum(attribute='size_bytes')) / 1048576.0 %}
+    <a class="cta" href="{{ url_for('booking_deliverables_zip', booking_id=booking.id) }}">⤓ Tout télécharger (ZIP, {{ '%.0f'|format(total_mb) if total_mb >= 10 else '%.1f'|format(total_mb) }} Mo)</a>
+    {% endif %}
+  </div>
+  {% if deliverables_locked and deliverables %}
+  <p class="muted small">🔒 Mission soldée : les livrables sont verrouillés et ne peuvent plus être supprimés. {% if is_pilot %}Vous pouvez encore en ajouter.{% endif %}</p>
+  {% endif %}
   <p class="muted small">
     {% if is_pilot %}
       Téléversez photos, vidéos, ortho, ZIP, PDF (max {{ max_deliverable_mb }} Mo par fichier). Formats acceptés : JPEG/RAW/PNG/HEIC/TIFF, MP4/MOV/MKV, ZIP/7Z, PDF, LAS/LAZ/KML/GeoJSON, etc.
@@ -290,17 +322,13 @@
   </p>
 
   {% if is_pilot %}
-  <form method="post" action="{{ url_for('booking_deliverable_upload', booking_id=booking.id) }}" enctype="multipart/form-data" style="margin-top: 14px;">
+  <form method="post" action="{{ url_for('booking_deliverable_upload', booking_id=booking.id) }}" enctype="multipart/form-data" style="margin-top: 14px;" {{ upload_attrs() }}>
         {{ csrf_input() }}
-    <div class="grid-2">
-      <label>Étiquette (optionnel)
-        <input name="label" maxlength="200" placeholder="Photos retouchées · 100 JPG">
-      </label>
-      <label>Fichier
-        <input name="file" type="file" required>
-      </label>
-    </div>
-    <button class="cta" type="submit">⬆ Téléverser un livrable</button>
+    {{ dropzone('file', multiple=True, hint='Jusqu\'à 50 fichiers d\'un coup, ' ~ max_deliverable_mb ~ ' Mo max chacun') }}
+    <label>Étiquette (optionnel, pour un seul fichier)
+      <input name="label" maxlength="200" placeholder="Photos retouchées · 100 JPG">
+    </label>
+    <button class="cta" type="submit">⬆ Téléverser</button>
   </form>
   {% endif %}
 
@@ -309,7 +337,11 @@
     {% for d in deliverables %}
     <li style="padding: 14px 0; border-top: 1px solid var(--ink-dim);">
       <div class="row-between" style="align-items: start; gap: 10px; flex-wrap: wrap;">
-        <div style="flex: 1; min-width: 240px;">
+        <a class="deliv-thumb" href="{{ url_for('booking_deliverable_download', booking_id=booking.id, deliv_id=d.id) }}" download aria-hidden="true" tabindex="-1">
+          {% if can_preview(d.stored_filename) %}<img src="{{ url_for('booking_deliverable_preview', booking_id=booking.id, deliv_id=d.id) }}" alt="" loading="lazy">{% if d.kind == 'video' %}<span class="pf-play">▶</span>{% endif %}
+          {% else %}<span class="deliv-ext mono">{{ (d.original_filename.rsplit('.', 1)[-1] if '.' in d.original_filename else '?')|upper|truncate(5, true, '') }}</span>{% endif %}
+        </a>
+        <div style="flex: 1; min-width: 200px;">
           <div style="font-family: var(--serif); font-size: 1.05rem; font-weight: 600;">
             {{ d.label or d.original_filename }}
           </div>
@@ -348,8 +380,8 @@
             {% endif %}
             {% endif %}
           {% endif %}
-          {% if is_pilot %}
-          <form method="post" action="{{ url_for('booking_deliverable_delete', booking_id=booking.id, deliv_id=d.id) }}" style="display: inline-block;" data-confirm="Supprimer ce livrable ?">
+          {% if is_pilot and not deliverables_locked %}
+          <form method="post" action="{{ url_for('booking_deliverable_delete', booking_id=booking.id, deliv_id=d.id) }}" style="display: inline-block;" data-confirm="Supprimer ce livrable ? Le client ne pourra plus le télécharger.">
                 {{ csrf_input() }}
             <button class="ghost danger" type="submit">Supprimer</button>
           </form>
@@ -384,16 +416,24 @@
   {% endif %}
   <div class="chat">
     {% for m in thread %}
-    <div class="msg {% if m.sender_user_id == current_user.id %}msg-mine{% endif %}">
-      <div class="muted small">{{ m.created_at }}</div>
-      <div>{{ m.body }}</div>
+    {% set mine_msg = m.sender_user_id == current_user.id %}
+    <div class="msg {% if mine_msg %}msg-mine{% endif %}">
+      <div class="muted small"><strong>{% if mine_msg %}Vous{% else %}{{ m.sender_name or m.sender_username or '—' }}{% endif %}</strong> · {{ m.created_at[:16] }}</div>
+      {% if m.attachment_path %}{% set att_url = url_for('message_attachment', kind='m', msg_id=m.id) %}
+        {% if thumb_ok(m.attachment_path) %}<a class="bubble-att-img" href="{{ att_url }}" target="_blank" rel="noopener"><img src="{{ att_url }}?apercu=1" alt="{{ m.attachment_name }}" loading="lazy"></a>
+        {% else %}<a class="bubble-att" href="{{ att_url }}" target="_blank" rel="noopener">📎 {{ m.attachment_name }}</a>{% endif %}
+      {% endif %}
+      {% if m.body and m.body != '📎' %}<div>{{ m.body }}</div>{% endif %}
     </div>
     {% else %}<p class="muted">Pas encore de messages.</p>{% endfor %}
   </div>
-  <form method="post" action="{{ url_for('mission_message', mission_id=booking.mission_id) }}" style="margin-top: 12px;">
+  <form method="post" action="{{ url_for('mission_message', mission_id=booking.mission_id) }}" style="margin-top: 12px;" enctype="multipart/form-data">
         {{ csrf_input() }}
     <input type="hidden" name="peer_id" value="{{ peer_id }}">
-    <textarea name="body" rows="2" required placeholder="Votre message…"></textarea>
+    <textarea name="body" rows="2" placeholder="Votre message…"></textarea>
+    <label class="small">📎 Joindre une photo, un plan ou un PDF (facultatif)
+      <input type="file" name="attachment" accept="image/*,.pdf,.kml,.kmz,.geojson,.gpx{% if funded %},.dxf,.dwg,.zip,.docx,.xlsx,.csv,.txt{% endif %}">
+    </label>
     <button class="cta" type="submit">Envoyer</button>
   </form>
 </section>
@@ -448,13 +488,17 @@
   <span class="eyebrow">Me désister</span>
   <h2 style="font-size: 1.2rem; margin-top: 6px;">Vous ne pouvez plus assurer cette mission ?</h2>
   <p class="muted small" style="margin-top: 6px;">
-    Le client est <strong>remboursé intégralement</strong>{% if booking.status == 'pending_payment' %} (rien n'a encore été payé){% endif %},
-    votre devis est retiré et la mission est remise en ligne pour qu'il choisisse un autre pilote.
-    Aucun frais pour lui — mais les désistements répétés entraînent la suspension du profil.
+    {% if booking.status == 'pending_payment' %}
+    Le client n'a encore rien payé : il n'y a rien à rembourser.
+    {% else %}
+    Le client est <strong>remboursé intégralement</strong>, sans frais.
+    {% endif %}
+    Votre devis est retiré et la mission est remise en ligne pour qu'il choisisse un autre pilote.
+    Les désistements répétés entraînent la suspension du profil.
     Un empêchement météo ou réglementaire ? Parlez-en d'abord au client dans la messagerie.
   </p>
   <form method="post" action="{{ url_for('booking_cancel_pilot', booking_id=booking.id) }}"
-        data-confirm="Confirmer votre désistement ? Le client sera remboursé intégralement et la mission remise en ligne."
+        data-confirm="Confirmer votre désistement ? {% if booking.status == 'pending_payment' %}Aucun paiement n'avait été fait.{% else %}Le client sera remboursé intégralement.{% endif %} La mission sera remise en ligne."
         style="margin-top: 14px;">
     {{ csrf_input() }}
     <label class="small">Motif (transmis au client)<textarea name="reason" rows="2" maxlength="500" placeholder="Météo, panne matériel, autorisation refusée…"></textarea></label>

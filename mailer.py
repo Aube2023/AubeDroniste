@@ -225,6 +225,19 @@ def send_new_contact_message(recipient: dict, sender: dict, body: str,
     )
 
 
+def send_feed_comment(recipient: dict, sender: dict, post_id: int, body: str) -> bool:
+    """Quelqu'un a commente une publication du fil : meme preference courriel
+    que la messagerie."""
+    if not _wants(recipient, "notify_messages"):
+        return False
+    return send(
+        to=recipient["email"],
+        subject=f"{sender.get('full_name') or sender.get('username')} a commenté votre publication · commented on your post",
+        template="feed_comment",
+        context={"recipient": recipient, "sender": sender, "post_id": post_id, "body": body[:600]},
+    )
+
+
 def send_bid_rejected(pilot: dict, mission: dict, bid: dict,
                       client: dict, reason: str = "") -> bool:
     """Notifie le pilote que son devis a ete refuse par le client.
@@ -395,6 +408,30 @@ def send_booking_cancelled_by_pilot(*, client: dict, pilot: dict, booking: dict,
         context={"client": client, "pilot": pilot, "booking": booking,
                  "refund_amount": refund_amount, "reason": reason},
     )
+
+
+def send_payment_reminder(*, client: dict, pilot: dict, booking: dict, expire_days: int) -> bool:
+    """Le client a accepte un devis mais n'a pas paye : une seule relance."""
+    return send(
+        to=client["email"],
+        subject=f"Votre réservation attend le paiement / Your booking is awaiting payment, {booking.get('mission_title') or 'AubePilot'}",
+        template="payment_reminder",
+        context={"client": client, "pilot": pilot, "booking": booking, "expire_days": expire_days},
+    )
+
+
+def send_booking_expired(*, client: dict, pilot: dict, booking: dict, days: int) -> bool:
+    """Reservation jamais payee, close automatiquement : on previent les deux."""
+    ok = True
+    for who, other, role in ((client, pilot, "client"), (pilot, client, "pilot")):
+        if who.get("email"):
+            ok = send(
+                to=who["email"],
+                subject=f"Réservation expirée / Booking expired, {booking.get('mission_title') or 'AubePilot'}",
+                template="booking_expired",
+                context={"who": who, "other": other, "role": role, "booking": booking, "days": days},
+            ) and ok
+    return ok
 
 
 def send_booking_settled_offline(*, pilot: dict, booking: dict) -> bool:

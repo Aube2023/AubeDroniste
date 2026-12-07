@@ -1,0 +1,20 @@
+AUBEPILOT, NOUVEAU COMMENTAIRE / NEW COMMENT
+============================================
+
+[FR]
+{{ sender.full_name }} a commenté votre publication du fil.
+
+> {{ body }}
+
+Voir et répondre : {{ site_url }}/fil/{{ post_id }}
+
+------------------------------------------------------------
+
+[EN]
+{{ sender.full_name }} commented on your feed post.
+
+View and reply: {{ site_url }}/fil/{{ post_id }}
+
+------------------------------------------------------------
+Ne plus recevoir ces courriels / Stop these emails : {{ site_url }}/espace/parametres
+AubePilot · {{ year }} · pilot.aubeetoilee.com

@@ -110,9 +110,10 @@ ALLOWED_PORTFOLIO_EXT = {
     "jpg", "jpeg", "png", "webp", "heic",
     "mp4", "mov", "webm", "m4v",
 }
-# Photos illimitees ; videos plafonnees (hebergement/bande passante lourds).
+# Photos illimitees ; videos plafonnees (hebergement lourd). 6 depuis le
+# 2026-12-06 : chaque video a desormais un apercu et une copie 720p (videos.py).
 # 0 = illimite. Surchargable via env pour ajuster sans toucher au code.
-MAX_PORTFOLIO_VIDEOS = int(os.environ.get("AUBEPILOT_MAX_PORTFOLIO_VIDEOS", "2"))
+MAX_PORTFOLIO_VIDEOS = int(os.environ.get("AUBEPILOT_MAX_PORTFOLIO_VIDEOS", "6"))
 
 # Livrables booking : limite specifique (videos & rushs lourds)
 MAX_DELIVERABLE_MB = int(os.environ.get("AUBEPILOT_MAX_DELIVERABLE_MB", "1024"))

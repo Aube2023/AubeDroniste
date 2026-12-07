@@ -1,0 +1,31 @@
+{% extends "emails/_layout.html" %}
+{% block subject %}Nouveau commentaire / New comment{% endblock %}
+{% block preview %}{{ sender.full_name }} a commenté votre publication · commented on your post.{% endblock %}
+
+{% block content %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td style="padding:36px 32px 16px;">
+  <div style="font:700 10px/1 'Courier New',Courier,monospace;letter-spacing:0.22em;color:#b87519;text-transform:uppercase;margin-bottom:12px;">FR, Fil des pilotes</div>
+  <h1 style="font-family:Georgia,serif;font-size:24px;line-height:1.15;font-weight:600;letter-spacing:-0.02em;color:#15181f;margin:0 0 14px;">
+    {{ sender.full_name }} a commenté votre publication.
+  </h1>
+  <blockquote style="margin:18px 0;padding:14px 22px;background:#fbfaf6;border-left:3px solid #b87519;font:italic 400 16px/1.55 Georgia,serif;color:#15181f;white-space:pre-wrap;">{{ body }}</blockquote>
+  <p style="margin:20px 0 0;">
+    <a href="{{ site_url }}/fil/{{ post_id }}" style="display:inline-block;background:#b87519;color:#ffffff;padding:12px 22px;text-decoration:none;font:600 13px/1 'Helvetica Neue',Arial,sans-serif;">Voir et répondre</a>
+  </p>
+</td></tr>
+<tr><td style="padding:0 32px;"><div style="height:1px;background:#e3ded1;margin:18px 0;"></div></td></tr>
+<tr><td style="padding:0 32px 36px;">
+  <div style="font:700 10px/1 'Courier New',Courier,monospace;letter-spacing:0.22em;color:#b87519;text-transform:uppercase;margin-bottom:12px;">EN, Pilot feed</div>
+  <h1 style="font-family:Georgia,serif;font-size:24px;line-height:1.15;font-weight:600;letter-spacing:-0.02em;color:#15181f;margin:0 0 14px;">
+    {{ sender.full_name }} commented on your post.
+  </h1>
+  <p style="margin:18px 0 0;">
+    <a href="{{ site_url }}/fil/{{ post_id }}" style="display:inline-block;background:#b87519;color:#ffffff;padding:12px 22px;text-decoration:none;font:600 13px/1 'Helvetica Neue',Arial,sans-serif;">View and reply</a>
+  </p>
+  <p style="font-family:Georgia,serif;font-size:13px;line-height:1.5;color:#6b6f7a;margin:18px 0 0;">
+    Ne plus recevoir ces courriels / Stop these emails : {{ site_url }}/espace/parametres
+  </p>
+</td></tr>
+</table>
+{% endblock %}

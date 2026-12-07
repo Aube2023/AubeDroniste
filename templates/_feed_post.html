@@ -13,6 +13,13 @@
         {% if is_pilot %}<a href="{{ url_for('pilot_detail', user_id=post.author_id) }}">{{ post.author_name }}</a>{% else %}{{ post.author_name }}{% endif %}
         {% if is_pilot %}<span class="kind-badge kind-{{ post.kind or 'pro' }}">{{ kind_label(post.kind or 'pro', true) }}</span>{% endif %}
         {% if post.is_verified %}<span class="badge verified">{{ t('tpl.verifie') }}</span>{% endif %}
+        {% if current_user and not mine and is_pilot %}
+        <form method="post" action="{{ url_for('feed_follow', user_id=post.author_user_id) }}" class="js-follow-form inline">
+          {{ csrf_input() }}<input type="hidden" name="next" value="{{ request.path }}#post-{{ post.id }}">
+          <button type="submit" class="follow-btn{% if post.following %} on{% endif %}" aria-pressed="{{ 'true' if post.following else 'false' }}"
+                  data-on="{{ t('plus.following') }}" data-off="{{ t('plus.follow') }}">{{ t('plus.following') if post.following else t('plus.follow') }}</button>
+        </form>
+        {% endif %}
       </div>
       <div class="fpost-meta">
         {% if post.country %}{{ country_name(post.country) }}{% if post.city %} · {{ post.city }}{% endif %} · {% endif %}
@@ -20,7 +27,7 @@
       </div>
     </div>
     <details class="fpost-menu">
-      <summary aria-label="…">⋯</summary>
+      <summary aria-label="{{ t('plus.post_menu') }}">⋯</summary>
       <div class="fpost-menu-box">
         <button type="button" class="linkish" data-action="feed-share" data-url="{{ url_for('feed_post', post_id=post.id, _external=True) }}">🔗 {{ t('feed.copy_link') }}</button>
         {% if mine or (current_user and current_user.is_admin) %}
@@ -33,12 +40,25 @@
 
   {% if post.body %}<div class="fpost-body" dir="auto">{{ post.body|urlize(48, true, target='_blank') }}</div>{% endif %}
 
-  {% if post.media_path %}
-  <div class="fpost-media">
-    {% if post.media_kind == 'video' %}
-      <video controls preload="metadata" playsinline><source src="{{ url_for('media_file', filename=post.media_path) }}" type="{{ post.media_mime }}"></video>
-    {% else %}
-      <div class="media-frame"><img src="{{ thumb(post.media_path, 1280) }}" data-full="{{ url_for('media_file', filename=post.media_path) }}" alt="" loading="lazy" decoding="async"></div>
+  {% set medias = post.media or [] %}
+  {% if medias %}
+  <div class="fpost-media{% if medias|length > 1 %} carousel{% endif %}"{% if medias|length > 1 %} data-carousel{% endif %}>
+    <div class="car-track">
+    {% for m in medias %}
+      <div class="car-slide"{% if medias|length > 1 %} aria-label="{{ loop.index }} / {{ medias|length }}"{% endif %}>
+      {% if m.kind == 'video' %}
+        <video controls preload="none" playsinline poster="{{ video_poster(m.path) }}"><source src="{{ video_src(m.path) }}" type="video/mp4"></video>
+      {% else %}
+        <div class="media-frame"><img src="{{ thumb(m.path, 1280) }}" data-full="{{ url_for('media_file', filename=m.path) }}" alt="{{ t('plus.photo_by', name=post.author_name) }}" loading="lazy" decoding="async"></div>
+      {% endif %}
+      </div>
+    {% endfor %}
+    </div>
+    {% if medias|length > 1 %}
+    <button type="button" class="car-btn car-prev" aria-label="{{ t('plus.prev') }}">‹</button>
+    <button type="button" class="car-btn car-next" aria-label="{{ t('plus.next') }}">›</button>
+    <div class="car-dots" aria-hidden="true">{% for m in medias %}<span class="{{ 'on' if loop.first else '' }}"></span>{% endfor %}</div>
+    <span class="car-count mono small">1 / {{ medias|length }}</span>
     {% endif %}
   </div>
   {% endif %}

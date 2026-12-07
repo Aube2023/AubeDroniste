@@ -5,8 +5,8 @@
 <figure class="media-figure gallery-item">
   <div class="media-frame">
     {% if it.kind == 'video' %}
-      <video controls preload="metadata">
-        <source src="{{ url_for('media_file', filename=it.stored_filename) }}" type="{{ it.mime_type }}">
+      <video controls preload="none" playsinline poster="{{ video_poster(it.stored_filename) }}">
+            <source src="{{ video_src(it.stored_filename) }}" type="video/mp4">
       </video>
     {% else %}
       <img src="{{ thumb(it.stored_filename, 640) }}" data-full="{{ url_for('media_file', filename=it.stored_filename) }}"

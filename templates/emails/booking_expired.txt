@@ -1,0 +1,17 @@
+AUBEPILOT, RÉSERVATION EXPIRÉE / BOOKING EXPIRED
+================================================
+
+[FR]
+La réservation « {{ booking.mission_title }} » est close : le paiement n'a pas été fait dans les {{ days }} jours suivant l'acceptation du devis.
+Rien n'a été encaissé, rien n'est facturé.
+{% if role == 'pilot' %}Vous êtes libre pour d'autres missions.{% else %}Vous pouvez publier une nouvelle demande ou réécrire à {{ other.full_name }} quand vous serez prêt.{% endif %}
+
+{{ site_url }}/reservations/{{ booking.id }}
+
+------------------------------------------------------------
+
+[EN]
+The booking "{{ booking.mission_title }}" was not paid within {{ days }} days of the quote being accepted and has been closed. Nothing was charged.
+
+------------------------------------------------------------
+AubePilot · {{ year }} · pilot.aubeetoilee.com

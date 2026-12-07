@@ -63,11 +63,14 @@ def test_vues_de_fiche_hors_robots_et_hors_pilote(client, auth_client, make_user
     services.upsert_pilot_profile(p["id"], is_available=1)
     anon = client.application.test_client()
     assert services.profile_view_counts(p["id"])["d30"] == 0
-    anon.get(f"/pilotes/{p['id']}")
-    anon.get(f"/en/pilotes/{p['id']}")
-    anon.get(f"/pilotes/{p['id']}", headers={"User-Agent": "Mozilla/5.0 (compatible; bingbot/2.0)"})
+    from tests.conftest import view_profile
+    assert view_profile(anon, f"/pilotes/{p['id']}")
+    assert view_profile(anon, f"/en/pilotes/{p['id']}")
+    # robot : pas de jeton dans la page, donc pas de vue
+    assert not view_profile(anon, f"/pilotes/{p['id']}", headers={"User-Agent": "Mozilla/5.0 (compatible; bingbot/2.0)"})
     c = auth_client(p["id"])
-    c.get(f"/pilotes/{p['id']}")                     # le pilote lui-meme
+    assert not view_profile(c, f"/pilotes/{p['id']}")   # le pilote lui-meme
+    anon.get(f"/pilotes/{p['id']}")                    # page sans le signal : pas comptee
     counts = services.profile_view_counts(p["id"])
     assert counts == {"d7": 2, "d30": 2, "total": 2}
     # le pilote voit son compteur dans son espace

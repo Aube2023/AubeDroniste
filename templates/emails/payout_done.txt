@@ -7,9 +7,9 @@ Vous avez été payé.
 {{ client.full_name }} a validé la mission « {{ booking.mission_title }} ».
 Stripe transfère votre part vers votre compte bancaire (1-3 jours ouvrés).
 
-Mission totale  : {{ amount_total|int }} {{ booking.currency }}
-Commission {{ booking_fee_pct(booking)|int }}% : −{{ fee|int }} {{ booking.currency }}
-Net pilote      : {{ amount_pilot|int }} {{ booking.currency }}
+Mission totale  : {{ amount_total|money }} {{ booking.currency }}
+Commission {{ booking_fee_pct(booking)|int }}% : −{{ fee|money }} {{ booking.currency }}
+Net pilote      : {{ amount_pilot|money }} {{ booking.currency }}
 
 Merci d'avoir volé avec nous,
 L'équipage AubePilot
@@ -22,9 +22,9 @@ You've been paid.
 {{ client.full_name }} confirmed mission "{{ booking.mission_title }}".
 Stripe is transferring your share to your bank account (1-3 business days).
 
-Mission total  : {{ amount_total|int }} {{ booking.currency }}
-Platform {{ booking_fee_pct(booking)|int }}%  : −{{ fee|int }} {{ booking.currency }}
-Net to you     : {{ amount_pilot|int }} {{ booking.currency }}
+Mission total  : {{ amount_total|money }} {{ booking.currency }}
+Platform {{ booking_fee_pct(booking)|int }}%  : −{{ fee|money }} {{ booking.currency }}
+Net to you     : {{ amount_pilot|money }} {{ booking.currency }}
 
 Thank you for flying with us,
 The AubePilot crew

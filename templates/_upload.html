@@ -1,0 +1,15 @@
+{# Zone de depot pour <form data-upload {{ upload_attrs() }}> (static/js/upload.js).
+   Sans JavaScript : un champ fichier ordinaire, cliquable sur toute la zone. #}
+{% macro upload_attrs() -%}
+data-upload data-t-sending="{{ t('plus.sending') }}" data-t-processing="{{ t('plus.processing') }}" data-t-error="{{ t('plus.upload_error') }}" data-t-remove="{{ t('plus.remove') }}"
+{%- endmacro %}
+
+{% macro dropzone(name='file', accept='', multiple=False, required=True, hint='', label='') -%}
+<label class="dropzone" tabindex="0">
+  <span class="dz-icon" aria-hidden="true">⬆</span>
+  <span class="dz-title">{{ label or (t('plus.drop_many') if multiple else t('plus.drop_one')) }}</span>
+  {% if hint %}<span class="dz-hint">{{ hint }}</span>{% endif %}
+  <input type="file" name="{{ name }}"{% if accept %} accept="{{ accept }}"{% endif %}{% if multiple %} multiple{% endif %}{% if required %} required{% endif %}>
+</label>
+<div class="upl-list" hidden></div>
+{%- endmacro %}

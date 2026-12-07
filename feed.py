@@ -13,6 +13,7 @@ import services
 BODY_MAX = 3000
 COMMENT_MAX = 1500
 PAGE = 15
+MEDIA_MAX = 10          # photos/videos par publication (carrousel)
 
 TABLES = [
     """CREATE TABLE IF NOT EXISTS feed_posts (
@@ -35,6 +36,39 @@ TABLES = [
     deleted_at      TEXT
 )""",
     "CREATE INDEX IF NOT EXISTS idx_feed_comments_post ON feed_comments(post_id)",
+    # Carrousel (2026-12-06) : toutes les photos/videos d'une publication, dans
+    # l'ordre. La premiere est aussi copiee dans feed_posts.media_* (filtre
+    # « photos et videos », anciens gabarits). Une publication d'avant n'a
+    # pas de ligne ici : sa seule piece vient de feed_posts.
+    """CREATE TABLE IF NOT EXISTS feed_media (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    post_id     INTEGER NOT NULL REFERENCES feed_posts(id) ON DELETE CASCADE,
+    path        TEXT NOT NULL,
+    kind        TEXT NOT NULL,
+    mime        TEXT,
+    position    INTEGER NOT NULL DEFAULT 0
+)""",
+    "CREATE INDEX IF NOT EXISTS idx_feed_media_post ON feed_media(post_id)",
+    # Abonnements entre membres (onglet « Abonnements » du fil).
+    """CREATE TABLE IF NOT EXISTS feed_follows (
+    follower_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    followed_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+    PRIMARY KEY (follower_id, followed_id)
+)""",
+    "CREATE INDEX IF NOT EXISTS idx_feed_follows_followed ON feed_follows(followed_id)",
+    # Notifications du fil : j'aime, commentaire, nouvel abonne.
+    """CREATE TABLE IF NOT EXISTS feed_notifications (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    actor_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    kind        TEXT NOT NULL,              -- like | comment | follow
+    post_id     INTEGER REFERENCES feed_posts(id) ON DELETE CASCADE,
+    comment_id  INTEGER,
+    created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+    read_at     TEXT
+)""",
+    "CREATE INDEX IF NOT EXISTS idx_feed_notif_user ON feed_notifications(user_id, read_at)",
     """CREATE TABLE IF NOT EXISTS feed_likes (
     post_id     INTEGER NOT NULL REFERENCES feed_posts(id) ON DELETE CASCADE,
     user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -82,7 +116,18 @@ def _decorate(rows: list, viewer_id: Optional[int], comments_per_post: int) -> l
         f"SELECT c.post_id, COUNT(*) AS n FROM feed_comments c JOIN users u ON u.id = c.author_user_id "
         f"WHERE c.deleted_at IS NULL AND u.deleted_at IS NULL AND c.post_id IN ({marks}){hid} "
         f"GROUP BY c.post_id", ids + list(hargs))}
+    media: dict = {}
+    for r in db.fetchall(f"SELECT * FROM feed_media WHERE post_id IN ({marks}) ORDER BY position, id", ids):
+        media.setdefault(r["post_id"], []).append({"path": r["path"], "kind": r["kind"], "mime": r["mime"]})
+    following = set()
+    if viewer_id:
+        following = {r["followed_id"] for r in db.fetchall(
+            "SELECT followed_id FROM feed_follows WHERE follower_id=?", (viewer_id,))}
     for p in posts:
+        p["media"] = media.get(p["id"]) or (
+            [{"path": p["media_path"], "kind": p["media_kind"], "mime": p["media_mime"]}]
+            if p.get("media_path") else [])
+        p["following"] = p["author_user_id"] in following
         p["likes"] = likes.get(p["id"], 0)
         p["liked"] = p["id"] in mine
         p["comment_count"] = counts.get(p["id"], 0)
@@ -92,6 +137,7 @@ def _decorate(rows: list, viewer_id: Optional[int], comments_per_post: int) -> l
 
 def list_posts(viewer_id: Optional[int] = None, *, before_id: Optional[int] = None,
                media_only: bool = False, author_id: Optional[int] = None,
+               following_of: Optional[int] = None,
                limit: int = PAGE, comments_per_post: int = 2) -> list:
     q = (f"SELECT f.*, {_AUTHOR_COLS} FROM feed_posts f "
          "JOIN users u ON u.id = f.author_user_id "
@@ -106,6 +152,9 @@ def list_posts(viewer_id: Optional[int] = None, *, before_id: Optional[int] = No
     if author_id:
         q += " AND f.author_user_id = ?"
         args.append(author_id)
+    if following_of:
+        q += " AND f.author_user_id IN (SELECT followed_id FROM feed_follows WHERE follower_id=?)"
+        args.append(following_of)
     hid, hargs = _hidden_clause(viewer_id, "f.author_user_id")
     q += hid + " ORDER BY f.id DESC LIMIT ?"
     args += list(hargs) + [limit]
@@ -150,14 +199,34 @@ def list_comments(post_id: int, viewer_id: Optional[int] = None, last: Optional[
 
 
 def create_post(author_id: int, body: str, media_path: Optional[str] = None,
-                media_kind: Optional[str] = None, media_mime: Optional[str] = None) -> int:
+                media_kind: Optional[str] = None, media_mime: Optional[str] = None,
+                medias: Optional[list] = None) -> int:
+    """`medias` : [(chemin, type, mime), ...] pour un carrousel ; sinon une
+    seule piece par media_path/media_kind/media_mime."""
     body = (body or "").strip()[:BODY_MAX]
-    if not body and not media_path:
+    medias = [m for m in (medias or []) if m and m[0]][:MEDIA_MAX]
+    if not medias and media_path:
+        medias = [(media_path, media_kind, media_mime)]
+    if not body and not medias:
         raise ValueError("empty")
+    first = medias[0] if medias else (None, None, None)
     cur = db.execute(
         "INSERT INTO feed_posts (author_user_id, body, media_path, media_kind, media_mime) VALUES (?, ?, ?, ?, ?)",
-        (author_id, body, media_path, media_kind, media_mime))
-    return int(cur.lastrowid or 0)
+        (author_id, body, first[0], first[1], first[2]))
+    pid = int(cur.lastrowid or 0)
+    for pos, (path, kind, mime) in enumerate(medias):
+        db.execute("INSERT INTO feed_media (post_id, path, kind, mime, position) VALUES (?, ?, ?, ?, ?)",
+                   (pid, path, kind, mime, pos))
+    return pid
+
+
+def post_media_paths(post_id: int) -> list:
+    """Tous les fichiers d'une publication (pour les effacer avec elle)."""
+    paths = [r["path"] for r in db.fetchall("SELECT path FROM feed_media WHERE post_id=?", (post_id,))]
+    p = db.fetchone("SELECT media_path FROM feed_posts WHERE id=?", (post_id,))
+    if p and p["media_path"] and p["media_path"] not in paths:
+        paths.append(p["media_path"])
+    return paths
 
 
 def raw_post(post_id: int) -> Optional[dict]:
@@ -185,7 +254,9 @@ def add_comment(post_id: int, author_id: int, body: str) -> int:
         raise PermissionError("blocked")
     cur = db.execute("INSERT INTO feed_comments (post_id, author_user_id, body) VALUES (?, ?, ?)",
                      (post_id, author_id, body))
-    return int(cur.lastrowid or 0)
+    cid = int(cur.lastrowid or 0)
+    notify(p["author_user_id"], author_id, "comment", post_id, cid)
+    return cid
 
 
 def raw_comment(comment_id: int) -> Optional[dict]:
@@ -218,5 +289,85 @@ def toggle_like(post_id: int, user_id: int) -> tuple:
             raise PermissionError("blocked")
         db.execute("INSERT OR IGNORE INTO feed_likes (post_id, user_id) VALUES (?, ?)", (post_id, user_id))
         liked = True
+        notify(p["author_user_id"], user_id, "like", post_id)
     row = db.fetchone("SELECT COUNT(*) AS n FROM feed_likes WHERE post_id=?", (post_id,))
     return liked, (row["n"] if row else 0)
+
+
+# ---------------------------------------------------------------------------
+# Abonnements et notifications (2026-12-06)
+# ---------------------------------------------------------------------------
+
+def is_following(follower_id: Optional[int], followed_id: int) -> bool:
+    if not follower_id:
+        return False
+    return bool(db.fetchone("SELECT 1 FROM feed_follows WHERE follower_id=? AND followed_id=?",
+                            (follower_id, followed_id)))
+
+
+def toggle_follow(follower_id: int, followed_id: int) -> bool:
+    """Suit ou ne suit plus. Retourne l'etat final (True = abonne)."""
+    if follower_id == followed_id:
+        raise ValueError("self")
+    if is_following(follower_id, followed_id):
+        db.execute("DELETE FROM feed_follows WHERE follower_id=? AND followed_id=?", (follower_id, followed_id))
+        return False
+    if services.is_blocked_between(follower_id, followed_id):
+        raise PermissionError("blocked")
+    db.execute("INSERT OR IGNORE INTO feed_follows (follower_id, followed_id) VALUES (?, ?)",
+               (follower_id, followed_id))
+    notify(followed_id, follower_id, "follow")
+    return True
+
+
+def follower_count(user_id: int) -> int:
+    r = db.fetchone("SELECT COUNT(*) AS n FROM feed_follows WHERE followed_id=?", (user_id,))
+    return int(r["n"]) if r else 0
+
+
+def notify(user_id: int, actor_id: int, kind: str, post_id: Optional[int] = None,
+           comment_id: Optional[int] = None) -> None:
+    """Note une notification pour `user_id` (jamais pour soi-meme). Un j'aime
+    retire puis remis ne cree pas de doublon non lu."""
+    if not user_id or user_id == actor_id:
+        return
+    if kind in ("like", "follow") and db.fetchone(
+            "SELECT 1 FROM feed_notifications WHERE user_id=? AND actor_id=? AND kind=? "
+            "AND COALESCE(post_id, 0)=COALESCE(?, 0) AND read_at IS NULL",
+            (user_id, actor_id, kind, post_id)):
+        return
+    db.execute("INSERT INTO feed_notifications (user_id, actor_id, kind, post_id, comment_id) "
+               "VALUES (?, ?, ?, ?, ?)", (user_id, actor_id, kind, post_id, comment_id))
+
+
+def unread_count(user_id: Optional[int]) -> int:
+    if not user_id:
+        return 0
+    r = db.fetchone("SELECT COUNT(*) AS n FROM feed_notifications n JOIN users u ON u.id = n.actor_id "
+                    "WHERE n.user_id=? AND n.read_at IS NULL AND u.deleted_at IS NULL", (user_id,))
+    return int(r["n"]) if r else 0
+
+
+def list_notifications(user_id: int, limit: int = 60) -> list:
+    hid, hargs = _hidden_clause(user_id, "n.actor_id")
+    rows = db.fetchall(
+        f"SELECT n.*, {_AUTHOR_COLS}, f.body AS post_body, c.body AS comment_body "
+        "FROM feed_notifications n JOIN users u ON u.id = n.actor_id "
+        "LEFT JOIN pilot_profiles p ON p.user_id = u.id "
+        "LEFT JOIN feed_posts f ON f.id = n.post_id "
+        "LEFT JOIN feed_comments c ON c.id = n.comment_id "
+        f"WHERE n.user_id=? AND u.deleted_at IS NULL{hid} "
+        "AND (n.post_id IS NULL OR f.deleted_at IS NULL) "
+        "ORDER BY n.id DESC LIMIT ?", [user_id] + list(hargs) + [limit])
+    out = []
+    for r in rows:
+        d = dict(r)
+        d["actor_name"] = (services.public_name(d) if d.get("role") in ("pilot", "both")
+                           else services.mask_full_name(d.get("full_name") or "")) or d.get("username") or "?"
+        out.append(d)
+    return out
+
+
+def mark_notifications_read(user_id: int) -> None:
+    db.execute("UPDATE feed_notifications SET read_at=datetime('now') WHERE user_id=? AND read_at IS NULL",
+               (user_id,))

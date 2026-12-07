@@ -2094,6 +2094,17 @@ except (OSError, ValueError) as _exc:
     import logging as _logging
     _logging.getLogger("aubepilot.i18n").error("translations/_feed.json illisible : %s", _exc)
 
+# Ameliorations de l'espace pilote du 2026-12-06 (televersement, carrousel du
+# fil, abonnements, livrables, onglets du profil) : meme forme.
+_PLUS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "translations", "_plus.json")
+try:
+    with open(_PLUS_FILE, encoding="utf-8") as _f:
+        for _key, _entry in json.load(_f).items():
+            _T[_key] = dict(_entry)
+except (OSError, ValueError) as _exc:
+    import logging as _logging
+    _logging.getLogger("aubepilot.i18n").error("translations/_plus.json illisible : %s", _exc)
+
 # Bouton « Couper les animations » du pied de page (2026-11-19) : meme forme.
 _FX_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "translations", "_fx.json")
 try:

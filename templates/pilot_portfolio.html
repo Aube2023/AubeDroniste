@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% set fr = (lang == 'fr') %}
+{% from "_upload.html" import dropzone, upload_attrs with context %}
 {% block title %}{{ t('tpl.mon_portfolio_2') }} · AubePilot{% endblock %}
 {% block content %}
 
@@ -17,26 +18,26 @@
 
 <section class="card">
   <span class="eyebrow">{{ t('tpl.ajouter_une_realisation') }}</span>
-  <form method="post" enctype="multipart/form-data">
+  <form method="post" enctype="multipart/form-data" {{ upload_attrs() }}>
         {{ csrf_input() }}
+    {{ dropzone('file', accept='image/jpeg,image/png,image/webp,image/heic,video/mp4,video/quicktime,video/webm', multiple=True,
+                hint=t('tpl.file_field', mb=max_mb)) }}
+    <p class="muted small" style="margin: 6px 0 12px;">
+      {{ t('tpl.photos_illimitees') }}
+      {% if max_videos %}{{ t('tpl.videos') }}&nbsp;: {{ video_count }}/{{ max_videos }}
+        {% if video_count >= max_videos %}({{ t('tpl.limite_atteinte_supprime_en_une_pour') }}){% endif %}
+        <br>{{ t('plus.video_limit_why', n=max_videos) }}
+      {% else %}{{ t('tpl.videos_illimitees') }}{% endif %}
+    </p>
     <div class="grid-2">
       <label>{{ t('tpl.titre') }}
         <input name="title" maxlength="200" placeholder="{{ t('tpl.mariage_a_charlevoix_juillet_2025') }}">
       </label>
-      <label>{{ t('tpl.file_field', mb=max_mb) }}
-        <input name="file" type="file" required
-               accept="image/jpeg,image/png,image/webp,image/heic,video/mp4,video/quicktime,video/webm">
-        <small class="muted">
-          {{ t('tpl.photos_illimitees') }}
-          {% if max_videos %}{{ t('tpl.videos') }}&nbsp;: {{ video_count }}/{{ max_videos }}
-            {% if video_count >= max_videos %}({{ t('tpl.limite_atteinte_supprime_en_une_pour') }}){% endif %}
-          {% else %}{{ t('tpl.videos_illimitees') }}{% endif %}
-        </small>
+      <label>{{ t('tpl.description_contexte_materiel_utilise_duree_') }}
+        <textarea name="description" rows="2" maxlength="2000" placeholder="{{ t('tpl.captation_4k_drone_fpv_2_jours') }}"></textarea>
       </label>
     </div>
-    <label>{{ t('tpl.description_contexte_materiel_utilise_duree_') }}
-      <textarea name="description" rows="3" maxlength="2000" placeholder="{{ t('tpl.captation_4k_drone_fpv_2_jours') }}"></textarea>
-    </label>
+    <p class="muted small">{{ t('plus.multi_title_hint') }}</p>
     <button class="cta" type="submit">⬆ {{ t('tpl.ajouter_au_portfolio') }}</button>
   </form>
 </section>
@@ -45,6 +46,7 @@
   <h2 style="font-size: 1.4rem; margin-bottom: 14px;">
     {% if items %}{{ items|length }} {{ t('tpl.realisation_s_en_portfolio') }}{% else %}{{ t('tpl.portfolio_vide') }}{% endif %}
   </h2>
+  {% if items|length > 1 %}<p class="muted small" style="margin-top: -6px;">{{ t('plus.order_hint') }}</p>{% endif %}
 
   {% if not items %}
   <div class="empty-state">
@@ -55,11 +57,12 @@
 
   <div class="media-grid">
     {% for it in items %}
-    <article class="media-figure">
+    <article class="media-figure" id="item-{{ it.id }}">
       <div class="media-frame">
+        {% if it.sort_order <= -1000000 %}<span class="badge-une">★ {{ t('plus.featured') }}</span>{% endif %}
         {% if it.kind == 'video' %}
-          <video controls preload="metadata">
-            <source src="{{ url_for('media_file', filename=it.stored_filename) }}" type="{{ it.mime_type }}">
+          <video controls preload="none" playsinline poster="{{ video_poster(it.stored_filename) }}">
+            <source src="{{ video_src(it.stored_filename) }}" type="video/mp4">
           </video>
         {% else %}
           <img src="{{ thumb(it.stored_filename, 1280) }}" data-full="{{ url_for('media_file', filename=it.stored_filename) }}"
@@ -82,7 +85,27 @@
         <a class="small muted" href="{{ url_for('media_file', filename=it.stored_filename) }}" target="_blank" rel="noopener" style="display: inline-block; margin-top: 8px;">▶ {{ t('tpl.ouvrir_la_video_en_grand') }}</a>
         {% endif %}
 
-        <div class="actions-row" style="margin-top: 12px;">
+        <div class="actions-row order-row" style="margin-top: 12px;">
+          {% for sens, icon, lbl in [('haut', '↑', t('plus.move_up')), ('bas', '↓', t('plus.move_down'))] %}
+          {% if (sens == 'haut' and items[0].id != it.id) or (sens == 'bas' and items[-1].id != it.id) %}
+          <form method="post" action="{{ url_for('pilot_portfolio_move', item_id=it.id) }}" style="display: inline-block;">
+            {{ csrf_input() }}<input type="hidden" name="sens" value="{{ sens }}">
+            <button class="ghost small-btn" type="submit" aria-label="{{ lbl }}" title="{{ lbl }}">{{ icon }}</button>
+          </form>
+          {% endif %}
+          {% endfor %}
+          {% if it.sort_order > -1000000 %}
+          <form method="post" action="{{ url_for('pilot_portfolio_move', item_id=it.id) }}" style="display: inline-block;">
+            {{ csrf_input() }}<input type="hidden" name="sens" value="une">
+            <button class="ghost small-btn" type="submit">★ {{ t('plus.make_featured') }}</button>
+          </form>
+          {% endif %}
+          <form method="post" action="{{ url_for('pilot_portfolio_share', item_id=it.id) }}" style="display: inline-block;">
+            {{ csrf_input() }}
+            <button class="ghost small-btn" type="submit">↗ {{ t('plus.share_feed') }}</button>
+          </form>
+        </div>
+        <div class="actions-row" style="margin-top: 8px;">
           <button class="ghost" type="button" data-action="show" data-target="edit-pf-{{ it.id }}">{{ t('tpl.modifier') }}</button>
           <form method="post" action="{{ url_for('pilot_portfolio_delete', item_id=it.id) }}" style="display: inline-block;" data-confirm="{{ t('tpl.supprimer_cette_realisation') }}">
                 {{ csrf_input() }}

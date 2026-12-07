@@ -12,7 +12,7 @@
   <p style="font-family:Georgia,serif;font-size:16px;line-height:1.6;color:#3b414e;margin:0 0 12px;">
     Mission : <strong>« {{ booking.mission_title }} »</strong>{% if booking.city %} à {{ booking.city }}{% endif %}.
     {% if refund_amount and refund_amount > 0 %}
-    Vous êtes <strong>remboursé intégralement</strong> ({{ refund_amount|int }} {{ booking.currency }}), sans aucun frais ;
+    Vous êtes <strong>remboursé intégralement</strong> ({{ refund_amount|money }} {{ booking.currency }}), sans aucun frais ;
     le montant réapparaît sur votre moyen de paiement sous 5 à 10 jours ouvrés.
     {% else %}
     Aucun paiement n'avait été effectué : rien ne vous est facturé.
@@ -39,7 +39,7 @@
   <p style="font-family:Georgia,serif;font-size:16px;line-height:1.6;color:#3b414e;margin:0 0 12px;">
     Mission: <strong>"{{ booking.mission_title }}"</strong>{% if booking.city %} in {{ booking.city }}{% endif %}.
     {% if refund_amount and refund_amount > 0 %}
-    You are <strong>fully refunded</strong> ({{ refund_amount|int }} {{ booking.currency }}) with no fees; the amount shows up on your payment method within 5–10 business days.
+    You are <strong>fully refunded</strong> ({{ refund_amount|money }} {{ booking.currency }}) with no fees; the amount shows up on your payment method within 5–10 business days.
     {% else %}
     No payment had been made: nothing is charged to you.
     {% endif %}

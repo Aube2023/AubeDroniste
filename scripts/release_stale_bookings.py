@@ -90,6 +90,17 @@ def main():
         except Exception as exc:
             log.warning("retrait automatique : %s", exc)
 
+        # Devis acceptes jamais payes : une relance au client, puis cloture.
+        try:
+            for bid_ in services.unpaid_bookings_to_remind():
+                if services.remind_unpaid_booking(bid_):
+                    log.info("relance paiement envoyée : booking #%s", bid_)
+            for bid_ in services.unpaid_bookings_to_expire():
+                if services.expire_unpaid_booking(bid_):
+                    log.info("réservation non payée close : booking #%s", bid_)
+        except Exception as exc:
+            log.warning("relance / expiration des réservations non payées : %s", exc)
+
         # Badge « vérifié » : retombe quand le dernier brevet vérifié expire.
         changed = services.refresh_all_user_verified()
         log.info("badges profil recalculés : %d changement(s)", changed)

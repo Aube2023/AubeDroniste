@@ -16,7 +16,7 @@ from flask import has_request_context
 from markupsafe import Markup
 from flask import (
     Flask, abort, flash, g, jsonify, make_response, redirect,
-    render_template, request, send_from_directory, url_for,
+    Response, render_template, request, send_from_directory, stream_with_context, url_for,
 )
 
 import auth
@@ -39,6 +39,7 @@ import seo
 import services
 import taxes
 import thumbs
+import videos
 from config import (
     ALLOWED_DOC_EXT,
     CANCELLATION_GRACE_HOURS,
@@ -376,13 +377,9 @@ def _count_visit(resp):
             services.bump_country_visit(country, is_bot=bot)
             services.bump_page_visit(request.path, is_bot=bot, referrer=request.referrer,
                                      own_host=request.host)
-            # Vues de fiche : pour le pilote, hors robots et hors lui-meme.
-            if request.endpoint == "pilot_detail" and not bot:
-                pid = (request.view_args or {}).get("user_id")
-                me = getattr(g, "user", None)
-                if pid and not (me and me["id"] == pid):
-                    services.bump_profile_view(
-                        pid, country, services.profile_view_source(request.referrer, request.host))
+            # Vues de fiche : comptees par /pilotes/<id>/vue, que la page
+            # appelle elle-meme apres 2 s d'affichage (static/js/view-beacon.js).
+            # Un collecteur qui imite Chrome sans executer la page n'y arrive pas.
     except Exception:
         pass
     return resp
@@ -415,6 +412,7 @@ def _inject_globals():
         "current_user": getattr(g, "user", None),
         "in_app": bool(getattr(g, "in_app", False)),
         "unread_messages": (services.unread_count(g.user["id"]) if getattr(g, "user", None) else 0),
+        "feed_unread": (feed.unread_count(g.user["id"]) if getattr(g, "user", None) else 0),
         "site_visits": _visits_display(),
         "mission_types": MISSION_TYPES,
         "drone_categories": DRONE_CATEGORIES,
@@ -1868,8 +1866,48 @@ def pilot_detail(user_id):
         portfolio=autotranslate.localize_titles(services.list_portfolio_items(user_id),
                                                 getattr(g, "lang", i18n.DEFAULT), profile.get("lang")),
         my_review_booking=services.reviewable_booking_for(viewer_id, user_id),
+        view_token=_profile_view_token(user_id),
+        feed_posts=feed.list_posts(viewer_id, author_id=user_id, limit=3, comments_per_post=0),
+        followers=feed.follower_count(user_id),
+        is_following=feed.is_following(viewer_id, user_id),
         seo=page_seo,
     )
+
+
+_VIEW_SALT = "profile-view-v1"
+_VIEW_MIN_SECONDS = 2
+
+
+def _profile_view_token(pilot_id):
+    """Jeton signe glisse dans la fiche : la vue ne compte que si la page le
+    renvoie, au moins 2 s apres l'affichage. None pour un robot ou le pilote."""
+    me = getattr(g, "user", None)
+    if (me and me["id"] == pilot_id) or _is_bot():
+        return None
+    from itsdangerous import URLSafeTimedSerializer
+    return URLSafeTimedSerializer(config.SECRET_KEY, salt=_VIEW_SALT).dumps({"p": pilot_id})
+
+
+@app.route("/pilotes/<int:user_id>/vue", methods=["POST"])
+@security.rate_limit(per_minute=20, per_hour=300)
+def pilot_view_beacon(user_id):
+    """Compte une vue de fiche (hors robots, hors le pilote lui-meme). Rien
+    n'est conserve sur le visiteur : ni cookie, ni adresse, ni identifiant."""
+    from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
+    try:
+        data, ts = URLSafeTimedSerializer(config.SECRET_KEY, salt=_VIEW_SALT).loads(
+            request.form.get("t") or "", max_age=1800, return_timestamp=True)
+    except (BadSignature, SignatureExpired):
+        return ("", 204)
+    if data.get("p") != user_id or _is_bot():
+        return ("", 204)
+    age = (datetime.now(timezone.utc) - ts).total_seconds()
+    me = getattr(g, "user", None)
+    if age >= _VIEW_MIN_SECONDS and not (me and me["id"] == user_id):
+        country = geoip.country_code(security.client_ip())
+        services.bump_profile_view(
+            user_id, country, services.profile_view_source(request.form.get("r") or None, request.host))
+    return ("", 204)
 
 
 @app.route("/pilotes/<int:user_id>/avis", methods=["POST"])
@@ -3454,6 +3492,63 @@ def media_thumb(width, filename):
     return resp
 
 
+@app.route("/media/poster/<path:filename>")
+def media_poster(filename):
+    """Image d'apercu JPEG d'une video publique (videos.py). Memes gardes que
+    /media. 404 si la video n'existe pas ou n'a pas pu etre lue."""
+    if ".." in filename or filename.startswith("/") or not _MEDIA_PUBLIC_RE.match(filename):
+        abort(404)
+    if not videos.is_video(filename):
+        abort(404)
+    path = videos.ensure_poster(filename)
+    if not path:
+        abort(404)
+    resp = make_response(send_from_directory(os.path.dirname(path), os.path.basename(path),
+                                             mimetype="image/jpeg"))
+    resp.headers["Cache-Control"] = _MEDIA_CACHE
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    return resp
+
+
+@app.route("/media/light/<path:filename>")
+def media_light(filename):
+    """Version allegee (720p) d'une video publique ; tant qu'elle n'est pas
+    prete, on lance sa fabrication et on renvoie a l'original."""
+    if ".." in filename or filename.startswith("/") or not _MEDIA_PUBLIC_RE.match(filename):
+        abort(404)
+    if not videos.is_video(filename) or not os.path.isfile(os.path.join(UPLOAD_DIR, filename)):
+        abort(404)
+    path = videos.light_ready(filename)
+    if not path:
+        videos.schedule_light(filename)
+        resp = redirect(url_for("media_file", filename=filename))
+        resp.headers["Cache-Control"] = "no-store"
+        return resp
+    resp = make_response(send_from_directory(os.path.dirname(path), os.path.basename(path),
+                                             mimetype="video/mp4", conditional=True))
+    resp.headers["Cache-Control"] = "public, max-age=86400"
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    return resp
+
+
+@app.template_global()
+def thumb_ok(rel):
+    """Vrai si on sait fabriquer une miniature de ce fichier (photo)."""
+    return bool(rel) and thumbs.is_raster(rel)
+
+
+@app.template_global()
+def video_poster(rel):
+    """Adresse de l'image d'apercu d'une video publique."""
+    return url_for("media_poster", filename=rel) if rel else ""
+
+
+@app.template_global()
+def video_src(rel):
+    """Adresse de lecture d'une video publique : version allegee si prete."""
+    return url_for("media_light", filename=rel) if rel else ""
+
+
 def _ensure_web_video(stored_rel, fallback_mime="application/octet-stream"):
     """Garantit une video lisible dans TOUS les navigateurs.
 
@@ -3502,6 +3597,44 @@ def _ensure_web_video(stored_rel, fallback_mime="application/octet-stream"):
 # Portfolio pilote (showreel photos + videos)
 # ---------------------------------------------------------------------------
 
+def _save_portfolio_file(user, f, *, title="", description="", default_title=False):
+    """Enregistre une piece du portfolio. Retourne None, ou le motif du refus."""
+    ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
+    if ext not in ALLOWED_PORTFOLIO_EXT:
+        return "Format non accepté (" + ", ".join(sorted(ALLOWED_PORTFOLIO_EXT)) + ")"
+    kind = services.portfolio_kind_from_ext(ext)
+    if (kind == "video" and MAX_PORTFOLIO_VIDEOS
+            and services.count_portfolio_items(user["id"], "video") >= MAX_PORTFOLIO_VIDEOS):
+        return (f"Maximum {MAX_PORTFOLIO_VIDEOS} vidéos (les photos restent illimitées) ; "
+                f"supprimez-en une pour en ajouter une autre")
+    f.stream.seek(0, os.SEEK_END)
+    size = f.stream.tell()
+    f.stream.seek(0)
+    if size > MAX_PORTFOLIO_MB * 1024 * 1024:
+        return f"Fichier trop lourd (max {MAX_PORTFOLIO_MB} Mo)"
+    safe_base = "".join(c for c in f.filename if c.isalnum() or c in "._-")[:80] or "file"
+    folder = f"portfolio_u{user['id']}"
+    os.makedirs(os.path.join(UPLOAD_DIR, folder), exist_ok=True)
+    stored = f"{folder}/{int(time.time())}_{secrets.token_hex(3)}_{safe_base}"
+    f.save(os.path.join(UPLOAD_DIR, stored))
+    mime = f.mimetype or "application/octet-stream"
+    if kind == "video":
+        # .mov -> .mp4 (remux sans perte), puis apercu + version allegee.
+        stored, mime = _ensure_web_video(stored, mime)
+        try:
+            size = os.path.getsize(os.path.join(UPLOAD_DIR, stored))
+        except OSError:
+            pass
+        videos.prepare(stored)
+    if not title and default_title:
+        title = f.filename.rsplit(".", 1)[0].replace("_", " ")[:120]
+    services.add_portfolio_item(
+        pilot_user_id=user["id"], title=title, description=description, kind=kind,
+        original_filename=f.filename, stored_filename=stored, mime_type=mime, size_bytes=size,
+    )
+    return None
+
+
 @app.route("/espace/pilote/portfolio", methods=["GET", "POST"])
 @auth.login_required
 def pilot_portfolio():
@@ -3510,69 +3643,27 @@ def pilot_portfolio():
         abort(403)
 
     if request.method == "POST":
-        f = request.files.get("file")
-        if not f or not f.filename:
-            flash("Aucun fichier selectionne.", "error")
+        # Plusieurs fichiers d'un coup (glisser-deposer) : le titre et la
+        # description vont au premier ; les suivants prennent le nom du fichier
+        # comme titre, modifiable ensuite.
+        files = [f for f in request.files.getlist("file") if f and f.filename]
+        if not files:
+            flash("Aucun fichier sélectionné.", "error")
             return redirect(url_for("pilot_portfolio"))
-        ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
-        if ext not in ALLOWED_PORTFOLIO_EXT:
-            flash(
-                f"Format non accepte. Utiliser : "
-                f"{', '.join(sorted(ALLOWED_PORTFOLIO_EXT))}.",
-                "error",
-            )
-            return redirect(url_for("pilot_portfolio"))
-
-        # Photos illimitees ; videos plafonnees (cf MAX_PORTFOLIO_VIDEOS).
-        kind = services.portfolio_kind_from_ext(ext)
-        if (kind == "video" and MAX_PORTFOLIO_VIDEOS
-                and services.count_portfolio_items(user["id"], "video")
-                >= MAX_PORTFOLIO_VIDEOS):
-            flash(
-                f"Maximum {MAX_PORTFOLIO_VIDEOS} vidéos dans le portfolio "
-                f"(les photos restent illimitées). Supprime une vidéo pour en "
-                f"ajouter une nouvelle.",
-                "error",
-            )
-            return redirect(url_for("pilot_portfolio"))
-
-        f.stream.seek(0, os.SEEK_END)
-        size = f.stream.tell()
-        f.stream.seek(0)
-        if size > MAX_PORTFOLIO_MB * 1024 * 1024:
-            flash(f"Fichier trop lourd (max {MAX_PORTFOLIO_MB} Mo).", "error")
-            return redirect(url_for("pilot_portfolio"))
-
-        safe_base = "".join(c for c in f.filename
-                            if c.isalnum() or c in "._-")[:80] or "file"
-        stored = f"portfolio_u{user['id']}/{int(time.time())}_{safe_base}"
-        os.makedirs(os.path.join(UPLOAD_DIR, f"portfolio_u{user['id']}"),
-                    exist_ok=True)
-        os.makedirs(os.path.dirname(os.path.join(UPLOAD_DIR, stored)) or UPLOAD_DIR, exist_ok=True)
-        f.save(os.path.join(UPLOAD_DIR, stored))
-
-        mime = f.mimetype or "application/octet-stream"
-        if kind == "video":
-            # .mov (QuickTime) ne se lit pas dans Chrome/Firefox -> on
-            # reconditionne en .mp4 (remux sans ré-encodage si H.264/AAC :
-            # rapide, sans perte). La taille peut changer -> on la relit.
-            stored, mime = _ensure_web_video(stored, mime)
-            try:
-                size = os.path.getsize(os.path.join(UPLOAD_DIR, stored))
-            except OSError:
-                pass
-
-        services.add_portfolio_item(
-            pilot_user_id=user["id"],
-            title=(request.form.get("title") or "").strip(),
-            description=(request.form.get("description") or "").strip(),
-            kind=kind,
-            original_filename=f.filename,
-            stored_filename=stored,
-            mime_type=mime,
-            size_bytes=size,
-        )
-        flash("Realisation ajoutee au portfolio.", "success")
+        added, refused = 0, []
+        for idx, f in enumerate(files[:20]):
+            err = _save_portfolio_file(user, f,
+                                       title=(request.form.get("title") or "").strip() if idx == 0 else "",
+                                       description=(request.form.get("description") or "").strip() if idx == 0 else "",
+                                       default_title=len(files) > 1)
+            if err:
+                refused.append(f"{err} : {f.filename}")
+            else:
+                added += 1
+        if added:
+            flash(f"{added} réalisation(s) ajoutée(s) au portfolio.", "success")
+        for msg in refused[:5]:
+            flash(msg, "error")
         return redirect(url_for("pilot_portfolio"))
 
     return render_template(
@@ -3594,6 +3685,36 @@ def pilot_portfolio_update(item_id):
     )
     flash("Realisation mise a jour.", "success")
     return redirect(url_for("pilot_portfolio"))
+
+
+@app.route("/espace/pilote/portfolio/<int:item_id>/deplacer", methods=["POST"])
+@auth.login_required
+def pilot_portfolio_move(item_id):
+    """Ordre du portfolio : monter, descendre, ou mettre a la une (1re place,
+    qui sert aussi d'apercu sur la fiche et l'annuaire)."""
+    direction = request.form.get("sens") or ""
+    if direction not in ("haut", "bas", "une"):
+        abort(400)
+    services.move_portfolio_item(item_id, g.user["id"], direction)
+    if request.headers.get("X-Requested-With") == "fetch":
+        return jsonify({"ok": True})
+    return redirect(url_for("pilot_portfolio") + f"#item-{item_id}")
+
+
+@app.route("/espace/pilote/portfolio/<int:item_id>/partager", methods=["POST"])
+@auth.login_required
+@security.rate_limit(per_minute=4, per_hour=30)
+def pilot_portfolio_share(item_id):
+    """Publie une realisation dans le fil, avec le meme fichier (pas de copie).
+    Retirer la publication ne touche pas au portfolio."""
+    it = services.get_portfolio_item(item_id)
+    if not it or it["pilot_user_id"] != g.user["id"] or not feed.can_post(g.user):
+        abort(404)
+    body = "\n\n".join(x for x in ((it.get("title") or "").strip(), (it.get("description") or "").strip()) if x)
+    pid = feed.create_post(g.user["id"], body,
+                           medias=[(it["stored_filename"], it["kind"], it.get("mime_type"))])
+    flash(i18n.t("plus.shared_feed", getattr(g, "lang", i18n.DEFAULT)), "success")
+    return redirect(url_for("feed_index") + f"#post-{pid}")
 
 
 @app.route("/espace/pilote/portfolio/<int:item_id>/supprimer", methods=["POST"])
@@ -3867,6 +3988,9 @@ def booking_detail(booking_id):
         pilot_can_cancel=(not is_client_view) and cancellable,
         is_client_view=is_client_view,
         deliverables=services.list_deliverables(booking_id),
+        deliverables_locked=booking["status"] in DELIVERABLES_LOCKED,
+        can_preview=lambda name: thumbs.is_raster(name) or videos.is_video(name),
+        payment_expires_on=services.payment_expiry_date(booking),
         max_deliverable_mb=MAX_DELIVERABLE_MB,
         push_home={"aubedrive": f"{config.AUBEDRIVE_URL}/app",
                    "aubephotos": f"{config.AUBEPHOTOS_URL}/app"},
@@ -4005,49 +4129,108 @@ def booking_deliverable_upload(booking_id):
         flash("Livrables acceptes uniquement apres financement de la mission.", "error")
         return redirect(url_for("booking_detail", booking_id=booking_id))
 
-    f = request.files.get("file")
-    if not f or not f.filename:
-        flash("Aucun fichier selectionne.", "error")
-        return redirect(url_for("booking_detail", booking_id=booking_id))
-    ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
-    if ext not in ALLOWED_DELIVERABLE_EXT:
-        flash(
-            f"Format non accepte. Formats : "
-            f"{', '.join(sorted(ALLOWED_DELIVERABLE_EXT))}.",
-            "error",
+    files = [f for f in request.files.getlist("file") if f and f.filename][:50]
+    back = url_for("booking_detail", booking_id=booking_id) + "#livrables"
+    if not files:
+        flash("Aucun fichier sélectionné.", "error")
+        return redirect(back)
+    label = (request.form.get("label") or "").strip()
+    added, refused = 0, []
+    for f in files:
+        ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
+        if ext not in ALLOWED_DELIVERABLE_EXT:
+            refused.append(f"{f.filename} : format non accepté")
+            continue
+        # Taille : Flask MAX_CONTENT_LENGTH garde un filet global, on veut un
+        # message metier propre ici.
+        f.stream.seek(0, os.SEEK_END)
+        size = f.stream.tell()
+        f.stream.seek(0)
+        if size > MAX_DELIVERABLE_MB * 1024 * 1024:
+            refused.append(f"{f.filename} : trop lourd (max {MAX_DELIVERABLE_MB} Mo)")
+            continue
+        safe_base = "".join(c for c in f.filename if c.isalnum() or c in "._-")[:80] or "file"
+        stored = f"booking_{booking_id}/{int(time.time())}_{secrets.token_hex(3)}_{safe_base}"
+        os.makedirs(os.path.dirname(os.path.join(UPLOAD_DIR, stored)) or UPLOAD_DIR, exist_ok=True)
+        f.save(os.path.join(UPLOAD_DIR, stored))
+        services.add_deliverable(
+            booking_id=booking_id,
+            uploaded_by_user_id=g.user["id"],
+            label=label if len(files) == 1 else "",
+            original_filename=f.filename,
+            stored_filename=stored,
+            mime_type=(f.mimetype or "application/octet-stream"),
+            size_bytes=size,
+            kind=services.deliverable_kind_from_ext(ext),
         )
-        return redirect(url_for("booking_detail", booking_id=booking_id))
+        if videos.is_video(stored):
+            videos.ensure_poster(stored)
+        added += 1
+    if added:
+        flash(f"{added} livrable(s) téléversé(s).", "success")
+    for msg in refused[:5]:
+        flash(msg, "error")
+    return redirect(back)
 
-    # Verifie la taille (Flask MAX_CONTENT_LENGTH garde un filet de
-    # securite global mais on veut un message metier propre ici).
-    f.stream.seek(0, os.SEEK_END)
-    size = f.stream.tell()
-    f.stream.seek(0)
-    if size > MAX_DELIVERABLE_MB * 1024 * 1024:
-        flash(f"Fichier trop lourd (max {MAX_DELIVERABLE_MB} Mo).", "error")
-        return redirect(url_for("booking_detail", booking_id=booking_id))
 
-    safe_base = "".join(c for c in f.filename if c.isalnum() or c in "._-")[:80] or "file"
-    stored = f"booking_{booking_id}/{int(time.time())}_{safe_base}"
-    os.makedirs(os.path.dirname(os.path.join(UPLOAD_DIR, stored)) or UPLOAD_DIR, exist_ok=True)
-    f.save(os.path.join(UPLOAD_DIR, stored))
-
-    services.add_deliverable(
-        booking_id=booking_id,
-        uploaded_by_user_id=g.user["id"],
-        label=(request.form.get("label") or "").strip(),
-        original_filename=f.filename,
-        stored_filename=stored,
-        mime_type=(f.mimetype or "application/octet-stream"),
-        size_bytes=size,
-        kind=services.deliverable_kind_from_ext(ext),
-    )
-    flash("Livrable televerse.", "success")
-    return redirect(url_for("booking_detail", booking_id=booking_id))
+# Statuts ou un livrable ne peut plus etre retire par le pilote.
+DELIVERABLES_LOCKED = ("completed", "disputed", "refunded")
 
 
 def _can_access_deliverable(booking: dict, user_id: int) -> bool:
     return user_id in (booking["pilot_user_id"], booking["client_user_id"])
+
+
+@app.route("/reservations/<int:booking_id>/livrables/<int:deliv_id>/apercu")
+@auth.login_required
+def booking_deliverable_preview(booking_id, deliv_id):
+    """Miniature privee d'un livrable (photo reduite ou image d'une video),
+    reservee au client et au pilote de la reservation."""
+    booking = services.get_booking(booking_id)
+    d = services.get_deliverable(deliv_id)
+    if not booking or not d or d["booking_id"] != booking_id:
+        abort(404)
+    if not _can_access_deliverable(booking, g.user["id"]):
+        abort(403)
+    name = d["stored_filename"]
+    if thumbs.is_raster(name):
+        path, mime = thumbs.ensure(name, 320), "image/webp"
+    elif videos.is_video(name):
+        path, mime = videos.ensure_poster(name), "image/jpeg"
+    else:
+        abort(404)
+    if not path:
+        abort(404)
+    resp = make_response(send_from_directory(os.path.dirname(path), os.path.basename(path), mimetype=mime))
+    resp.headers["Cache-Control"] = "private, max-age=86400"
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    return resp
+
+
+@app.route("/reservations/<int:booking_id>/livrables.zip")
+@auth.login_required
+@security.rate_limit(per_minute=4, per_hour=30)
+def booking_deliverables_zip(booking_id):
+    """Tous les livrables en une archive, fabriquee a la volee (sans
+    compression : photos et videos sont deja compressees ; sans fichier
+    temporaire, meme pour plusieurs Go)."""
+    booking = services.get_booking(booking_id)
+    if not booking:
+        abort(404)
+    if not _can_access_deliverable(booking, g.user["id"]):
+        abort(403)
+    items = [d for d in services.list_deliverables(booking_id)
+             if os.path.isfile(os.path.join(UPLOAD_DIR, d["stored_filename"]))]
+    if not items:
+        abort(404)
+    import zipstream_lite
+    resp = Response(stream_with_context(zipstream_lite.stream(
+        [(os.path.join(UPLOAD_DIR, d["stored_filename"]), d["original_filename"]) for d in items])),
+        mimetype="application/zip")
+    resp.headers["Content-Disposition"] = f'attachment; filename="livrables-AP-{booking_id}.zip"'
+    resp.headers["Cache-Control"] = "private, no-store, max-age=0"
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    return resp
 
 
 @app.route("/reservations/<int:booking_id>/livrables/<int:deliv_id>/download")
@@ -4077,6 +4260,11 @@ def booking_deliverable_delete(booking_id, deliv_id):
         abort(404)
     if g.user["id"] != booking["pilot_user_id"]:
         abort(403)
+    if booking["status"] in DELIVERABLES_LOCKED:
+        # Mission soldee (ou en litige) : les livrables sont la preuve de la
+        # livraison et ce que le client a paye. Plus de suppression.
+        flash("Mission soldée : les livrables sont verrouillés et ne peuvent plus être supprimés.", "error")
+        return redirect(url_for("booking_detail", booking_id=booking_id) + "#livrables")
     d = services.delete_deliverable(deliv_id, g.user["id"])
     if d:
         try:
@@ -4288,6 +4476,77 @@ def messages_thread(mission_id, peer_id):
                            conv=conv, thread=thread, seo=_NOINDEX)
 
 
+# Pieces jointes de la messagerie : privees (hors /media), servies seulement
+# aux deux personnes du fil. Avant paiement, photos et PDF seulement.
+_MSG_ATT_MAX_MB = 25
+_MSG_ATT_EXT = {"jpg", "jpeg", "png", "webp", "heic", "pdf", "kml", "kmz", "geojson", "gpx",
+                "dxf", "dwg", "zip", "docx", "xlsx", "csv", "txt"}
+_MSG_ATT_EXT_PREPAY = {"jpg", "jpeg", "png", "webp", "heic", "pdf", "kml", "kmz", "geojson", "gpx"}
+
+
+def _save_message_attachment(user_id, f, funded):
+    """Enregistre la piece jointe d'un message. Retourne (dict, None) ou
+    (None, motif du refus) ; (None, None) s'il n'y a pas de fichier."""
+    if not f or not f.filename:
+        return None, None
+    ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
+    allowed = _MSG_ATT_EXT if funded else _MSG_ATT_EXT_PREPAY
+    if ext not in allowed:
+        return None, "Pièce jointe refusée : formats acceptés " + ", ".join(sorted(allowed)) + "."
+    f.stream.seek(0, os.SEEK_END)
+    size = f.stream.tell()
+    f.stream.seek(0)
+    if size > _MSG_ATT_MAX_MB * 1024 * 1024:
+        return None, f"Pièce jointe trop lourde (max {_MSG_ATT_MAX_MB} Mo). Pour les livrables, utilisez la page de la réservation."
+    safe_base = "".join(c for c in f.filename if c.isalnum() or c in "._-")[:80] or "fichier"
+    folder = f"msg_u{user_id}"
+    os.makedirs(os.path.join(UPLOAD_DIR, folder), exist_ok=True)
+    stored = f"{folder}/{int(time.time())}_{secrets.token_hex(4)}_{safe_base}"
+    f.save(os.path.join(UPLOAD_DIR, stored))
+    return {"path": stored, "name": f.filename[:200], "mime": f.mimetype or "application/octet-stream",
+            "size": size}, None
+
+
+def _message_parties(kind, m):
+    if kind == "m":
+        return (m["sender_user_id"], m["recipient_user_id"])
+    return (m["client_user_id"], m["pilot_user_id"])
+
+
+@app.route("/messages/piece/<kind>/<int:msg_id>")
+@auth.login_required
+def message_attachment(kind, msg_id):
+    m = services.get_message(kind, msg_id)
+    if not m or not m.get("attachment_path"):
+        abort(404)
+    if g.user["id"] not in _message_parties(kind, m):
+        abort(403)
+    name = m["attachment_path"]
+    if request.args.get("apercu") == "1" and thumbs.is_raster(name):
+        path = thumbs.ensure(name, 640)
+        if path:
+            resp = make_response(send_from_directory(os.path.dirname(path), os.path.basename(path),
+                                                     mimetype="image/webp"))
+            resp.headers["Cache-Control"] = "private, max-age=86400"
+            resp.headers["X-Content-Type-Options"] = "nosniff"
+            return resp
+    inline = thumbs.is_raster(name) or name.lower().endswith(".pdf")
+    resp = make_response(send_from_directory(UPLOAD_DIR, name, as_attachment=not inline,
+                                             download_name=m.get("attachment_name") or os.path.basename(name)))
+    resp.headers["Cache-Control"] = "private, max-age=0"
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    if inline:
+        resp.headers["Content-Security-Policy"] = "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; sandbox"
+    return resp
+
+
+def _att_json(kind, m):
+    if not m.get("attachment_path"):
+        return None
+    return {"url": url_for("message_attachment", kind=kind, msg_id=m["id"]),
+            "name": m.get("attachment_name") or "", "image": thumbs.is_raster(m["attachment_path"])}
+
+
 @app.route("/api/messages/<int:mission_id>/<int:peer_id>")
 @auth.login_required
 @security.rate_limit(per_minute=60, per_hour=1500)
@@ -4300,7 +4559,8 @@ def messages_poll(mission_id, peer_id):
     after = _to_int(request.args.get("after")) or 0
     rows = services.thread_after(mission_id, user["id"], peer_id, after)
     return jsonify({"messages": [
-        {"id": m["id"], "mine": m["sender_user_id"] == user["id"], "body": m["body"], "at": m["created_at"]}
+        {"id": m["id"], "mine": m["sender_user_id"] == user["id"], "body": m["body"], "at": m["created_at"],
+         "att": _att_json("m", m)}
         for m in rows
     ], "unread": services.unread_count(user["id"])})
 
@@ -4311,7 +4571,8 @@ def messages_poll(mission_id, peer_id):
 def mission_message(mission_id):
     peer = _to_int(request.form.get("peer_id"))
     body = (request.form.get("body") or "").strip()
-    if peer and body:
+    upload = request.files.get("attachment")
+    if peer and (body or (upload and upload.filename)):
         # Autorisation : seuls le client de la mission et un pilote ayant
         # depose un devis dessus peuvent echanger (anti-spam / anti-tiers).
         if not services.can_message(mission_id, g.user["id"], peer):
@@ -4329,15 +4590,20 @@ def mission_message(mission_id):
         funded = booking and booking["status"] in (
             "funded", "in_progress", "completed", "disputed"
         )
-        ok, reason = services.message_passes_filter(body, bool(funded))
+        ok, reason = services.message_passes_filter(body, bool(funded)) if body else (True, None)
         if not ok:
             flash(reason or "Message bloqué.", "error")
+            return redirect(request.referrer or url_for("dashboard"))
+        att, err = _save_message_attachment(g.user["id"], upload, bool(funded))
+        if err:
+            flash(err, "error")
             return redirect(request.referrer or url_for("dashboard"))
         services.send_message(
             mission_id=mission_id,
             sender_user_id=g.user["id"],
             recipient_user_id=peer,
             body=body,
+            attachment=att,
         )
     return redirect(request.referrer or url_for("dashboard"))
 
@@ -4409,20 +4675,25 @@ def contact_message(client_id, pilot_id):
         abort(404 if g.user["id"] == client_id else 403)
     lang = getattr(g, "lang", i18n.DEFAULT)
     body = (request.form.get("body") or "").strip()[:4000]
+    upload = request.files.get("attachment")
     back = redirect(url_for("contact_thread", client_id=client_id, pilot_id=pilot_id))
-    if not body:
+    if not body and not (upload and upload.filename):
         return back
     if services.is_blocked_between(g.user["id"], conv["peer_id"]):
         flash(i18n.t("block.closed", lang), "error")
         return back
     # Meme filtre que les fils de mission : pas de coordonnees externes tant
     # qu'aucune reservation payee ne lie les deux personnes.
-    ok, reason = services.message_passes_filter(body, conv["funded"])
+    ok, reason = services.message_passes_filter(body, conv["funded"]) if body else (True, None)
     if not ok:
         flash(reason or "Message bloqué.", "error")
         return back
+    att, err = _save_message_attachment(g.user["id"], upload, conv["funded"])
+    if err:
+        flash(err, "error")
+        return back
     services.send_contact_message(client_id=client_id, pilot_id=pilot_id,
-                                  sender_id=g.user["id"], body=body)
+                                  sender_id=g.user["id"], body=body, attachment=att)
     return back
 
 
@@ -4447,7 +4718,8 @@ def contact_poll(client_id, pilot_id):
         abort(403)
     rows = services.contact_thread_after(client_id, pilot_id, user["id"], after)
     return jsonify({"messages": [
-        {"id": m["id"], "mine": m["sender_user_id"] == user["id"], "body": m["body"], "at": m["created_at"]}
+        {"id": m["id"], "mine": m["sender_user_id"] == user["id"], "body": m["body"], "at": m["created_at"],
+         "att": _att_json("d", m)}
         for m in rows
     ], "unread": services.unread_count(user["id"])})
 
@@ -5265,11 +5537,14 @@ def _save_feed_media(user_id: int, f):
     mime = f.mimetype or "application/octet-stream"
     if kind == "video":
         stored, mime = _ensure_web_video(stored, mime)
+        videos.prepare(stored)
     return stored, kind, mime
 
 
 def _remove_feed_media(path):
-    if not path:
+    # Seuls les fichiers propres au fil : une realisation partagee depuis le
+    # portfolio reste dans le portfolio quand on retire la publication.
+    if not path or not path.startswith("feed_u"):
         return
     try:
         os.remove(os.path.join(UPLOAD_DIR, path))
@@ -5289,31 +5564,39 @@ def feed_index():
         if not feed.can_post(viewer):
             abort(403)
         body = (request.form.get("body") or "").strip()
-        media = (None, None, None)
-        f = request.files.get("media")
-        if f and f.filename:
+        medias = []
+        files = [f for f in request.files.getlist("media") if f and f.filename][:feed.MEDIA_MAX]
+        for f in files:
             try:
-                media = _save_feed_media(viewer["id"], f)
+                medias.append(_save_feed_media(viewer["id"], f))
             except ValueError as exc:
+                for m in medias:   # rien a moitie : on retire ce qui etait deja enregistre
+                    _remove_feed_media(m[0])
                 key = "feed.err_size" if str(exc) == "size" else "feed.err_format"
                 flash(i18n.t(key, lang, mb=MAX_PORTFOLIO_MB), "error")
                 return redirect(url_for("feed_index"))
         try:
-            pid = feed.create_post(viewer["id"], body, *media)
+            pid = feed.create_post(viewer["id"], body, medias=medias)
         except ValueError:
             flash(i18n.t("feed.err_empty", lang), "error")
             return redirect(url_for("feed_index"))
         flash(i18n.t("feed.posted", lang), "success")
         return redirect(url_for("feed_index") + f"#post-{pid}")
     media_only = request.args.get("medias") == "1"
+    following = bool(viewer) and request.args.get("abonnements") == "1"
+    author = services.get_user(_to_int(request.args.get("auteur"))) if request.args.get("auteur") else None
     before = _to_int(request.args.get("avant"))
     posts = feed.list_posts(viewer["id"] if viewer else None, before_id=before, media_only=media_only,
+                            author_id=author["id"] if author else None,
+                            following_of=viewer["id"] if following else None,
                             limit=feed.PAGE + 1)
     more = len(posts) > feed.PAGE
     posts = posts[:feed.PAGE]
-    return render_template("feed.html", posts=posts, media_only=media_only,
+    return render_template("feed.html", posts=posts, media_only=media_only, following=following,
+                           author=author,
                            next_before=posts[-1]["id"] if (more and posts) else None,
-                           can_post=feed.can_post(viewer), max_mb=MAX_PORTFOLIO_MB)
+                           can_post=feed.can_post(viewer), max_mb=MAX_PORTFOLIO_MB,
+                           media_max=feed.MEDIA_MAX)
 
 
 @app.route("/fil/<int:post_id>")
@@ -5354,6 +5637,11 @@ def feed_comment(post_id):
         return _back("feed_index")
     except ValueError:
         return _back("feed_index")
+    post = feed.raw_post(post_id)
+    if post and post["author_user_id"] != g.user["id"]:
+        author = services.get_user(post["author_user_id"])
+        if author:
+            mailer.send_feed_comment(author, g.user, post_id, request.form.get("body") or "")
     nxt = security.safe_next(request.form.get("next"), fallback=url_for("feed_post", post_id=post_id))
     return redirect(nxt.split("#")[0] + f"#comment-{cid}")
 
@@ -5361,12 +5649,42 @@ def feed_comment(post_id):
 @app.route("/fil/<int:post_id>/supprimer", methods=["POST"])
 @auth.login_required
 def feed_delete(post_id):
+    paths = feed.post_media_paths(post_id)
     p = feed.delete_post(post_id, g.user)
     if not p:
         abort(403)
-    _remove_feed_media(p.get("media_path"))
+    for path in paths:
+        _remove_feed_media(path)
     flash(i18n.t("feed.deleted", getattr(g, "lang", i18n.DEFAULT)), "info")
     return redirect(url_for("feed_index"))
+
+
+@app.route("/fil/suivre/<int:user_id>", methods=["POST"])
+@auth.login_required
+@security.rate_limit(per_minute=30, per_hour=300)
+def feed_follow(user_id):
+    target = services.get_user(user_id)
+    if not target or target.get("deleted_at"):
+        abort(404)
+    try:
+        on = feed.toggle_follow(g.user["id"], user_id)
+    except ValueError:
+        abort(400)
+    except PermissionError:
+        abort(403)
+    if request.headers.get("X-Requested-With") == "fetch":
+        return jsonify({"following": on, "followers": feed.follower_count(user_id)})
+    return _back("feed_index")
+
+
+@app.route("/fil/notifications")
+@auth.login_required
+def feed_notifications():
+    items = feed.list_notifications(g.user["id"])
+    unread = {n["id"] for n in items if not n["read_at"]}
+    feed.mark_notifications_read(g.user["id"])
+    return render_template("feed_notifications.html", items=items, unread=unread,
+                           seo=_NOINDEX)
 
 
 @app.route("/fil/commentaire/<int:comment_id>/supprimer", methods=["POST"])

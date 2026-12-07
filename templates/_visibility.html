@@ -3,12 +3,13 @@
    c'est pour ça que le libellé dit ce que le point DÉBLOQUE. #}
 {% set fr = (lang == 'fr') %}
 {% set LINKS = {
-  'location': url_for('pilot_edit'), 'city': url_for('pilot_edit'),
-  'specialties': url_for('pilot_edit') ~ '#specialites', 'available': url_for('pilot_edit'),
-  'headline': url_for('pilot_edit'), 'bio': url_for('pilot_edit'), 'avatar': url_for('pilot_edit'),
-  'certification': url_for('pilot_edit'), 'certification_document': url_for('pilot_edit'),
-  'certification_verified': url_for('pilot_edit'), 'insurance': url_for('pilot_edit') ~ '#assurance',
-  'drone': url_for('pilot_edit'), 'rate': url_for('pilot_packages'),
+  'location': url_for('pilot_edit') ~ '#t-profil', 'city': url_for('pilot_edit') ~ '#t-profil',
+  'specialties': url_for('pilot_edit') ~ '#specialites', 'available': url_for('pilot_edit') ~ '#t-profil',
+  'headline': url_for('pilot_edit') ~ '#presentation', 'bio': url_for('pilot_edit') ~ '#presentation',
+  'avatar': url_for('pilot_edit') ~ '#t-medias',
+  'certification': url_for('pilot_edit') ~ '#t-brevets', 'certification_document': url_for('pilot_edit') ~ '#t-brevets',
+  'certification_verified': url_for('pilot_edit') ~ '#t-brevets', 'insurance': url_for('pilot_edit') ~ '#assurance',
+  'drone': url_for('pilot_edit') ~ '#t-flotte', 'rate': url_for('pilot_packages'),
   'portfolio': url_for('pilot_portfolio'), 'payouts': url_for('stripe_onboard'),
   'deliverables': url_for('pilot_edit') ~ '#livrables', 'links': url_for('pilot_edit') ~ '#liens',
 } %}

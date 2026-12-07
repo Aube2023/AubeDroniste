@@ -1,0 +1,21 @@
+AUBEPILOT, PAIEMENT EN ATTENTE / PAYMENT PENDING
+================================================
+
+[FR]
+Vous avez accepté le devis de {{ pilot.full_name }} pour « {{ booking.mission_title }} » ({{ booking.agreed_price|money }} {{ booking.currency }}).
+La mission sera confirmée dès le paiement, conservé en séquestre jusqu'à la livraison.
+Sans paiement, la réservation sera close automatiquement {{ expire_days }} jours après l'acceptation du devis.
+Vous n'en avez plus besoin ? Vous pouvez l'annuler gratuitement.
+
+{{ site_url }}/reservations/{{ booking.id }}
+
+------------------------------------------------------------
+
+[EN]
+You accepted {{ pilot.full_name }}'s quote for "{{ booking.mission_title }}". The mission is confirmed once paid.
+Without payment, the booking closes automatically {{ expire_days }} days after the quote was accepted.
+
+{{ site_url }}/reservations/{{ booking.id }}
+
+------------------------------------------------------------
+AubePilot · {{ year }} · pilot.aubeetoilee.com

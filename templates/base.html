@@ -111,7 +111,7 @@
   </a>
   <nav class="topnav">
     <a href="{{ url_for('pilots_search') }}">{{ t('nav.pilots') }}</a>
-    <a href="{{ url_for('feed_index') }}" class="{{ 'on' if request.endpoint in ('feed_index', 'feed_post') else '' }}">{{ t('feed.nav') }}</a>
+    <a href="{{ url_for('feed_index') }}" class="{{ 'on' if request.endpoint in ('feed_index', 'feed_post', 'feed_notifications') else '' }}">{{ t('feed.nav') }}{% if feed_unread %}<span class="nav-badge" aria-label="{{ t('plus.notifications') }}">{{ feed_unread }}</span>{% endif %}</a>
     <a href="{{ url_for('missions_search') }}">{{ t('nav.missions') }}</a>
     <a href="{{ url_for('opportunities') }}" class="{{ 'on' if request.endpoint == 'opportunities' else '' }}">{{ t('opp.nav') }}</a>
     <a href="{{ url_for('jobs') }}" class="{{ 'on' if request.endpoint == 'jobs' else '' }}">{{ t('opp.jobs_nav') }}</a>
@@ -145,14 +145,14 @@
       <div class="lang-menu-list" role="menu">
         {% for code in supported_langs %}
         <a href="{{ url_for('set_lang', code=code) }}?next={{ request.path }}"
-           role="menuitem" class="{{ 'on' if code == lang else '' }}">
+           role="menuitem" lang="{{ code }}" class="{{ 'on' if code == lang else '' }}">
           <span class="lang-flag">{{ lang_flag(code) }}</span><span class="lang-lbl">{{ lang_name(code) }}</span>
           {% if code == lang %}<span class="lang-check" aria-hidden="true">✓</span>{% endif %}
         </a>
         {% endfor %}
       </div>
     </details>
-    <button type="button" class="theme-toggle" data-action="toggle-theme" aria-label="Theme">
+    <button type="button" class="theme-toggle" data-action="toggle-theme" aria-label="{{ t('plus.theme_toggle') }}">
       <span class="dot"></span>
       <span class="label-dark">{{ t('nav.theme_dark') }}</span>
       <span class="label-light">{{ t('nav.theme_light') }}</span>
@@ -290,6 +290,7 @@
 {% endif %}
 
 <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script src="{{ url_for('static', filename='js/upload.js') }}" defer></script>
 <script src="{{ url_for('static', filename='js/phone.js') }}"></script>
 {% if animations_enabled %}<script src="{{ url_for('static', filename='js/card-fx.js') }}" defer></script><script src="{{ url_for('static', filename='js/card-drone.js') }}" defer></script>{% endif %}
 <script nonce="{{ csp_nonce }}">

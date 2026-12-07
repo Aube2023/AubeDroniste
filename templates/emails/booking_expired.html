@@ -1,0 +1,23 @@
+{% extends "emails/_layout.html" %}
+{% block subject %}Réservation expirée / Booking expired{% endblock %}
+{% block preview %}La réservation « {{ booking.mission_title }} » n'a pas été payée en {{ days }} jours · The booking was not paid within {{ days }} days.{% endblock %}
+{% block content %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td style="padding:36px 32px 16px;">
+  <div style="font:700 10px/1 'Courier New',Courier,monospace;letter-spacing:0.22em;color:#b87519;text-transform:uppercase;margin-bottom:12px;">FR, Réservation expirée</div>
+  <h1 style="font-family:Georgia,serif;font-size:24px;line-height:1.15;font-weight:600;color:#15181f;margin:0 0 14px;">La réservation « {{ booking.mission_title }} » est close.</h1>
+  <p style="font-family:Georgia,serif;font-size:15px;line-height:1.6;color:#6b6f7a;margin:0 0 12px;">
+    Le paiement n'a pas été fait dans les {{ days }} jours suivant l'acceptation du devis. Rien n'a été encaissé, rien n'est facturé.
+    {% if role == 'pilot' %}Vous êtes libre pour d'autres missions.{% else %}Vous pouvez publier une nouvelle demande ou réécrire à {{ other.full_name }} quand vous serez prêt.{% endif %}
+  </p>
+  <p style="margin:20px 0 0;"><a href="{{ site_url }}/reservations/{{ booking.id }}" style="display:inline-block;background:#b87519;color:#ffffff;padding:12px 22px;text-decoration:none;font:600 13px/1 'Helvetica Neue',Arial,sans-serif;">Voir la réservation</a></p>
+</td></tr>
+<tr><td style="padding:0 32px;"><div style="height:1px;background:#e3ded1;margin:18px 0;"></div></td></tr>
+<tr><td style="padding:0 32px 36px;">
+  <div style="font:700 10px/1 'Courier New',Courier,monospace;letter-spacing:0.22em;color:#b87519;text-transform:uppercase;margin-bottom:12px;">EN, Booking expired</div>
+  <p style="font-family:Georgia,serif;font-size:15px;line-height:1.6;color:#6b6f7a;margin:0 0 12px;">
+    The booking "{{ booking.mission_title }}" was not paid within {{ days }} days of the quote being accepted and has been closed. Nothing was charged.
+  </p>
+</td></tr>
+</table>
+{% endblock %}

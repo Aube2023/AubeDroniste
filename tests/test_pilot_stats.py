@@ -138,7 +138,8 @@ def test_visite_de_fiche_compte_le_pays(client, make_user, app_ctx, monkeypatch)
     import geoip
     pilot = make_user("stats_pays_visite", role="pilot")
     monkeypatch.setattr(geoip, "country_code", lambda ip: "FR")
-    client.get(f"/pilotes/{pilot['id']}")
+    from tests.conftest import view_profile
+    assert view_profile(client, f"/pilotes/{pilot['id']}")
     row = db.fetchone("SELECT country, views FROM profile_view_countries WHERE pilot_user_id=?", (pilot["id"],))
     assert (row["country"], row["views"]) == ("FR", 1)
 
@@ -195,8 +196,9 @@ def test_provenance_regroupee(app_ctx, make_user):
 def test_visite_de_fiche_compte_la_provenance(client, make_user, app_ctx):
     import db
     pilot = make_user("stats_sources_visite", role="pilot")
-    client.get(f"/pilotes/{pilot['id']}", headers={"Referer": "https://www.facebook.com/"})
-    client.get(f"/en/pilotes/{pilot['id']}", headers={"Referer": "http://localhost.localdomain/en/pilotes?q=x"})
+    from tests.conftest import view_profile
+    view_profile(client, f"/pilotes/{pilot['id']}", headers={"Referer": "https://www.facebook.com/"})
+    view_profile(client, f"/en/pilotes/{pilot['id']}", headers={"Referer": "http://localhost.localdomain/en/pilotes?q=x"})
     rows = {r["source"]: r["views"] for r in db.fetchall(
         "SELECT source, views FROM profile_view_sources WHERE pilot_user_id=?", (pilot["id"],))}
     assert rows == {"facebook.com": 1, "aubepilot:search": 1}

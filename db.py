@@ -198,6 +198,17 @@ _ADD_COLUMNS = [
     ("bookings", "taxes", "TEXT"),
     ("bookings", "tax_amount", "REAL NOT NULL DEFAULT 0"),
     ("bookings", "fee_taxes", "TEXT"),
+    # Relance du client qui n'a pas paye (scripts/release_stale_bookings.py).
+    ("bookings", "payment_reminded_at", "TEXT"),
+    # Piece jointe d'un message (photo, plan, PDF), privee aux deux parties.
+    ("messages", "attachment_path", "TEXT"),
+    ("messages", "attachment_name", "TEXT"),
+    ("messages", "attachment_mime", "TEXT"),
+    ("messages", "attachment_size", "INTEGER"),
+    ("direct_messages", "attachment_path", "TEXT"),
+    ("direct_messages", "attachment_name", "TEXT"),
+    ("direct_messages", "attachment_mime", "TEXT"),
+    ("direct_messages", "attachment_size", "INTEGER"),
     # Demande reservee a un pilote (bouton « Réserver » / « Contacter ») :
     # invisible de l'annuaire des missions, de la carte et des alertes.
     ("missions", "is_private", "INTEGER NOT NULL DEFAULT 0"),
@@ -352,6 +363,10 @@ _ADD_TABLES = [
     pilot_user_id   INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     sender_user_id  INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     body            TEXT NOT NULL,
+    attachment_path TEXT,
+    attachment_name TEXT,
+    attachment_mime TEXT,
+    attachment_size INTEGER,
     read_at         TEXT,
     created_at      TEXT NOT NULL DEFAULT (datetime('now'))
 )""",

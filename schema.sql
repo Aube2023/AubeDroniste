@@ -265,6 +265,7 @@ CREATE TABLE IF NOT EXISTS bookings (
     -- pilote en direct. Ni sequestre, ni commission, aucun mouvement Stripe.
     settled_offline          INTEGER NOT NULL DEFAULT 0,
     settled_offline_at       TEXT,
+    payment_reminded_at      TEXT,    -- relance du client qui n'a pas paye
     created_at      TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_booking_pilot  ON bookings(pilot_user_id);
@@ -290,6 +291,10 @@ CREATE TABLE IF NOT EXISTS messages (
     sender_user_id  INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     recipient_user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     body            TEXT NOT NULL,
+    attachment_path TEXT,            -- piece jointe privee (photo, plan, PDF)
+    attachment_name TEXT,
+    attachment_mime TEXT,
+    attachment_size INTEGER,
     read_at         TEXT,
     created_at      TEXT NOT NULL DEFAULT (datetime('now'))
 );
@@ -307,6 +312,10 @@ CREATE TABLE IF NOT EXISTS direct_messages (
     pilot_user_id   INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     sender_user_id  INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     body            TEXT NOT NULL,
+    attachment_path TEXT,            -- piece jointe privee (photo, plan, PDF)
+    attachment_name TEXT,
+    attachment_mime TEXT,
+    attachment_size INTEGER,
     read_at         TEXT,
     created_at      TEXT NOT NULL DEFAULT (datetime('now'))
 );

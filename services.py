@@ -2676,7 +2676,7 @@ def compute_cancellation_fee(booking: dict) -> dict:
     }
 
 
-_PAYMENT_ACTIONS = frozenset({"cancel_client", "cancel_pilot", "complete", "refund"})
+_PAYMENT_ACTIONS = frozenset({"cancel_client", "cancel_pilot", "complete", "refund", "expire"})
 
 
 def _claim_payment_action(booking_id: int, action: str,
@@ -2836,6 +2836,121 @@ def cancel_booking_by_client(booking_id: int, by_user: int,
     return {"ok": True, "reason": None, "paid": paid, **calc,
             "stripe_refund_done": refund_done,
             "compensation_transfer": transfer_id}
+
+
+# Reservations acceptees mais jamais payees : relance du client au bout de
+# PAYMENT_REMIND_DAYS, expiration au bout de PAYMENT_EXPIRE_DAYS (le pilote ne
+# reste pas bloque indefiniment, la demande est close). Cron quotidien.
+PAYMENT_REMIND_DAYS = 3
+PAYMENT_EXPIRE_DAYS = 14
+
+
+def _online_payment_open() -> bool:
+    """Le paiement en ligne est-il ouvert ? Sinon le client regle le pilote en
+    direct et confirme quand il veut : rien a relancer ni a clore."""
+    try:
+        import config
+        import payments
+        return bool(config.STRIPE_CONNECT_ENABLED and payments.is_available())
+    except Exception:
+        return False
+
+
+def payment_expiry_date(booking: dict) -> Optional[str]:
+    """Date (AAAA-MM-JJ) a laquelle une reservation non payee sera close."""
+    if not booking or booking.get("status") != "pending_payment" or booking.get("settled_offline"):
+        return None
+    if not _online_payment_open():
+        return None
+    created = (booking.get("created_at") or "")[:10]
+    try:
+        d = datetime.strptime(created, "%Y-%m-%d").date() + timedelta(days=PAYMENT_EXPIRE_DAYS)
+    except ValueError:
+        return None
+    return d.isoformat()
+
+
+def unpaid_bookings_to_remind(days: int = PAYMENT_REMIND_DAYS) -> list:
+    if not _online_payment_open():
+        return []
+    rows = db.fetchall(
+        "SELECT id FROM bookings WHERE status='pending_payment' AND COALESCE(settled_offline, 0)=0 "
+        "AND payment_reminded_at IS NULL AND payment_action IS NULL "
+        "AND created_at <= datetime('now', ?)", (f"-{int(days)} days",))
+    return [r["id"] for r in rows]
+
+
+def unpaid_bookings_to_expire(days: int = PAYMENT_EXPIRE_DAYS) -> list:
+    if not _online_payment_open():
+        return []
+    rows = db.fetchall(
+        "SELECT id FROM bookings WHERE status='pending_payment' AND COALESCE(settled_offline, 0)=0 "
+        "AND payment_action IS NULL AND created_at <= datetime('now', ?)", (f"-{int(days)} days",))
+    return [r["id"] for r in rows]
+
+
+def remind_unpaid_booking(booking_id: int) -> bool:
+    booking = get_booking(booking_id)
+    if not booking or booking["status"] != "pending_payment":
+        return False
+    cur = db.execute("UPDATE bookings SET payment_reminded_at=datetime('now') "
+                     "WHERE id=? AND payment_reminded_at IS NULL", (booking_id,))
+    if not cur.rowcount:
+        return False
+    try:
+        import mailer
+        client = db.fetchone("SELECT id, email, full_name FROM users WHERE id=?", (booking["client_user_id"],))
+        pilot = db.fetchone("SELECT id, full_name FROM users WHERE id=?", (booking["pilot_user_id"],))
+        if client and pilot:
+            mailer.send_payment_reminder(client=dict(client), pilot=dict(pilot), booking=booking,
+                                         expire_days=PAYMENT_EXPIRE_DAYS)
+    except Exception as exc:
+        log.warning("relance paiement booking=%s : %s", booking_id, exc)
+    return True
+
+
+def expire_unpaid_booking(booking_id: int) -> bool:
+    """Clot une reservation jamais payee : session Checkout expiree, reservation
+    annulee (cancelled_by='expired'), devis retire, demande close. Rien n'a ete
+    encaisse : aucun remboursement. Les deux parties sont prevenues."""
+    booking = get_booking(booking_id)
+    if not booking or booking["status"] != "pending_payment":
+        return False
+    action = "expire"
+    if not _claim_payment_action(booking_id, action, ("pending_payment",)):
+        return False
+    if booking.get("stripe_session_id"):
+        try:
+            import payments
+            expired = payments.expire_checkout_session(booking["stripe_session_id"])
+        except Exception as exc:
+            log.warning("expiration Checkout a echoue : %s", exc)
+            expired = False
+        if not expired:   # un paiement est peut-etre en cours : on reessaiera demain
+            _clear_payment_action(booking_id, action)
+            return False
+    with db.transaction():
+        cur = db.execute(
+            "UPDATE bookings SET status='cancelled', cancelled_by='expired', cancelled_at=datetime('now'), "
+            "cancellation_fee=0, cancellation_service_fee=0, payment_action=NULL, payment_action_started_at=NULL "
+            "WHERE id=? AND status='pending_payment' AND payment_action=?", (booking_id, action), commit=False)
+        if cur.rowcount == 0:
+            raise ValueError("reservation modifiee pendant l'expiration")
+        db.execute("UPDATE bids SET status='withdrawn', updated_at=datetime('now') WHERE id=?",
+                   (booking["bid_id"],), commit=False)
+        update_mission_status(booking["mission_id"], "cancelled", commit=False)
+    db.execute("INSERT INTO audit_log (user_id, action, target, payload) VALUES (NULL, 'booking_expired_unpaid', ?, ?)",
+               (f"booking:{booking_id}", json.dumps({"days": PAYMENT_EXPIRE_DAYS})))
+    try:
+        import mailer
+        client = db.fetchone("SELECT id, email, full_name FROM users WHERE id=?", (booking["client_user_id"],))
+        pilot = db.fetchone("SELECT id, email, full_name FROM users WHERE id=?", (booking["pilot_user_id"],))
+        if client and pilot:
+            mailer.send_booking_expired(client=dict(client), pilot=dict(pilot), booking=booking,
+                                        days=PAYMENT_EXPIRE_DAYS)
+    except Exception as exc:
+        log.warning("courriel expiration booking=%s : %s", booking_id, exc)
+    return True
 
 
 def cancel_booking_by_pilot(booking_id: int, by_user: int,
@@ -3148,14 +3263,19 @@ def reviewable_booking_for(client_user_id: int, pilot_user_id: int) -> Optional[
 # ---------------------------------------------------------------------------
 
 def send_message(*, mission_id: int, sender_user_id: int,
-                 recipient_user_id: int, body: str):
+                 recipient_user_id: int, body: str, attachment: Optional[dict] = None):
+    """`attachment` : {path, name, mime, size} d'une piece jointe deja
+    enregistree (app._save_message_attachment), ou None."""
     body = (body or "").strip()
-    if not body:
+    att = attachment or {}
+    if not body and not att.get("path"):
         return
     db.execute(
-        "INSERT INTO messages (mission_id, sender_user_id, recipient_user_id, body) "
-        "VALUES (?, ?, ?, ?)",
-        (mission_id, sender_user_id, recipient_user_id, body),
+        "INSERT INTO messages (mission_id, sender_user_id, recipient_user_id, body, "
+        " attachment_path, attachment_name, attachment_mime, attachment_size) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        (mission_id, sender_user_id, recipient_user_id, body or "📎",
+         att.get("path"), att.get("name"), att.get("mime"), att.get("size")),
     )
     # Notification email — throttle simple : pas plus d'un par destinataire
     # toutes les 5 minutes pour la meme mission, sinon on spamme.
@@ -3215,10 +3335,12 @@ def can_message(mission_id: int, sender_user_id: int, peer_id: int) -> bool:
 
 def thread(mission_id: int, user_id: int, peer_id: int) -> list:
     rows = db.fetchall(
-        "SELECT * FROM messages WHERE mission_id=? "
-        "AND ((sender_user_id=? AND recipient_user_id=?) OR "
-        "     (sender_user_id=? AND recipient_user_id=?)) "
-        "ORDER BY created_at ASC",
+        "SELECT msg.*, u.full_name AS sender_name, u.username AS sender_username "
+        "FROM messages msg LEFT JOIN users u ON u.id = msg.sender_user_id "
+        "WHERE msg.mission_id=? "
+        "AND ((msg.sender_user_id=? AND msg.recipient_user_id=?) OR "
+        "     (msg.sender_user_id=? AND msg.recipient_user_id=?)) "
+        "ORDER BY msg.created_at ASC, msg.id ASC",
         (mission_id, user_id, peer_id, peer_id, user_id),
     )
     db.execute(
@@ -3372,16 +3494,19 @@ def pair_is_funded(a: int, b: int) -> bool:
 
 
 def send_contact_message(*, client_id: int, pilot_id: int, sender_id: int,
-                         body: str) -> Optional[int]:
+                         body: str, attachment: Optional[dict] = None) -> Optional[int]:
     """Ajoute un message au fil (client, pilote) et previent l'autre par
     courriel (au plus un courriel par 5 minutes tant qu'il n'a pas lu)."""
     body = (body or "").strip()
-    if not body or sender_id not in (client_id, pilot_id):
+    att = attachment or {}
+    if (not body and not att.get("path")) or sender_id not in (client_id, pilot_id):
         return None
     cur = db.execute(
-        "INSERT INTO direct_messages (client_user_id, pilot_user_id, sender_user_id, body) "
-        "VALUES (?, ?, ?, ?)",
-        (client_id, pilot_id, sender_id, body),
+        "INSERT INTO direct_messages (client_user_id, pilot_user_id, sender_user_id, body, "
+        " attachment_path, attachment_name, attachment_mime, attachment_size) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        (client_id, pilot_id, sender_id, body or "📎",
+         att.get("path"), att.get("name"), att.get("mime"), att.get("size")),
     )
     msg_id = cur.lastrowid
     recipient_id = pilot_id if sender_id == client_id else client_id
@@ -3530,8 +3655,10 @@ def propose_quote_from_contact(client_id: int, pilot_id: int, *, mission: dict,
                   price=f"{float(price):g}", currency=str(bid.get("currency") or mission.get("currency") or DEFAULT_CURRENCY).upper())
     with db.transaction():
         db.execute(
-            "INSERT INTO messages (mission_id, sender_user_id, recipient_user_id, body, read_at, created_at) "
-            "SELECT ?, sender_user_id, CASE WHEN sender_user_id=? THEN ? ELSE ? END, body, read_at, created_at "
+            "INSERT INTO messages (mission_id, sender_user_id, recipient_user_id, body, read_at, created_at, "
+            " attachment_path, attachment_name, attachment_mime, attachment_size) "
+            "SELECT ?, sender_user_id, CASE WHEN sender_user_id=? THEN ? ELSE ? END, body, read_at, created_at, "
+            " attachment_path, attachment_name, attachment_mime, attachment_size "
             "FROM direct_messages WHERE client_user_id=? AND pilot_user_id=? ORDER BY id",
             (mission_id, client_id, pilot_id, client_id, client_id, pilot_id), commit=False,
         )
@@ -4031,6 +4158,51 @@ def get_portfolio_item(item_id: int) -> Optional[dict]:
     return dict(row) if row else None
 
 
+def get_message(kind: str, msg_id: int) -> Optional[dict]:
+    """Message de mission ('m') ou de premier contact ('d')."""
+    table = {"m": "messages", "d": "direct_messages"}.get(kind)
+    if not table:
+        return None
+    row = db.fetchone(f"SELECT * FROM {table} WHERE id=?", (msg_id,))
+    return dict(row) if row else None
+
+
+def get_user(user_id) -> Optional[dict]:
+    """Compte par identifiant (None si absent ou supprime)."""
+    if not user_id:
+        return None
+    row = db.fetchone("SELECT * FROM users WHERE id=? AND deleted_at IS NULL", (user_id,))
+    return dict(row) if row else None
+
+
+# Piece « a la une » : toujours premiere, meme quand on en ajoute d'autres.
+PORTFOLIO_FEATURED = -1000000
+
+
+def move_portfolio_item(item_id: int, pilot_user_id: int, direction: str) -> bool:
+    """Change la place d'une piece : 'haut', 'bas' ou 'une' (premiere place).
+    Renumerote tout le portfolio du pilote (0, 1, 2...) dans l'ordre affiche."""
+    items = list_portfolio_items(pilot_user_id)
+    ids = [it["id"] for it in items]
+    if item_id not in ids:
+        return False
+    featured = items[0]["id"] if items[0]["sort_order"] <= PORTFOLIO_FEATURED else None
+    i = ids.index(item_id)
+    if direction == "une":
+        ids.insert(0, ids.pop(i))
+        featured = item_id
+    elif direction == "haut" and i > 0:
+        ids[i - 1], ids[i] = ids[i], ids[i - 1]
+    elif direction == "bas" and i < len(ids) - 1:
+        ids[i + 1], ids[i] = ids[i], ids[i + 1]
+    if featured is not None and ids[0] != featured:
+        featured = None   # la piece a la une a ete deplacee : plus a la une
+    for pos, iid in enumerate(ids):
+        db.execute("UPDATE pilot_portfolio_items SET sort_order=? WHERE id=? AND pilot_user_id=?",
+                   (PORTFOLIO_FEATURED if iid == featured else pos, iid, pilot_user_id))
+    return True
+
+
 def add_portfolio_item(*, pilot_user_id: int, title: str, description: str,
                        kind: str, original_filename: str,
                        stored_filename: str, mime_type: Optional[str],
@@ -4039,12 +4211,14 @@ def add_portfolio_item(*, pilot_user_id: int, title: str, description: str,
     cur = db.execute(
         "INSERT INTO pilot_portfolio_items "
         "(pilot_user_id, title, description, kind, original_filename, "
-        " stored_filename, mime_type, size_bytes, thumb_filename) "
-        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        " stored_filename, mime_type, size_bytes, thumb_filename, sort_order) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, "
+        " (SELECT COALESCE(MIN(sort_order), 0) - 1 FROM pilot_portfolio_items "
+        "  WHERE pilot_user_id=? AND sort_order > -1000000))",
         (pilot_user_id, title.strip()[:200] or None,
          description.strip()[:2000] or None,
          kind, original_filename[:255], stored_filename[:255],
-         mime_type, int(size_bytes), thumb_filename),
+         mime_type, int(size_bytes), thumb_filename, pilot_user_id),
     )
     return cur.lastrowid or 0
 
@@ -5363,7 +5537,8 @@ def delete_account(user_id: int) -> dict:
 
 def _remove_user_uploads(user_id: int) -> int:
     """Efface du disque tous les fichiers nommes d'apres l'utilisateur
-    (`u<id>_*`, `avatar_u<id>_*`, `cover_u<id>_*`, `orglogo_u<id>_*`, dossier `portfolio_u<id>/`).
+    (`u<id>_*`, `avatar_u<id>_*`, `cover_u<id>_*`, `orglogo_u<id>_*`, dossiers `portfolio_u<id>/`,
+    `feed_u<id>/` et `msg_u<id>/`).
     Retourne le nombre de fichiers retires ; ne leve jamais (la suppression du
     compte est deja engagee en base)."""
     import shutil
@@ -5373,7 +5548,7 @@ def _remove_user_uploads(user_id: int) -> int:
     try:
         for name in os.listdir(UPLOAD_DIR):
             full = os.path.join(UPLOAD_DIR, name)
-            if name == f"portfolio_u{user_id}" and os.path.isdir(full):
+            if name in (f"portfolio_u{user_id}", f"feed_u{user_id}", f"msg_u{user_id}") and os.path.isdir(full):
                 removed += sum(len(f) for _, _, f in os.walk(full))
                 shutil.rmtree(full, ignore_errors=True)
             elif name.startswith(prefixes) and os.path.isfile(full):
@@ -5387,6 +5562,8 @@ def _remove_user_uploads(user_id: int) -> int:
     # Les copies reduites (thumbs.py) partent avec les originaux.
     try:
         removed += thumbs.remove_matching(prefixes, folder=f"portfolio_u{user_id}")
+        for folder in (f"feed_u{user_id}", f"msg_u{user_id}"):
+            removed += thumbs.remove_matching((), folder=folder)
     except OSError as exc:
         log.warning("nettoyage des miniatures de u%s : %s", user_id, exc)
     return removed

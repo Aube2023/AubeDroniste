@@ -101,8 +101,16 @@
         {% endif %}
         {% endif %}
         <a href="{{ url_for('missions_search') }}" class="ghost">{{ t('tpl.voir_les_missions_ouvertes') }}</a>
+        {% if current_user %}
+        <form method="post" action="{{ url_for('feed_follow', user_id=pilot.id) }}" class="js-follow-form inline">
+          {{ csrf_input() }}<input type="hidden" name="next" value="{{ request.path }}">
+          <button type="submit" class="ghost follow-btn-lg{% if is_following %} on{% endif %}" aria-pressed="{{ 'true' if is_following else 'false' }}"
+                  data-on="✓ {{ t('plus.following') }}" data-off="+ {{ t('plus.follow') }}">{% if is_following %}✓ {{ t('plus.following') }}{% else %}+ {{ t('plus.follow') }}{% endif %}</button>
+        </form>
+        {% endif %}
       </div>
       {% endif %}
+      {% if followers %}<p class="muted small" style="margin-top: 8px;"><span class="js-followers">{{ followers }}</span> {{ t('plus.followers') }}</p>{% endif %}
     </div>
   </div>
   <div class="stat-rail{% if is_org %} org-rail{% endif %}">
@@ -122,9 +130,26 @@
       <span class="k">{% if is_shop %}{{ t('tpl.produits') }}{% else %}{{ t('tpl.formations_2') }}{% endif %}</span>
     </div>
     {% else %}
-    {% if not is_org or pilot.hourly_rate %}
+    {% set priced = packages|selectattr('price')|list %}
+    {% if pilot.hourly_rate %}
     <div>
-      <span class="v">{% if pilot.hourly_rate %}{{ pilot.hourly_rate|int }}{% else %}—{% endif %}<span style="color: var(--ink-dim); font-size: 1rem;"> {{ pilot.p_currency or '' }}/h</span></span>
+      <span class="v">{{ pilot.hourly_rate|int }}<span style="color: var(--ink-dim); font-size: 1rem;"> {{ pilot.p_currency or '' }}/h</span></span>
+      <span class="k">{{ t('tpl.tarif_horaire') }}</span>
+    </div>
+    {% elif priced %}
+    {% set cheapest = priced|sort(attribute='price')|first %}
+    <div>
+      <span class="v"><span style="color: var(--ink-dim); font-size: .9rem;">{{ t('plus.from') }} </span>{{ cheapest.price|money }}<span style="color: var(--ink-dim); font-size: 1rem;"> {{ cheapest.currency }}</span></span>
+      <a class="k" href="#forfaits">{{ t('plus.see_packages') }} →</a>
+    </div>
+    {% elif pilot.daily_rate %}
+    <div>
+      <span class="v">{{ pilot.daily_rate|int }}<span style="color: var(--ink-dim); font-size: 1rem;"> {{ pilot.p_currency or '' }}/{{ t('plus.per_day') }}</span></span>
+      <span class="k">{{ t('tpl.tarif_journee') }}</span>
+    </div>
+    {% elif not is_org %}
+    <div>
+      <span class="v" style="font-size: 1.3rem;">{{ t('tpl.sur_devis_2') }}</span>
       <span class="k">{{ t('tpl.tarif_horaire') }}</span>
     </div>
     {% endif %}
@@ -343,8 +368,8 @@
     <figure class="media-figure">
       <div class="media-frame">
         {% if it.kind == 'video' %}
-          <video controls preload="metadata">
-            <source src="{{ url_for('media_file', filename=it.stored_filename) }}" type="{{ it.mime_type }}">
+          <video controls preload="none" playsinline poster="{{ video_poster(it.stored_filename) }}">
+            <source src="{{ video_src(it.stored_filename) }}" type="video/mp4">
           </video>
         {% else %}
           <img src="{{ thumb(it.stored_filename, 1280) }}" data-full="{{ url_for('media_file', filename=it.stored_filename) }}"
@@ -362,6 +387,22 @@
   </div>
   {% if portfolio|selectattr('title_original')|first %}<p class="muted small">{{ t('gallery.auto_note') }}</p>{% endif %}
 </section>
+{% endif %}
+
+{% if feed_posts %}
+<section class="card" id="publications">
+  <div class="row-between" style="align-items: baseline; gap: 10px; flex-wrap: wrap;">
+    <div>
+      <span class="eyebrow">{{ t('feed.nav') }}</span>
+      <h2 class="card-title">{{ t('plus.recent_posts') }}</h2>
+    </div>
+    <a class="ghost" href="{{ url_for('feed_index', auteur=pilot.id) }}">{{ t('plus.all_posts') }} →</a>
+  </div>
+  <div class="profile-posts">
+    {% for post in feed_posts %}{% set full = false %}{% include "_feed_post.html" %}{% endfor %}
+  </div>
+</section>
+<script src="{{ url_for('static', filename='js/feed.js') }}" defer></script>
 {% endif %}
 
 {% if campaign %}
@@ -425,7 +466,7 @@
 {% endif %}
 
 {% if packages and not is_shop %}
-<section class="card">
+<section class="card" id="forfaits">
   <span class="eyebrow">{% if is_school %}{{ t('tpl.nos_formations') }}{% else %}{{ t('tpl.catalogue') }}{% endif %}</span>
   <h2 class="card-title" style="margin-bottom: 6px;">{% if is_school %}{{ t('tpl.formations_tarifs') }}{% else %}{{ t('tpl.forfaits_proposes') }}{% endif %}</h2>
   <p class="muted small" style="margin: 0 0 18px;">
@@ -534,4 +575,6 @@
 {% set share_hint = t('share.own_hint') if (current_user and current_user.id == pilot.id) else t('share.pilot_hint') %}
 {% include "_share.html" %}
 
+{% if view_token %}<span hidden data-view-beacon data-url="{{ url_for('pilot_view_beacon', user_id=pilot.id) }}" data-token="{{ view_token }}"></span>
+<script src="{{ url_for('static', filename='js/view-beacon.js') }}" defer></script>{% endif %}
 {% endblock %}

@@ -71,30 +71,70 @@
     }
   });
 
-  // --- Apercu de la photo ou de la video avant de publier -----------------
+  // --- Bouton de publication occupe pendant l'envoi (texte seul) ----------
   var form = document.querySelector(".fcompose");
   if (form) {
-    var input = form.querySelector('input[type="file"]'), prev = form.querySelector(".fcompose-preview");
-    var url = null;
-    input.addEventListener("change", function () {
-      if (url) URL.revokeObjectURL(url);
-      prev.innerHTML = "";
-      var f = input.files && input.files[0];
-      if (!f) { prev.hidden = true; return; }
-      url = URL.createObjectURL(f);
-      var el;
-      if (/^video\//.test(f.type)) { el = document.createElement("video"); el.controls = true; el.muted = true; }
-      else if (/^image\/(jpeg|png|webp)/.test(f.type)) { el = document.createElement("img"); el.alt = ""; }
-      else { el = document.createElement("span"); el.textContent = f.name; }
-      if (el.tagName !== "SPAN") el.src = url;
-      var x = document.createElement("button");
-      x.type = "button"; x.className = "fcompose-x"; x.textContent = "✕"; x.setAttribute("aria-label", "✕");
-      x.addEventListener("click", function () { input.value = ""; prev.innerHTML = ""; prev.hidden = true; });
-      prev.appendChild(el); prev.appendChild(x); prev.hidden = false;
-    });
     form.addEventListener("submit", function () {
       var b = form.querySelector('button[type="submit"]');
-      b.disabled = true; b.classList.add("busy");
+      setTimeout(function () { b.disabled = true; b.classList.add("busy"); }, 0);
     });
   }
+
+  // --- Suivre / ne plus suivre sans recharger -------------------------------
+  document.addEventListener("submit", function (e) {
+    var f = e.target.closest && e.target.closest(".js-follow-form");
+    if (!f || !window.fetch) return;
+    e.preventDefault();
+    var btn = f.querySelector("button");
+    btn.disabled = true;
+    fetch(f.action, { method: "POST", body: new FormData(f), credentials: "same-origin",
+                      headers: { "X-Requested-With": "fetch" } })
+      .then(function (r) { if (!r.ok) throw r; return r.json(); })
+      .then(function (data) {
+        // Tous les boutons du meme auteur sur la page changent ensemble.
+        document.querySelectorAll('.js-follow-form[action="' + f.getAttribute("action") + '"] button').forEach(function (b) {
+          b.classList.toggle("on", data.following);
+          b.setAttribute("aria-pressed", data.following ? "true" : "false");
+          b.textContent = data.following ? b.dataset.on : b.dataset.off;
+        });
+        var cnt = document.querySelector(".js-followers");
+        if (cnt && typeof data.followers === "number") cnt.textContent = data.followers;
+      })
+      .catch(function () { f.submit(); })
+      .finally(function () { btn.disabled = false; });
+  });
+
+  // --- Carrousel : glisser au doigt (scroll-snap), fleches, points ----------
+  document.querySelectorAll("[data-carousel]").forEach(function (car) {
+    var track = car.querySelector(".car-track");
+    var slides = track.children, n = slides.length;
+    var dots = car.querySelectorAll(".car-dots span"), count = car.querySelector(".car-count");
+    var prev = car.querySelector(".car-prev"), next = car.querySelector(".car-next");
+    function idx() { return Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); }
+    function go(i) {
+      i = Math.max(0, Math.min(n - 1, i));
+      track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" });
+    }
+    function sync() {
+      var i = Math.abs(idx());
+      dots.forEach(function (d, k) { d.classList.toggle("on", k === i); });
+      if (count) count.textContent = (i + 1) + " / " + n;
+      if (prev) prev.disabled = i === 0;
+      if (next) next.disabled = i === n - 1;
+      // Une video qui sort de l'ecran se met en pause.
+      Array.prototype.forEach.call(slides, function (s, k) {
+        var v = s.querySelector("video");
+        if (v && k !== i && !v.paused) v.pause();
+      });
+    }
+    var t = null;
+    track.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(sync, 60); });
+    if (prev) prev.addEventListener("click", function () { go(Math.abs(idx()) - 1); });
+    if (next) next.addEventListener("click", function () { go(Math.abs(idx()) + 1); });
+    car.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(Math.abs(idx()) - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); go(Math.abs(idx()) + 1); }
+    });
+    sync();
+  });
 })();

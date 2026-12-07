@@ -21,11 +21,11 @@
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:18px 0;border:1px solid #e3ded1;">
     <tr><td style="padding:14px 18px;border-bottom:1px solid #efece2;">
       <div style="font:500 10px/1 'Courier New',Courier,monospace;letter-spacing:0.18em;color:#9a9da4;text-transform:uppercase;margin-bottom:4px;">Montant convenu</div>
-      <div style="font:700 22px/1 Georgia,serif;color:#1e6f5e;">{{ booking.agreed_price|int }} {{ booking.currency }}</div>
+      <div style="font:700 22px/1 Georgia,serif;color:#1e6f5e;">{{ booking.agreed_price|money }} {{ booking.currency }}</div>
     </td></tr>
     <tr><td style="padding:14px 18px;">
       <div style="font:500 10px/1 'Courier New',Courier,monospace;letter-spacing:0.18em;color:#9a9da4;text-transform:uppercase;margin-bottom:4px;">Vous toucherez (apres commission {{ booking_fee_pct(booking)|int }} %)</div>
-      <div style="font:700 18px/1 Georgia,serif;color:#15181f;">{{ (booking.agreed_price + (booking.tax_amount or 0) - booking.platform_fee)|int }} {{ booking.currency }}</div>
+      <div style="font:700 18px/1 Georgia,serif;color:#15181f;">{{ (booking.agreed_price + (booking.tax_amount or 0) - booking.platform_fee)|money }} {{ booking.currency }}</div>
     </td></tr>
   </table>
 

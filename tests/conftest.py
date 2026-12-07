@@ -226,3 +226,19 @@ def funded_booking(app_ctx, open_mission, pending_bid, client_user, pilot_user):
     booking_id = services.accept_bid(open_mission, pending_bid, client_user["id"])
     services.mark_booking_funded(booking_id, payment_intent_id="pi_fake_seed")
     return booking_id
+
+
+def view_profile(client, path, headers=None):
+    """Vue de fiche telle qu'un navigateur la fait depuis le 2026-12-06 : la
+    page, puis le signal envoye par view-beacon.js avec le jeton de la page et
+    le referent. Le delai minimal d'affichage est leve pour les essais."""
+    import re
+    import app as appmod
+    appmod._VIEW_MIN_SECONDS = 0
+    html = client.get(path, headers=headers or {}).get_data(as_text=True)
+    m = re.search(r'data-view-beacon data-url="([^"]+)" data-token="([^"]+)"', html)
+    if not m:
+        return False
+    ref = (headers or {}).get("Referer", "")
+    client.post(m.group(1), data={"t": m.group(2), "r": ref}, headers=headers or {})
+    return True

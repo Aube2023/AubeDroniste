@@ -1,28 +1,34 @@
 {% extends "base.html" %}
 {% block title %}{{ t('feed.h1') }} | AubePilot{% endblock %}
 {% block content %}
+{% from "_upload.html" import upload_attrs with context %}
 {# Fil des pilotes (2026-11-20) : publications, j'aime, commentaires (feed.py). #}
 <div class="feed-wrap">
   <header class="feed-head">
-    <h1>{{ t('feed.h1') }}</h1>
+    <div class="row-between" style="align-items: baseline; gap: 10px; flex-wrap: wrap;">
+      <h1>{% if author %}{{ t('plus.posts_of', name=author.full_name or author.username) }}{% else %}{{ t('feed.h1') }}{% endif %}</h1>
+      {% if current_user %}
+      <a class="ghost fbtn-sm" href="{{ url_for('feed_notifications') }}">🔔 {{ t('plus.notifications') }}{% if feed_unread %} <span class="nav-badge">{{ feed_unread }}</span>{% endif %}</a>
+      {% endif %}
+    </div>
     <p class="muted">{{ t('feed.lead') }}</p>
   </header>
 
   {% if can_post %}
-  <form class="fcompose" method="post" action="{{ url_for('feed_index') }}" enctype="multipart/form-data">
+  <form class="fcompose" method="post" action="{{ url_for('feed_index') }}" enctype="multipart/form-data" data-drop-form {{ upload_attrs() }}>
     {{ csrf_input() }}
     <div class="fcompose-top">
-      {% if current_user.avatar_path %}<img class="fcompose-av" src="{{ thumb(current_user.avatar_path, 160) }}" alt="" width="46" height="46">
-      {% else %}<span class="fcompose-av fpost-initial">{{ (current_user.full_name or '?')[:1]|upper }}</span>{% endif %}
+      {% if current_user.avatar_path %}<img class="fcompose-av js-self-avatar" data-username="{{ current_user.username }}" src="{{ thumb(current_user.avatar_path, 160) }}" alt="" width="46" height="46">
+      {% else %}<span class="fcompose-av fpost-initial js-self-avatar" data-username="{{ current_user.username }}">{{ (current_user.full_name or '?')[:1]|upper }}</span>{% endif %}
       <textarea name="body" rows="3" maxlength="3000" placeholder="{{ t('feed.compose_ph') }}" dir="auto"></textarea>
     </div>
-    <div class="fcompose-preview" hidden></div>
+    <div class="upl-list" hidden></div>
     <div class="fcompose-bar">
-      <label class="fcompose-file">
-        <input type="file" name="media" accept="image/jpeg,image/png,image/webp,image/heic,video/mp4,video/quicktime,video/webm,.heic,.m4v">
+      <label class="fcompose-file dropzone-inline">
+        <input type="file" name="media" multiple accept="image/jpeg,image/png,image/webp,image/heic,video/mp4,video/quicktime,video/webm,.heic,.m4v">
         <span>📷 {{ t('feed.add_media') }}</span>
       </label>
-      <span class="muted small fcompose-hint">{{ t('feed.media_hint', mb=max_mb) }}</span>
+      <span class="muted small fcompose-hint">{{ t('plus.media_hint_multi', n=media_max, mb=max_mb) }}</span>
       <button type="submit" class="cta">{{ t('feed.publish') }}</button>
     </div>
   </form>
@@ -32,19 +38,21 @@
   <p class="feed-note">{{ t('feed.login_cta') }} <a href="{{ url_for('login', next=url_for('feed_index')) }}" class="cta fbtn-sm">{{ t('feed.login_link') }}</a></p>
   {% endif %}
 
-  <nav class="dir-tabs feed-tabs">
-    <a href="{{ url_for('feed_index') }}" class="{{ '' if media_only else 'on' }}">{{ t('feed.filter_all') }}</a>
+  <nav class="dir-tabs feed-tabs" aria-label="{{ t('feed.h1') }}">
+    <a href="{{ url_for('feed_index') }}" class="{{ 'on' if not (media_only or following or author) else '' }}">{{ t('feed.filter_all') }}</a>
+    {% if current_user %}<a href="{{ url_for('feed_index', abonnements=1) }}" class="{{ 'on' if following else '' }}">{{ t('plus.filter_following') }}</a>{% endif %}
     <a href="{{ url_for('feed_index', medias=1) }}" class="{{ 'on' if media_only else '' }}">{{ t('feed.filter_media') }}</a>
+    {% if author %}<a href="{{ url_for('feed_index', auteur=author.id) }}" class="on">{{ author.full_name or author.username }}</a>{% endif %}
   </nav>
 
   {% for post in posts %}
     {% set full = false %}{% include "_feed_post.html" %}
   {% else %}
-    <p class="feed-empty">{{ t('feed.empty') }}</p>
+    <p class="feed-empty">{% if following %}{{ t('plus.following_empty') }}{% else %}{{ t('feed.empty') }}{% endif %}</p>
   {% endfor %}
 
   {% if next_before %}
-  <p class="feed-more"><a class="ghost" href="{{ url_for('feed_index', avant=next_before, medias=1 if media_only else None) }}">{{ t('feed.more') }}</a></p>
+  <p class="feed-more"><a class="ghost" href="{{ url_for('feed_index', avant=next_before, medias=1 if media_only else None, abonnements=1 if following else None, auteur=author.id if author else None) }}">{{ t('feed.more') }}</a></p>
   {% endif %}
 </div>
 <span hidden id="feed-i18n" data-copied="{{ t('feed.copied') }}"></span>
