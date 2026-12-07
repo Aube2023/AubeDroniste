@@ -36,7 +36,14 @@
   "hu": "Cégnév",
   "da": "Virksomhedens navn",
   "fi": "Yrityksen nimi",
-  "nb": "Bedriftsnavn"
+  "nb": "Bedriftsnavn",
+  "sk": "Názov firmy",
+  "bg": "Име на фирмата",
+  "hr": "Naziv tvrtke",
+  "sl": "Ime podjetja",
+  "lt": "Įmonės pavadinimas",
+  "lv": "Uzņēmuma nosaukums",
+  "et": "Ettevõtte nimi"
  },
  "org.name_school": {
   "fr": "Nom de l'école",
@@ -75,7 +82,14 @@
   "hu": "Iskola neve",
   "da": "Skolens navn",
   "fi": "Oppilaitoksen nimi",
-  "nb": "Skolens navn"
+  "nb": "Skolens navn",
+  "sk": "Názov školy",
+  "bg": "Име на школата",
+  "hr": "Naziv škole",
+  "sl": "Ime šole",
+  "lt": "Mokyklos pavadinimas",
+  "lv": "Skolas nosaukums",
+  "et": "Kooli nimi"
  },
  "org.name_shop": {
   "fr": "Nom de la boutique",
@@ -114,7 +128,14 @@
   "hu": "Üzlet neve",
   "da": "Butikkens navn",
   "fi": "Liikkeen nimi",
-  "nb": "Butikkens navn"
+  "nb": "Butikkens navn",
+  "sk": "Názov predajne",
+  "bg": "Име на магазина",
+  "hr": "Naziv trgovine",
+  "sl": "Ime trgovine",
+  "lt": "Parduotuvės pavadinimas",
+  "lv": "Veikala nosaukums",
+  "et": "Poe nimi"
  },
  "org.name_hint": {
   "fr": "Il s'affiche en tête de votre fiche, sur la carte et dans les recherches.",
@@ -153,7 +174,14 @@
   "hu": "A profilja tetején, a térképen és a keresési találatokban jelenik meg.",
   "da": "Vises øverst på din profil, på kortet og i søgeresultaterne.",
   "fi": "Näytetään profiilisi yläosassa, kartalla ja hakutuloksissa.",
-  "nb": "Vises øverst på profilen din, på kartet og i søkeresultatene."
+  "nb": "Vises øverst på profilen din, på kartet og i søkeresultatene.",
+  "sk": "Zobrazuje sa v hornej časti Vášho profilu, na mape a vo výsledkoch vyhľadávania.",
+  "bg": "Показва се в горната част на профила ви, на картата и в резултатите от търсенето.",
+  "hr": "Prikazuje se na vrhu vašeg profila, na karti i u rezultatima pretrage.",
+  "sl": "Prikazano na vrhu vašega profila, na zemljevidu in v rezultatih iskanja.",
+  "lt": "Rodomas Jūsų profilio viršuje, žemėlapyje ir paieškos rezultatuose.",
+  "lv": "Redzams Jūsu profila augšdaļā, kartē un meklēšanas rezultātos.",
+  "et": "Kuvatakse teie profiili ülaosas, kaardil ja otsingutulemustes."
  },
  "org.represented_by": {
   "fr": "Représentée par {name}",
@@ -192,7 +220,14 @@
   "hu": "Képviselő: {name}",
   "da": "Repræsenteret af {name}",
   "fi": "Edustaja: {name}",
-  "nb": "Representert av {name}"
+  "nb": "Representert av {name}",
+  "sk": "Zastupuje {name}",
+  "bg": "Представлявана от {name}",
+  "hr": "Zastupa: {name}",
+  "sl": "Zastopnik: {name}",
+  "lt": "Atstovas: {name}",
+  "lv": "Pārstāvis: {name}",
+  "et": "Esindaja: {name}"
  },
  "org.services": {
   "fr": "Services proposés",
@@ -231,7 +266,14 @@
   "hu": "Kínált szolgáltatások",
   "da": "Tilbudte ydelser",
   "fi": "Tarjotut palvelut",
-  "nb": "Tjenester som tilbys"
+  "nb": "Tjenester som tilbys",
+  "sk": "Ponúkané služby",
+  "bg": "Предлагани услуги",
+  "hr": "Ponuđene usluge",
+  "sl": "Ponujene storitve",
+  "lt": "Siūlomos paslaugos",
+  "lv": "Piedāvātie pakalpojumi",
+  "et": "Pakutavad teenused"
  },
  "org.reviews_empty": {
   "fr": "Pas encore d'avis. Soyez le premier à recommander cette entreprise.",
@@ -270,7 +312,14 @@
   "hu": "Még nincs értékelés. Ajánlja elsőként ezt a céget.",
   "da": "Ingen anmeldelser endnu. Vær den første til at anbefale denne virksomhed.",
   "fi": "Ei vielä arvioita. Suosittele tätä yritystä ensimmäisenä.",
-  "nb": "Ingen anmeldelser ennå. Bli den første til å anbefale denne bedriften."
+  "nb": "Ingen anmeldelser ennå. Bli den første til å anbefale denne bedriften.",
+  "sk": "Zatiaľ žiadne hodnotenia. Buďte prvý, kto túto firmu odporučí.",
+  "bg": "Все още няма отзиви. Бъдете първият, който препоръча тази фирма.",
+  "hr": "Još nema recenzija. Budite prvi koji će preporučiti ovu tvrtku.",
+  "sl": "Ocen še ni. Bodite prvi, ki priporoči to podjetje.",
+  "lt": "Atsiliepimų dar nėra. Būkite pirmasis, rekomenduojantis šią įmonę.",
+  "lv": "Vēl nav atsauksmju. Esiet pirmais, kas iesaka šo uzņēmumu.",
+  "et": "Arvustusi veel pole. Olge esimene, kes seda ettevõtet soovitab."
  },
  "org.reviews_empty_shop": {
   "fr": "Pas encore d'avis. Soyez le premier à recommander cette boutique.",
@@ -309,7 +358,14 @@
   "hu": "Még nincs értékelés. Ajánlja elsőként ezt az üzletet.",
   "da": "Ingen anmeldelser endnu. Vær den første til at anbefale denne butik.",
   "fi": "Ei vielä arvioita. Suosittele tätä liikettä ensimmäisenä.",
-  "nb": "Ingen anmeldelser ennå. Bli den første til å anbefale denne butikken."
+  "nb": "Ingen anmeldelser ennå. Bli den første til å anbefale denne butikken.",
+  "sk": "Zatiaľ žiadne hodnotenia. Buďte prvý, kto túto predajňu odporučí.",
+  "bg": "Все още няма отзиви. Бъдете първият, който препоръча този магазин.",
+  "hr": "Još nema recenzija. Budite prvi koji će preporučiti ovu trgovinu.",
+  "sl": "Ocen še ni. Bodite prvi, ki priporoči to trgovino.",
+  "lt": "Atsiliepimų dar nėra. Būkite pirmasis, rekomenduojantis šią parduotuvę.",
+  "lv": "Vēl nav atsauksmju. Esiet pirmais, kas iesaka šo veikalu.",
+  "et": "Arvustusi veel pole. Olge esimene, kes seda poodi soovitab."
  },
  "org.nudge_title": {
   "fr": "Votre fiche affiche votre nom personnel",
@@ -348,7 +404,14 @@
   "hu": "A profilján a személyes neve látható",
   "da": "Din profil viser dit personlige navn",
   "fi": "Profiilissasi näkyy henkilökohtainen nimesi",
-  "nb": "Profilen din viser ditt personlige navn"
+  "nb": "Profilen din viser ditt personlige navn",
+  "sk": "Váš profil zobrazuje Vaše osobné meno",
+  "bg": "Профилът ви показва личното ви име",
+  "hr": "Vaš profil prikazuje vaše osobno ime",
+  "sl": "Vaš profil prikazuje vaše osebno ime",
+  "lt": "Jūsų profilyje rodomas Jūsų asmeninis vardas",
+  "lv": "Jūsu profilā redzams Jūsu personīgais vārds",
+  "et": "Teie profiilil on teie isiklik nimi"
  },
  "org.nudge_body": {
   "fr": "Indiquez le nom de votre entreprise, école ou boutique dans votre profil : il remplacera votre nom en tête de la fiche, sur la carte et dans les recherches.",
@@ -387,7 +450,14 @@
   "hu": "Adja meg a profiljában cége, iskolája vagy üzlete nevét: ez váltja fel a nevét az oldal tetején, a térképen és a keresési találatokban.",
   "da": "Tilføj navnet på din virksomhed, skole eller butik på din profil: det erstatter dit navn øverst på siden, på kortet og i søgeresultaterne.",
   "fi": "Lisää profiiliisi yrityksesi, oppilaitoksesi tai liikkeesi nimi: se korvaa nimesi sivun yläosassa, kartalla ja hakutuloksissa.",
-  "nb": "Legg til navnet på bedriften, skolen eller butikken din i profilen: det erstatter navnet ditt øverst på siden, på kartet og i søkeresultatene."
+  "nb": "Legg til navnet på bedriften, skolen eller butikken din i profilen: det erstatter navnet ditt øverst på siden, på kartet og i søkeresultatene.",
+  "sk": "Pridajte do profilu názov svojej firmy, školy alebo predajne: nahradí Vaše meno v hornej časti stránky, na mape a vo výsledkoch vyhľadávania.",
+  "bg": "Добавете името на вашата фирма, школа или магазин в профила си: то ще замени името ви в горната част на страницата, на картата и в резултатите от търсенето.",
+  "hr": "U profil dodajte naziv svoje tvrtke, škole ili trgovine: zamijenit će vaše ime na vrhu stranice, na karti i u rezultatima pretrage.",
+  "sl": "V profil dodajte ime svojega podjetja, šole ali trgovine: nadomestilo bo vaše ime na vrhu strani, na zemljevidu in v rezultatih iskanja.",
+  "lt": "Profilyje nurodykite savo įmonės, mokyklos ar parduotuvės pavadinimą: jis pakeis Jūsų vardą puslapio viršuje, žemėlapyje ir paieškos rezultatuose.",
+  "lv": "Pievienojiet savā profilā sava uzņēmuma, skolas vai veikala nosaukumu: tas aizstās Jūsu vārdu lapas augšdaļā, kartē un meklēšanas rezultātos.",
+  "et": "Lisage oma profiilile ettevõtte, kooli või poe nimi: see asendab teie nime lehe ülaosas, kaardil ja otsingutulemustes."
  },
  "org.nudge_cta": {
   "fr": "Compléter ma fiche",
@@ -426,7 +496,14 @@
   "hu": "Profilom kiegészítése",
   "da": "Udfyld min profil",
   "fi": "Täydennä profiilini",
-  "nb": "Fullfør profilen min"
+  "nb": "Fullfør profilen min",
+  "sk": "Doplniť môj profil",
+  "bg": "Допълване на профила ми",
+  "hr": "Dovrši moj profil",
+  "sl": "Dopolni moj profil",
+  "lt": "Užpildyti profilį",
+  "lv": "Papildināt manu profilu",
+  "et": "Täida minu profiil"
  },
  "org.label_company": {
   "fr": "Fiche entreprise",
@@ -465,7 +542,14 @@
   "hu": "Céges profil",
   "da": "Virksomhedsprofil",
   "fi": "Yritysprofiili",
-  "nb": "Bedriftsprofil"
+  "nb": "Bedriftsprofil",
+  "sk": "Profil firmy",
+  "bg": "Профил на фирма",
+  "hr": "Profil tvrtke",
+  "sl": "Profil podjetja",
+  "lt": "Įmonės profilis",
+  "lv": "Uzņēmuma profils",
+  "et": "Ettevõtte profiil"
  },
  "org.label_school": {
   "fr": "Fiche école",
@@ -504,7 +588,14 @@
   "hu": "Iskolai profil",
   "da": "Skoleprofil",
   "fi": "Oppilaitosprofiili",
-  "nb": "Skoleprofil"
+  "nb": "Skoleprofil",
+  "sk": "Profil školy",
+  "bg": "Профил на школа",
+  "hr": "Profil škole",
+  "sl": "Profil šole",
+  "lt": "Mokyklos profilis",
+  "lv": "Skolas profils",
+  "et": "Kooli profiil"
  },
  "org.label_shop": {
   "fr": "Fiche boutique",
@@ -543,6 +634,13 @@
   "hu": "Üzleti profil",
   "da": "Butiksprofil",
   "fi": "Liikkeen profiili",
-  "nb": "Butikkprofil"
+  "nb": "Butikkprofil",
+  "sk": "Profil predajne",
+  "bg": "Профил на магазин",
+  "hr": "Profil trgovine",
+  "sl": "Profil trgovine",
+  "lt": "Parduotuvės profilis",
+  "lv": "Veikala profils",
+  "et": "Poe profiil"
  }
 }

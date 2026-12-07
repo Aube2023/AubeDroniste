@@ -36,7 +36,14 @@
   "hu": "Már {max} videód van a hírfolyamban. Új közzétételéhez törölj egy régebbi videós bejegyzést (a fotók száma korlátlan).",
   "da": "Du har allerede {max} videoer i feedet. Slet et ældre videoopslag for at udgive et nyt (billeder er stadig ubegrænsede).",
   "fi": "Syötteessä on jo {max} videotasi. Poista vanhempi videojulkaisu julkaistaksesi uuden (kuvia voi julkaista rajattomasti).",
-  "nb": "Du har allerede {max} videoer i feeden. Slett et eldre videoinnlegg for å publisere et nytt (bilder er fortsatt ubegrenset)."
+  "nb": "Du har allerede {max} videoer i feeden. Slett et eldre videoinnlegg for å publisere et nytt (bilder er fortsatt ubegrenset).",
+  "sk": "V kanáli už máte {max} videí. Ak chcete zverejniť nové, odstráňte starší príspevok s videom (fotky zostávajú neobmedzené).",
+  "bg": "Вече имате {max} видеа в потока. Изтрийте по-стара публикация с видео, за да публикувате ново (снимките остават неограничени).",
+  "hr": "U feedu već imate {max} videozapisa. Izbrišite neku stariju objavu s videom kako biste objavili novu (fotografije su i dalje neograničene).",
+  "sl": "V viru imate že {max} videov. Izbrišite starejšo objavo z videom, da objavite novo (fotografije ostanejo neomejene).",
+  "lt": "Sraute jau turite vaizdo įrašų: {max}. Ištrinkite senesnį įrašą su vaizdo įrašu, kad galėtumėte paskelbti naują (nuotraukų skaičius neribojamas).",
+  "lv": "Plūsmā Jums jau ir {max} video. Izdzēsiet kādu vecāku video ierakstu, lai publicētu jaunu (fotoattēlu skaits nav ierobežots).",
+  "et": "Teil on voos juba {max} videot. Uue avaldamiseks kustutage mõni vanem videopostitus (fotod on endiselt piiramatud)."
  },
  "feed.video_quota": {
   "fr": "Vidéos dans le fil : {used} sur {max}",
@@ -75,7 +82,14 @@
   "hu": "Videók a hírfolyamban: {used} / {max}",
   "da": "Videoer i feedet: {used} af {max}",
   "fi": "Videot syötteessä: {used}/{max}",
-  "nb": "Videoer i feeden: {used} av {max}"
+  "nb": "Videoer i feeden: {used} av {max}",
+  "sk": "Videá v kanáli: {used} z {max}",
+  "bg": "Видеа в потока: {used} от {max}",
+  "hr": "Videozapisi u feedu: {used} od {max}",
+  "sl": "Videi v viru: {used} od {max}",
+  "lt": "Vaizdo įrašai sraute: {used} iš {max}",
+  "lv": "Video plūsmā: {used} no {max}",
+  "et": "Videod voos: {used} / {max}"
  },
  "autotr.machine": {
   "fr": "Traduit automatiquement",
@@ -114,7 +128,14 @@
   "hu": "Automatikusan fordítva",
   "da": "Automatisk oversat",
   "fi": "Käännetty automaattisesti",
-  "nb": "Automatisk oversatt"
+  "nb": "Automatisk oversatt",
+  "sk": "Automaticky preložené",
+  "bg": "Автоматичен превод",
+  "hr": "Automatski prevedeno",
+  "sl": "Samodejno prevedeno",
+  "lt": "Išversta automatiškai",
+  "lv": "Tulkots automātiski",
+  "et": "Automaatselt tõlgitud"
  },
  "autotr.see_original": {
   "fr": "voir l'original",
@@ -153,7 +174,14 @@
   "hu": "eredeti megtekintése",
   "da": "se originalen",
   "fi": "näytä alkuperäinen",
-  "nb": "se originalen"
+  "nb": "se originalen",
+  "sk": "zobraziť originál",
+  "bg": "вижте оригинала",
+  "hr": "pogledaj izvornik",
+  "sl": "prikaži izvirnik",
+  "lt": "žiūrėti originalą",
+  "lv": "skatīt oriģinālu",
+  "et": "vaata originaali"
  },
  "countries.nav": {
   "fr": "Pays couverts",
@@ -192,7 +220,14 @@
   "hu": "Lefedett országok",
   "da": "Dækkede lande",
   "fi": "Maat",
-  "nb": "Land vi dekker"
+  "nb": "Land vi dekker",
+  "sk": "Pokryté krajiny",
+  "bg": "Обхванати държави",
+  "hr": "Pokrivene zemlje",
+  "sl": "Pokrite države",
+  "lt": "Aptarnaujamos šalys",
+  "lv": "Aptvertās valstis",
+  "et": "Kaetud riigid"
  },
  "countries.h1": {
   "fr": "Pays couverts par AubePilot",
@@ -231,7 +266,14 @@
   "hu": "Országok, ahol az AubePilot jelen van",
   "da": "Lande, hvor AubePilot findes",
   "fi": "Maat, joissa AubePilot toimii",
-  "nb": "Land der AubePilot finnes"
+  "nb": "Land der AubePilot finnes",
+  "sk": "Krajiny pokryté sieťou AubePilot",
+  "bg": "Държави, обхванати от AubePilot",
+  "hr": "Zemlje koje pokriva AubePilot",
+  "sl": "Države, ki jih pokriva AubePilot",
+  "lt": "AubePilot aptarnaujamos šalys",
+  "lv": "AubePilot aptvertās valstis",
+  "et": "AubePilot'iga kaetud riigid"
  },
  "countries.col_country": {
   "fr": "Pays",
@@ -270,7 +312,14 @@
   "hu": "Ország",
   "da": "Land",
   "fi": "Maa",
-  "nb": "Land"
+  "nb": "Land",
+  "sk": "Krajina",
+  "bg": "Държава",
+  "hr": "Zemlja",
+  "sl": "Država",
+  "lt": "Šalis",
+  "lv": "Valsts",
+  "et": "Riik"
  },
  "countries.col_pilots": {
   "fr": "Pilotes",
@@ -309,7 +358,14 @@
   "hu": "Pilóták",
   "da": "Piloter",
   "fi": "Lentäjät",
-  "nb": "Piloter"
+  "nb": "Piloter",
+  "sk": "Piloti",
+  "bg": "Пилоти",
+  "hr": "Piloti",
+  "sl": "Piloti",
+  "lt": "Pilotai",
+  "lv": "Piloti",
+  "et": "Piloodid"
  },
  "countries.see": {
   "fr": "Voir les pilotes",
@@ -348,7 +404,14 @@
   "hu": "Pilóták megtekintése",
   "da": "Se piloterne",
   "fi": "Näytä lentäjät",
-  "nb": "Se pilotene"
+  "nb": "Se pilotene",
+  "sk": "Zobraziť pilotov",
+  "bg": "Вижте пилотите",
+  "hr": "Pogledaj pilote",
+  "sl": "Prikaži pilote",
+  "lt": "Peržiūrėti pilotus",
+  "lv": "Skatīt pilotus",
+  "et": "Vaata piloote"
  },
  "countries.empty": {
   "fr": "Aucun pilote visible pour le moment.",
@@ -387,7 +450,14 @@
   "hu": "Még nincs látható pilóta.",
   "da": "Ingen synlige piloter endnu.",
   "fi": "Näkyviä lentäjiä ei vielä ole.",
-  "nb": "Ingen synlige piloter ennå."
+  "nb": "Ingen synlige piloter ennå.",
+  "sk": "Zatiaľ žiadni viditeľní piloti.",
+  "bg": "Все още няма видими пилоти.",
+  "hr": "Još nema vidljivih pilota.",
+  "sl": "Vidnih pilotov še ni.",
+  "lt": "Matomų pilotų dar nėra.",
+  "lv": "Pagaidām nav redzamu pilotu.",
+  "et": "Nähtavaid piloote veel pole."
  },
  "countries.map_label": {
   "fr": "Carte des pays où des pilotes sont inscrits",
@@ -426,7 +496,14 @@
   "hu": "Azon országok térképe, ahol pilóták regisztráltak",
   "da": "Kort over lande med registrerede piloter",
   "fi": "Kartta maista, joissa on rekisteröityneitä lentäjiä",
-  "nb": "Kart over land med registrerte piloter"
+  "nb": "Kart over land med registrerte piloter",
+  "sk": "Mapa krajín, v ktorých sú registrovaní piloti",
+  "bg": "Карта на държавите, в които има регистрирани пилоти",
+  "hr": "Karta zemalja u kojima su registrirani piloti",
+  "sl": "Zemljevid držav, v katerih so registrirani piloti",
+  "lt": "Šalių, kuriose užsiregistravę pilotai, žemėlapis",
+  "lv": "Karte ar valstīm, kurās ir reģistrēti piloti",
+  "et": "Kaart riikidest, kus on registreeritud piloote"
  },
  "countries.lead": {
   "fr": "Les pays où des pilotes de drone sont inscrits et visibles sur AubePilot, avec leur nombre. Choisissez un pays pour voir ses pilotes.",
@@ -465,7 +542,14 @@
   "hu": "Azok az országok, ahol drónpilóták regisztráltak és láthatók az AubePiloton, a számukkal együtt. Válassz egy országot a pilótái megtekintéséhez.",
   "da": "Lande, hvor dronepiloter er registreret og synlige på AubePilot, med antallet. Vælg et land for at se dets piloter.",
   "fi": "Maat, joissa droonilentäjiä on rekisteröitynyt ja näkyvissä AubePilotissa, sekä heidän määränsä. Valitse maa nähdäksesi sen lentäjät.",
-  "nb": "Landene der dronepiloter er registrert og synlige på AubePilot, med antall. Velg et land for å se pilotene der."
+  "nb": "Landene der dronepiloter er registrert og synlige på AubePilot, med antall. Velg et land for å se pilotene der.",
+  "sk": "Krajiny, v ktorých sú na AubePilot registrovaní a viditeľní piloti dronov, a ich počet. Vyberte krajinu a zobrazia sa jej piloti.",
+  "bg": "Държавите, в които има регистрирани и видими пилоти на дронове в AubePilot, и техният брой. Изберете държава, за да видите пилотите ѝ.",
+  "hr": "Zemlje u kojima su piloti dronova registrirani i vidljivi na AubePilotu, s njihovim brojem. Odaberite zemlju kako biste vidjeli njezine pilote.",
+  "sl": "Države, v katerih so piloti dronov registrirani in vidni na AubePilot, s številom pilotov. Izberite državo, da vidite njene pilote.",
+  "lt": "Šalys, kuriose dronų pilotai yra užsiregistravę ir matomi AubePilot platformoje, ir jų skaičius. Pasirinkite šalį, kad pamatytumėte jos pilotus.",
+  "lv": "Valstis, kurās dronu piloti ir reģistrēti un redzami AubePilot, un to skaits. Izvēlieties valsti, lai redzētu tās pilotus.",
+  "et": "Riigid, kus droonipiloodid on AubePilot'is registreeritud ja nähtavad, koos nende arvuga. Valige riik, et näha selle piloote."
  },
  "footer.address": {
   "fr": "Adresse postale : {address}",
@@ -504,6 +588,13 @@
   "hu": "Postacím: {address}",
   "da": "Postadresse: {address}",
   "fi": "Postiosoite: {address}",
-  "nb": "Postadresse: {address}"
+  "nb": "Postadresse: {address}",
+  "sk": "Poštová adresa: {address}",
+  "bg": "Пощенски адрес: {address}",
+  "hr": "Poštanska adresa: {address}",
+  "sl": "Poštni naslov: {address}",
+  "lt": "Pašto adresas: {address}",
+  "lv": "Pasta adrese: {address}",
+  "et": "Postiaadress: {address}"
  }
 }

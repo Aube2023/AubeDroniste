@@ -36,7 +36,14 @@
     "hu": "Üzenet küldése",
     "da": "Send en besked",
     "fi": "Lähetä viesti",
-    "nb": "Send en melding"
+    "nb": "Send en melding",
+    "sk": "Poslať správu",
+    "bg": "Изпращане на съобщение",
+    "hr": "Pošalji poruku",
+    "sl": "Pošlji sporočilo",
+    "lt": "Siųsti žinutę",
+    "lv": "Nosūtīt ziņu",
+    "et": "Saada sõnum"
   },
   "contact.request_quote": {
     "fr": "Demander un devis",
@@ -75,7 +82,14 @@
     "hu": "Árajánlat kérése",
     "da": "Bed om et tilbud",
     "fi": "Pyydä tarjous",
-    "nb": "Be om tilbud"
+    "nb": "Be om tilbud",
+    "sk": "Vyžiadať cenovú ponuku",
+    "bg": "Поискайте оферта",
+    "hr": "Zatraži ponudu",
+    "sl": "Zahtevaj ponudbo",
+    "lt": "Prašyti pasiūlymo",
+    "lv": "Pieprasīt piedāvājumu",
+    "et": "Küsi pakkumist"
   },
   "contact.thread_label": {
     "fr": "Premier contact",
@@ -114,7 +128,14 @@
     "hu": "Első kapcsolatfelvétel",
     "da": "Første kontakt",
     "fi": "Ensimmäinen yhteydenotto",
-    "nb": "Første kontakt"
+    "nb": "Første kontakt",
+    "sk": "Prvý kontakt",
+    "bg": "Първи контакт",
+    "hr": "Prvi kontakt",
+    "sl": "Prvi stik",
+    "lt": "Pirmasis kontaktas",
+    "lv": "Pirmais kontakts",
+    "et": "Esimene kontakt"
   },
   "contact.intro_client": {
     "fr": "Décrivez votre besoin en quelques lignes : lieu, date, livrables attendus. {name} vous répond ici et vous propose un devis si le projet lui convient.",
@@ -153,7 +174,14 @@
     "hu": "Írja le néhány sorban, mire van szüksége: helyszín, időpont, várt eredménytermékek. {name} itt válaszol, és árajánlatot küld, ha a projekt megfelel neki.",
     "da": "Beskriv dit behov med få ord: sted, dato og forventede leverancer. {name} svarer her og sender dig et tilbud, hvis projektet passer.",
     "fi": "Kuvaile tarpeesi muutamalla rivillä: paikka, päivämäärä, odotetut toimitukset. {name} vastaa tässä ja lähettää sinulle tarjouksen, jos projekti sopii.",
-    "nb": "Beskriv behovet ditt med noen få linjer: sted, dato, forventede leveranser. {name} svarer her og sender deg et tilbud hvis prosjektet passer."
+    "nb": "Beskriv behovet ditt med noen få linjer: sted, dato, forventede leveranser. {name} svarer her og sender deg et tilbud hvis prosjektet passer.",
+    "sk": "Opíšte svoju potrebu v niekoľkých riadkoch: miesto, dátum, očakávané výstupy. {name} Vám odpovie tu a ak mu projekt vyhovuje, pošle Vám cenovú ponuku.",
+    "bg": "Опишете нуждата си в няколко реда: място, дата, очаквани резултати. {name} отговаря тук и ви изпраща оферта, ако проектът е подходящ.",
+    "hr": "Opišite svoju potrebu u nekoliko redaka: lokacija, datum, očekivane isporuke. {name} odgovara ovdje i šalje vam ponudu ako mu projekt odgovara.",
+    "sl": "V nekaj vrsticah opišite svojo potrebo: lokacija, datum, pričakovani izdelki. {name} odgovori tukaj in vam pošlje ponudbo, če mu projekt ustreza.",
+    "lt": "Keliomis eilutėmis aprašykite savo poreikį: vieta, data, laukiami rezultatai. {name} atsakys čia ir atsiųs pasiūlymą, jei projektas tinka.",
+    "lv": "Dažās rindās aprakstiet savu vajadzību: vieta, datums, gaidāmie nododamie materiāli. {name} atbild šeit un nosūta Jums piedāvājumu, ja projekts ir piemērots.",
+    "et": "Kirjeldage oma vajadust mõne reaga: asukoht, kuupäev, oodatavad tulemid. {name} vastab siin ja saadab teile pakkumise, kui projekt talle sobib."
   },
   "contact.intro_pilot": {
     "fr": "Ce client vous a écrit depuis votre fiche. Répondez-lui, puis proposez-lui un devis quand le besoin est clair : la demande et le devis seront créés d'un coup.",
@@ -192,7 +220,14 @@
     "hu": "Ez az ügyfél a profiljáról írt Önnek. Válaszoljon, majd ha az igény világos, tegyen árajánlatot: a kérés és az árajánlat egy lépésben jön létre.",
     "da": "Denne kunde har skrevet til dig fra din profil. Svar, og send et tilbud, når behovet er klart: forespørgslen og tilbuddet oprettes i ét hug.",
     "fi": "Tämä asiakas kirjoitti sinulle profiilistasi. Vastaa ja tee tarjous, kun tarve on selvä: pyyntö ja tarjous luodaan samalla kertaa.",
-    "nb": "Denne kunden har skrevet til deg fra profilen din. Svar, og foreslå et tilbud når behovet er klart: forespørselen og tilbudet opprettes i én operasjon."
+    "nb": "Denne kunden har skrevet til deg fra profilen din. Svar, og foreslå et tilbud når behovet er klart: forespørselen og tilbudet opprettes i én operasjon.",
+    "sk": "Tento klient Vám napísal z Vášho profilu. Odpovedzte a keď bude potreba jasná, navrhnite cenovú ponuku: požiadavka aj ponuka sa vytvoria naraz.",
+    "bg": "Този клиент ви писа от профила ви. Отговорете, после предложете оферта, щом нуждата е ясна: заявката и офертата се създават наведнъж.",
+    "hr": "Ovaj vam je klijent pisao s vašeg profila. Odgovorite, a zatim predložite ponudu kad potreba bude jasna: zahtjev i ponuda stvaraju se odjednom.",
+    "sl": "Ta naročnik vam je pisal z vašega profila. Odgovorite in, ko je potreba jasna, predlagajte ponudbo: zahteva in ponudba se ustvarita hkrati.",
+    "lt": "Šis klientas Jums parašė iš Jūsų profilio. Atsakykite, o kai poreikis taps aiškus, pateikite pasiūlymą: užklausa ir pasiūlymas sukuriami vienu metu.",
+    "lv": "Šis klients Jums rakstīja no Jūsu profila. Atbildiet un, kad vajadzība ir skaidra, piedāvājiet cenu: pieprasījums un piedāvājums tiek izveidoti vienlaikus.",
+    "et": "See klient kirjutas teile teie profiililt. Vastake ja pakkuge siis pakkumist, kui vajadus on selge: päring ja pakkumine luuakse korraga."
   },
   "contact.propose_quote": {
     "fr": "Proposer un devis",
@@ -231,7 +266,14 @@
     "hu": "Árajánlat készítése",
     "da": "Send et tilbud",
     "fi": "Tee tarjous",
-    "nb": "Foreslå et tilbud"
+    "nb": "Foreslå et tilbud",
+    "sk": "Navrhnúť cenovú ponuku",
+    "bg": "Предлагане на оферта",
+    "hr": "Predloži ponudu",
+    "sl": "Predlagaj ponudbo",
+    "lt": "Pateikti pasiūlymą",
+    "lv": "Piedāvāt cenu",
+    "et": "Esita pakkumine"
   },
   "contact.view_profile": {
     "fr": "Voir la fiche",
@@ -270,7 +312,14 @@
     "hu": "Profil megtekintése",
     "da": "Se profil",
     "fi": "Näytä profiili",
-    "nb": "Se profil"
+    "nb": "Se profil",
+    "sk": "Zobraziť profil",
+    "bg": "Вижте профила",
+    "hr": "Pogledaj profil",
+    "sl": "Ogled profila",
+    "lt": "Peržiūrėti profilį",
+    "lv": "Skatīt profilu",
+    "et": "Vaata profiili"
   },
   "contact.request_quote_form": {
     "fr": "Décrire ma demande en détail",
@@ -309,7 +358,14 @@
     "hu": "Kérésem részletes leírása",
     "da": "Beskriv min forespørgsel i detaljer",
     "fi": "Kuvaile pyyntöni tarkemmin",
-    "nb": "Beskriv forespørselen min i detalj"
+    "nb": "Beskriv forespørselen min i detalj",
+    "sk": "Podrobne opísať moju požiadavku",
+    "bg": "Подробно описание на заявката ми",
+    "hr": "Detaljno opiši moj zahtjev",
+    "sl": "Podrobno opiši mojo zahtevo",
+    "lt": "Išsamiai aprašyti mano užklausą",
+    "lv": "Detalizēti aprakstīt manu pieprasījumu",
+    "et": "Kirjelda minu päringut üksikasjalikult"
   },
   "contact.empty_hint": {
     "fr": "Vous pouvez aussi écrire à un pilote directement depuis sa fiche, avant tout devis.",
@@ -348,7 +404,14 @@
     "hu": "A pilótáknak a profiljukról közvetlenül is írhat, még árajánlat előtt.",
     "da": "Du kan også skrive direkte til en pilot fra vedkommendes profil, før der er et tilbud.",
     "fi": "Voit myös kirjoittaa lentäjälle suoraan hänen profiilistaan ennen tarjousta.",
-    "nb": "Du kan også skrive direkte til en pilot fra profilen deres, før noe tilbud."
+    "nb": "Du kan også skrive direkte til en pilot fra profilen deres, før noe tilbud.",
+    "sk": "Pilotovi môžete napísať aj priamo z jeho profilu, ešte pred akoukoľvek ponukou.",
+    "bg": "Можете също да пишете на пилот директно от профила му, още преди всяка оферта.",
+    "hr": "Pilotu možete pisati i izravno s njegova profila, prije bilo kakve ponude.",
+    "sl": "Pilotu lahko pišete tudi neposredno z njegovega profila, še pred kakršno koli ponudbo.",
+    "lt": "Pilotui galite parašyti ir tiesiogiai iš jo profilio, dar prieš bet kokį pasiūlymą.",
+    "lv": "Pilotam var rakstīt arī tieši no viņa profila, vēl pirms jebkāda piedāvājuma.",
+    "et": "Võite piloodile kirjutada ka otse tema profiililt, enne mis tahes pakkumist."
   },
   "contact.quote_title": {
     "fr": "Proposer un devis à {name}",
@@ -387,7 +450,14 @@
     "hu": "Árajánlat neki: {name}",
     "da": "Send et tilbud til {name}",
     "fi": "Tee tarjous: {name}",
-    "nb": "Foreslå et tilbud til {name}"
+    "nb": "Foreslå et tilbud til {name}",
+    "sk": "Navrhnúť cenovú ponuku pre {name}",
+    "bg": "Предложете оферта на {name}",
+    "hr": "Predložite ponudu korisniku {name}",
+    "sl": "Predlagajte ponudbo za {name}",
+    "lt": "Pasiūlymas klientui {name}",
+    "lv": "Piedāvājums lietotājam {name}",
+    "et": "Pakkumine kasutajale {name}"
   },
   "contact.quote_lead": {
     "fr": "Vous créez la demande au nom du client et votre devis en même temps. Le client la reçoit par courriel et l'accepte ou non ; la conversation continue sous la mission.",
@@ -426,7 +496,14 @@
     "hu": "Az ügyfél nevében létrehozza a kérést, és egyúttal az árajánlatát is. Az ügyfél e-mailben kapja meg, és elfogadja vagy elutasítja; a beszélgetés a megbízás alatt folytatódik.",
     "da": "Du opretter forespørgslen på kundens vegne og dit tilbud på samme tid. Kunden modtager det på e-mail og accepterer det eller ej; samtalen fortsætter under opgaven.",
     "fi": "Luot pyynnön asiakkaan puolesta ja tarjouksesi samalla kertaa. Asiakas saa sen sähköpostitse ja hyväksyy sen tai ei; keskustelu jatkuu toimeksiannon alla.",
-    "nb": "Du oppretter forespørselen på vegne av kunden og tilbudet ditt samtidig. Kunden får det på e-post og godtar det eller ikke; samtalen fortsetter under oppdraget."
+    "nb": "Du oppretter forespørselen på vegne av kunden og tilbudet ditt samtidig. Kunden får det på e-post og godtar det eller ikke; samtalen fortsetter under oppdraget.",
+    "sk": "Požiadavku vytvoríte v mene klienta a zároveň s ňou svoju ponuku. Klient ju dostane e-mailom a prijme ju alebo nie; konverzácia pokračuje pod misiou.",
+    "bg": "Създавате заявката от името на клиента и едновременно с това офертата си. Клиентът я получава по имейл и я приема или не; разговорът продължава към мисията.",
+    "hr": "Istodobno stvarate zahtjev u ime klijenta i svoju ponudu. Klijent je prima e-poštom i prihvaća je ili ne; razgovor se nastavlja u okviru misije.",
+    "sl": "Hkrati ustvarite zahtevo v imenu naročnika in svojo ponudbo. Naročnik jo prejme po e-pošti in jo sprejme ali ne; pogovor se nadaljuje pri misiji.",
+    "lt": "Kliento vardu sukuriate užklausą ir kartu savo pasiūlymą. Klientas jį gauna el. paštu ir priima arba ne; pokalbis tęsiamas užduoties puslapyje.",
+    "lv": "Jūs vienlaikus izveidojat pieprasījumu klienta vārdā un savu piedāvājumu. Klients to saņem pa e-pastu un pieņem vai noraida; saruna turpinās zem misijas.",
+    "et": "Loote päringu kliendi nimel ja samal ajal oma pakkumise. Klient saab selle e-postiga ning võtab selle vastu või mitte; vestlus jätkub missiooni all."
   },
   "contact.quote_from_package": {
     "fr": "Partir d'un forfait",
@@ -465,7 +542,14 @@
     "hu": "Kiindulás egy csomagból",
     "da": "Tag udgangspunkt i en pakke",
     "fi": "Aloita paketista",
-    "nb": "Ta utgangspunkt i en pakke"
+    "nb": "Ta utgangspunkt i en pakke",
+    "sk": "Vychádzať z balíka",
+    "bg": "Започнете от пакет",
+    "hr": "Kreni od paketa",
+    "sl": "Začni iz paketa",
+    "lt": "Pradėti nuo paketo",
+    "lv": "Sākt no paketes",
+    "et": "Alusta paketist"
   },
   "contact.quote_no_package": {
     "fr": "Sans forfait",
@@ -504,7 +588,14 @@
     "hu": "Csomag nélkül",
     "da": "Ingen pakke",
     "fi": "Ei pakettia",
-    "nb": "Ingen pakke"
+    "nb": "Ingen pakke",
+    "sk": "Bez balíka",
+    "bg": "Без пакет",
+    "hr": "Bez paketa",
+    "sl": "Brez paketa",
+    "lt": "Be paketo",
+    "lv": "Bez paketes",
+    "et": "Paketti pole"
   },
   "contact.quote_mission": {
     "fr": "La mission",
@@ -543,7 +634,14 @@
     "hu": "A megbízás",
     "da": "Opgaven",
     "fi": "Toimeksianto",
-    "nb": "Oppdraget"
+    "nb": "Oppdraget",
+    "sk": "Misia",
+    "bg": "Мисията",
+    "hr": "Misija",
+    "sl": "Misija",
+    "lt": "Užduotis",
+    "lv": "Misija",
+    "et": "Missioon"
   },
   "contact.quote_offer": {
     "fr": "Votre devis",
@@ -582,7 +680,14 @@
     "hu": "Az Ön árajánlata",
     "da": "Dit tilbud",
     "fi": "Tarjouksesi",
-    "nb": "Ditt tilbud"
+    "nb": "Ditt tilbud",
+    "sk": "Vaša cenová ponuka",
+    "bg": "Вашата оферта",
+    "hr": "Vaša ponuda",
+    "sl": "Vaša ponudba",
+    "lt": "Jūsų pasiūlymas",
+    "lv": "Jūsu piedāvājums",
+    "et": "Teie pakkumine"
   },
   "contact.quote_context": {
     "fr": "Les derniers messages",
@@ -621,7 +726,14 @@
     "hu": "Legutóbbi üzenetek",
     "da": "Seneste beskeder",
     "fi": "Viimeisimmät viestit",
-    "nb": "Siste meldinger"
+    "nb": "Siste meldinger",
+    "sk": "Posledné správy",
+    "bg": "Последни съобщения",
+    "hr": "Najnovije poruke",
+    "sl": "Zadnja sporočila",
+    "lt": "Naujausios žinutės",
+    "lv": "Jaunākās ziņas",
+    "et": "Viimased sõnumid"
   },
   "contact.quote_need": {
     "fr": "Le besoin du client, en résumé",
@@ -660,7 +772,14 @@
     "hu": "Az ügyfél igénye röviden",
     "da": "Kundens behov kort fortalt",
     "fi": "Asiakkaan tarve lyhyesti",
-    "nb": "Kundens behov, kort fortalt"
+    "nb": "Kundens behov, kort fortalt",
+    "sk": "Potreba klienta v skratke",
+    "bg": "Нуждата на клиента, накратко",
+    "hr": "Potreba klijenta, ukratko",
+    "sl": "Naročnikova potreba na kratko",
+    "lt": "Trumpai apie kliento poreikį",
+    "lv": "Klienta vajadzība īsumā",
+    "et": "Kliendi vajadus lühidalt"
   },
   "contact.quote_desc": {
     "fr": "Votre proposition : approche, matériel, déroulé (30 caractères minimum)",
@@ -699,7 +818,14 @@
     "hu": "Az Ön javaslata: módszer, felszerelés, ütemezés (legalább 30 karakter)",
     "da": "Dit forslag: fremgangsmåde, udstyr, tidsplan (mindst 30 tegn)",
     "fi": "Ehdotuksesi: toteutustapa, kalusto, aikataulu (vähintään 30 merkkiä)",
-    "nb": "Ditt forslag: fremgangsmåte, utstyr, tidsplan (minst 30 tegn)"
+    "nb": "Ditt forslag: fremgangsmåte, utstyr, tidsplan (minst 30 tegn)",
+    "sk": "Váš návrh: prístup, vybavenie, harmonogram (minimálne 30 znakov)",
+    "bg": "Вашето предложение: подход, техника, график (минимум 30 знака)",
+    "hr": "Vaš prijedlog: pristup, oprema, raspored (najmanje 30 znakova)",
+    "sl": "Vaš predlog: pristop, oprema, terminski načrt (najmanj 30 znakov)",
+    "lt": "Jūsų pasiūlymas: požiūris, įranga, grafikas (mažiausiai 30 simbolių)",
+    "lv": "Jūsu priekšlikums: pieeja, aprīkojums, grafiks (vismaz 30 rakstzīmes)",
+    "et": "Teie ettepanek: lähenemine, varustus, ajakava (vähemalt 30 märki)"
   },
   "contact.quote_eta": {
     "fr": "Délai de livraison (h)",
@@ -738,7 +864,14 @@
     "hu": "Teljesítési idő (óra)",
     "da": "Leveringstid (t)",
     "fi": "Toimitusaika (h)",
-    "nb": "Leveringstid (t)"
+    "nb": "Leveringstid (t)",
+    "sk": "Dodacia lehota (h)",
+    "bg": "Срок за предаване (ч)",
+    "hr": "Rok isporuke (h)",
+    "sl": "Rok izvedbe (h)",
+    "lt": "Pristatymo terminas (val.)",
+    "lv": "Izpildes laiks (h)",
+    "et": "Teostusaeg (h)"
   },
   "contact.quote_terms": {
     "fr": "Conditions",
@@ -777,7 +910,14 @@
     "hu": "Feltételek",
     "da": "Betingelser",
     "fi": "Ehdot",
-    "nb": "Vilkår"
+    "nb": "Vilkår",
+    "sk": "Podmienky",
+    "bg": "Условия",
+    "hr": "Uvjeti",
+    "sl": "Pogoji",
+    "lt": "Sąlygos",
+    "lv": "Nosacījumi",
+    "et": "Tingimused"
   },
   "contact.quote_note": {
     "fr": "Mot d'accompagnement",
@@ -816,7 +956,14 @@
     "hu": "Kísérő üzenet",
     "da": "Følgebesked",
     "fi": "Saateviesti",
-    "nb": "Følgebrev"
+    "nb": "Følgebrev",
+    "sk": "Sprievodná poznámka",
+    "bg": "Придружително съобщение",
+    "hr": "Popratna poruka",
+    "sl": "Spremno sporočilo",
+    "lt": "Lydimoji žinutė",
+    "lv": "Pavadvēstule",
+    "et": "Kaaskiri"
   },
   "contact.quote_submit": {
     "fr": "Envoyer le devis",
@@ -855,7 +1002,14 @@
     "hu": "Árajánlat elküldése",
     "da": "Send tilbuddet",
     "fi": "Lähetä tarjous",
-    "nb": "Send tilbudet"
+    "nb": "Send tilbudet",
+    "sk": "Poslať cenovú ponuku",
+    "bg": "Изпращане на офертата",
+    "hr": "Pošalji ponudu",
+    "sl": "Pošlji ponudbo",
+    "lt": "Siųsti pasiūlymą",
+    "lv": "Nosūtīt piedāvājumu",
+    "et": "Saada pakkumine"
   },
   "contact.quote_sent": {
     "fr": "Devis envoyé. La demande a été créée au nom du client, qui la reçoit par courriel.",
@@ -894,7 +1048,14 @@
     "hu": "Árajánlat elküldve. A kérés az ügyfél nevében létrejött, és e-mailben megkapja.",
     "da": "Tilbuddet er sendt. Forespørgslen er oprettet på kundens vegne, og kunden modtager den på e-mail.",
     "fi": "Tarjous lähetetty. Pyyntö luotiin asiakkaan puolesta, ja hän saa sen sähköpostitse.",
-    "nb": "Tilbudet er sendt. Forespørselen ble opprettet på vegne av kunden, som får den på e-post."
+    "nb": "Tilbudet er sendt. Forespørselen ble opprettet på vegne av kunden, som får den på e-post.",
+    "sk": "Cenová ponuka odoslaná. Požiadavka bola vytvorená v mene klienta a ten ju dostane e-mailom.",
+    "bg": "Офертата е изпратена. Заявката е създадена от името на клиента и той я получава по имейл.",
+    "hr": "Ponuda je poslana. Zahtjev je stvoren u ime klijenta, a on ga prima e-poštom.",
+    "sl": "Ponudba poslana. Zahteva je bila ustvarjena v imenu naročnika, ki jo prejme po e-pošti.",
+    "lt": "Pasiūlymas išsiųstas. Užklausa sukurta kliento vardu, o klientas ją gauna el. paštu.",
+    "lv": "Piedāvājums nosūtīts. Pieprasījums ir izveidots klienta vārdā, un viņš to saņem pa e-pastu.",
+    "et": "Pakkumine saadetud. Päring loodi kliendi nimel ja klient saab selle e-postiga."
   },
   "contact.quote_posted": {
     "fr": "Devis proposé : « {title} », {price} {currency}. Ouvrez la mission pour l'accepter.",
@@ -933,7 +1094,14 @@
     "hu": "Árajánlat elküldve: „{title}”, {price} {currency}. Az elfogadáshoz nyissa meg a megbízást.",
     "da": "Tilbud sendt: “{title}”, {price} {currency}. Åbn opgaven for at acceptere det.",
     "fi": "Tarjous tehty: ”{title}”, {price} {currency}. Hyväksy se avaamalla toimeksianto.",
-    "nb": "Tilbud foreslått: «{title}», {price} {currency}. Åpne oppdraget for å godta det."
+    "nb": "Tilbud foreslått: «{title}», {price} {currency}. Åpne oppdraget for å godta det.",
+    "sk": "Navrhnutá cenová ponuka: „{title}“, {price} {currency}. Ak ju chcete prijať, otvorte misiu.",
+    "bg": "Предложена оферта: „{title}“, {price} {currency}. Отворете мисията, за да я приемете.",
+    "hr": "Ponuda predložena: „{title}”, {price} {currency}. Otvorite misiju kako biste je prihvatili.",
+    "sl": "Predlagana ponudba: „{title}“, {price} {currency}. Odprite misijo, da jo sprejmete.",
+    "lt": "Pateiktas pasiūlymas: „{title}“, {price} {currency}. Atidarykite užduotį, kad jį priimtumėte.",
+    "lv": "Piedāvājums iesniegts: “{title}”, {price} {currency}. Atveriet misiju, lai to pieņemtu.",
+    "et": "Pakkumine esitatud: „{title}“, {price} {currency}. Avage missioon, et see vastu võtta."
   },
   "contact.email_subject": {
     "fr": "{name} vous a écrit sur AubePilot",
@@ -972,7 +1140,14 @@
     "hu": "Üzenete érkezett az AubePiloton – feladó: {name}",
     "da": "{name} har sendt dig en besked på AubePilot",
     "fi": "{name} lähetti sinulle viestin AubePilotissa",
-    "nb": "{name} har sendt deg en melding på AubePilot"
+    "nb": "{name} har sendt deg en melding på AubePilot",
+    "sk": "{name} Vám poslal(a) správu na AubePilot",
+    "bg": "{name} ви изпрати съобщение в AubePilot",
+    "hr": "{name} vam je poslao/la poruku na AubePilotu",
+    "sl": "{name} vam je poslal sporočilo na AubePilot",
+    "lt": "{name} atsiuntė Jums žinutę per AubePilot",
+    "lv": "{name} Jums nosūtīja ziņu AubePilot platformā",
+    "et": "{name} saatis teile AubePilot'is sõnumi"
   },
   "contact.back_to_thread": {
     "fr": "Retour à la conversation",
@@ -1011,6 +1186,13 @@
     "hu": "Vissza a beszélgetéshez",
     "da": "Tilbage til samtalen",
     "fi": "Takaisin keskusteluun",
-    "nb": "Tilbake til samtalen"
+    "nb": "Tilbake til samtalen",
+    "sk": "Späť ku konverzácii",
+    "bg": "Обратно към разговора",
+    "hr": "Natrag na razgovor",
+    "sl": "Nazaj na pogovor",
+    "lt": "Grįžti į pokalbį",
+    "lv": "Atpakaļ uz sarunu",
+    "et": "Tagasi vestlusse"
   }
 }

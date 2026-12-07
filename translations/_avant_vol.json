@@ -36,7 +36,14 @@
   "hu": "Repülés előtt",
   "da": "Før du flyver",
   "fi": "Ennen lentoa",
-  "nb": "Før du flyr"
+  "nb": "Før du flyr",
+  "sk": "Pred letom",
+  "bg": "Преди полета",
+  "hr": "Prije leta",
+  "sl": "Pred letom",
+  "lt": "Prieš skrydį",
+  "lv": "Pirms lidojuma",
+  "et": "Enne lendu"
  },
  "fly.title": {
   "fr": "Avant de faire voler un drone : réglementation locale et pilote",
@@ -75,7 +82,14 @@
   "hu": "Drónrepülés előtt: helyi szabályok és a pilóta",
   "da": "Før en droneflyvning: lokale regler og piloten",
   "fi": "Ennen drone-lentoa: paikalliset säännöt ja lentäjä",
-  "nb": "Før en droneflyging: lokale regler og piloten"
+  "nb": "Før en droneflyging: lokale regler og piloten",
+  "sk": "Pred letom dronom: miestne pravidlá a pilot",
+  "bg": "Преди полет с дрон: местните правила и пилотът",
+  "hr": "Prije leta dronom: lokalni propisi i pilot",
+  "sl": "Pred letom z dronom: lokalna pravila in pilot",
+  "lt": "Prieš skrydį dronu: vietos taisyklės ir pilotas",
+  "lv": "Pirms drona lidojuma: vietējie noteikumi un pilots",
+  "et": "Enne droonilendu: kohalikud reeglid ja piloot"
  },
  "fly.description": {
   "fr": "Avant une mission de drone, vérifiez la réglementation du pays et de la ville où aura lieu le vol, ainsi que le brevet et l'assurance du pilote.",
@@ -114,7 +128,14 @@
   "hu": "Drónos megbízás előtt ellenőrizze a repülés helyszíne szerinti ország és település szabályait, valamint a pilóta képesítését és biztosítását.",
   "da": "Før en droneopgave skal du tjekke reglerne i det land og den by, hvor flyvningen finder sted, og kontrollere pilotens certifikat og forsikring.",
   "fi": "Tarkista ennen drone-toimeksiantoa sen maan ja kaupungin säännöt, jossa lento tehdään, sekä lentäjän pätevyys ja vakuutus.",
-  "nb": "Før et droneoppdrag bør du sjekke reglene i landet og byen der flygingen skal skje, og kontrollere pilotens sertifikat og forsikring."
+  "nb": "Før et droneoppdrag bør du sjekke reglene i landet og byen der flygingen skal skje, og kontrollere pilotens sertifikat og forsikring.",
+  "sk": "Pred zákazkou s dronom si overte pravidlá krajiny a mesta, kde sa bude lietať, a skontrolujte licenciu a poistenie pilota.",
+  "bg": "Преди мисия с дрон проверете правилата на държавата и града, където ще се проведе полетът, както и лиценза и застраховката на пилота.",
+  "hr": "Prije posla s dronom provjerite propise zemlje i grada u kojem će se let odvijati te provjerite pilotovu dozvolu i osiguranje.",
+  "sl": "Pred naročilom z dronom preverite pravila države in kraja, kjer bo potekal let, ter licenco in zavarovanje pilota.",
+  "lt": "Prieš užduotį dronu patikrinkite šalies ir miesto, kuriame vyks skrydis, taisykles, taip pat piloto licenciją ir draudimą.",
+  "lv": "Pirms drona darba pārbaudiet tās valsts un pilsētas noteikumus, kurā notiks lidojums, kā arī pilota apliecību un apdrošināšanu.",
+  "et": "Enne droonitööd kontrollige selle riigi ja linna reegleid, kus lend toimub, ning kontrollige piloodi luba ja kindlustust."
  },
  "fly.eyebrow": {
   "fr": "Bon à savoir",
@@ -153,7 +174,14 @@
   "hu": "Jó tudni",
   "da": "Godt at vide",
   "fi": "Hyvä tietää",
-  "nb": "Greit å vite"
+  "nb": "Greit å vite",
+  "sk": "Dobré vedieť",
+  "bg": "Полезно е да знаете",
+  "hr": "Dobro je znati",
+  "sl": "Dobro je vedeti",
+  "lt": "Verta žinoti",
+  "lv": "Noderīgi zināt",
+  "et": "Hea teada"
  },
  "fly.h1": {
   "fr": "Avant de faire voler",
@@ -192,7 +220,14 @@
   "hu": "Repülés előtt",
   "da": "Før du flyver",
   "fi": "Ennen lentoa",
-  "nb": "Før du flyr"
+  "nb": "Før du flyr",
+  "sk": "Pred letom",
+  "bg": "Преди полета",
+  "hr": "Prije leta",
+  "sl": "Pred letom",
+  "lt": "Prieš skrydį",
+  "lv": "Pirms lidojuma",
+  "et": "Enne lendu"
  },
  "fly.lead": {
   "fr": "Les règles sur les drones changent d'un pays à l'autre, et parfois d'une ville à l'autre. Avant une mission, prenez deux minutes pour vérifier deux choses.",
@@ -231,7 +266,14 @@
   "hu": "A drónokra vonatkozó szabályok országonként, sőt néha településenként is eltérnek. Megbízás előtt szánjon két percet két dolog ellenőrzésére.",
   "da": "Dronereglerne varierer fra land til land og nogle gange fra by til by. Brug to minutter før en opgave på at tjekke to ting.",
   "fi": "Drone-säännöt vaihtelevat maasta toiseen ja joskus kaupungista toiseen. Käytä ennen toimeksiantoa pari minuuttia kahden asian tarkistamiseen.",
-  "nb": "Droneregler varierer fra land til land, og noen ganger fra by til by. Før et oppdrag bør du bruke to minutter på å sjekke to ting."
+  "nb": "Droneregler varierer fra land til land, og noen ganger fra by til by. Før et oppdrag bør du bruke to minutter på å sjekke to ting.",
+  "sk": "Pravidlá pre drony sa líšia od krajiny ku krajine a niekedy aj od mesta k mestu. Pred zákazkou si nájdite dve minúty a overte dve veci.",
+  "bg": "Правилата за дронове се различават от държава до държава, а понякога и от град до град. Преди мисия отделете две минути, за да проверите две неща.",
+  "hr": "Propisi o dronovima razlikuju se od zemlje do zemlje, a ponekad i od grada do grada. Prije posla odvojite dvije minute da provjerite dvije stvari.",
+  "sl": "Pravila za drone se razlikujejo od države do države, včasih celo od kraja do kraja. Pred naročilom si vzemite dve minuti in preverite dve stvari.",
+  "lt": "Dronų taisyklės skiriasi įvairiose šalyse, o kartais ir miestuose. Prieš užduotį skirkite dvi minutes dviem dalykams patikrinti.",
+  "lv": "Dronu noteikumi atšķiras no valsts uz valsti un dažkārt pat no pilsētas uz pilsētu. Pirms darba veltiet divas minūtes, lai pārbaudītu divas lietas.",
+  "et": "Droonireeglid erinevad riigiti ja mõnikord ka linniti. Enne tööd võtke kaks minutit, et kontrollida kahte asja."
  },
  "fly.rules_h": {
   "fr": "1. La réglementation locale",
@@ -270,7 +312,14 @@
   "hu": "1. Helyi szabályozás",
   "da": "1. Lokale regler",
   "fi": "1. Paikalliset määräykset",
-  "nb": "1. Lokale regler"
+  "nb": "1. Lokale regler",
+  "sk": "1. Miestne predpisy",
+  "bg": "1. Местните разпоредби",
+  "hr": "1. Lokalni propisi",
+  "sl": "1. Lokalni predpisi",
+  "lt": "1. Vietos reglamentavimas",
+  "lv": "1. Vietējie noteikumi",
+  "et": "1. Kohalikud eeskirjad"
  },
  "fly.rules_p": {
   "fr": "Renseignez-vous auprès de l'autorité de l'aviation civile du pays où aura lieu le vol, et auprès de la ville au besoin : zones interdites, proximité des aéroports, autorisations à demander, respect de la vie privée.",
@@ -309,7 +358,14 @@
   "hu": "Tájékozódjon a repülés helyszíne szerinti ország polgári légügyi hatóságánál, és szükség esetén az önkormányzatnál: tiltott légterek, repülőterektől tartandó távolság, szükséges engedélyek, a magánszféra tiszteletben tartása.",
   "da": "Hør luftfartsmyndigheden i det land, hvor flyvningen finder sted, og om nødvendigt kommunen: flyveforbudszoner, afstand til lufthavne, tilladelser, der skal søges, og respekt for privatlivet.",
   "fi": "Tarkista asia sen maan ilmailuviranomaiselta, jossa lento tehdään, ja tarvittaessa kaupungilta: lentokieltoalueet, etäisyys lentoasemista, haettavat luvat ja yksityisyyden suoja.",
-  "nb": "Sjekk med luftfartsmyndigheten i landet der flygingen skal skje, og med kommunen ved behov: forbudssoner, avstand til flyplasser, tillatelser som må søkes om og respekt for personvernet."
+  "nb": "Sjekk med luftfartsmyndigheten i landet der flygingen skal skje, og med kommunen ved behov: forbudssoner, avstand til flyplasser, tillatelser som må søkes om og respekt for personvernet.",
+  "sk": "Informujte sa na úrade civilného letectva krajiny, kde sa bude lietať, a v prípade potreby aj na meste: bezletové zóny, vzdialenosť od letísk, povolenia, o ktoré treba požiadať, rešpektovanie súkromia.",
+  "bg": "Проверете при органа за гражданско въздухоплаване на държавата, където ще се проведе полетът, и при общината, ако е необходимо: забранени за полети зони, разстояние от летища, разрешения за искане, зачитане на личния живот.",
+  "hr": "Provjerite kod tijela civilnog zrakoplovstva zemlje u kojoj će se let odvijati i, ako je potrebno, kod grada: zone zabrane letenja, udaljenost od zračnih luka, dozvole koje treba zatražiti, poštivanje privatnosti.",
+  "sl": "Pozanimajte se pri organu za civilno letalstvo države, kjer bo let potekal, in po potrebi pri občini: prepovedana območja, oddaljenost od letališč, potrebna dovoljenja, spoštovanje zasebnosti.",
+  "lt": "Pasitikrinkite šalies, kurioje vyks skrydis, civilinės aviacijos institucijoje ir, jei reikia, savivaldybėje: draudžiamos skraidyti zonos, atstumas nuo oro uostų, reikalingi leidimai, privatumo apsauga.",
+  "lv": "Sazinieties ar tās valsts civilās aviācijas iestādi, kurā notiks lidojums, un, ja nepieciešams, ar pašvaldību: lidojumu aizlieguma zonas, attālums no lidostām, nepieciešamās atļaujas, privātuma ievērošana.",
+  "et": "Uurige selle riigi tsiviillennundusametilt, kus lend toimub, ja vajadusel linnalt: lennukeelualad, kaugus lennujaamadest, vajalikud load, privaatsuse austamine."
  },
  "fly.pilot_h": {
   "fr": "2. Le pilote",
@@ -348,7 +404,14 @@
   "hu": "2. A pilóta",
   "da": "2. Piloten",
   "fi": "2. Lentäjä",
-  "nb": "2. Piloten"
+  "nb": "2. Piloten",
+  "sk": "2. Pilot",
+  "bg": "2. Пилотът",
+  "hr": "2. Pilot",
+  "sl": "2. Pilot",
+  "lt": "2. Pilotas",
+  "lv": "2. Pilots",
+  "et": "2. Piloot"
  },
  "fly.pilot_p": {
   "fr": "Demandez au pilote un brevet ou une licence valable dans ce pays et son assurance responsabilité civile, et s'il faut une autorisation pour ce lieu. Sur AubePilot, une pastille ✓ signale un document contrôlé par notre équipe.",
@@ -387,7 +450,14 @@
   "hu": "Kérjen a pilótától az adott országban érvényes képesítést és felelősségbiztosítást, és kérdezze meg, kell-e engedély az adott helyszínre. Az AubePilot oldalon a ✓ jelvény a csapatunk által ellenőrzött dokumentumot jelöli.",
   "da": "Bed piloten om et gyldigt dronebevis i det pågældende land og en ansvarsforsikring, og spørg, om stedet kræver en tilladelse. På AubePilot markerer et ✓-mærke et dokument, som vores team har kontrolleret.",
   "fi": "Pyydä lentäjältä kyseisessä maassa voimassa oleva pätevyys ja vastuuvakuutus, ja kysy, tarvitaanko tähän paikkaan lupa. AubePilotissa ✓-merkki osoittaa tiimimme tarkistaman asiakirjan.",
-  "nb": "Be piloten om et sertifikat som gjelder i landet og om ansvarsforsikring, og spør om stedet krever tillatelse. På AubePilot markerer et ✓-merke et dokument som er kontrollert av teamet vårt."
+  "nb": "Be piloten om et sertifikat som gjelder i landet og om ansvarsforsikring, og spør om stedet krever tillatelse. På AubePilot markerer et ✓-merke et dokument som er kontrollert av teamet vårt.",
+  "sk": "Požiadajte pilota o licenciu platnú v danej krajine a o poistenie zodpovednosti a spýtajte sa, či si toto miesto vyžaduje povolenie. Na AubePilot označuje odznak ✓ doklad skontrolovaný naším tímom.",
+  "bg": "Поискайте от пилота лиценз, валиден в тази държава, и застраховка „Професионална отговорност“, както и дали това място изисква разрешение. В AubePilot значката ✓ отбелязва документ, проверен от нашия екип.",
+  "hr": "Zatražite od pilota dozvolu koja vrijedi u toj zemlji i osiguranje od odgovornosti te pitajte je li za tu lokaciju potrebna dozvola. Na AubePilotu oznaka ✓ označava dokument koji je provjerio naš tim.",
+  "sl": "Od pilota zahtevajte licenco, veljavno v tej državi, in zavarovanje odgovornosti ter vprašajte, ali je za to lokacijo potrebno dovoljenje. Na AubePilot značka ✓ označuje dokument, ki ga je preverila naša ekipa.",
+  "lt": "Paprašykite piloto toje šalyje galiojančios licencijos ir civilinės atsakomybės draudimo, taip pat pasiteiraukite, ar šiai vietai reikia leidimo. AubePilot platformoje ženklelis ✓ žymi mūsų komandos patikrintą dokumentą.",
+  "lv": "Pieprasiet pilotam šajā valstī derīgu apliecību un civiltiesiskās atbildības apdrošināšanu, kā arī noskaidrojiet, vai šai vietai nepieciešama atļauja. AubePilot platformā nozīmīte ✓ apzīmē mūsu komandas pārbaudītu dokumentu.",
+  "et": "Küsige piloodilt selles riigis kehtivat luba ja vastutuskindlustust ning seda, kas selles kohas on vaja luba. AubePilot'is tähistab märk ✓ meie meeskonna kontrollitud dokumenti."
  },
  "fly.note": {
   "fr": "Cette page donne des repères généraux, pas un avis juridique. En cas de doute, c'est l'autorité de votre pays qui fait foi.",
@@ -426,7 +496,14 @@
   "hu": "Ez az oldal általános tájékoztatást ad, nem jogi tanácsot. Kétség esetén az Ön országának hatósága dönt.",
   "da": "Denne side giver generel vejledning, ikke juridisk rådgivning. Er du i tvivl, har myndigheden i dit land det sidste ord.",
   "fi": "Tämä sivu antaa yleistä ohjausta, ei oikeudellista neuvontaa. Epäselvissä tapauksissa maasi viranomaisella on viimeinen sana.",
-  "nb": "Denne siden gir generell veiledning, ikke juridisk rådgivning. Er du i tvil, er det myndigheten i ditt land som har siste ord."
+  "nb": "Denne siden gir generell veiledning, ikke juridisk rådgivning. Er du i tvil, er det myndigheten i ditt land som har siste ord.",
+  "sk": "Táto stránka poskytuje všeobecné usmernenie, nie právne poradenstvo. V prípade pochybností má posledné slovo úrad Vašej krajiny.",
+  "bg": "Тази страница дава общи насоки, а не правен съвет. При съмнение последната дума има органът на вашата държава.",
+  "hr": "Ova stranica daje opće smjernice, a ne pravni savjet. U slučaju sumnje posljednju riječ ima nadležno tijelo vaše zemlje.",
+  "sl": "Ta stran ponuja splošne smernice, ne pravnega nasveta. V primeru dvoma ima zadnjo besedo organ vaše države.",
+  "lt": "Šiame puslapyje pateikiamos bendrosios gairės, o ne teisinė konsultacija. Kilus abejonių, galutinį žodį taria Jūsų šalies institucija.",
+  "lv": "Šajā lapā sniegti vispārīgi norādījumi, nevis juridiska konsultācija. Šaubu gadījumā noteicošais vārds ir Jūsu valsts iestādei.",
+  "et": "See leht annab üldisi juhiseid, mitte õigusnõu. Kahtluse korral on viimane sõna teie riigi ametiasutusel."
  },
  "fly.cta": {
   "fr": "Voir les pilotes vérifiés",
@@ -465,6 +542,13 @@
   "hu": "Ellenőrzött pilóták megtekintése",
   "da": "Se verificerede piloter",
   "fi": "Katso tarkistetut lentäjät",
-  "nb": "Se verifiserte piloter"
+  "nb": "Se verifiserte piloter",
+  "sk": "Zobraziť overených pilotov",
+  "bg": "Вижте проверените пилоти",
+  "hr": "Pogledaj provjerene pilote",
+  "sl": "Oglejte si preverjene pilote",
+  "lt": "Peržiūrėti patikrintus pilotus",
+  "lv": "Skatīt pārbaudītus pilotus",
+  "et": "Vaata kontrollitud piloote"
  }
 }

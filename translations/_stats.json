@@ -36,7 +36,14 @@
   "hu": "Statisztikáim",
   "da": "Min statistik",
   "fi": "Tilastoni",
-  "nb": "Min statistikk"
+  "nb": "Min statistikk",
+  "sk": "Moje štatistiky",
+  "bg": "Моята статистика",
+  "hr": "Moja statistika",
+  "sl": "Moja statistika",
+  "lt": "Mano statistika",
+  "lv": "Mana statistika",
+  "et": "Minu statistika"
  },
  "stats.h2": {
   "fr": "Ce que votre fiche vous rapporte",
@@ -75,7 +82,14 @@
   "hu": "Mit hoz Önnek a profilja",
   "da": "Hvad din profil giver dig",
   "fi": "Mitä profiilisi tuo sinulle",
-  "nb": "Hva profilen din gir deg"
+  "nb": "Hva profilen din gir deg",
+  "sk": "Čo Vám prináša Váš profil",
+  "bg": "Какво ви носи профилът",
+  "hr": "Što vam donosi vaš profil",
+  "sl": "Kaj vam prinaša vaš profil",
+  "lt": "Ką Jums duoda Jūsų profilis",
+  "lv": "Ko Jums dod Jūsu profils",
+  "et": "Mida teie profiil teile toob"
  },
  "stats.period_label": {
   "fr": "Période",
@@ -114,7 +128,14 @@
   "hu": "Időszak",
   "da": "Periode",
   "fi": "Ajanjakso",
-  "nb": "Periode"
+  "nb": "Periode",
+  "sk": "Obdobie",
+  "bg": "Период",
+  "hr": "Razdoblje",
+  "sl": "Obdobje",
+  "lt": "Laikotarpis",
+  "lv": "Periods",
+  "et": "Periood"
  },
  "stats.period_30": {
   "fr": "30 jours",
@@ -153,7 +174,14 @@
   "hu": "30 nap",
   "da": "30 dage",
   "fi": "30 päivää",
-  "nb": "30 dager"
+  "nb": "30 dager",
+  "sk": "30 dní",
+  "bg": "30 дни",
+  "hr": "30 dana",
+  "sl": "30 dni",
+  "lt": "30 dienų",
+  "lv": "30 dienas",
+  "et": "30 päeva"
  },
  "stats.period_365": {
   "fr": "12 mois",
@@ -192,7 +220,14 @@
   "hu": "12 hónap",
   "da": "12 måneder",
   "fi": "12 kuukautta",
-  "nb": "12 måneder"
+  "nb": "12 måneder",
+  "sk": "12 mesiacov",
+  "bg": "12 месеца",
+  "hr": "12 mjeseci",
+  "sl": "12 mesecev",
+  "lt": "12 mėnesių",
+  "lv": "12 mēneši",
+  "et": "12 kuud"
  },
  "stats.period_all": {
   "fr": "Depuis le début",
@@ -231,7 +266,14 @@
   "hu": "Teljes időszak",
   "da": "Hele perioden",
   "fi": "Koko ajalta",
-  "nb": "Hele perioden"
+  "nb": "Hele perioden",
+  "sk": "Celé obdobie",
+  "bg": "За цялото време",
+  "hr": "Od početka",
+  "sl": "Ves čas",
+  "lt": "Visas laikas",
+  "lv": "Viss laiks",
+  "et": "Kogu aeg"
  },
  "stats.views": {
   "fr": "Visites de la fiche",
@@ -270,7 +312,14 @@
   "hu": "Profillátogatások",
   "da": "Profilbesøg",
   "fi": "Profiilikäynnit",
-  "nb": "Profilbesøk"
+  "nb": "Profilbesøk",
+  "sk": "Návštevy profilu",
+  "bg": "Посещения на профила",
+  "hr": "Posjeti profilu",
+  "sl": "Obiski profila",
+  "lt": "Profilio apsilankymai",
+  "lv": "Profila apmeklējumi",
+  "et": "Profiili külastused"
  },
  "stats.conversion": {
   "fr": "Visite → demande : {pct} %",
@@ -309,7 +358,14 @@
   "hu": "Látogatás → kérés: {pct}%",
   "da": "Besøg → forespørgsel: {pct}%",
   "fi": "Käynti → pyyntö: {pct} %",
-  "nb": "Besøk → forespørsel: {pct} %"
+  "nb": "Besøk → forespørsel: {pct} %",
+  "sk": "Návšteva → požiadavka: {pct} %",
+  "bg": "Посещение → заявка: {pct}%",
+  "hr": "Posjet → zahtjev: {pct}%",
+  "sl": "Obisk → zahteva: {pct} %",
+  "lt": "Apsilankymas → užklausa: {pct}%",
+  "lv": "Apmeklējums → pieprasījums: {pct}%",
+  "et": "Külastus → päring: {pct}%"
  },
  "stats.weeks_caption": {
   "fr": "Visites par semaine, 12 dernières semaines",
@@ -348,7 +404,14 @@
   "hu": "Heti látogatások, utolsó 12 hét",
   "da": "Besøg pr. uge, de seneste 12 uger",
   "fi": "Käynnit viikoittain, viimeiset 12 viikkoa",
-  "nb": "Besøk per uke, siste 12 uker"
+  "nb": "Besøk per uke, siste 12 uker",
+  "sk": "Návštevy za týždeň, posledných 12 týždňov",
+  "bg": "Посещения на седмица, последните 12 седмици",
+  "hr": "Posjeti po tjednu, posljednjih 12 tjedana",
+  "sl": "Obiski na teden, zadnjih 12 tednov",
+  "lt": "Apsilankymai per savaitę, pastarosios 12 savaičių",
+  "lv": "Apmeklējumi nedēļā, pēdējās 12 nedēļas",
+  "et": "Külastused nädalas, viimased 12 nädalat"
  },
  "stats.week_tip": {
   "fr": "Semaine du {date} : {n}",
@@ -387,7 +450,14 @@
   "hu": "Hét kezdete: {date}: {n}",
   "da": "Ugen fra {date}: {n}",
   "fi": "Viikko {date}: {n}",
-  "nb": "Uken som starter {date}: {n}"
+  "nb": "Uken som starter {date}: {n}",
+  "sk": "Týždeň od {date}: {n}",
+  "bg": "Седмица от {date}: {n}",
+  "hr": "Tjedan od {date}: {n}",
+  "sl": "Teden od {date}: {n}",
+  "lt": "Savaitė nuo {date}: {n}",
+  "lv": "Nedēļa no {date}: {n}",
+  "et": "Nädal alates {date}: {n}"
  },
  "stats.requests": {
   "fr": "Demandes reçues",
@@ -426,7 +496,14 @@
   "hu": "Beérkezett kérések",
   "da": "Modtagne forespørgsler",
   "fi": "Saadut pyynnöt",
-  "nb": "Mottatte forespørsler"
+  "nb": "Mottatte forespørsler",
+  "sk": "Prijaté požiadavky",
+  "bg": "Получени заявки",
+  "hr": "Primljeni zahtjevi",
+  "sl": "Prejete zahteve",
+  "lt": "Gautos užklausos",
+  "lv": "Saņemtie pieprasījumi",
+  "et": "Saadud päringud"
  },
  "stats.requests_split": {
   "fr": "Demandes de devis : {a} · Premiers messages : {b}",
@@ -465,7 +542,14 @@
   "hu": "Árajánlatkérések: {a} · Első üzenetek: {b}",
   "da": "Tilbudsforespørgsler: {a} · Første beskeder: {b}",
   "fi": "Tarjouspyynnöt: {a} · Ensimmäiset viestit: {b}",
-  "nb": "Tilbudsforespørsler: {a} · Første meldinger: {b}"
+  "nb": "Tilbudsforespørsler: {a} · Første meldinger: {b}",
+  "sk": "Žiadosti o cenovú ponuku: {a} · Prvé správy: {b}",
+  "bg": "Заявки за оферта: {a} · Първи съобщения: {b}",
+  "hr": "Zahtjevi za ponudu: {a} · Prve poruke: {b}",
+  "sl": "Zahteve za ponudbo: {a} · Prva sporočila: {b}",
+  "lt": "Pasiūlymų užklausos: {a} · Pirmosios žinutės: {b}",
+  "lv": "Piedāvājumu pieprasījumi: {a} · Pirmās ziņas: {b}",
+  "et": "Pakkumispäringud: {a} · Esimesed sõnumid: {b}"
  },
  "stats.bids": {
   "fr": "Devis envoyés",
@@ -504,7 +588,14 @@
   "hu": "Elküldött árajánlatok",
   "da": "Sendte tilbud",
   "fi": "Lähetetyt tarjoukset",
-  "nb": "Sendte tilbud"
+  "nb": "Sendte tilbud",
+  "sk": "Odoslané cenové ponuky",
+  "bg": "Изпратени оферти",
+  "hr": "Poslane ponude",
+  "sl": "Poslane ponudbe",
+  "lt": "Išsiųsti pasiūlymai",
+  "lv": "Nosūtītie piedāvājumi",
+  "et": "Saadetud pakkumised"
  },
  "stats.bids_accepted": {
   "fr": "Acceptés : {n}",
@@ -543,7 +634,14 @@
   "hu": "Elfogadva: {n}",
   "da": "Accepteret: {n}",
   "fi": "Hyväksytty: {n}",
-  "nb": "Godtatt: {n}"
+  "nb": "Godtatt: {n}",
+  "sk": "Prijaté: {n}",
+  "bg": "Приети: {n}",
+  "hr": "Prihvaćeno: {n}",
+  "sl": "Sprejete: {n}",
+  "lt": "Priimta: {n}",
+  "lv": "Pieņemti: {n}",
+  "et": "Vastu võetud: {n}"
  },
  "stats.contracts": {
   "fr": "Mandats conclus",
@@ -582,7 +680,14 @@
   "hu": "Elnyert szerződések",
   "da": "Vundne kontrakter",
   "fi": "Voitetut sopimukset",
-  "nb": "Vunne kontrakter"
+  "nb": "Vunne kontrakter",
+  "sk": "Získané zákazky",
+  "bg": "Спечелени договори",
+  "hr": "Dobiveni ugovori",
+  "sl": "Pridobljene pogodbe",
+  "lt": "Laimėtos sutartys",
+  "lv": "Iegūtie līgumi",
+  "et": "Võidetud lepingud"
  },
  "stats.contracts_completed": {
   "fr": "Terminés : {n}",
@@ -621,7 +726,14 @@
   "hu": "Teljesítve: {n}",
   "da": "Afsluttet: {n}",
   "fi": "Valmiit: {n}",
-  "nb": "Fullført: {n}"
+  "nb": "Fullført: {n}",
+  "sk": "Dokončené: {n}",
+  "bg": "Изпълнени: {n}",
+  "hr": "Završeno: {n}",
+  "sl": "Zaključene: {n}",
+  "lt": "Užbaigta: {n}",
+  "lv": "Pabeigti: {n}",
+  "et": "Lõpetatud: {n}"
  },
  "stats.value": {
   "fr": "Valeur des mandats",
@@ -660,7 +772,14 @@
   "hu": "Szerződések értéke",
   "da": "Kontraktværdi",
   "fi": "Sopimusten arvo",
-  "nb": "Kontraktsverdi"
+  "nb": "Kontraktsverdi",
+  "sk": "Hodnota zákaziek",
+  "bg": "Стойност на договорите",
+  "hr": "Vrijednost ugovora",
+  "sl": "Vrednost pogodb",
+  "lt": "Sutarčių vertė",
+  "lv": "Līgumu vērtība",
+  "et": "Lepingute väärtus"
  },
  "stats.net": {
   "fr": "Votre part après commission",
@@ -699,7 +818,14 @@
   "hu": "Az Ön része a jutalék után",
   "da": "Din andel efter kommission",
   "fi": "Osuutesi palkkion jälkeen",
-  "nb": "Din andel etter provisjon"
+  "nb": "Din andel etter provisjon",
+  "sk": "Váš podiel po provízii",
+  "bg": "Вашият дял след комисионата",
+  "hr": "Vaš udio nakon provizije",
+  "sl": "Vaš delež po proviziji",
+  "lt": "Jūsų dalis atskaičius komisinį mokestį",
+  "lv": "Jūsu daļa pēc komisijas",
+  "et": "Teie osa pärast vahendustasu"
  },
  "stats.types": {
   "fr": "Types de travaux",
@@ -738,7 +864,14 @@
   "hu": "Munkatípusok",
   "da": "Opgavetyper",
   "fi": "Työtyypit",
-  "nb": "Typer oppdrag"
+  "nb": "Typer oppdrag",
+  "sk": "Typy prác",
+  "bg": "Видове работа",
+  "hr": "Vrste poslova",
+  "sl": "Vrste del",
+  "lt": "Darbų tipai",
+  "lv": "Darbu veidi",
+  "et": "Tööde liigid"
  },
  "stats.tip_views": {
   "fr": "Personne n'a encore ouvert votre fiche sur cette période. Partagez son lien sur vos réseaux, votre site et dans vos courriels.",
@@ -777,7 +910,14 @@
   "hu": "Ebben az időszakban még senki sem nyitotta meg a profilját. Ossza meg a linkjét a közösségi médiában, a weboldalán és az e-mailjeiben.",
   "da": "Ingen har åbnet din profil i denne periode endnu. Del linket på dine sociale medier, dit website og i dine e-mails.",
   "fi": "Kukaan ei ole vielä avannut profiiliasi tällä ajanjaksolla. Jaa sen linkki sosiaalisessa mediassa, verkkosivustollasi ja sähköposteissasi.",
-  "nb": "Ingen har åpnet profilen din i denne perioden ennå. Del lenken på sosiale medier, nettstedet ditt og i e-postene dine."
+  "nb": "Ingen har åpnet profilen din i denne perioden ennå. Del lenken på sosiale medier, nettstedet ditt og i e-postene dine.",
+  "sk": "V tomto období si Váš profil zatiaľ nikto neotvoril. Zdieľajte odkaz naň na sociálnych sieťach, na svojej webovej stránke a v e-mailoch.",
+  "bg": "Все още никой не е отворил профила ви през този период. Споделете връзката към него в социалните мрежи, на уебсайта си и в имейлите си.",
+  "hr": "U ovom razdoblju još nitko nije otvorio vaš profil. Podijelite poveznicu na društvenim mrežama, svojoj web-stranici i u e-porukama.",
+  "sl": "V tem obdobju vašega profila še ni nihče odprl. Delite povezavo nanj na družbenih omrežjih, na svoji spletni strani in v e-poštnih sporočilih.",
+  "lt": "Per šį laikotarpį Jūsų profilio dar niekas neatidarė. Pasidalykite jo nuoroda socialiniuose tinkluose, savo svetainėje ir el. laiškuose.",
+  "lv": "Šajā periodā neviens vēl nav atvēris Jūsu profilu. Kopīgojiet tā saiti savos sociālajos tīklos, tīmekļa vietnē un e-pastos.",
+  "et": "Keegi pole sel perioodil teie profiili veel avanud. Jagage selle linki oma sotsiaalmeedias, veebisaidil ja e-kirjades."
  },
  "stats.tip_requests": {
   "fr": "Aucune demande sur cette période. Des réalisations en photo et des forfaits à prix fixe aident les clients à vous choisir.",
@@ -816,7 +956,14 @@
   "hu": "Ebben az időszakban nem érkezett kérés. A munkáiról készült fotók és a fix árú csomagok segítenek az ügyfeleknek Önt választani.",
   "da": "Ingen forespørgsler i denne periode. Fotos af dit arbejde og pakker til fast pris hjælper kunderne med at vælge dig.",
   "fi": "Ei pyyntöjä tällä ajanjaksolla. Kuvat töistäsi ja kiinteähintaiset paketit auttavat asiakkaita valitsemaan sinut.",
-  "nb": "Ingen forespørsler i denne perioden. Bilder av arbeidene dine og fastprispakker hjelper kundene å velge deg."
+  "nb": "Ingen forespørsler i denne perioden. Bilder av arbeidene dine og fastprispakker hjelper kundene å velge deg.",
+  "sk": "V tomto období žiadne požiadavky. Fotky Vašich prác a balíky za pevnú cenu pomáhajú klientom vybrať si práve Vás.",
+  "bg": "Няма заявки през този период. Снимките на работата ви и пакетите с фиксирана цена помагат на клиентите да ви изберат.",
+  "hr": "U ovom razdoblju nema zahtjeva. Fotografije vaših radova i paketi po fiksnoj cijeni pomažu klijentima da vas odaberu.",
+  "sl": "V tem obdobju ni zahtev. Fotografije vaših del in paketi s fiksno ceno pomagajo naročnikom, da izberejo vas.",
+  "lt": "Per šį laikotarpį užklausų nebuvo. Jūsų darbų nuotraukos ir fiksuotos kainos paketai padeda klientams Jus pasirinkti.",
+  "lv": "Šajā periodā nav pieprasījumu. Jūsu darbu fotoattēli un fiksētas cenas paketes palīdz klientiem Jūs izvēlēties.",
+  "et": "Sel perioodil päringuid pole. Teie tööde fotod ja kindla hinnaga paketid aitavad klientidel teid valida."
  },
  "stats.tip_contracts": {
   "fr": "Aucun mandat payé sur cette période. Les appels d'offres publics sont une autre source de contrats.",
@@ -855,7 +1002,14 @@
   "hu": "Ebben az időszakban nincs kifizetett szerződés. A közbeszerzési pályázatok a szerződések egy másik forrását jelentik.",
   "da": "Ingen betalte kontrakter i denne periode. Offentlige udbud er en anden kilde til kontrakter.",
   "fi": "Ei maksettuja sopimuksia tällä ajanjaksolla. Julkiset tarjouskilpailut ovat toinen sopimusten lähde.",
-  "nb": "Ingen betalte kontrakter i denne perioden. Offentlige anbud er en annen kilde til kontrakter."
+  "nb": "Ingen betalte kontrakter i denne perioden. Offentlige anbud er en annen kilde til kontrakter.",
+  "sk": "V tomto období žiadne zaplatené zákazky. Ďalším zdrojom zákaziek sú verejné súťaže.",
+  "bg": "Няма платени договори през този период. Обществените поръчки са друг източник на договори.",
+  "hr": "U ovom razdoblju nema plaćenih ugovora. Javni natječaji još su jedan izvor ugovora.",
+  "sl": "V tem obdobju ni plačanih pogodb. Javni razpisi so še en vir pogodb.",
+  "lt": "Per šį laikotarpį apmokėtų sutarčių nebuvo. Viešieji pirkimai – dar vienas sutarčių šaltinis.",
+  "lv": "Šajā periodā nav apmaksātu līgumu. Publiskie iepirkumi ir vēl viens līgumu avots.",
+  "et": "Sel perioodil makstud lepinguid pole. Riigihanked on veel üks lepingute allikas."
  },
  "stats.link_profile": {
   "fr": "Voir ma fiche publique",
@@ -894,7 +1048,14 @@
   "hu": "Nyilvános profilom megtekintése",
   "da": "Se min offentlige profil",
   "fi": "Näytä julkinen profiilini",
-  "nb": "Se den offentlige profilen min"
+  "nb": "Se den offentlige profilen min",
+  "sk": "Zobraziť môj verejný profil",
+  "bg": "Вижте публичния ми профил",
+  "hr": "Pogledaj moj javni profil",
+  "sl": "Ogled mojega javnega profila",
+  "lt": "Peržiūrėti mano viešą profilį",
+  "lv": "Skatīt manu publisko profilu",
+  "et": "Vaata minu avalikku profiili"
  },
  "stats.link_portfolio": {
   "fr": "Ajouter des réalisations",
@@ -933,7 +1094,14 @@
   "hu": "Munkái feltöltése",
   "da": "Tilføj dit arbejde",
   "fi": "Lisää töitäsi",
-  "nb": "Legg til arbeidene dine"
+  "nb": "Legg til arbeidene dine",
+  "sk": "Pridajte svoju prácu",
+  "bg": "Добавете работите си",
+  "hr": "Dodajte svoje radove",
+  "sl": "Dodajte svoja dela",
+  "lt": "Pridėti savo darbus",
+  "lv": "Pievienot savus darbus",
+  "et": "Lisage oma tööd"
  },
  "stats.link_packages": {
   "fr": "Créer un forfait",
@@ -972,7 +1140,14 @@
   "hu": "Csomag létrehozása",
   "da": "Opret en pakke",
   "fi": "Luo paketti",
-  "nb": "Lag en pakke"
+  "nb": "Lag en pakke",
+  "sk": "Vytvoriť balík",
+  "bg": "Създайте пакет",
+  "hr": "Izradi paket",
+  "sl": "Ustvarite paket",
+  "lt": "Sukurti paketą",
+  "lv": "Izveidot paketi",
+  "et": "Loo pakett"
  },
  "stats.link_tenders": {
   "fr": "Voir les appels d'offres",
@@ -1011,7 +1186,14 @@
   "hu": "Közbeszerzési pályázatok megtekintése",
   "da": "Se offentlige udbud",
   "fi": "Katso julkiset tarjouskilpailut",
-  "nb": "Se offentlige anbud"
+  "nb": "Se offentlige anbud",
+  "sk": "Zobraziť verejné súťaže",
+  "bg": "Вижте обществените поръчки",
+  "hr": "Pogledaj javne natječaje",
+  "sl": "Oglejte si javne razpise",
+  "lt": "Peržiūrėti viešuosius pirkimus",
+  "lv": "Skatīt publiskos iepirkumus",
+  "et": "Vaata riigihankeid"
  },
  "stats.source": {
   "fr": "Chiffres tirés de l'activité réelle sur AubePilot (visites hors robots, mandats payés) : rien n'est déclaré à la main.",
@@ -1050,7 +1232,14 @@
   "hu": "Az adatok az AubePiloton végzett valós tevékenységből származnak (robotok nélküli látogatások, kifizetett szerződések): semmi sem saját bevalláson alapul.",
   "da": "Tal baseret på reel aktivitet på AubePilot (besøg uden bots, betalte kontrakter): intet er selvrapporteret.",
   "fi": "Luvut perustuvat todelliseen toimintaan AubePilotissa (käynnit ilman botteja, maksetut sopimukset): mitään ei ole ilmoitettu itse.",
-  "nb": "Tall hentet fra faktisk aktivitet på AubePilot (besøk uten roboter, betalte kontrakter): ingenting er selvrapportert."
+  "nb": "Tall hentet fra faktisk aktivitet på AubePilot (besøk uten roboter, betalte kontrakter): ingenting er selvrapportert.",
+  "sk": "Údaje vychádzajú zo skutočnej aktivity na AubePilot (návštevy bez robotov, zaplatené zákazky): nič nie je deklarované.",
+  "bg": "Данни от реалната дейност в AubePilot (посещения без ботове, платени договори): нищо не е самодекларирано.",
+  "hr": "Brojke potječu iz stvarne aktivnosti na AubePilotu (posjeti bez botova, plaćeni ugovori): ništa se ne unosi ručno.",
+  "sl": "Številke izhajajo iz dejanske dejavnosti na AubePilot (obiski brez robotov, plačane pogodbe): nič ni samoprijavljeno.",
+  "lt": "Skaičiai paremti tikra veikla AubePilot platformoje (apsilankymai be robotų, apmokėtos sutartys): niekas nėra deklaruojama savarankiškai.",
+  "lv": "Skaitļi iegūti no reālās darbības AubePilot platformā (apmeklējumi bez robotiem, apmaksāti līgumi): nekas netiek deklarēts pašrocīgi.",
+  "et": "Arvud põhinevad tegelikul tegevusel AubePilot'is (külastused ilma robotiteta, makstud lepingud): midagi pole enda deklareeritud."
  },
  "stats.countries": {
   "fr": "Pays des visiteurs",
@@ -1089,7 +1278,14 @@
   "hu": "A látogatók országai",
   "da": "Besøgendes lande",
   "fi": "Kävijöiden maat",
-  "nb": "Besøkendes land"
+  "nb": "Besøkendes land",
+  "sk": "Krajiny návštevníkov",
+  "bg": "Държави на посетителите",
+  "hr": "Zemlje posjetitelja",
+  "sl": "Države obiskovalcev",
+  "lt": "Lankytojų šalys",
+  "lv": "Apmeklētāju valstis",
+  "et": "Külastajate riigid"
  },
  "stats.countries_other": {
   "fr": "Autres pays",
@@ -1128,7 +1324,14 @@
   "hu": "Egyéb országok",
   "da": "Andre lande",
   "fi": "Muut maat",
-  "nb": "Andre land"
+  "nb": "Andre land",
+  "sk": "Ostatné krajiny",
+  "bg": "Други държави",
+  "hr": "Ostale zemlje",
+  "sl": "Druge države",
+  "lt": "Kitos šalys",
+  "lv": "Citas valstis",
+  "et": "Muud riigid"
  },
  "stats.countries_unknown": {
   "fr": "Non localisé",
@@ -1167,7 +1370,14 @@
   "hu": "Nem azonosított hely",
   "da": "Ikke lokaliseret",
   "fi": "Sijainti tuntematon",
-  "nb": "Ikke lokalisert"
+  "nb": "Ikke lokalisert",
+  "sk": "Nelokalizované",
+  "bg": "Без определено местоположение",
+  "hr": "Nije locirano",
+  "sl": "Lokacija neznana",
+  "lt": "Vieta nenustatyta",
+  "lv": "Nav noteikta atrašanās vieta",
+  "et": "Asukoht teadmata"
  },
  "stats.countries_since": {
   "fr": "Pays relevés depuis le {date}",
@@ -1206,7 +1416,14 @@
   "hu": "Az országokat ekkortól rögzítjük: {date}",
   "da": "Lande registreret siden {date}",
   "fi": "Maat tallennettu alkaen {date}",
-  "nb": "Land registrert siden {date}"
+  "nb": "Land registrert siden {date}",
+  "sk": "Krajiny zaznamenávané od {date}",
+  "bg": "Държавите се записват от {date}",
+  "hr": "Zemlje se bilježe od {date}",
+  "sl": "Države, zabeležene od {date}",
+  "lt": "Šalys registruojamos nuo {date}",
+  "lv": "Valstis tiek reģistrētas kopš {date}",
+  "et": "Riike salvestatakse alates {date}"
  },
  "stats.sources": {
   "fr": "Provenance des visites",
@@ -1245,7 +1462,14 @@
   "hu": "Honnan érkeznek a látogatások",
   "da": "Hvor besøgene kommer fra",
   "fi": "Mistä käynnit tulevat",
-  "nb": "Hvor besøkene kommer fra"
+  "nb": "Hvor besøkene kommer fra",
+  "sk": "Odkiaľ prichádzajú návštevy",
+  "bg": "Откъде идват посещенията",
+  "hr": "Odakle dolaze posjeti",
+  "sl": "Od kod prihajajo obiski",
+  "lt": "Iš kur ateina lankytojai",
+  "lv": "No kurienes nāk apmeklējumi",
+  "et": "Kust külastused tulevad"
  },
  "stats.sources_other": {
   "fr": "Autres sites",
@@ -1284,7 +1508,14 @@
   "hu": "Egyéb oldalak",
   "da": "Andre websites",
   "fi": "Muut sivustot",
-  "nb": "Andre nettsteder"
+  "nb": "Andre nettsteder",
+  "sk": "Ostatné stránky",
+  "bg": "Други сайтове",
+  "hr": "Ostale stranice",
+  "sl": "Druge spletne strani",
+  "lt": "Kitos svetainės",
+  "lv": "Citas vietnes",
+  "et": "Muud saidid"
  },
  "stats.source_search": {
   "fr": "Recherche AubePilot (accueil, carte, annuaire)",
@@ -1323,7 +1554,14 @@
   "hu": "AubePilot-keresés (kezdőlap, térkép, címtár)",
   "da": "Søgning på AubePilot (forside, kort, oversigt)",
   "fi": "AubePilot-haku (etusivu, kartta, hakemisto)",
-  "nb": "AubePilot-søk (forside, kart, katalog)"
+  "nb": "AubePilot-søk (forside, kart, katalog)",
+  "sk": "Vyhľadávanie AubePilot (domov, mapa, adresár)",
+  "bg": "Търсене в AubePilot (начало, карта, каталог)",
+  "hr": "Pretraga na AubePilotu (početna, karta, imenik)",
+  "sl": "Iskanje AubePilot (domača stran, zemljevid, imenik)",
+  "lt": "AubePilot paieška (pradžia, žemėlapis, katalogas)",
+  "lv": "AubePilot meklēšana (sākums, karte, katalogs)",
+  "et": "AubePilot'i otsing (avaleht, kaart, kataloog)"
  },
  "stats.source_site": {
   "fr": "Autres pages d'AubePilot",
@@ -1362,7 +1600,14 @@
   "hu": "Egyéb AubePilot-oldalak",
   "da": "Andre AubePilot-sider",
   "fi": "Muut AubePilot-sivut",
-  "nb": "Andre AubePilot-sider"
+  "nb": "Andre AubePilot-sider",
+  "sk": "Ostatné stránky AubePilot",
+  "bg": "Други страници на AubePilot",
+  "hr": "Ostale stranice AubePilota",
+  "sl": "Druge strani AubePilot",
+  "lt": "Kiti AubePilot puslapiai",
+  "lv": "Citas AubePilot lapas",
+  "et": "Muud AubePilot'i lehed"
  },
  "stats.source_direct": {
   "fr": "Accès direct (favori, courriel, appli)",
@@ -1401,7 +1646,14 @@
   "hu": "Közvetlen (könyvjelző, e-mail, alkalmazás)",
   "da": "Direkte (bogmærke, e-mail, app)",
   "fi": "Suora (kirjanmerkki, sähköposti, sovellus)",
-  "nb": "Direkte (bokmerke, e-post, app)"
+  "nb": "Direkte (bokmerke, e-post, app)",
+  "sk": "Priamo (záložka, e-mail, aplikácia)",
+  "bg": "Директно (отметка, имейл, приложение)",
+  "hr": "Izravno (oznaka, e-pošta, aplikacija)",
+  "sl": "Neposredno (zaznamek, e-pošta, aplikacija)",
+  "lt": "Tiesiogiai (žymelė, el. laiškas, programėlė)",
+  "lv": "Tieši (grāmatzīme, e-pasts, lietotne)",
+  "et": "Otse (järjehoidja, e-post, rakendus)"
  },
  "stats.sources_since": {
   "fr": "Provenance relevée depuis le {date}",
@@ -1440,6 +1692,13 @@
   "hu": "A forrásokat ekkortól rögzítjük: {date}",
   "da": "Kilder registreret siden {date}",
   "fi": "Lähteet tallennettu alkaen {date}",
-  "nb": "Kilder registrert siden {date}"
+  "nb": "Kilder registrert siden {date}",
+  "sk": "Zdroje zaznamenávané od {date}",
+  "bg": "Източниците се записват от {date}",
+  "hr": "Izvori se bilježe od {date}",
+  "sl": "Viri, zabeleženi od {date}",
+  "lt": "Šaltiniai registruojami nuo {date}",
+  "lv": "Avoti tiek reģistrēti kopš {date}",
+  "et": "Allikaid salvestatakse alates {date}"
  }
 }

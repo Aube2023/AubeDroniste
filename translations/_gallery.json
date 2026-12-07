@@ -36,7 +36,14 @@
   "hu": "Galéria",
   "da": "Galleri",
   "fi": "Galleria",
-  "nb": "Galleri"
+  "nb": "Galleri",
+  "sk": "Galéria",
+  "bg": "Галерия",
+  "hr": "Galerija",
+  "sl": "Galerija",
+  "lt": "Galerija",
+  "lv": "Galerija",
+  "et": "Galerii"
  },
  "gallery.title": {
   "fr": "Réalisations de pilotes de drone : photos et vidéos aériennes",
@@ -75,7 +82,14 @@
   "hu": "Drónpilóták munkái: légi fotók és videók",
   "da": "Dronepiloters arbejde: luftfotos og -videoer",
   "fi": "Drone-lentäjien töitä: ilmakuvia ja -videoita",
-  "nb": "Arbeider av dronepiloter: luftfoto og videoer"
+  "nb": "Arbeider av dronepiloter: luftfoto og videoer",
+  "sk": "Práce pilotov dronov: letecké fotky a videá",
+  "bg": "Работи на пилоти на дронове: аерофотографии и видеа",
+  "hr": "Radovi pilota dronova: fotografije i videozapisi iz zraka",
+  "sl": "Dela pilotov dronov: fotografije in videi iz zraka",
+  "lt": "Dronų pilotų darbai: nuotraukos ir vaizdo įrašai iš oro",
+  "lv": "Dronu pilotu darbi: aerofoto un video",
+  "et": "Droonipilootide tööd: aerofotod ja -videod"
  },
  "gallery.description": {
   "fr": "Photos et vidéos aériennes publiées par les pilotes de drone inscrits sur AubePilot. Chaque réalisation mène à la fiche du pilote, à ses forfaits et à la demande de devis.",
@@ -114,7 +128,14 @@
   "hu": "Az AubePiloton regisztrált drónpilóták által feltöltött légi fotók és videók. Minden munka a pilóta profiljára, csomagjaira és az árajánlatkérésre mutat.",
   "da": "Luftfotos og -videoer fra dronepiloterne på AubePilot. Hvert værk linker til pilotens profil, pakker og tilbudsforespørgsel.",
   "fi": "AubePilotiin rekisteröityneiden drone-lentäjien julkaisemia ilmakuvia ja -videoita. Jokaisesta työstä on linkki lentäjän profiiliin, paketteihin ja tarjouspyyntöön.",
-  "nb": "Luftfoto og videoer publisert av dronepilotene som er registrert på AubePilot. Hvert arbeid lenker til pilotens profil, pakker og tilbudsforespørsel."
+  "nb": "Luftfoto og videoer publisert av dronepilotene som er registrert på AubePilot. Hvert arbeid lenker til pilotens profil, pakker og tilbudsforespørsel.",
+  "sk": "Letecké fotky a videá od pilotov dronov registrovaných na AubePilot. Každá práca odkazuje na profil pilota, jeho balíky a žiadosť o cenovú ponuku.",
+  "bg": "Аерофотографии и видеа, публикувани от пилотите на дронове, регистрирани в AubePilot. Всяка работа води към профила на пилота, пакетите му и заявката за оферта.",
+  "hr": "Fotografije i videozapisi iz zraka koje su objavili piloti dronova registrirani na AubePilotu. Svaki rad vodi na profil pilota, njegove pakete i zahtjev za ponudu.",
+  "sl": "Fotografije in videi iz zraka, ki so jih objavili piloti dronov, registrirani na AubePilot. Vsako delo vodi do pilotovega profila, paketov in zahteve za ponudbo.",
+  "lt": "AubePilot užsiregistravusių dronų pilotų paskelbtos aerofotografijos ir vaizdo įrašai. Kiekvienas darbas veda į piloto profilį, paketus ir pasiūlymo užklausą.",
+  "lv": "Aerofoto un video, ko publicējuši AubePilot reģistrētie dronu piloti. Katrs darbs ved uz pilota profilu, paketēm un piedāvājuma pieprasījumu.",
+  "et": "AubePilot'is registreeritud droonipilootide postitatud aerofotod ja -videod. Iga töö viitab piloodi profiilile, pakettidele ja pakkumise päringule."
  },
  "gallery.eyebrow": {
   "fr": "Galerie",
@@ -153,7 +174,14 @@
   "hu": "Galéria",
   "da": "Galleri",
   "fi": "Galleria",
-  "nb": "Galleri"
+  "nb": "Galleri",
+  "sk": "Galéria",
+  "bg": "Галерия",
+  "hr": "Galerija",
+  "sl": "Galerija",
+  "lt": "Galerija",
+  "lv": "Galerija",
+  "et": "Galerii"
  },
  "gallery.h1": {
   "fr": "Réalisations des pilotes",
@@ -192,7 +220,14 @@
   "hu": "Pilótáink munkái",
   "da": "Vores piloters arbejde",
   "fi": "Lentäjiemme töitä",
-  "nb": "Arbeider fra pilotene våre"
+  "nb": "Arbeider fra pilotene våre",
+  "sk": "Práce našich pilotov",
+  "bg": "Работи на нашите пилоти",
+  "hr": "Radovi naših pilota",
+  "sl": "Dela naših pilotov",
+  "lt": "Mūsų pilotų darbai",
+  "lv": "Mūsu pilotu darbi",
+  "et": "Meie pilootide tööd"
  },
  "gallery.lead": {
   "fr": "Les photos et vidéos que les pilotes ont ajoutées à leur portfolio. Cliquez sur un nom pour voir la fiche, les forfaits et demander un devis.",
@@ -231,7 +266,14 @@
   "hu": "A pilóták portfóliójukba feltöltött fotói és videói. Kattintson egy névre a profil és a csomagok megtekintéséhez, illetve árajánlat kéréséhez.",
   "da": "De fotos og videoer, piloterne har lagt i deres portfolio. Klik på et navn for at se profilen og pakkerne og bede om et tilbud.",
   "fi": "Kuvat ja videot, jotka lentäjät ovat lisänneet portfolioonsa. Napsauta nimeä nähdäksesi profiilin ja paketit sekä pyytääksesi tarjouksen.",
-  "nb": "Bildene og videoene pilotene har lagt til i porteføljen sin. Klikk på et navn for å se profilen og pakkene, og for å be om et tilbud."
+  "nb": "Bildene og videoene pilotene har lagt til i porteføljen sin. Klikk på et navn for å se profilen og pakkene, og for å be om et tilbud.",
+  "sk": "Fotky a videá, ktoré piloti pridali do svojho portfólia. Kliknutím na meno zobrazíte profil a balíky a môžete si vyžiadať cenovú ponuku.",
+  "bg": "Снимките и видеата, които пилотите са добавили в портфолиото си. Щракнете върху име, за да видите профила и пакетите и да поискате оферта.",
+  "hr": "Fotografije i videozapisi koje su piloti dodali u svoj portfelj. Kliknite ime kako biste vidjeli profil i pakete te zatražili ponudu.",
+  "sl": "Fotografije in videi, ki so jih piloti dodali v svoj portfelj. Kliknite ime, da si ogledate profil in pakete ter zahtevate ponudbo.",
+  "lt": "Nuotraukos ir vaizdo įrašai, kuriuos pilotai įkėlė į savo portfolio. Spustelėkite vardą, kad pamatytumėte profilį ir paketus bei paprašytumėte pasiūlymo.",
+  "lv": "Fotoattēli un video, ko piloti pievienojuši savam portfolio. Noklikšķiniet uz vārda, lai redzētu profilu un paketes un pieprasītu piedāvājumu.",
+  "et": "Fotod ja videod, mille piloodid on oma portfooliosse lisanud. Klõpsake nimel, et näha profiili ja pakette ning küsida pakkumist."
  },
  "gallery.filter_label": {
   "fr": "Type de média",
@@ -270,7 +312,14 @@
   "hu": "Médiatípus",
   "da": "Medietype",
   "fi": "Median tyyppi",
-  "nb": "Medietype"
+  "nb": "Medietype",
+  "sk": "Typ médií",
+  "bg": "Вид медия",
+  "hr": "Vrsta medija",
+  "sl": "Vrsta medija",
+  "lt": "Medijos tipas",
+  "lv": "Multivides veids",
+  "et": "Meedia tüüp"
  },
  "gallery.all": {
   "fr": "Tout",
@@ -309,7 +358,14 @@
   "hu": "Mind",
   "da": "Alle",
   "fi": "Kaikki",
-  "nb": "Alle"
+  "nb": "Alle",
+  "sk": "Všetko",
+  "bg": "Всички",
+  "hr": "Sve",
+  "sl": "Vse",
+  "lt": "Visi",
+  "lv": "Visi",
+  "et": "Kõik"
  },
  "gallery.photos": {
   "fr": "Photos",
@@ -348,7 +404,14 @@
   "hu": "Fotók",
   "da": "Fotos",
   "fi": "Kuvat",
-  "nb": "Bilder"
+  "nb": "Bilder",
+  "sk": "Fotky",
+  "bg": "Снимки",
+  "hr": "Fotografije",
+  "sl": "Fotografije",
+  "lt": "Nuotraukos",
+  "lv": "Fotoattēli",
+  "et": "Fotod"
  },
  "gallery.videos": {
   "fr": "Vidéos",
@@ -387,7 +450,14 @@
   "hu": "Videók",
   "da": "Videoer",
   "fi": "Videot",
-  "nb": "Videoer"
+  "nb": "Videoer",
+  "sk": "Videá",
+  "bg": "Видеа",
+  "hr": "Videozapisi",
+  "sl": "Videi",
+  "lt": "Vaizdo įrašai",
+  "lv": "Video",
+  "et": "Videod"
  },
  "gallery.empty": {
   "fr": "Aucune réalisation pour l'instant.",
@@ -426,7 +496,14 @@
   "hu": "Még nincs feltöltött munka.",
   "da": "Intet arbejde lagt op endnu.",
   "fi": "Töitä ei ole vielä julkaistu.",
-  "nb": "Ingen arbeider publisert ennå."
+  "nb": "Ingen arbeider publisert ennå.",
+  "sk": "Zatiaľ neboli zverejnené žiadne práce.",
+  "bg": "Все още няма публикувани работи.",
+  "hr": "Još nema objavljenih radova.",
+  "sl": "Objavljenih del še ni.",
+  "lt": "Darbų dar nepaskelbta.",
+  "lv": "Vēl nav publicēts neviens darbs.",
+  "et": "Töid pole veel postitatud."
  },
  "gallery.pilot_cta": {
   "fr": "Vous êtes pilote ? Les photos et vidéos de votre portfolio paraissent sur votre fiche et dans cette galerie.",
@@ -465,7 +542,14 @@
   "hu": "Ön pilóta? A portfóliójában lévő fotók és videók megjelennek a profilján és ebben a galériában.",
   "da": "Er du pilot? Fotos og videoer i din portfolio vises på din profil og i dette galleri.",
   "fi": "Oletko lentäjä? Portfoliosi kuvat ja videot näkyvät profiilissasi ja tässä galleriassa.",
-  "nb": "Er du pilot? Bildene og videoene i porteføljen din vises på profilen din og i dette galleriet."
+  "nb": "Er du pilot? Bildene og videoene i porteføljen din vises på profilen din og i dette galleriet.",
+  "sk": "Ste pilot? Fotky a videá z Vášho portfólia sa zobrazujú vo Vašom profile aj v tejto galérii.",
+  "bg": "Пилот ли сте? Снимките и видеата от портфолиото ви се появяват в профила ви и в тази галерия.",
+  "hr": "Jeste li pilot? Fotografije i videozapisi iz vašeg portfelja prikazuju se na vašem profilu i u ovoj galeriji.",
+  "sl": "Ste pilot? Fotografije in videi iz vašega portfelja se prikažejo na vašem profilu in v tej galeriji.",
+  "lt": "Esate pilotas? Jūsų portfolio nuotraukos ir vaizdo įrašai rodomi Jūsų profilyje ir šioje galerijoje.",
+  "lv": "Esat pilots? Jūsu portfolio fotoattēli un video parādās Jūsu profilā un šajā galerijā.",
+  "et": "Olete piloot? Teie portfoolio fotod ja videod ilmuvad teie profiilile ja sellesse galeriisse."
  },
  "gallery.pilot_cta_btn": {
   "fr": "Ajouter des réalisations",
@@ -504,7 +588,14 @@
   "hu": "Munkái feltöltése",
   "da": "Tilføj dit arbejde",
   "fi": "Lisää töitäsi",
-  "nb": "Legg til arbeidene dine"
+  "nb": "Legg til arbeidene dine",
+  "sk": "Pridajte svoju prácu",
+  "bg": "Добавете работите си",
+  "hr": "Dodajte svoje radove",
+  "sl": "Dodajte svoja dela",
+  "lt": "Pridėkite savo darbus",
+  "lv": "Pievienot savus darbus",
+  "et": "Lisage oma tööd"
  },
  "gallery.client_cta": {
   "fr": "Un projet en tête ? Publiez une demande : les pilotes intéressés pourront vous faire une offre.",
@@ -543,7 +634,14 @@
   "hu": "Van egy projektötlete? Tegyen közzé egy kérést: az érdeklődő pilóták ajánlatot küldhetnek Önnek.",
   "da": "Har du et projekt i tankerne? Opret en forespørgsel: interesserede piloter kan sende dig et tilbud.",
   "fi": "Onko sinulla projekti mielessä? Julkaise pyyntö: kiinnostuneet lentäjät voivat lähettää sinulle tarjouksen.",
-  "nb": "Har du et prosjekt i tankene? Publiser en forespørsel: interesserte piloter kan sende deg et tilbud."
+  "nb": "Har du et prosjekt i tankene? Publiser en forespørsel: interesserte piloter kan sende deg et tilbud.",
+  "sk": "Máte na mysli projekt? Zverejnite požiadavku: piloti, ktorých zaujme, Vám môžu poslať ponuku.",
+  "bg": "Имате проект наум? Публикувайте заявка: заинтересованите пилоти могат да ви изпратят оферта.",
+  "hr": "Imate projekt na umu? Objavite zahtjev: zainteresirani piloti mogu vam poslati ponudu.",
+  "sl": "Imate projekt v mislih? Objavite zahtevo: zainteresirani piloti vam lahko pošljejo ponudbo.",
+  "lt": "Turite projekto idėją? Paskelbkite užklausą: susidomėję pilotai galės atsiųsti Jums pasiūlymą.",
+  "lv": "Jums ir iecerēts projekts? Publicējiet pieprasījumu: ieinteresētie piloti var nosūtīt Jums piedāvājumu.",
+  "et": "Kas teil on projekt silmas? Postitage päring: huvitatud piloodid saavad teile pakkumise saata."
  },
  "gallery.home_h": {
   "fr": "Réalisations récentes",
@@ -582,7 +680,14 @@
   "hu": "Legutóbbi munkák",
   "da": "Seneste arbejde",
   "fi": "Viimeisimmät työt",
-  "nb": "Nylige arbeider"
+  "nb": "Nylige arbeider",
+  "sk": "Nedávne práce",
+  "bg": "Последни работи",
+  "hr": "Nedavni radovi",
+  "sl": "Nedavna dela",
+  "lt": "Naujausi darbai",
+  "lv": "Jaunākie darbi",
+  "et": "Hiljutised tööd"
  },
  "gallery.home_all": {
   "fr": "Toutes les réalisations",
@@ -621,7 +726,14 @@
   "hu": "Összes munka megtekintése",
   "da": "Se alt arbejde",
   "fi": "Katso kaikki työt",
-  "nb": "Se alle arbeider"
+  "nb": "Se alle arbeider",
+  "sk": "Zobraziť všetky práce",
+  "bg": "Вижте всички работи",
+  "hr": "Pogledaj sve radove",
+  "sl": "Vsa dela",
+  "lt": "Visi darbai",
+  "lv": "Skatīt visus darbus",
+  "et": "Vaata kõiki töid"
  },
  "gallery.portfolio_note": {
   "fr": "Vos réalisations paraissent sur votre fiche publique et dans la galerie des réalisations, avec votre nom et un lien vers votre fiche.",
@@ -660,7 +772,14 @@
   "hu": "A munkái megjelennek a nyilvános profilján és a munkák galériájában, az Ön nevével és a profiljára mutató linkkel.",
   "da": "Dit arbejde vises på din offentlige profil og i galleriet med dit navn og et link til din profil.",
   "fi": "Työsi näkyvät julkisessa profiilissasi ja töiden galleriassa nimelläsi ja linkillä profiiliisi.",
-  "nb": "Arbeidene dine vises på den offentlige profilen din og i galleriet, med navnet ditt og en lenke til profilen."
+  "nb": "Arbeidene dine vises på den offentlige profilen din og i galleriet, med navnet ditt og en lenke til profilen.",
+  "sk": "Vaše práce sa zobrazujú vo Vašom verejnom profile a v galérii prác, s Vaším menom a odkazom na Váš profil.",
+  "bg": "Работите ви се появяват в публичния ви профил и в галерията, с вашето име и връзка към профила ви.",
+  "hr": "Vaši se radovi prikazuju na vašem javnom profilu i u galeriji radova, s vašim imenom i poveznicom na vaš profil.",
+  "sl": "Vaša dela se prikažejo na vašem javnem profilu in v galeriji del, z vašim imenom in povezavo do profila.",
+  "lt": "Jūsų darbai rodomi Jūsų viešame profilyje ir darbų galerijoje su Jūsų vardu ir nuoroda į profilį.",
+  "lv": "Jūsu darbi parādās Jūsu publiskajā profilā un darbu galerijā ar Jūsu vārdu un saiti uz Jūsu profilu.",
+  "et": "Teie tööd ilmuvad teie avalikule profiilile ja tööde galeriisse koos teie nime ja lingiga teie profiilile."
  },
  "gallery.auto_note": {
   "fr": "Titres traduits automatiquement depuis la langue du pilote.",
@@ -699,7 +818,14 @@
   "hu": "A címeket automatikusan fordítottuk a pilóta nyelvéről.",
   "da": "Titler oversat automatisk fra pilotens sprog.",
   "fi": "Otsikot on käännetty automaattisesti lentäjän kielestä.",
-  "nb": "Titlene er automatisk oversatt fra pilotens språk."
+  "nb": "Titlene er automatisk oversatt fra pilotens språk.",
+  "sk": "Názvy automaticky preložené z jazyka pilota.",
+  "bg": "Заглавията са преведени автоматично от езика на пилота.",
+  "hr": "Naslovi su automatski prevedeni s jezika pilota.",
+  "sl": "Naslovi so samodejno prevedeni iz pilotovega jezika.",
+  "lt": "Pavadinimai automatiškai išversti iš piloto kalbos.",
+  "lv": "Nosaukumi automātiski tulkoti no pilota valodas.",
+  "et": "Pealkirjad on automaatselt tõlgitud piloodi keelest."
  },
  "gallery.original": {
   "fr": "Titre d'origine : {text}",
@@ -738,6 +864,13 @@
   "hu": "Eredeti cím: {text}",
   "da": "Originaltitel: {text}",
   "fi": "Alkuperäinen otsikko: {text}",
-  "nb": "Originaltittel: {text}"
+  "nb": "Originaltittel: {text}",
+  "sk": "Pôvodný názov: {text}",
+  "bg": "Оригинално заглавие: {text}",
+  "hr": "Izvorni naslov: {text}",
+  "sl": "Izvirni naslov: {text}",
+  "lt": "Originalus pavadinimas: {text}",
+  "lv": "Oriģinālais nosaukums: {text}",
+  "et": "Algne pealkiri: {text}"
  }
 }

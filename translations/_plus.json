@@ -36,7 +36,14 @@
   "hu": "Húzzon ide egy fájlt, vagy kattintson a kiválasztáshoz",
   "da": "Slip en fil her, eller klik for at vælge en",
   "fi": "Pudota tiedosto tähän tai valitse napsauttamalla",
-  "nb": "Slipp en fil her eller klikk for å velge en"
+  "nb": "Slipp en fil her eller klikk for å velge en",
+  "sk": "Presuňte sem súbor alebo kliknutím vyberte",
+  "bg": "Пуснете файл тук или щракнете, за да изберете",
+  "hr": "Ispustite datoteku ovdje ili kliknite kako biste je odabrali",
+  "sl": "Spustite datoteko sem ali kliknite, da jo izberete",
+  "lt": "Nutempkite failą čia arba spustelėkite, kad pasirinktumėte",
+  "lv": "Ievelciet failu šeit vai noklikšķiniet, lai to izvēlētos",
+  "et": "Lohistage fail siia või klõpsake selle valimiseks"
  },
  "plus.drop_many": {
   "fr": "Glissez vos fichiers ici ou cliquez pour les choisir",
@@ -75,7 +82,14 @@
   "hu": "Húzza ide a fájljait, vagy kattintson a kiválasztáshoz",
   "da": "Slip dine filer her, eller klik for at vælge dem",
   "fi": "Pudota tiedostosi tähän tai valitse napsauttamalla",
-  "nb": "Slipp filene dine her eller klikk for å velge dem"
+  "nb": "Slipp filene dine her eller klikk for å velge dem",
+  "sk": "Presuňte sem súbory alebo kliknutím vyberte",
+  "bg": "Пуснете файловете си тук или щракнете, за да ги изберете",
+  "hr": "Ispustite datoteke ovdje ili kliknite kako biste ih odabrali",
+  "sl": "Spustite datoteke sem ali kliknite, da jih izberete",
+  "lt": "Nutempkite failus čia arba spustelėkite, kad pasirinktumėte",
+  "lv": "Ievelciet failus šeit vai noklikšķiniet, lai tos izvēlētos",
+  "et": "Lohistage failid siia või klõpsake nende valimiseks"
  },
  "plus.sending": {
   "fr": "Envoi",
@@ -114,7 +128,14 @@
   "hu": "Feltöltés",
   "da": "Uploader",
   "fi": "Lähetetään",
-  "nb": "Laster opp"
+  "nb": "Laster opp",
+  "sk": "Nahráva sa",
+  "bg": "Качване",
+  "hr": "Učitavanje",
+  "sl": "Nalaganje",
+  "lt": "Įkeliama",
+  "lv": "Augšupielādē",
+  "et": "Üleslaadimine"
  },
  "plus.processing": {
   "fr": "Traitement en cours…",
@@ -153,7 +174,14 @@
   "hu": "Feldolgozás…",
   "da": "Behandler…",
   "fi": "Käsitellään…",
-  "nb": "Behandler…"
+  "nb": "Behandler…",
+  "sk": "Spracúva sa…",
+  "bg": "Обработка…",
+  "hr": "Obrada…",
+  "sl": "Obdelava …",
+  "lt": "Apdorojama…",
+  "lv": "Apstrādā…",
+  "et": "Töötlemine…"
  },
  "plus.upload_error": {
   "fr": "Échec de l'envoi. Vérifiez votre connexion et réessayez.",
@@ -192,7 +220,14 @@
   "hu": "A feltöltés nem sikerült. Ellenőrizze a kapcsolatot, és próbálja újra.",
   "da": "Uploaden mislykkedes. Tjek din forbindelse, og prøv igen.",
   "fi": "Lähetys epäonnistui. Tarkista yhteytesi ja yritä uudelleen.",
-  "nb": "Opplastingen mislyktes. Sjekk tilkoblingen og prøv igjen."
+  "nb": "Opplastingen mislyktes. Sjekk tilkoblingen og prøv igjen.",
+  "sk": "Nahrávanie zlyhalo. Skontrolujte pripojenie a skúste to znova.",
+  "bg": "Качването е неуспешно. Проверете връзката си и опитайте отново.",
+  "hr": "Učitavanje nije uspjelo. Provjerite vezu i pokušajte ponovno.",
+  "sl": "Nalaganje ni uspelo. Preverite povezavo in poskusite znova.",
+  "lt": "Įkelti nepavyko. Patikrinkite ryšį ir bandykite dar kartą.",
+  "lv": "Augšupielāde neizdevās. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
+  "et": "Üleslaadimine ebaõnnestus. Kontrollige ühendust ja proovige uuesti."
  },
  "plus.remove": {
   "fr": "Retirer",
@@ -231,7 +266,14 @@
   "hu": "Eltávolítás",
   "da": "Fjern",
   "fi": "Poista",
-  "nb": "Fjern"
+  "nb": "Fjern",
+  "sk": "Odstrániť",
+  "bg": "Премахване",
+  "hr": "Ukloni",
+  "sl": "Odstrani",
+  "lt": "Pašalinti",
+  "lv": "Noņemt",
+  "et": "Eemalda"
  },
  "plus.video_limit_why": {
   "fr": "Jusqu'à {n} vidéos : gardez vos meilleures. Chacune reçoit une image d'aperçu et une version allégée qui se lance vite chez le client.",
@@ -270,7 +312,14 @@
   "hu": "Legfeljebb {n} videó: a legjobbakat tartsa meg. Mindegyik kap egy előnézeti képet és egy könnyített változatot, amely gyorsan elindul az ügyfeleknél.",
   "da": "Op til {n} videoer: behold de bedste. Hver får et forhåndsvisningsbillede og en lettere version, der starter hurtigt for kunderne.",
   "fi": "Enintään {n} videota: pidä parhaasi. Jokainen saa esikatselukuvan ja kevyemmän version, joka käynnistyy asiakkaille nopeasti.",
-  "nb": "Opptil {n} videoer: behold de beste. Hver av dem får et forhåndsvisningsbilde og en lettere versjon som starter raskt for kundene."
+  "nb": "Opptil {n} videoer: behold de beste. Hver av dem får et forhåndsvisningsbilde og en lettere versjon som starter raskt for kundene.",
+  "sk": "Najviac {n} videí: ponechajte si tie najlepšie. Každé dostane náhľadový obrázok a odľahčenú verziu, ktorá sa klientom rýchlo spustí.",
+  "bg": "До {n} видеа: запазете най-добрите. Всяко получава изображение за преглед и по-лека версия, която се стартира бързо за клиентите.",
+  "hr": "Do {n} videozapisa: zadržite najbolje. Svaki dobiva sliku pregleda i lakšu verziju koja se klijentima brzo pokreće.",
+  "sl": "Največ {n} videov: obdržite najboljše. Vsak dobi predogledno sliko in lažjo različico, ki se naročnikom hitro zažene.",
+  "lt": "Iki {n} vaizdo įrašų: palikite geriausius. Kiekvienas gauna peržiūros vaizdą ir lengvesnę versiją, kuri klientams greitai pasileidžia.",
+  "lv": "Līdz {n} video: paturiet labākos. Katram tiek izveidots priekšskatījuma attēls un vieglāka versija, kas klientiem ātri ielādējas.",
+  "et": "Kuni {n} videot: hoidke alles parimad. Igaüks saab eelvaatepildi ja kergema versiooni, mis käivitub klientide jaoks kiiresti."
  },
  "plus.multi_title_hint": {
   "fr": "Plusieurs fichiers ? Le titre et la description vont au premier ; les autres prennent le nom du fichier, modifiable ensuite.",
@@ -309,7 +358,14 @@
   "hu": "Több fájl? A cím és a leírás az elsőhöz kerül; a többi a fájlnevét kapja, amelyet később szerkeszthet.",
   "da": "Flere filer? Titlen og beskrivelsen går til den første; de andre får deres filnavn, som du kan redigere senere.",
   "fi": "Useita tiedostoja? Otsikko ja kuvaus menevät ensimmäiselle; muut saavat tiedostonimensä, jota voit muokata myöhemmin.",
-  "nb": "Flere filer? Tittelen og beskrivelsen går til den første; de andre får filnavnet sitt, som du kan endre senere."
+  "nb": "Flere filer? Tittelen og beskrivelsen går til den første; de andre får filnavnet sitt, som du kan endre senere.",
+  "sk": "Viac súborov? Názov a popis sa priradia prvému; ostatné dostanú názov súboru, ktorý môžete neskôr upraviť.",
+  "bg": "Няколко файла? Заглавието и описанието отиват към първия; останалите получават името на файла си, което можете да редактирате по-късно.",
+  "hr": "Više datoteka? Naslov i opis idu uz prvu; ostale dobivaju naziv datoteke, koji kasnije možete urediti.",
+  "sl": "Več datotek? Naslov in opis veljata za prvo; druge dobijo ime datoteke, ki ga lahko pozneje uredite.",
+  "lt": "Keli failai? Pavadinimas ir aprašymas priskiriami pirmajam; kiti gauna savo failo pavadinimą, kurį vėliau galėsite redaguoti.",
+  "lv": "Vairāki faili? Nosaukums un apraksts tiek piešķirts pirmajam; pārējie saņem sava faila nosaukumu, ko vēlāk varat rediģēt.",
+  "et": "Mitu faili? Pealkiri ja kirjeldus lähevad esimesele; teised saavad oma failinime, mida saate hiljem muuta."
  },
  "plus.order_hint": {
   "fr": "La première réalisation sert d'aperçu sur votre fiche et dans l'annuaire. Changez l'ordre avec les flèches.",
@@ -348,7 +404,14 @@
   "hu": "Az első elem lesz az előnézet a profilján és a címtárban. A sorrendet a nyilakkal módosíthatja.",
   "da": "Dit første element bruges som forhåndsvisning på din profil og i oversigten. Skift rækkefølge med pilene.",
   "fi": "Ensimmäistä kohdettasi käytetään esikatseluna profiilissasi ja hakemistossa. Muuta järjestystä nuolilla.",
-  "nb": "Det første elementet brukes som forhåndsvisning på profilen din og i katalogen. Endre rekkefølgen med pilene."
+  "nb": "Det første elementet brukes som forhåndsvisning på profilen din og i katalogen. Endre rekkefølgen med pilene.",
+  "sk": "Vaša prvá položka slúži ako náhľad vo Vašom profile a v adresári. Poradie zmeníte šípkami.",
+  "bg": "Първият ви елемент се използва за преглед в профила ви и в каталога. Подредете ги със стрелките.",
+  "hr": "Vaša prva stavka služi kao pregled na vašem profilu i u imeniku. Redoslijed mijenjajte strelicama.",
+  "sl": "Vaše prvo delo se uporabi kot predogled na profilu in v imeniku. Vrstni red spremenite s puščicami.",
+  "lt": "Pirmasis elementas naudojamas kaip peržiūra Jūsų profilyje ir kataloge. Tvarką keiskite rodyklėmis.",
+  "lv": "Jūsu pirmais elements tiek izmantots kā priekšskatījums Jūsu profilā un katalogā. Mainiet secību ar bultiņām.",
+  "et": "Teie esimest üksust kasutatakse eelvaatena teie profiilil ja kataloogis. Muutke järjekorda nooltega."
  },
  "plus.featured": {
   "fr": "À la une",
@@ -387,7 +450,14 @@
   "hu": "Kiemelt",
   "da": "Fremhævet",
   "fi": "Nostettu",
-  "nb": "Fremhevet"
+  "nb": "Fremhevet",
+  "sk": "Vybrané",
+  "bg": "Акцент",
+  "hr": "Istaknuto",
+  "sl": "Izpostavljeno",
+  "lt": "Išskirtas",
+  "lv": "Izcelts",
+  "et": "Esile tõstetud"
  },
  "plus.move_up": {
   "fr": "Monter",
@@ -426,7 +496,14 @@
   "hu": "Feljebb",
   "da": "Flyt op",
   "fi": "Siirrä ylös",
-  "nb": "Flytt opp"
+  "nb": "Flytt opp",
+  "sk": "Posunúť vyššie",
+  "bg": "Нагоре",
+  "hr": "Pomakni gore",
+  "sl": "Premakni gor",
+  "lt": "Perkelti aukštyn",
+  "lv": "Pārvietot augšup",
+  "et": "Liiguta üles"
  },
  "plus.move_down": {
   "fr": "Descendre",
@@ -465,7 +542,14 @@
   "hu": "Lejjebb",
   "da": "Flyt ned",
   "fi": "Siirrä alas",
-  "nb": "Flytt ned"
+  "nb": "Flytt ned",
+  "sk": "Posunúť nižšie",
+  "bg": "Надолу",
+  "hr": "Pomakni dolje",
+  "sl": "Premakni dol",
+  "lt": "Perkelti žemyn",
+  "lv": "Pārvietot lejup",
+  "et": "Liiguta alla"
  },
  "plus.make_featured": {
   "fr": "Mettre à la une",
@@ -504,7 +588,14 @@
   "hu": "Kiemelés",
   "da": "Fremhæv",
   "fi": "Nosta esiin",
-  "nb": "Fremhev"
+  "nb": "Fremhev",
+  "sk": "Zvýrazniť",
+  "bg": "Поставяне на акцент",
+  "hr": "Istakni",
+  "sl": "Izpostavi",
+  "lt": "Išskirti",
+  "lv": "Izcelt",
+  "et": "Tõsta esile"
  },
  "plus.share_feed": {
   "fr": "Partager dans le Fil",
@@ -543,7 +634,14 @@
   "hu": "Megosztás a Hírfolyamon",
   "da": "Del i feedet",
   "fi": "Jaa syötteeseen",
-  "nb": "Del i feeden"
+  "nb": "Del i feeden",
+  "sk": "Zdieľať do kanála",
+  "bg": "Споделяне в потока",
+  "hr": "Podijeli u feedu",
+  "sl": "Deli v viru",
+  "lt": "Pasidalyti sraute",
+  "lv": "Kopīgot plūsmā",
+  "et": "Jaga voos"
  },
  "plus.shared_feed": {
   "fr": "Publié dans le Fil.",
@@ -582,7 +680,14 @@
   "hu": "Megjelent a Hírfolyamon.",
   "da": "Delt i feedet.",
   "fi": "Julkaistu syötteeseen.",
-  "nb": "Publisert i feeden."
+  "nb": "Publisert i feeden.",
+  "sk": "Zverejnené v kanáli.",
+  "bg": "Публикувано в потока.",
+  "hr": "Objavljeno u feedu.",
+  "sl": "Objavljeno v viru.",
+  "lt": "Paskelbta sraute.",
+  "lv": "Publicēts plūsmā.",
+  "et": "Postitatud voogu."
  },
  "plus.posts_of": {
   "fr": "Publications de {name}",
@@ -621,7 +726,14 @@
   "hu": "Bejegyzések – {name}",
   "da": "Opslag fra {name}",
   "fi": "Julkaisut: {name}",
-  "nb": "Innlegg fra {name}"
+  "nb": "Innlegg fra {name}",
+  "sk": "Príspevky – {name}",
+  "bg": "Публикации на {name}",
+  "hr": "Objave korisnika {name}",
+  "sl": "Objave uporabnika {name}",
+  "lt": "Įrašai, autorius: {name}",
+  "lv": "Lietotāja {name} ieraksti",
+  "et": "Kasutaja {name} postitused"
  },
  "plus.notifications": {
   "fr": "Notifications",
@@ -660,7 +772,14 @@
   "hu": "Értesítések",
   "da": "Notifikationer",
   "fi": "Ilmoitukset",
-  "nb": "Varsler"
+  "nb": "Varsler",
+  "sk": "Upozornenia",
+  "bg": "Известия",
+  "hr": "Obavijesti",
+  "sl": "Obvestila",
+  "lt": "Pranešimai",
+  "lv": "Paziņojumi",
+  "et": "Teavitused"
  },
  "plus.media_hint_multi": {
   "fr": "Jusqu'à {n} photos ou vidéos, {mb} Mo max chacune. Glissez-les ici.",
@@ -699,7 +818,14 @@
   "hu": "Legfeljebb {n} fotó vagy videó, egyenként legfeljebb {mb} MB. Húzza ide őket.",
   "da": "Op til {n} fotos eller videoer, maks. {mb} MB pr. stk. Slip dem her.",
   "fi": "Enintään {n} kuvaa tai videota, kukin enintään {mb} Mt. Pudota ne tähän.",
-  "nb": "Opptil {n} bilder eller videoer, maks. {mb} MB hver. Slipp dem her."
+  "nb": "Opptil {n} bilder eller videoer, maks. {mb} MB hver. Slipp dem her.",
+  "sk": "Najviac {n} fotiek alebo videí, každé max. {mb} MB. Presuňte ich sem.",
+  "bg": "До {n} снимки или видеа, макс. {mb} MB всяко. Пуснете ги тук.",
+  "hr": "Do {n} fotografija ili videozapisa, najviše {mb} MB svaki. Ispustite ih ovdje.",
+  "sl": "Do {n} fotografij ali videov, vsak največ {mb} MB. Spustite jih sem.",
+  "lt": "Iki {n} nuotraukų ar vaizdo įrašų, kiekvienas daugiausia {mb} MB. Nutempkite juos čia.",
+  "lv": "Līdz {n} fotoattēliem vai video, katrs maks. {mb} MB. Ievelciet tos šeit.",
+  "et": "Kuni {n} fotot või videot, igaüks kuni {mb} MB. Lohistage need siia."
  },
  "plus.filter_following": {
   "fr": "Abonnements",
@@ -738,7 +864,14 @@
   "hu": "Követettek",
   "da": "Følger",
   "fi": "Seurattavat",
-  "nb": "Følger"
+  "nb": "Følger",
+  "sk": "Sledované",
+  "bg": "Следвани",
+  "hr": "Praćeni",
+  "sl": "Sledim",
+  "lt": "Stebimi",
+  "lv": "Sekojamie",
+  "et": "Jälgitavad"
  },
  "plus.following_empty": {
   "fr": "Vous ne suivez encore personne. Appuyez sur « Suivre » à côté du nom d'un pilote pour voir ses publications ici.",
@@ -777,7 +910,14 @@
   "hu": "Még senkit sem követ. Koppintson a „Követés” gombra egy pilóta neve mellett, hogy itt lássa a bejegyzéseit.",
   "da": "Du følger ikke nogen endnu. Tryk på “Følg” ved siden af en pilots navn for at se vedkommendes opslag her.",
   "fi": "Et seuraa vielä ketään. Napauta ”Seuraa” lentäjän nimen vieressä nähdäksesi hänen julkaisunsa täällä.",
-  "nb": "Du følger ingen ennå. Trykk på «Følg» ved siden av navnet til en pilot for å se innleggene deres her."
+  "nb": "Du følger ingen ennå. Trykk på «Følg» ved siden av navnet til en pilot for å se innleggene deres her.",
+  "sk": "Zatiaľ nikoho nesledujete. Ťuknite na „Sledovať“ vedľa mena pilota a jeho príspevky uvidíte tu.",
+  "bg": "Все още не следвате никого. Докоснете „Следване“ до името на пилот, за да виждате публикациите му тук.",
+  "hr": "Još nikoga ne pratite. Dodirnite „Prati” pokraj imena pilota kako biste ovdje vidjeli njegove objave.",
+  "sl": "Še nikomur ne sledite. Tapnite „Sledi“ ob imenu pilota, da tukaj vidite njegove objave.",
+  "lt": "Dar nieko nestebite. Paspauskite „Stebėti“ šalia piloto vardo, kad čia matytumėte jo įrašus.",
+  "lv": "Jūs vēl nevienam nesekojat. Pieskarieties “Sekot” blakus pilota vārdam, lai šeit redzētu viņa ierakstus.",
+  "et": "Te ei jälgi veel kedagi. Puudutage piloodi nime kõrval „Jälgi“, et näha siin tema postitusi."
  },
  "plus.photo_by": {
   "fr": "Photo publiée par {name}",
@@ -816,7 +956,14 @@
   "hu": "Fotó – közzétette: {name}",
   "da": "Foto lagt op af {name}",
   "fi": "Kuvan julkaisi {name}",
-  "nb": "Bilde publisert av {name}"
+  "nb": "Bilde publisert av {name}",
+  "sk": "Fotku zverejnil(a) {name}",
+  "bg": "Снимка, публикувана от {name}",
+  "hr": "Fotografiju je objavio/la {name}",
+  "sl": "Fotografijo objavil {name}",
+  "lt": "Nuotrauką paskelbė {name}",
+  "lv": "Fotoattēlu publicējis {name}",
+  "et": "Foto postitas {name}"
  },
  "plus.prev": {
   "fr": "Précédente",
@@ -855,7 +1002,14 @@
   "hu": "Előző",
   "da": "Forrige",
   "fi": "Edellinen",
-  "nb": "Forrige"
+  "nb": "Forrige",
+  "sk": "Predchádzajúce",
+  "bg": "Предишна",
+  "hr": "Prethodna",
+  "sl": "Prejšnja",
+  "lt": "Ankstesnis",
+  "lv": "Iepriekšējais",
+  "et": "Eelmine"
  },
  "plus.next": {
   "fr": "Suivante",
@@ -894,7 +1048,14 @@
   "hu": "Következő",
   "da": "Næste",
   "fi": "Seuraava",
-  "nb": "Neste"
+  "nb": "Neste",
+  "sk": "Ďalšie",
+  "bg": "Следваща",
+  "hr": "Sljedeća",
+  "sl": "Naslednja",
+  "lt": "Kitas",
+  "lv": "Nākamais",
+  "et": "Järgmine"
  },
  "plus.post_menu": {
   "fr": "Options de la publication",
@@ -933,7 +1094,14 @@
   "hu": "Bejegyzés beállításai",
   "da": "Indstillinger for opslag",
   "fi": "Julkaisun asetukset",
-  "nb": "Innleggsvalg"
+  "nb": "Innleggsvalg",
+  "sk": "Možnosti príspevku",
+  "bg": "Опции на публикацията",
+  "hr": "Mogućnosti objave",
+  "sl": "Možnosti objave",
+  "lt": "Įrašo parinktys",
+  "lv": "Ieraksta opcijas",
+  "et": "Postituse valikud"
  },
  "plus.follow": {
   "fr": "Suivre",
@@ -972,7 +1140,14 @@
   "hu": "Követés",
   "da": "Følg",
   "fi": "Seuraa",
-  "nb": "Følg"
+  "nb": "Følg",
+  "sk": "Sledovať",
+  "bg": "Следване",
+  "hr": "Prati",
+  "sl": "Sledi",
+  "lt": "Stebėti",
+  "lv": "Sekot",
+  "et": "Jälgi"
  },
  "plus.following": {
   "fr": "Abonné",
@@ -1011,7 +1186,14 @@
   "hu": "Követve",
   "da": "Følger",
   "fi": "Seurataan",
-  "nb": "Følger"
+  "nb": "Følger",
+  "sk": "Sledujete",
+  "bg": "Следвате",
+  "hr": "Pratite",
+  "sl": "Sledim",
+  "lt": "Stebite",
+  "lv": "Jūs sekojat",
+  "et": "Jälgite"
  },
  "plus.theme_toggle": {
   "fr": "Changer de thème clair ou sombre",
@@ -1050,7 +1232,14 @@
   "hu": "Váltás világos és sötét téma között",
   "da": "Skift mellem lyst og mørkt tema",
   "fi": "Vaihda vaalean ja tumman teeman välillä",
-  "nb": "Bytt mellom lyst og mørkt tema"
+  "nb": "Bytt mellom lyst og mørkt tema",
+  "sk": "Prepnúť medzi svetlou a tmavou témou",
+  "bg": "Превключване между светла и тъмна тема",
+  "hr": "Prebaci između svijetle i tamne teme",
+  "sl": "Preklopi med svetlo in temno temo",
+  "lt": "Perjungti šviesią ir tamsią temą",
+  "lv": "Pārslēgt starp gaišo un tumšo motīvu",
+  "et": "Lülita heleda ja tumeda teema vahel"
  },
  "plus.notif_like": {
   "fr": "a aimé votre publication.",
@@ -1089,7 +1278,14 @@
   "hu": "kedvelte a bejegyzését.",
   "da": "synes godt om dit opslag.",
   "fi": "tykkäsi julkaisustasi.",
-  "nb": "likte innlegget ditt."
+  "nb": "likte innlegget ditt.",
+  "sk": "označil(a) Váš príspevok ako „páči sa mi“.",
+  "bg": "хареса публикацията ви.",
+  "hr": "reagira na vašu objavu sa „sviđa mi se”.",
+  "sl": "je všečkal vašo objavo.",
+  "lt": "pažymėjo, kad Jūsų įrašas patinka.",
+  "lv": "atzīmēja Jūsu ierakstu ar “patīk”.",
+  "et": "märkis teie postituse meeldivaks."
  },
  "plus.notif_comment": {
   "fr": "a commenté votre publication.",
@@ -1128,7 +1324,14 @@
   "hu": "hozzászólt a bejegyzéséhez.",
   "da": "har kommenteret dit opslag.",
   "fi": "kommentoi julkaisuasi.",
-  "nb": "kommenterte innlegget ditt."
+  "nb": "kommenterte innlegget ditt.",
+  "sk": "okomentoval(a) Váš príspevok.",
+  "bg": "коментира публикацията ви.",
+  "hr": "komentira vašu objavu.",
+  "sl": "je komentiral vašo objavo.",
+  "lt": "pakomentavo Jūsų įrašą.",
+  "lv": "komentēja Jūsu ierakstu.",
+  "et": "kommenteeris teie postitust."
  },
  "plus.notif_follow": {
   "fr": "vous suit maintenant.",
@@ -1167,7 +1370,14 @@
   "hu": "mostantól követi Önt.",
   "da": "følger dig nu.",
   "fi": "seuraa nyt sinua.",
-  "nb": "følger deg nå."
+  "nb": "følger deg nå.",
+  "sk": "Vás odteraz sleduje.",
+  "bg": "вече ви следва.",
+  "hr": "vas sada prati.",
+  "sl": "vam zdaj sledi.",
+  "lt": "dabar Jus stebi.",
+  "lv": "tagad Jums seko.",
+  "et": "jälgib nüüd teid."
  },
  "plus.see_post": {
   "fr": "Voir la publication",
@@ -1206,7 +1416,14 @@
   "hu": "Bejegyzés megtekintése",
   "da": "Se opslaget",
   "fi": "Näytä julkaisu",
-  "nb": "Se innlegget"
+  "nb": "Se innlegget",
+  "sk": "Zobraziť príspevok",
+  "bg": "Вижте публикацията",
+  "hr": "Pogledaj objavu",
+  "sl": "Ogled objave",
+  "lt": "Žiūrėti įrašą",
+  "lv": "Skatīt ierakstu",
+  "et": "Vaata postitust"
  },
  "plus.notif_empty": {
   "fr": "Aucune notification pour l'instant. Les j'aime, les commentaires et les nouveaux abonnés apparaîtront ici.",
@@ -1245,7 +1462,14 @@
   "hu": "Még nincs értesítés. A kedvelések, hozzászólások és új követők itt jelennek meg.",
   "da": "Ingen notifikationer endnu. Synes godt om, kommentarer og nye følgere vises her.",
   "fi": "Ei vielä ilmoituksia. Tykkäykset, kommentit ja uudet seuraajat näkyvät täällä.",
-  "nb": "Ingen varsler ennå. Likerklikk, kommentarer og nye følgere vises her."
+  "nb": "Ingen varsler ennå. Likerklikk, kommentarer og nye følgere vises her.",
+  "sk": "Zatiaľ žiadne upozornenia. Zobrazia sa tu „páči sa mi“, komentáre a noví sledujúci.",
+  "bg": "Все още няма известия. Харесванията, коментарите и новите последователи ще се появяват тук.",
+  "hr": "Još nema obavijesti. Ovdje će se prikazivati oznake „sviđa mi se”, komentari i novi pratitelji.",
+  "sl": "Obvestil še ni. Tukaj se bodo prikazali všečki, komentarji in novi sledilci.",
+  "lt": "Pranešimų dar nėra. Čia bus rodomi „patinka“ paspaudimai, komentarai ir nauji sekėjai.",
+  "lv": "Vēl nav paziņojumu. Šeit parādīsies “patīk” atzīmes, komentāri un jauni sekotāji.",
+  "et": "Teavitusi veel pole. Meeldimised, kommentaarid ja uued jälgijad ilmuvad siia."
  },
  "plus.from": {
   "fr": "dès",
@@ -1284,7 +1508,14 @@
   "hu": "kezdő ár:",
   "da": "fra",
   "fi": "alkaen",
-  "nb": "fra"
+  "nb": "fra",
+  "sk": "od",
+  "bg": "от",
+  "hr": "od",
+  "sl": "od",
+  "lt": "nuo",
+  "lv": "no",
+  "et": "alates"
  },
  "plus.see_packages": {
   "fr": "Voir les forfaits",
@@ -1323,7 +1554,14 @@
   "hu": "Csomagok megtekintése",
   "da": "Se pakker",
   "fi": "Näytä paketit",
-  "nb": "Se pakker"
+  "nb": "Se pakker",
+  "sk": "Zobraziť balíky",
+  "bg": "Вижте пакетите",
+  "hr": "Pogledaj pakete",
+  "sl": "Ogled paketov",
+  "lt": "Peržiūrėti paketus",
+  "lv": "Skatīt paketes",
+  "et": "Vaata pakette"
  },
  "plus.per_day": {
   "fr": "jour",
@@ -1362,7 +1600,14 @@
   "hu": "nap",
   "da": "dag",
   "fi": "päivä",
-  "nb": "dag"
+  "nb": "dag",
+  "sk": "deň",
+  "bg": "ден",
+  "hr": "dan",
+  "sl": "dan",
+  "lt": "d.",
+  "lv": "diena",
+  "et": "päev"
  },
  "plus.recent_posts": {
   "fr": "Dernières publications",
@@ -1401,7 +1646,14 @@
   "hu": "Legújabb bejegyzések",
   "da": "Seneste opslag",
   "fi": "Viimeisimmät julkaisut",
-  "nb": "Siste innlegg"
+  "nb": "Siste innlegg",
+  "sk": "Najnovšie príspevky",
+  "bg": "Последни публикации",
+  "hr": "Najnovije objave",
+  "sl": "Zadnje objave",
+  "lt": "Naujausi įrašai",
+  "lv": "Jaunākie ieraksti",
+  "et": "Viimased postitused"
  },
  "plus.all_posts": {
   "fr": "Toutes ses publications",
@@ -1440,7 +1692,14 @@
   "hu": "Összes bejegyzés",
   "da": "Alle opslag",
   "fi": "Kaikki julkaisut",
-  "nb": "Alle innlegg"
+  "nb": "Alle innlegg",
+  "sk": "Všetky príspevky",
+  "bg": "Всички публикации",
+  "hr": "Sve objave",
+  "sl": "Vse objave",
+  "lt": "Visi įrašai",
+  "lv": "Visi ieraksti",
+  "et": "Kõik postitused"
  },
  "plus.followers": {
   "fr": "abonné(s) sur le Fil",
@@ -1479,7 +1738,14 @@
   "hu": "követő a Hírfolyamon",
   "da": "følger(e) i feedet",
   "fi": "seuraaja(a) syötteessä",
-  "nb": "følger(e) i feeden"
+  "nb": "følger(e) i feeden",
+  "sk": "sledujúci v kanáli",
+  "bg": "последовател(и) в потока",
+  "hr": "pratitelja u feedu",
+  "sl": "sledilcev v viru",
+  "lt": "sekėjai sraute",
+  "lv": "sekotāji plūsmā",
+  "et": "jälgijat voos"
  },
  "plus.see_public": {
   "fr": "Voir ma fiche publique",
@@ -1518,7 +1784,14 @@
   "hu": "Nyilvános profilom megtekintése",
   "da": "Se min offentlige profil",
   "fi": "Näytä julkinen profiilini",
-  "nb": "Se den offentlige profilen min"
+  "nb": "Se den offentlige profilen min",
+  "sk": "Zobraziť môj verejný profil",
+  "bg": "Вижте публичния ми профил",
+  "hr": "Pogledaj moj javni profil",
+  "sl": "Ogled mojega javnega profila",
+  "lt": "Peržiūrėti mano viešą profilį",
+  "lv": "Skatīt manu publisko profilu",
+  "et": "Vaata minu avalikku profiili"
  },
  "plus.tab_profile": {
   "fr": "Profil",
@@ -1557,7 +1830,14 @@
   "hu": "Profil",
   "da": "Profil",
   "fi": "Profiili",
-  "nb": "Profil"
+  "nb": "Profil",
+  "sk": "Profil",
+  "bg": "Профил",
+  "hr": "Profil",
+  "sl": "Profil",
+  "lt": "Profilis",
+  "lv": "Profils",
+  "et": "Profiil"
  },
  "plus.tab_media": {
   "fr": "Photos et vidéos",
@@ -1596,7 +1876,14 @@
   "hu": "Fotók és videók",
   "da": "Fotos og videoer",
   "fi": "Kuvat ja videot",
-  "nb": "Bilder og videoer"
+  "nb": "Bilder og videoer",
+  "sk": "Fotky a videá",
+  "bg": "Снимки и видеа",
+  "hr": "Fotografije i videozapisi",
+  "sl": "Fotografije in videi",
+  "lt": "Nuotraukos ir vaizdo įrašai",
+  "lv": "Fotoattēli un video",
+  "et": "Fotod ja videod"
  },
  "plus.tab_payment": {
   "fr": "Paiement",
@@ -1635,7 +1922,14 @@
   "hu": "Fizetés",
   "da": "Betaling",
   "fi": "Maksu",
-  "nb": "Betaling"
+  "nb": "Betaling",
+  "sk": "Platba",
+  "bg": "Плащане",
+  "hr": "Plaćanje",
+  "sl": "Plačilo",
+  "lt": "Mokėjimai",
+  "lv": "Maksājumi",
+  "et": "Makse"
  },
  "plus.tab_licences": {
   "fr": "Brevets et assurance",
@@ -1674,7 +1968,14 @@
   "hu": "Képesítések és biztosítás",
   "da": "Certifikater og forsikring",
   "fi": "Pätevyydet ja vakuutus",
-  "nb": "Sertifikater og forsikring"
+  "nb": "Sertifikater og forsikring",
+  "sk": "Licencie a poistenie",
+  "bg": "Лицензи и застраховка",
+  "hr": "Dozvole i osiguranje",
+  "sl": "Licence in zavarovanje",
+  "lt": "Licencijos ir draudimas",
+  "lv": "Apliecības un apdrošināšana",
+  "et": "Load ja kindlustus"
  },
  "plus.tab_fleet": {
   "fr": "Flotte",
@@ -1713,7 +2014,14 @@
   "hu": "Flotta",
   "da": "Flåde",
   "fi": "Kalusto",
-  "nb": "Flåte"
+  "nb": "Flåte",
+  "sk": "Flotila",
+  "bg": "Техника",
+  "hr": "Flota",
+  "sl": "Flota",
+  "lt": "Technika",
+  "lv": "Dronu parks",
+  "et": "Droonipark"
  },
  "plus.attach": {
   "fr": "Joindre une photo, un plan ou un PDF",
@@ -1752,7 +2060,14 @@
   "hu": "Fotó, terv vagy PDF csatolása",
   "da": "Vedhæft et foto, en plan eller en PDF",
   "fi": "Liitä kuva, piirustus tai PDF",
-  "nb": "Legg ved et bilde, en tegning eller en PDF"
+  "nb": "Legg ved et bilde, en tegning eller en PDF",
+  "sk": "Priložiť fotku, plán alebo PDF",
+  "bg": "Прикачете снимка, план или PDF",
+  "hr": "Priložite fotografiju, nacrt ili PDF",
+  "sl": "Priložite fotografijo, načrt ali PDF",
+  "lt": "Pridėti nuotrauką, planą arba PDF",
+  "lv": "Pievienot fotoattēlu, plānu vai PDF",
+  "et": "Lisa foto, plaan või PDF"
  },
  "plus.views_rule": {
   "fr": "Depuis le 6 décembre 2026, une visite n'est comptée que si la fiche a réellement été affichée dans un navigateur pendant quelques secondes : les chiffres d'avant cette date comprennent des robots.",
@@ -1791,6 +2106,13 @@
   "hu": "2026. december 6. óta egy látogatás csak akkor számít, ha a profil ténylegesen megjelent egy böngészőben néhány másodpercig: az ezt megelőző adatok robotokat is tartalmaznak.",
   "da": "Siden 6. december 2026 tæller et besøg kun, hvis profilen faktisk blev vist i en browser i nogle sekunder: tal fra før den dato omfatter bots.",
   "fi": "6. joulukuuta 2026 alkaen käynti lasketaan vain, jos profiili oli todella näkyvissä selaimessa muutaman sekunnin: sitä aiemmat luvut sisältävät botteja.",
-  "nb": "Siden 6. desember 2026 teller et besøk bare hvis profilen faktisk ble vist i en nettleser i noen sekunder: tall fra før denne datoen inkluderer roboter."
+  "nb": "Siden 6. desember 2026 teller et besøk bare hvis profilen faktisk ble vist i en nettleser i noen sekunder: tall fra før denne datoen inkluderer roboter.",
+  "sk": "Od 6. decembra 2026 sa návšteva započíta len vtedy, ak sa profil skutočne zobrazil v prehliadači na niekoľko sekúnd: údaje pred týmto dátumom zahŕňajú roboty.",
+  "bg": "От 6 декември 2026 г. посещение се отчита само ако профилът действително е бил показан в браузър за няколко секунди: данните преди тази дата включват ботове.",
+  "hr": "Od 6. prosinca 2026. posjet se računa samo ako je profil stvarno bio prikazan u pregledniku nekoliko sekundi: brojke prije tog datuma uključuju botove.",
+  "sl": "Od 6. decembra 2026 se obisk šteje samo, če je bil profil res prikazan v brskalniku nekaj sekund: številke pred tem datumom vključujejo robote.",
+  "lt": "Nuo 2026 m. gruodžio 6 d. apsilankymas skaičiuojamas tik tada, kai profilis kelias sekundes iš tikrųjų rodomas naršyklėje: ankstesniuose skaičiuose yra ir robotų apsilankymų.",
+  "lv": "Kopš 2026. gada 6. decembra apmeklējums tiek skaitīts tikai tad, ja profils pārlūkā patiešām tika rādīts dažas sekundes: skaitļos pirms šī datuma ir iekļauti roboti.",
+  "et": "Alates 6. detsembrist 2026 loetakse külastust ainult siis, kui profiili kuvati brauseris tegelikult mõne sekundi jooksul: varasemad arvud sisaldavad roboteid."
  }
 }

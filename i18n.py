@@ -30,7 +30,8 @@ _FMT_DEFAULTS = {"fee": int(PLATFORM_FEE_PCT), "pilot_share": int(PILOT_SHARE_PC
 SUPPORTED = ("fr", "en", "es", "ru", "hi", "uk", "tr", "ur", "bn", "ar", "pt", "de", "vi", "id",
              "zh", "ja", "it", "sw", "tl", "fa", "ko", "pl",
              "am", "ne", "th", "ta", "he", "ha", "nl", "el", "ro",
-             "sv", "cs", "hu", "da", "fi", "nb")
+             "sv", "cs", "hu", "da", "fi", "nb",
+             "sk", "bg", "hr", "sl", "lt", "lv", "et")
 DEFAULT = "fr"
 COOKIE = "aube_lang"
 COOKIE_MAX_AGE = 60 * 60 * 24 * 365  # 1 an
@@ -79,6 +80,13 @@ LANGUAGE_META = {
     "da": ("Dansk",      "🇩🇰"),
     "fi": ("Suomi",      "🇫🇮"),
     "nb": ("Norsk",      "🇳🇴"),
+    "sk": ("Slovenčina", "🇸🇰"),
+    "bg": ("Български",  "🇧🇬"),
+    "hr": ("Hrvatski",   "🇭🇷"),
+    "sl": ("Slovenščina", "🇸🇮"),
+    "lt": ("Lietuvių",   "🇱🇹"),
+    "lv": ("Latviešu",   "🇱🇻"),
+    "et": ("Eesti",      "🇪🇪"),
 }
 
 # Palettes d'accent de l'interface : le nom est celui d'un ciel, la couleur
@@ -122,6 +130,7 @@ LOCALES = {
     "it": "it_IT", "ru": "ru_RU", "ar": "ar_AR", "zh": "zh_CN", "hi": "hi_IN",
     "uk": "uk_UA", "tr": "tr_TR", "ur": "ur_PK", "bn": "bn_BD", "vi": "vi_VN", "id": "id_ID",
     "sv": "sv_SE", "cs": "cs_CZ", "hu": "hu_HU", "da": "da_DK", "fi": "fi_FI", "nb": "nb_NO",
+    "sk": "sk_SK", "bg": "bg_BG", "hr": "hr_HR", "sl": "sl_SI", "lt": "lt_LT", "lv": "lv_LV", "et": "et_EE",
 }
 
 
@@ -2187,7 +2196,8 @@ except (OSError, ValueError) as _exc:
 
 EXTRA_LANGS = ("ar", "pt", "de", "vi", "id", "zh", "ja", "it", "sw", "tl", "fa", "ko", "pl",
                "am", "ne", "th", "ta", "he", "ha", "nl", "el", "ro",
-               "sv", "cs", "hu", "da", "fi", "nb")
+               "sv", "cs", "hu", "da", "fi", "nb",
+               "sk", "bg", "hr", "sl", "lt", "lv", "et")
 _TRANSLATIONS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "translations")
 
 

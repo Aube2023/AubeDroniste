@@ -36,7 +36,14 @@
     "hu": "Effektek",
     "da": "Effekter",
     "fi": "Tehosteet",
-    "nb": "Effekter"
+    "nb": "Effekter",
+    "sk": "Efekty",
+    "bg": "Ефекти",
+    "hr": "Efekti",
+    "sl": "Učinki",
+    "lt": "Efektai",
+    "lv": "Efekti",
+    "et": "Efektid"
   },
   "fx.drone": {
     "fr": "Drone",
@@ -75,7 +82,14 @@
     "hu": "Drón",
     "da": "Drone",
     "fi": "Drone",
-    "nb": "Drone"
+    "nb": "Drone",
+    "sk": "Dron",
+    "bg": "Дрон",
+    "hr": "Dron",
+    "sl": "Dron",
+    "lt": "Dronas",
+    "lv": "Drons",
+    "et": "Droon"
   },
   "fx.radar": {
     "fr": "Radar",
@@ -114,7 +128,14 @@
     "hu": "Radar",
     "da": "Radar",
     "fi": "Tutka",
-    "nb": "Radar"
+    "nb": "Radar",
+    "sk": "Radar",
+    "bg": "Радар",
+    "hr": "Radar",
+    "sl": "Radar",
+    "lt": "Radaras",
+    "lv": "Radars",
+    "et": "Radar"
   },
   "fx.holo": {
     "fr": "Hologramme",
@@ -153,7 +174,14 @@
     "hu": "Hologram",
     "da": "Hologram",
     "fi": "Hologrammi",
-    "nb": "Hologram"
+    "nb": "Hologram",
+    "sk": "Hologram",
+    "bg": "Холограма",
+    "hr": "Hologram",
+    "sl": "Hologram",
+    "lt": "Holograma",
+    "lv": "Hologramma",
+    "et": "Hologramm"
   },
   "fx.trajet": {
     "fr": "Trajectoire",
@@ -192,7 +220,14 @@
     "hu": "Repülési útvonal",
     "da": "Flyverute",
     "fi": "Lentoreitti",
-    "nb": "Flyrute"
+    "nb": "Flyrute",
+    "sk": "Trasa letu",
+    "bg": "Траектория на полета",
+    "hr": "Putanja leta",
+    "sl": "Pot leta",
+    "lt": "Skrydžio trajektorija",
+    "lv": "Lidojuma trajektorija",
+    "et": "Lennutrajektoor"
   },
   "fx.none": {
     "fr": "Aucun",
@@ -231,6 +266,13 @@
     "hu": "Nincs",
     "da": "Ingen",
     "fi": "Ei mitään",
-    "nb": "Ingen"
+    "nb": "Ingen",
+    "sk": "Žiadne",
+    "bg": "Без",
+    "hr": "Bez efekta",
+    "sl": "Brez",
+    "lt": "Jokių",
+    "lv": "Nav",
+    "et": "Puudub"
   }
 }

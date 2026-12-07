@@ -36,7 +36,14 @@
   "hu": "Állásajánlat ingyenes közzététele",
   "da": "Slå et job op gratis",
   "fi": "Julkaise työpaikkailmoitus maksutta",
-  "nb": "Publiser en stilling gratis"
+  "nb": "Publiser en stilling gratis",
+  "sk": "Zverejniť pracovnú ponuku zadarmo",
+  "bg": "Публикувайте обява за работа безплатно",
+  "hr": "Besplatno objavite oglas za posao",
+  "sl": "Brezplačno objavite zaposlitev",
+  "lt": "Paskelbti darbo skelbimą nemokamai",
+  "lv": "Publicēt vakanci bez maksas",
+  "et": "Postita tööpakkumine tasuta"
  },
  "job.cta_lead": {
   "fr": "Entreprises et écoles : publiez vos postes avec votre logo. C'est gratuit, et chaque offre est vérifiée avant sa mise en ligne.",
@@ -75,7 +82,14 @@
   "hu": "Cégek és iskolák: tegyék közzé álláshirdetéseiket a logójukkal. Ingyenes, és minden hirdetést ellenőrzünk a megjelenés előtt.",
   "da": "Virksomheder og skoler: slå jeres ledige stillinger op med jeres logo. Det er gratis, og hvert opslag kontrolleres, før det går live.",
   "fi": "Yritykset ja oppilaitokset: julkaiskaa avoimet paikkanne logonne kanssa. Se on maksutonta, ja jokainen ilmoitus tarkistetaan ennen julkaisua.",
-  "nb": "Bedrifter og skoler: publiser ledige stillinger med logoen deres. Det er gratis, og hver annonse kontrolleres før den publiseres."
+  "nb": "Bedrifter og skoler: publiser ledige stillinger med logoen deres. Det er gratis, og hver annonse kontrolleres før den publiseres.",
+  "sk": "Firmy a školy: zverejnite svoje voľné pozície so svojím logom. Je to zadarmo a každá ponuka sa pred zverejnením kontroluje.",
+  "bg": "Фирми и школи: публикувайте свободните си позиции с вашето лого. Безплатно е и всяка обява се проверява, преди да бъде публикувана.",
+  "hr": "Tvrtke i škole: objavite slobodna radna mjesta sa svojim logotipom. Besplatno je, a svaki se oglas provjerava prije objave.",
+  "sl": "Podjetja in šole: objavite prosta delovna mesta s svojim logotipom. Brezplačno, vsak oglas pa preverimo pred objavo.",
+  "lt": "Įmonės ir mokyklos: skelbkite laisvas darbo vietas su savo logotipu. Tai nemokama, o kiekvienas skelbimas patikrinamas prieš jį paskelbiant.",
+  "lv": "Uzņēmumi un skolas: publicējiet savas vakances ar savu logotipu. Tas ir bez maksas, un katrs sludinājums tiek pārbaudīts pirms publicēšanas.",
+  "et": "Ettevõtted ja koolid: postitage oma vabad ametikohad koos logoga. See on tasuta ja iga kuulutus kontrollitakse enne avaldamist."
  },
  "job.direct_source": {
   "fr": "Offre déposée sur AubePilot par l'employeur",
@@ -114,7 +128,14 @@
   "hu": "A munkáltató tette közzé az AubePiloton",
   "da": "Slået op på AubePilot af arbejdsgiveren",
   "fi": "Työnantajan julkaisema AubePilotissa",
-  "nb": "Publisert på AubePilot av arbeidsgiveren"
+  "nb": "Publisert på AubePilot av arbeidsgiveren",
+  "sk": "Zverejnené na AubePilot zamestnávateľom",
+  "bg": "Публикувано в AubePilot от работодателя",
+  "hr": "Oglas je na AubePilotu objavio poslodavac",
+  "sl": "Na AubePilot objavil delodajalec",
+  "lt": "Darbdavio paskelbta AubePilot platformoje",
+  "lv": "Darba devējs publicējis AubePilot platformā",
+  "et": "Postitatud AubePilot'is tööandja poolt"
  },
  "job.form_h1": {
   "fr": "Publier une offre d'emploi",
@@ -153,7 +174,14 @@
   "hu": "Állásajánlat közzététele",
   "da": "Slå et job op",
   "fi": "Julkaise työpaikkailmoitus",
-  "nb": "Publiser en stilling"
+  "nb": "Publiser en stilling",
+  "sk": "Zverejniť pracovnú ponuku",
+  "bg": "Публикуване на обява за работа",
+  "hr": "Objavite oglas za posao",
+  "sl": "Objavite zaposlitev",
+  "lt": "Paskelbti darbo skelbimą",
+  "lv": "Publicēt vakanci",
+  "et": "Postita tööpakkumine"
  },
  "job.edit_h1": {
   "fr": "Modifier l'offre",
@@ -192,7 +220,14 @@
   "hu": "Álláshirdetés szerkesztése",
   "da": "Redigér jobopslaget",
   "fi": "Muokkaa työpaikkailmoitusta",
-  "nb": "Rediger stillingsannonsen"
+  "nb": "Rediger stillingsannonsen",
+  "sk": "Upraviť pracovnú ponuku",
+  "bg": "Редактиране на обявата за работа",
+  "hr": "Uredite oglas za posao",
+  "sl": "Uredite oglas za zaposlitev",
+  "lt": "Redaguoti darbo skelbimą",
+  "lv": "Rediģēt darba sludinājumu",
+  "et": "Muuda tööpakkumist"
  },
  "job.form_lead": {
   "fr": "Gratuit. Chaque offre, et chaque modification, est vérifiée par l'équipe AubePilot avant sa mise en ligne, en général sous 24 h.",
@@ -231,7 +266,14 @@
   "hu": "Ingyenes. Minden álláshirdetést és annak minden módosítását az AubePilot csapata ellenőrzi a megjelenés előtt, általában 24 órán belül.",
   "da": "Gratis. Hvert jobopslag og hver ændring kontrolleres af AubePilot-teamet, før det går live, normalt inden for 24 t.",
   "fi": "Maksuton. AubePilot-tiimi tarkistaa jokaisen työpaikkailmoituksen ja sen jokaisen muutoksen ennen julkaisua, yleensä 24 tunnin kuluessa.",
-  "nb": "Gratis. Hver stillingsannonse, og hver endring av den, kontrolleres av AubePilot-teamet før publisering, vanligvis innen 24 t."
+  "nb": "Gratis. Hver stillingsannonse, og hver endring av den, kontrolleres av AubePilot-teamet før publisering, vanligvis innen 24 t.",
+  "sk": "Zadarmo. Každú pracovnú ponuku aj každú jej zmenu skontroluje tím AubePilot pred zverejnením, zvyčajne do 24 h.",
+  "bg": "Безплатно. Всяка обява за работа и всяка промяна в нея се проверяват от екипа на AubePilot преди публикуване, обикновено до 24 ч.",
+  "hr": "Besplatno. Svaki oglas za posao i svaku njegovu izmjenu tim AubePilota provjerava prije objave, obično u roku od 24 h.",
+  "sl": "Brezplačno. Vsak oglas za zaposlitev in vsako njegovo spremembo pred objavo preveri ekipa AubePilot, običajno v 24 urah.",
+  "lt": "Nemokamai. Kiekvieną darbo skelbimą ir kiekvieną jo pakeitimą prieš paskelbiant patikrina AubePilot komanda, paprastai per 24 val.",
+  "lv": "Bez maksas. Katru darba sludinājumu un katras tā izmaiņas pirms publicēšanas pārbauda AubePilot komanda, parasti 24 h laikā.",
+  "et": "Tasuta. AubePilot'i meeskond kontrollib iga tööpakkumist ja iga selle muudatust enne avaldamist, tavaliselt 24 tunni jooksul."
  },
  "job.aside_logo": {
   "fr": "Votre logo s'affiche sur l'offre et dans la liste des emplois.",
@@ -270,7 +312,14 @@
   "hu": "A logója megjelenik a hirdetésen és az állások listájában.",
   "da": "Dit logo vises på opslaget og i joblisten.",
   "fi": "Logosi näkyy ilmoituksessa ja työpaikkaluettelossa.",
-  "nb": "Logoen din vises på annonsen og i stillingslisten."
+  "nb": "Logoen din vises på annonsen og i stillingslisten.",
+  "sk": "Vaše logo sa zobrazí v ponuke aj v zozname pracovných miest.",
+  "bg": "Логото ви се показва в обявата и в списъка с обяви.",
+  "hr": "Vaš se logotip prikazuje na oglasu i na popisu poslova.",
+  "sl": "Vaš logotip se prikaže na oglasu in na seznamu zaposlitev.",
+  "lt": "Jūsų logotipas rodomas skelbime ir darbo pasiūlymų sąraše.",
+  "lv": "Jūsu logotips parādās sludinājumā un vakanču sarakstā.",
+  "et": "Teie logo kuvatakse kuulutusel ja tööpakkumiste loendis."
  },
  "job.aside_alerts": {
   "fr": "Les pilotes de votre pays la reçoivent dans le courriel du lundi.",
@@ -309,7 +358,14 @@
   "hu": "Az Ön országában lévő pilóták megkapják a hétfői e-mailben.",
   "da": "Piloter i dit land modtager det i mandagsmailen.",
   "fi": "Maasi lentäjät saavat sen maanantain sähköpostissa.",
-  "nb": "Piloter i landet ditt får den i e-posten på mandag."
+  "nb": "Piloter i landet ditt får den i e-posten på mandag.",
+  "sk": "Piloti vo Vašej krajine ju dostanú v pondelkovom e-maile.",
+  "bg": "Пилотите във вашата държава я получават в имейла от понеделник.",
+  "hr": "Piloti u vašoj zemlji primaju ga u ponedjeljnoj e-poruci.",
+  "sl": "Piloti v vaši državi ga prejmejo v ponedeljkovem e-poštnem sporočilu.",
+  "lt": "Jūsų šalies pilotai jį gauna pirmadienio el. laiške.",
+  "lv": "Piloti Jūsu valstī to saņem pirmdienas e-pastā.",
+  "et": "Teie riigi piloodid saavad selle esmaspäevases e-kirjas."
  },
  "job.aside_google": {
   "fr": "La fiche est balisée pour les résultats emploi de Google.",
@@ -348,7 +404,14 @@
   "hu": "A hirdetés jelölést kap a Google álláskeresési találataihoz.",
   "da": "Opslaget er opmærket til Googles jobresultater.",
   "fi": "Ilmoitus on merkitty Googlen työpaikkahakutuloksia varten.",
-  "nb": "Annonsen er merket for Googles stillingsresultater."
+  "nb": "Annonsen er merket for Googles stillingsresultater.",
+  "sk": "Ponuka je označená pre výsledky pracovných ponúk v Google.",
+  "bg": "Обявата е маркирана за резултатите за работа в Google.",
+  "hr": "Oglas je označen za Googleove rezultate pretrage poslova.",
+  "sl": "Oglas je označen za Googlove rezultate iskanja zaposlitev.",
+  "lt": "Skelbimas pažymėtas Google darbo paieškos rezultatams.",
+  "lv": "Sludinājums ir marķēts Google darba meklēšanas rezultātiem.",
+  "et": "Kuulutus on märgistatud Google'i tööotsingu tulemuste jaoks."
  },
  "job.f_title": {
   "fr": "Intitulé du poste",
@@ -387,7 +450,14 @@
   "hu": "Munkakör megnevezése",
   "da": "Stillingsbetegnelse",
   "fi": "Tehtävänimike",
-  "nb": "Stillingstittel"
+  "nb": "Stillingstittel",
+  "sk": "Názov pozície",
+  "bg": "Длъжност",
+  "hr": "Naziv radnog mjesta",
+  "sl": "Naziv delovnega mesta",
+  "lt": "Pareigų pavadinimas",
+  "lv": "Amata nosaukums",
+  "et": "Ametinimetus"
  },
  "job.f_title_ph": {
   "fr": "Pilote de drone, opérations avancées",
@@ -426,7 +496,14 @@
   "hu": "Drónpilóta, speciális műveletek",
   "da": "Dronepilot, avancerede operationer",
   "fi": "Drone-lentäjä, vaativat lennot",
-  "nb": "Dronepilot, avanserte operasjoner"
+  "nb": "Dronepilot, avanserte operasjoner",
+  "sk": "Pilot dronu, pokročilé operácie",
+  "bg": "Пилот на дрон, напреднали операции",
+  "hr": "Pilot drona, napredne operacije",
+  "sl": "Pilot drona, napredne operacije",
+  "lt": "Dronų pilotas, sudėtingesnės operacijos",
+  "lv": "Dronu pilots, padziļinātās darbības",
+  "et": "Droonipiloot, keerukamad operatsioonid"
  },
  "job.f_org": {
   "fr": "Entreprise ou organisme",
@@ -465,7 +542,14 @@
   "hu": "Cég vagy szervezet",
   "da": "Virksomhed eller organisation",
   "fi": "Yritys tai organisaatio",
-  "nb": "Bedrift eller organisasjon"
+  "nb": "Bedrift eller organisasjon",
+  "sk": "Firma alebo organizácia",
+  "bg": "Фирма или организация",
+  "hr": "Tvrtka ili organizacija",
+  "sl": "Podjetje ali organizacija",
+  "lt": "Įmonė arba organizacija",
+  "lv": "Uzņēmums vai organizācija",
+  "et": "Ettevõte või organisatsioon"
  },
  "job.f_region": {
   "fr": "Province, État ou région",
@@ -504,7 +588,14 @@
   "hu": "Megye, állam vagy régió",
   "da": "Provins, stat eller region",
   "fi": "Maakunta, osavaltio tai alue",
-  "nb": "Provins, delstat eller region"
+  "nb": "Provins, delstat eller region",
+  "sk": "Provincia, štát alebo región",
+  "bg": "Провинция, щат или регион",
+  "hr": "Pokrajina, savezna država ili regija",
+  "sl": "Pokrajina, zvezna država ali regija",
+  "lt": "Provincija, valstija arba regionas",
+  "lv": "Province, štats vai reģions",
+  "et": "Provints, osariik või piirkond"
  },
  "job.f_city": {
   "fr": "Ville",
@@ -543,7 +634,14 @@
   "hu": "Település",
   "da": "By",
   "fi": "Kaupunki",
-  "nb": "By"
+  "nb": "By",
+  "sk": "Mesto",
+  "bg": "Град",
+  "hr": "Grad",
+  "sl": "Kraj",
+  "lt": "Miestas",
+  "lv": "Pilsēta",
+  "et": "Linn"
  },
  "job.f_choose": {
   "fr": "Choisir…",
@@ -582,7 +680,14 @@
   "hu": "Válasszon…",
   "da": "Vælg…",
   "fi": "Valitse…",
-  "nb": "Velg…"
+  "nb": "Velg…",
+  "sk": "Vyberte…",
+  "bg": "Изберете…",
+  "hr": "Odaberite…",
+  "sl": "Izberite …",
+  "lt": "Pasirinkite…",
+  "lv": "Izvēlieties…",
+  "et": "Valige…"
  },
  "job.f_type": {
   "fr": "Type de poste",
@@ -621,7 +726,14 @@
   "hu": "Foglalkoztatás típusa",
   "da": "Ansættelsesform",
   "fi": "Työsuhteen tyyppi",
-  "nb": "Stillingstype"
+  "nb": "Stillingstype",
+  "sk": "Typ úväzku",
+  "bg": "Вид заетост",
+  "hr": "Vrsta zaposlenja",
+  "sl": "Vrsta zaposlitve",
+  "lt": "Darbo tipas",
+  "lv": "Nodarbinātības veids",
+  "et": "Töö tüüp"
  },
  "job.type.full_time": {
   "fr": "Temps plein",
@@ -660,7 +772,14 @@
   "hu": "Teljes munkaidő",
   "da": "Fuldtid",
   "fi": "Kokoaikainen",
-  "nb": "Heltid"
+  "nb": "Heltid",
+  "sk": "Plný úväzok",
+  "bg": "Пълно работно време",
+  "hr": "Puno radno vrijeme",
+  "sl": "Polni delovni čas",
+  "lt": "Visu etatu",
+  "lv": "Pilna slodze",
+  "et": "Täistööaeg"
  },
  "job.type.part_time": {
   "fr": "Temps partiel",
@@ -699,7 +818,14 @@
   "hu": "Részmunkaidő",
   "da": "Deltid",
   "fi": "Osa-aikainen",
-  "nb": "Deltid"
+  "nb": "Deltid",
+  "sk": "Čiastočný úväzok",
+  "bg": "Непълно работно време",
+  "hr": "Nepuno radno vrijeme",
+  "sl": "Krajši delovni čas",
+  "lt": "Ne visu etatu",
+  "lv": "Nepilna slodze",
+  "et": "Osaline tööaeg"
  },
  "job.type.contract": {
   "fr": "Contrat",
@@ -738,7 +864,14 @@
   "hu": "Szerződéses",
   "da": "Kontrakt",
   "fi": "Määräaikainen sopimus",
-  "nb": "Kontrakt"
+  "nb": "Kontrakt",
+  "sk": "Zmluva",
+  "bg": "Договор",
+  "hr": "Ugovor",
+  "sl": "Pogodbeno delo",
+  "lt": "Pagal sutartį",
+  "lv": "Līgums",
+  "et": "Leping"
  },
  "job.type.internship": {
   "fr": "Stage",
@@ -777,7 +910,14 @@
   "hu": "Szakmai gyakorlat",
   "da": "Praktik",
   "fi": "Harjoittelu",
-  "nb": "Praksisplass"
+  "nb": "Praksisplass",
+  "sk": "Stáž",
+  "bg": "Стаж",
+  "hr": "Pripravništvo",
+  "sl": "Pripravništvo",
+  "lt": "Praktika",
+  "lv": "Prakse",
+  "et": "Praktika"
  },
  "job.type.seasonal": {
   "fr": "Saisonnier",
@@ -816,7 +956,14 @@
   "hu": "Szezonális",
   "da": "Sæsonarbejde",
   "fi": "Kausityö",
-  "nb": "Sesong"
+  "nb": "Sesong",
+  "sk": "Sezónna práca",
+  "bg": "Сезонна работа",
+  "hr": "Sezonski posao",
+  "sl": "Sezonsko delo",
+  "lt": "Sezoninis",
+  "lv": "Sezonāls darbs",
+  "et": "Hooajatöö"
  },
  "job.type.freelance": {
   "fr": "Travailleur autonome",
@@ -855,7 +1002,14 @@
   "hu": "Szabadúszó",
   "da": "Freelance",
   "fi": "Freelancer",
-  "nb": "Frilans"
+  "nb": "Frilans",
+  "sk": "Na voľnej nohe",
+  "bg": "Свободна практика",
+  "hr": "Slobodnjak",
+  "sl": "Samostojno delo",
+  "lt": "Laisvai samdomas",
+  "lv": "Ārštata darbs",
+  "et": "Vabakutseline"
  },
  "job.f_salary": {
   "fr": "Salaire (facultatif)",
@@ -894,7 +1048,14 @@
   "hu": "Fizetés (nem kötelező)",
   "da": "Løn (valgfrit)",
   "fi": "Palkka (valinnainen)",
-  "nb": "Lønn (valgfritt)"
+  "nb": "Lønn (valgfritt)",
+  "sk": "Plat (nepovinné)",
+  "bg": "Заплата (по желание)",
+  "hr": "Plaća (neobavezno)",
+  "sl": "Plača (neobvezno)",
+  "lt": "Atlyginimas (neprivaloma)",
+  "lv": "Alga (nav obligāti)",
+  "et": "Palk (valikuline)"
  },
  "job.f_salary_ph": {
   "fr": "Ex. 28 à 35 $ de l'heure",
@@ -933,7 +1094,14 @@
   "hu": "Pl. óránként 28–35 $",
   "da": "F.eks. 28 til 35 $ i timen",
   "fi": "Esim. 28–35 $ tunnilta",
-  "nb": "F.eks. 280 til 350 kr i timen"
+  "nb": "F.eks. 280 til 350 kr i timen",
+  "sk": "Napr. 28 až 35 $ za hodinu",
+  "bg": "Напр. от 28 до 35 $ на час",
+  "hr": "Npr. 28 do 35 $ po satu",
+  "sl": "Npr. 18 do 25 € na uro",
+  "lt": "Pvz., 18–25 € per valandą",
+  "lv": "Piem., 28 līdz 35 USD stundā",
+  "et": "Nt 28–35 $ tunnis"
  },
  "job.f_description": {
   "fr": "Description du poste",
@@ -972,7 +1140,14 @@
   "hu": "Munkaköri leírás",
   "da": "Stillingsbeskrivelse",
   "fi": "Työn kuvaus",
-  "nb": "Stillingsbeskrivelse"
+  "nb": "Stillingsbeskrivelse",
+  "sk": "Popis pozície",
+  "bg": "Описание на длъжността",
+  "hr": "Opis radnog mjesta",
+  "sl": "Opis delovnega mesta",
+  "lt": "Darbo aprašymas",
+  "lv": "Amata apraksts",
+  "et": "Töö kirjeldus"
  },
  "job.f_description_hint": {
   "fr": "Missions, brevet exigé, matériel, lieu, horaires, avantages. 80 caractères au moins.",
@@ -1011,7 +1186,14 @@
   "hu": "Feladatok, szükséges tanúsítvány, felszerelés, helyszín, munkarend, juttatások. Legalább 80 karakter.",
   "da": "Opgaver, krævet certifikat, udstyr, arbejdssted, arbejdstider, goder. Mindst 80 tegn.",
   "fi": "Tehtävät, vaadittava pätevyys, kalusto, sijainti, työajat, edut. Vähintään 80 merkkiä.",
-  "nb": "Oppgaver, påkrevd sertifikat, utstyr, sted, arbeidstid, goder. Minst 80 tegn."
+  "nb": "Oppgaver, påkrevd sertifikat, utstyr, sted, arbeidstid, goder. Minst 80 tegn.",
+  "sk": "Náplň práce, požadovaný certifikát, vybavenie, miesto, pracovný čas, benefity. Aspoň 80 znakov.",
+  "bg": "Задължения, изискван сертификат, техника, място, работно време, придобивки. Поне 80 знака.",
+  "hr": "Zadaci, potreban certifikat, oprema, lokacija, raspored, pogodnosti. Najmanje 80 znakova.",
+  "sl": "Naloge, zahtevani certifikat, oprema, kraj, delovni čas, ugodnosti. Najmanj 80 znakov.",
+  "lt": "Pareigos, reikalaujamas pažymėjimas, įranga, vieta, darbo laikas, naudos. Mažiausiai 80 simbolių.",
+  "lv": "Pienākumi, nepieciešamais sertifikāts, aprīkojums, atrašanās vieta, darba laiks, priekšrocības. Vismaz 80 rakstzīmes.",
+  "et": "Ülesanded, nõutav sertifikaat, varustus, asukoht, tööaeg, hüved. Vähemalt 80 märki."
  },
  "job.f_apply_url": {
   "fr": "Lien pour postuler",
@@ -1050,7 +1232,14 @@
   "hu": "Jelentkezési link",
   "da": "Link til ansøgning",
   "fi": "Hakulinkki",
-  "nb": "Søknadslenke"
+  "nb": "Søknadslenke",
+  "sk": "Odkaz na prihlášku",
+  "bg": "Връзка за кандидатстване",
+  "hr": "Poveznica za prijavu",
+  "sl": "Povezava za prijavo",
+  "lt": "Nuoroda paraiškai pateikti",
+  "lv": "Pieteikšanās saite",
+  "et": "Kandideerimise link"
  },
  "job.f_apply_email": {
   "fr": "Courriel pour postuler",
@@ -1089,7 +1278,14 @@
   "hu": "Jelentkezési e-mail-cím",
   "da": "E-mail til ansøgning",
   "fi": "Hakemusten sähköposti",
-  "nb": "E-post for søknader"
+  "nb": "E-post for søknader",
+  "sk": "E-mail na prihlášky",
+  "bg": "Имейл за кандидатстване",
+  "hr": "E-adresa za prijavu",
+  "sl": "E-pošta za prijavo",
+  "lt": "El. paštas paraiškoms",
+  "lv": "Pieteikšanās e-pasts",
+  "et": "Kandideerimise e-post"
  },
  "job.f_apply_hint": {
   "fr": "Remplissez au moins l'un des deux. Le courriel sera affiché sur l'offre.",
@@ -1128,7 +1324,14 @@
   "hu": "A kettő közül legalább az egyiket töltse ki. Az e-mail-cím megjelenik a hirdetésen.",
   "da": "Udfyld mindst ét af de to felter. E-mailadressen vises på opslaget.",
   "fi": "Täytä vähintään toinen. Sähköpostiosoite näytetään ilmoituksessa.",
-  "nb": "Fyll ut minst ett av de to feltene. E-postadressen vises på annonsen."
+  "nb": "Fyll ut minst ett av de to feltene. E-postadressen vises på annonsen.",
+  "sk": "Vyplňte aspoň jedno z dvoch. E-mailová adresa sa zobrazí v ponuke.",
+  "bg": "Попълнете поне едно от двете. Имейл адресът ще бъде показан в обявата.",
+  "hr": "Ispunite barem jedno od dvaju polja. E-adresa bit će prikazana na oglasu.",
+  "sl": "Izpolnite vsaj eno od obeh polj. E-poštni naslov bo prikazan na oglasu.",
+  "lt": "Užpildykite bent vieną iš dviejų. El. pašto adresas bus rodomas skelbime.",
+  "lv": "Aizpildiet vismaz vienu no abiem. E-pasta adrese būs redzama sludinājumā.",
+  "et": "Täitke vähemalt üks neist kahest. E-posti aadress kuvatakse kuulutusel."
  },
  "job.f_closes": {
   "fr": "Fin de publication (facultatif)",
@@ -1167,7 +1370,14 @@
   "hu": "Megjelenés vége (nem kötelező)",
   "da": "Slutdato for opslaget (valgfrit)",
   "fi": "Julkaisun päättyminen (valinnainen)",
-  "nb": "Publiseringsslutt (valgfritt)"
+  "nb": "Publiseringsslutt (valgfritt)",
+  "sk": "Koniec zverejnenia (nepovinné)",
+  "bg": "Край на публикуването (по желание)",
+  "hr": "Kraj objave (neobavezno)",
+  "sl": "Konec objave (neobvezno)",
+  "lt": "Skelbimo pabaiga (neprivaloma)",
+  "lv": "Publicēšanas beigas (nav obligāti)",
+  "et": "Avaldamise lõpp (valikuline)"
  },
  "job.f_closes_hint": {
   "fr": "Sans date, l'offre reste en ligne {days} jours. Au plus {max} jours.",
@@ -1206,7 +1416,14 @@
   "hu": "Dátum nélkül a hirdetés {days} napig marad fenn. Legfeljebb {max} nap.",
   "da": "Uden dato forbliver opslaget online i {days} dage. Højst {max} dage.",
   "fi": "Ilman päivämäärää ilmoitus on verkossa {days} päivää. Enintään {max} päivää.",
-  "nb": "Uten dato ligger annonsen ute i {days} dager. Høyst {max} dager."
+  "nb": "Uten dato ligger annonsen ute i {days} dager. Høyst {max} dager.",
+  "sk": "Bez dátumu zostane ponuka zverejnená {days} dní. Najviac {max} dní.",
+  "bg": "Без дата обявата остава онлайн {days} дни. Най-много {max} дни.",
+  "hr": "Bez datuma oglas ostaje objavljen {days} dana. Najviše {max} dana.",
+  "sl": "Brez datuma ostane oglas objavljen {days} dni. Največ {max} dni.",
+  "lt": "Nenurodžius datos, skelbimas lieka internete {days} d. Daugiausia {max} d.",
+  "lv": "Bez datuma sludinājums paliek tiešsaistē {days} dienas. Ne vairāk kā {max} dienas.",
+  "et": "Kuupäevata jääb kuulutus võrku {days} päevaks. Kõige rohkem {max} päeva."
  },
  "job.f_logo": {
   "fr": "Logo de l'entreprise (facultatif)",
@@ -1245,7 +1462,14 @@
   "hu": "Cég logója (nem kötelező)",
   "da": "Virksomhedens logo (valgfrit)",
   "fi": "Yrityksen logo (valinnainen)",
-  "nb": "Bedriftslogo (valgfritt)"
+  "nb": "Bedriftslogo (valgfritt)",
+  "sk": "Logo firmy (nepovinné)",
+  "bg": "Лого на фирмата (по желание)",
+  "hr": "Logotip tvrtke (neobavezno)",
+  "sl": "Logotip podjetja (neobvezno)",
+  "lt": "Įmonės logotipas (neprivaloma)",
+  "lv": "Uzņēmuma logotips (nav obligāti)",
+  "et": "Ettevõtte logo (valikuline)"
  },
  "job.f_logo_hint": {
   "fr": "PNG, JPG ou WebP, {mb} Mo au plus. Il s'affiche sur toutes vos offres.",
@@ -1284,7 +1508,14 @@
   "hu": "PNG, JPG vagy WebP, legfeljebb {mb} MB. Minden hirdetésén megjelenik.",
   "da": "PNG, JPG eller WebP, højst {mb} MB. Det vises på alle dine opslag.",
   "fi": "PNG, JPG tai WebP, enintään {mb} Mt. Se näkyy kaikissa ilmoituksissasi.",
-  "nb": "PNG, JPG eller WebP, høyst {mb} MB. Den vises på alle annonsene dine."
+  "nb": "PNG, JPG eller WebP, høyst {mb} MB. Den vises på alle annonsene dine.",
+  "sk": "PNG, JPG alebo WebP, najviac {mb} MB. Zobrazí sa vo všetkých Vašich ponukách.",
+  "bg": "PNG, JPG или WebP, най-много {mb} MB. Показва се във всички ваши обяви.",
+  "hr": "PNG, JPG ili WebP, najviše {mb} MB. Prikazuje se na svim vašim oglasima.",
+  "sl": "PNG, JPG ali WebP, največ {mb} MB. Prikaže se na vseh vaših oglasih.",
+  "lt": "PNG, JPG arba WebP, daugiausia {mb} MB. Jis rodomas visuose Jūsų skelbimuose.",
+  "lv": "PNG, JPG vai WebP, ne vairāk kā {mb} MB. Tas parādās visos Jūsu sludinājumos.",
+  "et": "PNG, JPG või WebP, kuni {mb} MB. See kuvatakse kõigil teie kuulutustel."
  },
  "job.f_submit": {
   "fr": "Envoyer pour vérification",
@@ -1323,7 +1554,14 @@
   "hu": "Beküldés ellenőrzésre",
   "da": "Send til kontrol",
   "fi": "Lähetä tarkistettavaksi",
-  "nb": "Send til kontroll"
+  "nb": "Send til kontroll",
+  "sk": "Odoslať na kontrolu",
+  "bg": "Изпращане за проверка",
+  "hr": "Pošalji na provjeru",
+  "sl": "Pošlji v pregled",
+  "lt": "Pateikti patikrinti",
+  "lv": "Iesniegt pārbaudei",
+  "et": "Saada ülevaatamiseks"
  },
  "job.err_title": {
   "fr": "Indiquez l'intitulé du poste.",
@@ -1362,7 +1600,14 @@
   "hu": "Adja meg a munkakör megnevezését.",
   "da": "Angiv stillingsbetegnelsen.",
   "fi": "Anna tehtävänimike.",
-  "nb": "Skriv inn stillingstittelen."
+  "nb": "Skriv inn stillingstittelen.",
+  "sk": "Zadajte názov pozície.",
+  "bg": "Въведете длъжността.",
+  "hr": "Unesite naziv radnog mjesta.",
+  "sl": "Vnesite naziv delovnega mesta.",
+  "lt": "Įveskite pareigų pavadinimą.",
+  "lv": "Ievadiet amata nosaukumu.",
+  "et": "Sisestage ametinimetus."
  },
  "job.err_org": {
   "fr": "Indiquez le nom de l'entreprise.",
@@ -1401,7 +1646,14 @@
   "hu": "Adja meg a cég nevét.",
   "da": "Angiv virksomhedens navn.",
   "fi": "Anna yrityksen nimi.",
-  "nb": "Skriv inn bedriftsnavnet."
+  "nb": "Skriv inn bedriftsnavnet.",
+  "sk": "Zadajte názov firmy.",
+  "bg": "Въведете името на фирмата.",
+  "hr": "Unesite naziv tvrtke.",
+  "sl": "Vnesite ime podjetja.",
+  "lt": "Įveskite įmonės pavadinimą.",
+  "lv": "Ievadiet uzņēmuma nosaukumu.",
+  "et": "Sisestage ettevõtte nimi."
  },
  "job.err_country": {
   "fr": "Choisissez le pays du poste.",
@@ -1440,7 +1692,14 @@
   "hu": "Válassza ki az állás országát.",
   "da": "Vælg det land, jobbet er i.",
   "fi": "Valitse työpaikan maa.",
-  "nb": "Velg landet stillingen er i."
+  "nb": "Velg landet stillingen er i.",
+  "sk": "Vyberte krajinu pracovného miesta.",
+  "bg": "Изберете държавата на работното място.",
+  "hr": "Odaberite zemlju radnog mjesta.",
+  "sl": "Izberite državo delovnega mesta.",
+  "lt": "Pasirinkite darbo šalį.",
+  "lv": "Izvēlieties darba vietas valsti.",
+  "et": "Valige töökoha riik."
  },
  "job.err_description": {
   "fr": "La description doit compter 80 caractères au moins.",
@@ -1479,7 +1738,14 @@
   "hu": "A leírásnak legalább 80 karakter hosszúnak kell lennie.",
   "da": "Beskrivelsen skal være på mindst 80 tegn.",
   "fi": "Kuvauksen on oltava vähintään 80 merkkiä pitkä.",
-  "nb": "Beskrivelsen må være minst 80 tegn lang."
+  "nb": "Beskrivelsen må være minst 80 tegn lang.",
+  "sk": "Popis musí mať aspoň 80 znakov.",
+  "bg": "Описанието трябва да е поне 80 знака.",
+  "hr": "Opis mora imati najmanje 80 znakova.",
+  "sl": "Opis mora imeti vsaj 80 znakov.",
+  "lt": "Aprašymas turi būti bent 80 simbolių ilgio.",
+  "lv": "Aprakstā jābūt vismaz 80 rakstzīmēm.",
+  "et": "Kirjeldus peab olema vähemalt 80 märki pikk."
  },
  "job.err_apply": {
   "fr": "Indiquez un lien valide ou un courriel pour postuler.",
@@ -1518,7 +1784,14 @@
   "hu": "Adjon meg érvényes linket vagy e-mail-címet a jelentkezésekhez.",
   "da": "Angiv et gyldigt link eller en e-mailadresse til ansøgninger.",
   "fi": "Anna kelvollinen linkki tai sähköpostiosoite hakemuksia varten.",
-  "nb": "Skriv inn en gyldig lenke eller e-postadresse for søknader."
+  "nb": "Skriv inn en gyldig lenke eller e-postadresse for søknader.",
+  "sk": "Zadajte platný odkaz alebo e-mailovú adresu na prihlášky.",
+  "bg": "Въведете валидна връзка или имейл адрес за кандидатстване.",
+  "hr": "Unesite valjanu poveznicu ili e-adresu za prijave.",
+  "sl": "Vnesite veljavno povezavo ali e-poštni naslov za prijave.",
+  "lt": "Įveskite galiojančią nuorodą arba el. pašto adresą paraiškoms.",
+  "lv": "Ievadiet derīgu saiti vai e-pasta adresi pieteikumiem.",
+  "et": "Sisestage kandideerimiseks kehtiv link või e-posti aadress."
  },
  "job.err_closes": {
   "fr": "La date de fin doit tomber dans les {max} prochains jours.",
@@ -1557,7 +1830,14 @@
   "hu": "A befejezés dátumának a következő {max} napon belül kell lennie.",
   "da": "Slutdatoen skal ligge inden for de næste {max} dage.",
   "fi": "Päättymispäivän on oltava seuraavien {max} päivän sisällä.",
-  "nb": "Sluttdatoen må ligge innenfor de neste {max} dagene."
+  "nb": "Sluttdatoen må ligge innenfor de neste {max} dagene.",
+  "sk": "Dátum konca musí byť v rámci nasledujúcich {max} dní.",
+  "bg": "Крайната дата трябва да е в рамките на следващите {max} дни.",
+  "hr": "Datum završetka mora biti unutar sljedećih {max} dana.",
+  "sl": "Končni datum mora biti v naslednjih {max} dneh.",
+  "lt": "Pabaigos data turi būti per artimiausias {max} d.",
+  "lv": "Beigu datumam jābūt nākamo {max} dienu laikā.",
+  "et": "Lõppkuupäev peab jääma järgmise {max} päeva sisse."
  },
  "job.err_logo": {
   "fr": "Logo refusé : image PNG, JPG ou WebP de {mb} Mo au plus.",
@@ -1596,7 +1876,14 @@
   "hu": "A logó elutasítva: PNG, JPG vagy WebP kép, legfeljebb {mb} MB.",
   "da": "Logoet blev afvist: PNG-, JPG- eller WebP-billede på højst {mb} MB.",
   "fi": "Logo hylätty: PNG-, JPG- tai WebP-kuva, enintään {mb} Mt.",
-  "nb": "Logoen ble avvist: PNG-, JPG- eller WebP-bilde på høyst {mb} MB."
+  "nb": "Logoen ble avvist: PNG-, JPG- eller WebP-bilde på høyst {mb} MB.",
+  "sk": "Logo odmietnuté: obrázok PNG, JPG alebo WebP s veľkosťou najviac {mb} MB.",
+  "bg": "Логото е отхвърлено: изображение PNG, JPG или WebP от най-много {mb} MB.",
+  "hr": "Logotip odbijen: slika PNG, JPG ili WebP od najviše {mb} MB.",
+  "sl": "Logotip zavrnjen: slika PNG, JPG ali WebP, največ {mb} MB.",
+  "lt": "Logotipas atmestas: reikia PNG, JPG arba WebP vaizdo iki {mb} MB.",
+  "lv": "Logotips noraidīts: PNG, JPG vai WebP attēls, ne vairāk kā {mb} MB.",
+  "et": "Logo tagasi lükatud: PNG-, JPG- või WebP-pilt, kuni {mb} MB."
  },
  "job.err_limit": {
   "fr": "Vous avez déjà {n} offres en cours : fermez-en une avant d'en publier une autre.",
@@ -1635,7 +1922,14 @@
   "hu": "Már {n} aktív hirdetése van: zárjon le egyet, mielőtt újat tesz közzé.",
   "da": "Du har allerede {n} aktive opslag: luk et, før du slår et nyt op.",
   "fi": "Sinulla on jo {n} aktiivista ilmoitusta: sulje yksi ennen uuden julkaisemista.",
-  "nb": "Du har allerede {n} aktive annonser: avslutt én før du publiserer en ny."
+  "nb": "Du har allerede {n} aktive annonser: avslutt én før du publiserer en ny.",
+  "sk": "Už máte aktívne ponuky ({n}): pred zverejnením ďalšej jednu uzavrite.",
+  "bg": "Вече имате {n} активни обяви: затворете една, преди да публикувате друга.",
+  "hr": "Već imate aktivnih oglasa: {n}. Zatvorite jedan prije objave novog.",
+  "sl": "Aktivnih oglasov imate že {n}: zaprite enega, preden objavite novega.",
+  "lt": "Jau turite aktyvių skelbimų: {n}. Uždarykite vieną, kad galėtumėte paskelbti kitą.",
+  "lv": "Jums jau ir aktīvi sludinājumi ({n}): slēdziet kādu, pirms publicējat nākamo.",
+  "et": "Teil on juba {n} aktiivset kuulutust: sulgege üks, enne kui uue postitate."
  },
  "job.sent": {
   "fr": "Offre reçue. Elle sera publiée après vérification, en général sous 24 h, et un courriel vous le confirmera.",
@@ -1674,7 +1968,14 @@
   "hu": "A hirdetés beérkezett. Ellenőrzés után jelenik meg, általában 24 órán belül, és e-mailben visszaigazoljuk.",
   "da": "Opslaget er modtaget. Det går live efter kontrol, normalt inden for 24 t, og en e-mail bekræfter det.",
   "fi": "Ilmoitus vastaanotettu. Se julkaistaan tarkistuksen jälkeen, yleensä 24 tunnin kuluessa, ja saat vahvistuksen sähköpostitse.",
-  "nb": "Annonsen er mottatt. Den publiseres etter kontroll, vanligvis innen 24 t, og du får en bekreftelse på e-post."
+  "nb": "Annonsen er mottatt. Den publiseres etter kontroll, vanligvis innen 24 t, og du får en bekreftelse på e-post.",
+  "sk": "Ponuka prijatá. Zverejní sa po kontrole, zvyčajne do 24 h, a potvrdíme Vám to e-mailom.",
+  "bg": "Обявата е получена. Тя ще бъде публикувана след проверка, обикновено до 24 ч, и ще получите потвърждение по имейл.",
+  "hr": "Oglas je zaprimljen. Bit će objavljen nakon provjere, obično u roku od 24 h, a potvrdit ćemo vam to e-poštom.",
+  "sl": "Oglas prejet. Objavljen bo po pregledu, običajno v 24 urah, potrdili pa vam ga bomo po e-pošti.",
+  "lt": "Skelbimas gautas. Jis bus paskelbtas po patikrinimo, paprastai per 24 val., ir tai patvirtins el. laiškas.",
+  "lv": "Sludinājums saņemts. Tas tiks publicēts pēc pārbaudes, parasti 24 h laikā, un to apstiprinās e-pasts.",
+  "et": "Kuulutus vastu võetud. See avaldatakse pärast ülevaatust, tavaliselt 24 tunni jooksul, ja e-kiri kinnitab seda."
  },
  "job.updated": {
   "fr": "Modification reçue. L'offre repasse en vérification avant d'être publiée.",
@@ -1713,7 +2014,14 @@
   "hu": "A módosítás beérkezett. A hirdetés közzététel előtt újra ellenőrzésre kerül.",
   "da": "Ændringen er modtaget. Opslaget kontrolleres igen, før det offentliggøres.",
   "fi": "Muutos vastaanotettu. Ilmoitus tarkistetaan uudelleen ennen julkaisua.",
-  "nb": "Endringen er mottatt. Annonsen går tilbake til kontroll før den publiseres."
+  "nb": "Endringen er mottatt. Annonsen går tilbake til kontroll før den publiseres.",
+  "sk": "Zmena prijatá. Ponuka sa pred zverejnením vráti na kontrolu.",
+  "bg": "Промяната е получена. Обявата отново минава проверка, преди да бъде публикувана.",
+  "hr": "Izmjena je zaprimljena. Oglas se ponovno provjerava prije objave.",
+  "sl": "Sprememba prejeta. Oglas gre pred objavo znova v pregled.",
+  "lt": "Pakeitimas gautas. Prieš paskelbiant skelbimas vėl tikrinamas.",
+  "lv": "Izmaiņas saņemtas. Pirms publicēšanas sludinājums tiek atkārtoti pārbaudīts.",
+  "et": "Muudatus vastu võetud. Kuulutus läheb enne avaldamist uuesti ülevaatusele."
  },
  "job.closed_msg": {
   "fr": "Offre fermée : elle n'apparaît plus sur le site.",
@@ -1752,7 +2060,14 @@
   "hu": "A hirdetés lezárva: már nem jelenik meg az oldalon.",
   "da": "Opslaget er lukket: det vises ikke længere på siden.",
   "fi": "Ilmoitus suljettu: se ei enää näy sivustolla.",
-  "nb": "Annonsen er avsluttet: den vises ikke lenger på nettstedet."
+  "nb": "Annonsen er avsluttet: den vises ikke lenger på nettstedet.",
+  "sk": "Ponuka uzavretá: na stránke sa už nezobrazuje.",
+  "bg": "Обявата е затворена: вече не се показва в сайта.",
+  "hr": "Oglas je zatvoren: više se ne prikazuje na stranici.",
+  "sl": "Oglas zaprt: na spletni strani se ne prikazuje več.",
+  "lt": "Skelbimas uždarytas: jis nebėra rodomas svetainėje.",
+  "lv": "Sludinājums slēgts: tas vairs netiek rādīts vietnē.",
+  "et": "Kuulutus suletud: seda saidil enam ei kuvata."
  },
  "job.deleted_msg": {
   "fr": "Offre supprimée.",
@@ -1791,7 +2106,14 @@
   "hu": "Hirdetés törölve.",
   "da": "Opslaget er slettet.",
   "fi": "Ilmoitus poistettu.",
-  "nb": "Annonsen er slettet."
+  "nb": "Annonsen er slettet.",
+  "sk": "Ponuka odstránená.",
+  "bg": "Обявата е изтрита.",
+  "hr": "Oglas je izbrisan.",
+  "sl": "Oglas izbrisan.",
+  "lt": "Skelbimas ištrintas.",
+  "lv": "Sludinājums dzēsts.",
+  "et": "Kuulutus kustutatud."
  },
  "job.logo_removed": {
   "fr": "Logo retiré.",
@@ -1830,7 +2152,14 @@
   "hu": "Logó eltávolítva.",
   "da": "Logoet er fjernet.",
   "fi": "Logo poistettu.",
-  "nb": "Logoen er fjernet."
+  "nb": "Logoen er fjernet.",
+  "sk": "Logo odstránené.",
+  "bg": "Логото е премахнато.",
+  "hr": "Logotip je uklonjen.",
+  "sl": "Logotip odstranjen.",
+  "lt": "Logotipas pašalintas.",
+  "lv": "Logotips noņemts.",
+  "et": "Logo eemaldatud."
  },
  "job.mine_h1": {
   "fr": "Mes offres d'emploi",
@@ -1869,7 +2198,14 @@
   "hu": "Álláshirdetéseim",
   "da": "Mine jobopslag",
   "fi": "Työpaikkailmoitukseni",
-  "nb": "Mine stillingsannonser"
+  "nb": "Mine stillingsannonser",
+  "sk": "Moje pracovné ponuky",
+  "bg": "Моите обяви за работа",
+  "hr": "Moji oglasi za posao",
+  "sl": "Moji oglasi za zaposlitev",
+  "lt": "Mano darbo skelbimai",
+  "lv": "Mani darba sludinājumi",
+  "et": "Minu tööpakkumised"
  },
  "job.mine_empty": {
   "fr": "Aucune offre pour l'instant.",
@@ -1908,7 +2244,14 @@
   "hu": "Még nincs hirdetés.",
   "da": "Ingen opslag endnu.",
   "fi": "Ei vielä ilmoituksia.",
-  "nb": "Ingen annonser ennå."
+  "nb": "Ingen annonser ennå.",
+  "sk": "Zatiaľ žiadne ponuky.",
+  "bg": "Все още няма обяви.",
+  "hr": "Još nema oglasa.",
+  "sl": "Oglasov še ni.",
+  "lt": "Skelbimų dar nėra.",
+  "lv": "Vēl nav neviena sludinājuma.",
+  "et": "Kuulutusi veel pole."
  },
  "job.status.pending": {
   "fr": "En vérification",
@@ -1947,7 +2290,14 @@
   "hu": "Ellenőrzés alatt",
   "da": "Under kontrol",
   "fi": "Tarkistettavana",
-  "nb": "Under kontroll"
+  "nb": "Under kontroll",
+  "sk": "Na kontrole",
+  "bg": "В проверка",
+  "hr": "U provjeri",
+  "sl": "V pregledu",
+  "lt": "Tikrinama",
+  "lv": "Tiek pārbaudīts",
+  "et": "Ülevaatusel"
  },
  "job.status.published": {
   "fr": "En ligne",
@@ -1986,7 +2336,14 @@
   "hu": "Közzétéve",
   "da": "Live",
   "fi": "Julkaistu",
-  "nb": "Publisert"
+  "nb": "Publisert",
+  "sk": "Zverejnená",
+  "bg": "Публикувана",
+  "hr": "Objavljeno",
+  "sl": "Objavljeno",
+  "lt": "Paskelbta",
+  "lv": "Publicēts",
+  "et": "Avaldatud"
  },
  "job.status.rejected": {
   "fr": "Refusée",
@@ -2025,7 +2382,14 @@
   "hu": "Elutasítva",
   "da": "Afvist",
   "fi": "Hylätty",
-  "nb": "Avvist"
+  "nb": "Avvist",
+  "sk": "Zamietnutá",
+  "bg": "Отхвърлена",
+  "hr": "Odbijeno",
+  "sl": "Zavrnjeno",
+  "lt": "Atmesta",
+  "lv": "Noraidīts",
+  "et": "Tagasi lükatud"
  },
  "job.status.closed": {
   "fr": "Fermée",
@@ -2064,7 +2428,14 @@
   "hu": "Lezárva",
   "da": "Lukket",
   "fi": "Suljettu",
-  "nb": "Avsluttet"
+  "nb": "Avsluttet",
+  "sk": "Uzavretá",
+  "bg": "Затворена",
+  "hr": "Zatvoreno",
+  "sl": "Zaprto",
+  "lt": "Uždaryta",
+  "lv": "Slēgts",
+  "et": "Suletud"
  },
  "job.status.hidden": {
   "fr": "Retirée par l'équipe",
@@ -2103,7 +2474,14 @@
   "hu": "A csapat eltávolította",
   "da": "Fjernet af teamet",
   "fi": "Tiimin poistama",
-  "nb": "Fjernet av teamet"
+  "nb": "Fjernet av teamet",
+  "sk": "Odstránená tímom",
+  "bg": "Премахната от екипа",
+  "hr": "Uklonio tim",
+  "sl": "Odstranila ekipa",
+  "lt": "Pašalino komanda",
+  "lv": "Noņēmusi komanda",
+  "et": "Meeskonna poolt eemaldatud"
  },
  "job.edit": {
   "fr": "Modifier",
@@ -2142,7 +2520,14 @@
   "hu": "Szerkesztés",
   "da": "Redigér",
   "fi": "Muokkaa",
-  "nb": "Rediger"
+  "nb": "Rediger",
+  "sk": "Upraviť",
+  "bg": "Редактиране",
+  "hr": "Uredi",
+  "sl": "Uredi",
+  "lt": "Redaguoti",
+  "lv": "Rediģēt",
+  "et": "Muuda"
  },
  "job.close": {
   "fr": "Fermer",
@@ -2181,7 +2566,14 @@
   "hu": "Lezárás",
   "da": "Luk",
   "fi": "Sulje",
-  "nb": "Avslutt"
+  "nb": "Avslutt",
+  "sk": "Uzavrieť",
+  "bg": "Затваряне",
+  "hr": "Zatvori",
+  "sl": "Zapri",
+  "lt": "Uždaryti",
+  "lv": "Slēgt",
+  "et": "Sulge"
  },
  "job.delete": {
   "fr": "Supprimer",
@@ -2220,7 +2612,14 @@
   "hu": "Törlés",
   "da": "Slet",
   "fi": "Poista",
-  "nb": "Slett"
+  "nb": "Slett",
+  "sk": "Odstrániť",
+  "bg": "Изтриване",
+  "hr": "Izbriši",
+  "sl": "Izbriši",
+  "lt": "Ištrinti",
+  "lv": "Dzēst",
+  "et": "Kustuta"
  },
  "job.reject_reason": {
   "fr": "Motif du refus :",
@@ -2259,7 +2658,14 @@
   "hu": "Az elutasítás oka:",
   "da": "Årsag til afvisning:",
   "fi": "Hylkäämisen syy:",
-  "nb": "Begrunnelse for avvisning:"
+  "nb": "Begrunnelse for avvisning:",
+  "sk": "Dôvod zamietnutia:",
+  "bg": "Причина за отхвърлянето:",
+  "hr": "Razlog odbijanja:",
+  "sl": "Razlog zavrnitve:",
+  "lt": "Atmetimo priežastis:",
+  "lv": "Noraidīšanas iemesls:",
+  "et": "Tagasilükkamise põhjus:"
  },
  "job.logo_current": {
   "fr": "Votre logo",
@@ -2298,7 +2704,14 @@
   "hu": "Az Ön logója",
   "da": "Dit logo",
   "fi": "Logosi",
-  "nb": "Logoen din"
+  "nb": "Logoen din",
+  "sk": "Vaše logo",
+  "bg": "Вашето лого",
+  "hr": "Vaš logotip",
+  "sl": "Vaš logotip",
+  "lt": "Jūsų logotipas",
+  "lv": "Jūsu logotips",
+  "et": "Teie logo"
  },
  "job.logo_remove": {
   "fr": "Retirer le logo",
@@ -2337,7 +2750,14 @@
   "hu": "Logó eltávolítása",
   "da": "Fjern logoet",
   "fi": "Poista logo",
-  "nb": "Fjern logoen"
+  "nb": "Fjern logoen",
+  "sk": "Odstrániť logo",
+  "bg": "Премахване на логото",
+  "hr": "Ukloni logotip",
+  "sl": "Odstrani logotip",
+  "lt": "Pašalinti logotipą",
+  "lv": "Noņemt logotipu",
+  "et": "Eemalda logo"
  },
  "job.apply": {
   "fr": "Postuler",
@@ -2376,7 +2796,14 @@
   "hu": "Jelentkezés",
   "da": "Søg",
   "fi": "Hae",
-  "nb": "Søk"
+  "nb": "Søk",
+  "sk": "Uchádzať sa",
+  "bg": "Кандидатстване",
+  "hr": "Prijavi se na oglas",
+  "sl": "Prijavi se",
+  "lt": "Pateikti paraišką",
+  "lv": "Pieteikties",
+  "et": "Kandideeri"
  },
  "job.apply_by_email": {
   "fr": "Postuler par courriel",
@@ -2415,7 +2842,14 @@
   "hu": "Jelentkezés e-mailben",
   "da": "Søg via e-mail",
   "fi": "Hae sähköpostitse",
-  "nb": "Søk via e-post"
+  "nb": "Søk via e-post",
+  "sk": "Uchádzať sa e-mailom",
+  "bg": "Кандидатстване по имейл",
+  "hr": "Prijava e-poštom",
+  "sl": "Prijavi se po e-pošti",
+  "lt": "Pateikti paraišką el. paštu",
+  "lv": "Pieteikties pa e-pastu",
+  "et": "Kandideeri e-postiga"
  },
  "job.salary": {
   "fr": "Salaire",
@@ -2454,7 +2888,14 @@
   "hu": "Fizetés",
   "da": "Løn",
   "fi": "Palkka",
-  "nb": "Lønn"
+  "nb": "Lønn",
+  "sk": "Plat",
+  "bg": "Заплата",
+  "hr": "Plaća",
+  "sl": "Plača",
+  "lt": "Atlyginimas",
+  "lv": "Alga",
+  "et": "Palk"
  },
  "job.location": {
   "fr": "Lieu",
@@ -2493,7 +2934,14 @@
   "hu": "Helyszín",
   "da": "Arbejdssted",
   "fi": "Sijainti",
-  "nb": "Sted"
+  "nb": "Sted",
+  "sk": "Miesto",
+  "bg": "Място",
+  "hr": "Lokacija",
+  "sl": "Kraj",
+  "lt": "Vieta",
+  "lv": "Atrašanās vieta",
+  "et": "Asukoht"
  },
  "job.pending_banner": {
   "fr": "Cette offre n'est pas en ligne ({status}) : seuls vous et l'équipe AubePilot la voyez.",
@@ -2532,7 +2980,14 @@
   "hu": "Ez a hirdetés nincs közzétéve ({status}): csak Ön és az AubePilot csapata látja.",
   "da": "Dette opslag er ikke live ({status}): kun du og AubePilot-teamet kan se det.",
   "fi": "Tämä ilmoitus ei ole julkaistu ({status}): vain sinä ja AubePilot-tiimi näette sen.",
-  "nb": "Denne annonsen er ikke publisert ({status}): bare du og AubePilot-teamet kan se den."
+  "nb": "Denne annonsen er ikke publisert ({status}): bare du og AubePilot-teamet kan se den.",
+  "sk": "Táto ponuka nie je zverejnená ({status}): vidíte ju len Vy a tím AubePilot.",
+  "bg": "Тази обява не е публикувана ({status}): само вие и екипът на AubePilot можете да я видите.",
+  "hr": "Ovaj oglas nije objavljen ({status}): vidite ga samo vi i tim AubePilota.",
+  "sl": "Ta oglas ni objavljen ({status}): vidite ga samo vi in ekipa AubePilot.",
+  "lt": "Šis skelbimas nepaskelbtas (būsena: {status}): jį matote tik Jūs ir AubePilot komanda.",
+  "lv": "Šis sludinājums nav publicēts ({status}): to redzat tikai Jūs un AubePilot komanda.",
+  "et": "See kuulutus pole avaldatud ({status}): seda näete ainult teie ja AubePilot'i meeskond."
  },
  "job.disclaimer": {
   "fr": "Offre publiée par l'employeur et vérifiée par l'équipe AubePilot, qui n'est pas l'employeur. Ne payez jamais pour postuler : signalez toute offre douteuse.",
@@ -2571,6 +3026,13 @@
   "hu": "A munkáltató tette közzé, és az AubePilot csapata ellenőrizte, amely nem a munkáltató. Soha ne fizessen a jelentkezésért: jelentse a gyanús hirdetéseket.",
   "da": "Slået op af arbejdsgiveren og kontrolleret af AubePilot-teamet, som ikke er arbejdsgiveren. Betal aldrig for at søge: anmeld ethvert mistænkeligt opslag.",
   "fi": "Työnantajan julkaisema ja AubePilot-tiimin tarkistama; AubePilot ei ole työnantaja. Älä koskaan maksa hakemisesta: ilmoita epäilyttävästä ilmoituksesta.",
-  "nb": "Publisert av arbeidsgiveren og kontrollert av AubePilot-teamet, som ikke er arbeidsgiveren. Betal aldri for å søke: meld fra om mistenkelige annonser."
+  "nb": "Publisert av arbeidsgiveren og kontrollert av AubePilot-teamet, som ikke er arbeidsgiveren. Betal aldri for å søke: meld fra om mistenkelige annonser.",
+  "sk": "Zverejnené zamestnávateľom a skontrolované tímom AubePilot, ktorý nie je zamestnávateľom. Za prihlášku nikdy neplaťte: každú podozrivú ponuku nahláste.",
+  "bg": "Публикувана от работодателя и проверена от екипа на AubePilot, който не е работодателят. Никога не плащайте, за да кандидатствате: сигнализирайте за всяка подозрителна обява.",
+  "hr": "Objavio poslodavac, a provjerio tim AubePilota, koji nije poslodavac. Nikada ne plaćajte da biste se prijavili: prijavite svaki sumnjiv oglas.",
+  "sl": "Objavil delodajalec, preverila ekipa AubePilot, ki ni delodajalec. Za prijavo nikoli ne plačajte: prijavite vsak sumljiv oglas.",
+  "lt": "Paskelbė darbdavys, patikrino AubePilot komanda, kuri nėra darbdavys. Niekada nemokėkite už paraiškos pateikimą: praneškite apie bet kokį įtartiną skelbimą.",
+  "lv": "Publicējis darba devējs un pārbaudījusi AubePilot komanda, kas nav darba devējs. Nekad nemaksājiet par pieteikšanos: ziņojiet par jebkuru aizdomīgu sludinājumu.",
+  "et": "Postitanud tööandja ja kontrollinud AubePilot'i meeskond, kes ei ole tööandja. Ärge kunagi makske kandideerimise eest: teatage igast kahtlasest kuulutusest."
  }
 }

@@ -36,7 +36,14 @@
   "hu": "„{name}” mostantól megtalálható itt: {service}.",
   "da": "“{name}” ligger nu i din {service}.",
   "fi": "”{name}” on nyt palvelussa {service}.",
-  "nb": "«{name}» ligger nå i {service}."
+  "nb": "«{name}» ligger nå i {service}.",
+  "sk": "„{name}“ je teraz vo Vašom {service}.",
+  "bg": "„{name}“ вече е във вашия {service}.",
+  "hr": "„{name}” se sada nalazi u usluzi {service}.",
+  "sl": "„{name}“ je zdaj v vašem {service}.",
+  "lt": "„{name}“ dabar yra Jūsų {service}.",
+  "lv": "“{name}” tagad ir Jūsu {service}.",
+  "et": "„{name}“ on nüüd teenuses {service}."
  },
  "push.open": {
   "fr": "Ouvrir dans {service}",
@@ -75,7 +82,14 @@
   "hu": "Megnyitás itt: {service}",
   "da": "Åbn i {service}",
   "fi": "Avaa palvelussa {service}",
-  "nb": "Åpne i {service}"
+  "nb": "Åpne i {service}",
+  "sk": "Otvoriť v {service}",
+  "bg": "Отваряне в {service}",
+  "hr": "Otvori u usluzi {service}",
+  "sl": "Odpri v {service}",
+  "lt": "Atidaryti {service}",
+  "lv": "Atvērt {service}",
+  "et": "Ava teenuses {service}"
  },
  "push.sent_label": {
   "fr": "Envoyé dans {service}",
@@ -114,7 +128,14 @@
   "hu": "Elküldve ide: {service}",
   "da": "Sendt til {service}",
   "fi": "Lähetetty: {service}",
-  "nb": "Sendt til {service}"
+  "nb": "Sendt til {service}",
+  "sk": "Odoslané do {service}",
+  "bg": "Изпратено в {service}",
+  "hr": "Poslano u uslugu {service}",
+  "sl": "Poslano v {service}",
+  "lt": "Išsiųsta į {service}",
+  "lv": "Nosūtīts uz {service}",
+  "et": "Saadetud teenusesse {service}"
  },
  "push.err_no_account": {
   "fr": "{service} ne trouve aucun compte à l'adresse {email}. Il faut un compte AubeMail pour l'utiliser.",
@@ -153,7 +174,14 @@
   "hu": "A(z) {service} nem talált fiókot ehhez a címhez: {email}. A használatához AubeMail-fiók szükséges.",
   "da": "{service} fandt ingen konto for {email}. Du skal have en AubeMail-konto for at bruge tjenesten.",
   "fi": "{service} ei löytänyt tiliä osoitteelle {email}. Tarvitset AubeMail-tilin sen käyttämiseen.",
-  "nb": "{service} fant ingen konto for {email}. Du trenger en AubeMail-konto for å bruke tjenesten."
+  "nb": "{service} fant ingen konto for {email}. Du trenger en AubeMail-konto for å bruke tjenesten.",
+  "sk": "{service} nenašiel žiadny účet pre {email}. Na jeho používanie potrebujete účet AubeMail.",
+  "bg": "{service} не откри профил за {email}. Нужен ви е профил в AubeMail, за да го използвате.",
+  "hr": "{service} nije pronašao račun za {email}. Za korištenje vam je potreban AubeMail račun.",
+  "sl": "{service} ni našel računa za {email}. Za uporabo potrebujete račun AubeMail.",
+  "lt": "{service} nerado paskyros adresu {email}. Norint ja naudotis, reikia AubeMail paskyros.",
+  "lv": "{service} neatrada kontu adresei {email}. Lai to izmantotu, nepieciešams AubeMail konts.",
+  "et": "Teenus {service} ei leidnud aadressile {email} kontot. Selle kasutamiseks on teil vaja AubeMaili kontot."
  },
  "push.err_quota": {
   "fr": "Votre espace {service} est plein. Libérez de la place, puis réessayez.",
@@ -192,7 +220,14 @@
   "hu": "A(z) {service} tárhelye megtelt. Szabadítson fel helyet, majd próbálja újra.",
   "da": "Din lagerplads i {service} er fuld. Frigør noget plads, og prøv igen.",
   "fi": "Tallennustilasi on täynnä ({service}). Vapauta tilaa ja yritä uudelleen.",
-  "nb": "Lagringsplassen din i {service} er full. Frigjør litt plass og prøv igjen."
+  "nb": "Lagringsplassen din i {service} er full. Frigjør litt plass og prøv igjen.",
+  "sk": "Vaše úložisko {service} je plné. Uvoľnite miesto a skúste to znova.",
+  "bg": "Хранилището ви в {service} е пълно. Освободете място и опитайте отново.",
+  "hr": "Vaša je pohrana u usluzi {service} puna. Oslobodite malo prostora, a zatim pokušajte ponovno.",
+  "sl": "Vaš prostor v {service} je poln. Sprostite nekaj prostora in poskusite znova.",
+  "lt": "Jūsų {service} saugykla pilna. Atlaisvinkite vietos ir bandykite dar kartą.",
+  "lv": "Jūsu {service} krātuve ir pilna. Atbrīvojiet vietu un mēģiniet vēlreiz.",
+  "et": "Teie salvestusruum teenuses {service} on täis. Vabastage ruumi ja proovige uuesti."
  },
  "push.err_locked": {
   "fr": "Votre compte {service} est verrouillé ou son forfait a expiré.",
@@ -231,7 +266,14 @@
   "hu": "A(z) {service}-fiókja zárolva van, vagy lejárt az előfizetése.",
   "da": "Din {service}-konto er låst, eller dit abonnement er udløbet.",
   "fi": "Tilisi on lukittu tai sen tilaus on päättynyt ({service}).",
-  "nb": "{service}-kontoen din er låst, eller abonnementet har utløpt."
+  "nb": "{service}-kontoen din er låst, eller abonnementet har utløpt.",
+  "sk": "Váš účet {service} je zablokovaný alebo mu vypršal plán.",
+  "bg": "Профилът ви в {service} е заключен или планът ви е изтекъл.",
+  "hr": "Vaš je račun u usluzi {service} zaključan ili mu je istekao paket.",
+  "sl": "Vaš račun {service} je zaklenjen ali pa je njegov paket potekel.",
+  "lt": "Jūsų {service} paskyra užrakinta arba baigėsi jos planas.",
+  "lv": "Jūsu {service} konts ir bloķēts vai tā plāns ir beidzies.",
+  "et": "Teie konto teenuses {service} on lukustatud või selle pakett on aegunud."
  },
  "push.err_type": {
   "fr": "{service} n'accepte pas ce type de fichier. Téléchargez-le plutôt.",
@@ -270,7 +312,14 @@
   "hu": "A(z) {service} nem fogadja ezt a fájltípust. Töltse le inkább.",
   "da": "{service} accepterer ikke denne filtype. Download den i stedet.",
   "fi": "{service} ei hyväksy tätä tiedostotyyppiä. Lataa tiedosto sen sijaan.",
-  "nb": "{service} godtar ikke denne filtypen. Last den ned i stedet."
+  "nb": "{service} godtar ikke denne filtypen. Last den ned i stedet.",
+  "sk": "{service} tento typ súboru neprijíma. Namiesto toho si ho stiahnite.",
+  "bg": "{service} не приема този тип файл. Изтеглете го вместо това.",
+  "hr": "{service} ne prihvaća ovu vrstu datoteke. Umjesto toga je preuzmite.",
+  "sl": "{service} ne sprejema te vrste datotek. Raje jo prenesite.",
+  "lt": "{service} nepriima šio tipo failų. Verčiau jį atsisiųskite.",
+  "lv": "{service} nepieņem šo faila veidu. Tā vietā lejupielādējiet to.",
+  "et": "Teenus {service} ei aktsepteeri seda failitüüpi. Laadige see hoopis alla."
  },
  "push.err_down": {
   "fr": "{service} ne répond pas pour le moment. Réessayez plus tard ou téléchargez le fichier.",
@@ -309,7 +358,14 @@
   "hu": "A(z) {service} jelenleg nem válaszol. Próbálja újra később, vagy töltse le a fájlt.",
   "da": "{service} svarer ikke lige nu. Prøv igen senere, eller download filen.",
   "fi": "{service} ei vastaa juuri nyt. Yritä myöhemmin uudelleen tai lataa tiedosto.",
-  "nb": "{service} svarer ikke akkurat nå. Prøv igjen senere eller last ned filen."
+  "nb": "{service} svarer ikke akkurat nå. Prøv igjen senere eller last ned filen.",
+  "sk": "{service} momentálne neodpovedá. Skúste to neskôr alebo si súbor stiahnite.",
+  "bg": "{service} в момента не отговаря. Опитайте по-късно или изтеглете файла.",
+  "hr": "{service} trenutačno ne odgovara. Pokušajte ponovno kasnije ili preuzmite datoteku.",
+  "sl": "{service} se trenutno ne odziva. Poskusite znova pozneje ali prenesite datoteko.",
+  "lt": "{service} šiuo metu neatsako. Bandykite vėliau arba atsisiųskite failą.",
+  "lv": "{service} pašlaik neatbild. Mēģiniet vēlāk vai lejupielādējiet failu.",
+  "et": "Teenus {service} ei vasta praegu. Proovige hiljem uuesti või laadige fail alla."
  },
  "push.err_file": {
   "fr": "Ce fichier est introuvable sur AubePilot. Demandez au pilote de le téléverser de nouveau.",
@@ -348,6 +404,13 @@
   "hu": "Ez a fájl már nem található az AubePiloton. Kérje meg a pilótát, hogy töltse fel újra.",
   "da": "Filen findes ikke længere på AubePilot. Bed piloten om at uploade den igen.",
   "fi": "Tätä tiedostoa ei enää löydy AubePilotista. Pyydä lentäjää lataamaan se uudelleen.",
-  "nb": "Denne filen finnes ikke lenger på AubePilot. Be piloten laste den opp på nytt."
+  "nb": "Denne filen finnes ikke lenger på AubePilot. Be piloten laste den opp på nytt.",
+  "sk": "Tento súbor sa už na AubePilot nenachádza. Požiadajte pilota, aby ho nahral znova.",
+  "bg": "Този файл вече не може да бъде намерен в AubePilot. Помолете пилота да го качи отново.",
+  "hr": "Ova se datoteka više ne može pronaći na AubePilotu. Zamolite pilota da je ponovno učita.",
+  "sl": "Te datoteke na AubePilot ni več mogoče najti. Prosite pilota, naj jo znova naloži.",
+  "lt": "Šio failo AubePilot platformoje nebėra. Paprašykite piloto įkelti jį dar kartą.",
+  "lv": "Šis fails AubePilot vairs nav atrodams. Lūdziet pilotam to augšupielādēt vēlreiz.",
+  "et": "Seda faili ei leidu AubePilot'is enam. Paluge piloodil see uuesti üles laadida."
  }
 }

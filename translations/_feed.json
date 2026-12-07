@@ -36,7 +36,14 @@
     "hu": "Hírfolyam",
     "da": "Feed",
     "fi": "Syöte",
-    "nb": "Feed"
+    "nb": "Feed",
+    "sk": "Kanál",
+    "bg": "Поток",
+    "hr": "Feed",
+    "sl": "Vir",
+    "lt": "Srautas",
+    "lv": "Plūsma",
+    "et": "Voog"
   },
   "feed.h1": {
     "fr": "Fil des pilotes",
@@ -75,7 +82,14 @@
     "hu": "Pilóták hírfolyama",
     "da": "Pilotfeed",
     "fi": "Lentäjien syöte",
-    "nb": "Pilotfeed"
+    "nb": "Pilotfeed",
+    "sk": "Kanál pilotov",
+    "bg": "Поток на пилотите",
+    "hr": "Feed pilota",
+    "sl": "Vir pilotov",
+    "lt": "Pilotų srautas",
+    "lv": "Pilotu plūsma",
+    "et": "Pilootide voog"
   },
   "feed.lead": {
     "fr": "Réalisations, vidéos, conseils et nouvelles des pilotes de drone du monde entier.",
@@ -114,7 +128,14 @@
     "hu": "Munkák, videók, tippek és hírek drónpilótáktól a világ minden tájáról.",
     "da": "Opgaver, videoer, tips og nyheder fra dronepiloter over hele verden.",
     "fi": "Töitä, videoita, vinkkejä ja uutisia drone-lentäjiltä ympäri maailmaa.",
-    "nb": "Arbeider, videoer, tips og nyheter fra dronepiloter over hele verden."
+    "nb": "Arbeider, videoer, tips og nyheter fra dronepiloter over hele verden.",
+    "sk": "Práce, videá, tipy a novinky od pilotov dronov z celého sveta.",
+    "bg": "Проекти, видеа, съвети и новини от пилоти на дронове от цял свят.",
+    "hr": "Radovi, videozapisi, savjeti i novosti pilota dronova iz cijelog svijeta.",
+    "sl": "Dela, videi, nasveti in novice pilotov dronov z vsega sveta.",
+    "lt": "Dronų pilotų iš viso pasaulio darbai, vaizdo įrašai, patarimai ir naujienos.",
+    "lv": "Darbi, video, padomi un jaunumi no dronu pilotiem visā pasaulē.",
+    "et": "Tööd, videod, nõuanded ja uudised droonipilootidelt üle kogu maailma."
   },
   "feed.compose_ph": {
     "fr": "Partagez une réalisation, une vidéo, une question…",
@@ -153,7 +174,14 @@
     "hu": "Osszon meg egy projektet, videót vagy kérdést…",
     "da": "Del et projekt, en video, et spørgsmål…",
     "fi": "Jaa projekti, video tai kysymys…",
-    "nb": "Del et prosjekt, en video, et spørsmål…"
+    "nb": "Del et prosjekt, en video, et spørsmål…",
+    "sk": "Podeľte sa o projekt, video, otázku…",
+    "bg": "Споделете проект, видео, въпрос…",
+    "hr": "Podijelite projekt, video, pitanje…",
+    "sl": "Delite projekt, video, vprašanje …",
+    "lt": "Pasidalykite projektu, vaizdo įrašu, klausimu…",
+    "lv": "Dalieties ar projektu, video, jautājumu…",
+    "et": "Jagage projekti, videot, küsimust…"
   },
   "feed.add_media": {
     "fr": "Photo ou vidéo",
@@ -192,7 +220,14 @@
     "hu": "Fotó vagy videó",
     "da": "Foto eller video",
     "fi": "Kuva tai video",
-    "nb": "Bilde eller video"
+    "nb": "Bilde eller video",
+    "sk": "Fotka alebo video",
+    "bg": "Снимка или видео",
+    "hr": "Fotografija ili video",
+    "sl": "Fotografija ali video",
+    "lt": "Nuotrauka arba vaizdo įrašas",
+    "lv": "Fotoattēls vai video",
+    "et": "Foto või video"
   },
   "feed.publish": {
     "fr": "Publier",
@@ -231,7 +266,14 @@
     "hu": "Közzététel",
     "da": "Slå op",
     "fi": "Julkaise",
-    "nb": "Publiser"
+    "nb": "Publiser",
+    "sk": "Zverejniť",
+    "bg": "Публикуване",
+    "hr": "Objavi",
+    "sl": "Objavi",
+    "lt": "Skelbti",
+    "lv": "Publicēt",
+    "et": "Postita"
   },
   "feed.login_cta": {
     "fr": "Connectez-vous pour publier, aimer et commenter.",
@@ -270,7 +312,14 @@
     "hu": "Jelentkezzen be a közzétételhez, kedveléshez és hozzászóláshoz.",
     "da": "Log ind for at slå op, synes godt om og kommentere.",
     "fi": "Kirjaudu sisään julkaistaksesi, tykätäksesi ja kommentoidaksesi.",
-    "nb": "Logg inn for å publisere, like og kommentere."
+    "nb": "Logg inn for å publisere, like og kommentere.",
+    "sk": "Ak chcete zverejňovať, dávať „páči sa mi“ a komentovať, prihláste sa.",
+    "bg": "Влезте, за да публикувате, харесвате и коментирате.",
+    "hr": "Prijavite se kako biste objavljivali, označavali sa „sviđa mi se” i komentirali.",
+    "sl": "Prijavite se, da lahko objavljate, všečkate in komentirate.",
+    "lt": "Prisijunkite, kad galėtumėte skelbti, pažymėti „patinka“ ir komentuoti.",
+    "lv": "Piesakieties, lai publicētu, atzīmētu ar “patīk” un komentētu.",
+    "et": "Postitamiseks, meeldivaks märkimiseks ja kommenteerimiseks logige sisse."
   },
   "feed.login_link": {
     "fr": "Se connecter",
@@ -309,7 +358,14 @@
     "hu": "Bejelentkezés",
     "da": "Log ind",
     "fi": "Kirjaudu sisään",
-    "nb": "Logg inn"
+    "nb": "Logg inn",
+    "sk": "Prihlásiť sa",
+    "bg": "Вход",
+    "hr": "Prijavi se",
+    "sl": "Prijava",
+    "lt": "Prisijungti",
+    "lv": "Pieteikties",
+    "et": "Logi sisse"
   },
   "feed.pilots_only": {
     "fr": "Seuls les pilotes peuvent publier. Vous pouvez aimer et commenter.",
@@ -348,7 +404,14 @@
     "hu": "Csak pilóták tehetnek közzé bejegyzést. Ön kedvelhet és hozzászólhat.",
     "da": "Kun piloter kan slå op. Du kan synes godt om og kommentere.",
     "fi": "Vain lentäjät voivat julkaista. Voit tykätä ja kommentoida.",
-    "nb": "Bare piloter kan publisere. Du kan like og kommentere."
+    "nb": "Bare piloter kan publisere. Du kan like og kommentere.",
+    "sk": "Zverejňovať môžu len piloti. Vy môžete dávať „páči sa mi“ a komentovať.",
+    "bg": "Само пилотите могат да публикуват. Можете да харесвате и коментирате.",
+    "hr": "Objavljivati mogu samo piloti. Vi možete označiti sa „sviđa mi se” i komentirati.",
+    "sl": "Objavljajo lahko samo piloti. Vi lahko všečkate in komentirate.",
+    "lt": "Skelbti gali tik pilotai. Jūs galite pažymėti „patinka“ ir komentuoti.",
+    "lv": "Publicēt var tikai piloti. Jūs varat atzīmēt ar “patīk” un komentēt.",
+    "et": "Postitada saavad ainult piloodid. Teie saate meeldivaks märkida ja kommenteerida."
   },
   "feed.empty": {
     "fr": "Aucune publication pour l'instant. Soyez le premier à partager une réalisation.",
@@ -387,7 +450,14 @@
     "hu": "Még nincs bejegyzés. Ossza meg elsőként a munkáját.",
     "da": "Ingen opslag endnu. Vær den første til at dele dit arbejde.",
     "fi": "Ei vielä julkaisuja. Jaa työsi ensimmäisenä.",
-    "nb": "Ingen innlegg ennå. Bli den første som deler arbeidet sitt."
+    "nb": "Ingen innlegg ennå. Bli den første som deler arbeidet sitt.",
+    "sk": "Zatiaľ žiadne príspevky. Buďte prvý, kto sa podelí o svoju prácu.",
+    "bg": "Все още няма публикации. Бъдете първите, които споделят своя работа.",
+    "hr": "Još nema objava. Budite prvi koji će podijeliti svoj rad.",
+    "sl": "Objav še ni. Bodite prvi, ki deli svoje delo.",
+    "lt": "Įrašų dar nėra. Būkite pirmasis, pasidalijęs savo darbu.",
+    "lv": "Vēl nav neviena ieraksta. Esiet pirmais, kas dalās ar savu darbu.",
+    "et": "Postitusi veel pole. Olge esimene, kes oma tööd jagab."
   },
   "feed.like": {
     "fr": "J'aime",
@@ -426,7 +496,14 @@
     "hu": "Tetszik",
     "da": "Synes godt om",
     "fi": "Tykkää",
-    "nb": "Lik"
+    "nb": "Lik",
+    "sk": "Páči sa mi",
+    "bg": "Харесване",
+    "hr": "Sviđa mi se",
+    "sl": "Všeč mi je",
+    "lt": "Patinka",
+    "lv": "Patīk",
+    "et": "Meeldib"
   },
   "feed.likes_n": {
     "fr": "{n} j'aime",
@@ -465,7 +542,14 @@
     "hu": "{n} kedvelés",
     "da": "{n} synes godt om",
     "fi": "Tykkäyksiä: {n}",
-    "nb": "{n} liker"
+    "nb": "{n} liker",
+    "sk": "Páči sa mi: {n}",
+    "bg": "{n} харесвания",
+    "hr": "Sviđanja: {n}",
+    "sl": "Všečki: {n}",
+    "lt": "Patinka: {n}",
+    "lv": "Patīk: {n}",
+    "et": "Meeldimisi: {n}"
   },
   "feed.comment": {
     "fr": "Commenter",
@@ -504,7 +588,14 @@
     "hu": "Hozzászólás",
     "da": "Kommentér",
     "fi": "Kommentoi",
-    "nb": "Kommenter"
+    "nb": "Kommenter",
+    "sk": "Komentovať",
+    "bg": "Коментар",
+    "hr": "Komentiraj",
+    "sl": "Komentiraj",
+    "lt": "Komentuoti",
+    "lv": "Komentēt",
+    "et": "Kommenteeri"
   },
   "feed.comments_n": {
     "fr": "{n} commentaires",
@@ -543,7 +634,14 @@
     "hu": "{n} hozzászólás",
     "da": "{n} kommentarer",
     "fi": "Kommentteja: {n}",
-    "nb": "{n} kommentarer"
+    "nb": "{n} kommentarer",
+    "sk": "Komentáre: {n}",
+    "bg": "{n} коментара",
+    "hr": "Komentari: {n}",
+    "sl": "Komentarji: {n}",
+    "lt": "Komentarų: {n}",
+    "lv": "Komentāri: {n}",
+    "et": "Kommentaare: {n}"
   },
   "feed.comment_ph": {
     "fr": "Écrire un commentaire…",
@@ -582,7 +680,14 @@
     "hu": "Írjon hozzászólást…",
     "da": "Skriv en kommentar…",
     "fi": "Kirjoita kommentti…",
-    "nb": "Skriv en kommentar…"
+    "nb": "Skriv en kommentar…",
+    "sk": "Napíšte komentár…",
+    "bg": "Напишете коментар…",
+    "hr": "Napišite komentar…",
+    "sl": "Napišite komentar …",
+    "lt": "Rašykite komentarą…",
+    "lv": "Rakstiet komentāru…",
+    "et": "Kirjutage kommentaar…"
   },
   "feed.comment_send": {
     "fr": "Envoyer",
@@ -621,7 +726,14 @@
     "hu": "Küldés",
     "da": "Send",
     "fi": "Lähetä",
-    "nb": "Send"
+    "nb": "Send",
+    "sk": "Odoslať",
+    "bg": "Изпращане",
+    "hr": "Pošalji",
+    "sl": "Pošlji",
+    "lt": "Siųsti",
+    "lv": "Sūtīt",
+    "et": "Saada"
   },
   "feed.see_all": {
     "fr": "Voir les {n} commentaires",
@@ -660,7 +772,14 @@
     "hu": "Mind a(z) {n} hozzászólás megtekintése",
     "da": "Se alle {n} kommentarer",
     "fi": "Näytä kaikki kommentit ({n})",
-    "nb": "Se alle {n} kommentarene"
+    "nb": "Se alle {n} kommentarene",
+    "sk": "Zobraziť všetky komentáre ({n})",
+    "bg": "Вижте всички {n} коментара",
+    "hr": "Prikaži sve komentare ({n})",
+    "sl": "Prikaži vse komentarje ({n})",
+    "lt": "Žiūrėti visus komentarus ({n})",
+    "lv": "Skatīt visus komentārus ({n})",
+    "et": "Vaata kõiki kommentaare ({n})"
   },
   "feed.delete": {
     "fr": "Supprimer",
@@ -699,7 +818,14 @@
     "hu": "Törlés",
     "da": "Slet",
     "fi": "Poista",
-    "nb": "Slett"
+    "nb": "Slett",
+    "sk": "Odstrániť",
+    "bg": "Изтриване",
+    "hr": "Izbriši",
+    "sl": "Izbriši",
+    "lt": "Ištrinti",
+    "lv": "Dzēst",
+    "et": "Kustuta"
   },
   "feed.more": {
     "fr": "Voir plus",
@@ -738,7 +864,14 @@
     "hu": "Továbbiak",
     "da": "Vis mere",
     "fi": "Näytä lisää",
-    "nb": "Vis mer"
+    "nb": "Vis mer",
+    "sk": "Zobraziť viac",
+    "bg": "Още",
+    "hr": "Prikaži više",
+    "sl": "Prikaži več",
+    "lt": "Rodyti daugiau",
+    "lv": "Rādīt vairāk",
+    "et": "Näita rohkem"
   },
   "feed.posted": {
     "fr": "Publication en ligne.",
@@ -777,7 +910,14 @@
     "hu": "A bejegyzése megjelent.",
     "da": "Dit opslag er offentliggjort.",
     "fi": "Julkaisusi on nyt näkyvissä.",
-    "nb": "Innlegget ditt er publisert."
+    "nb": "Innlegget ditt er publisert.",
+    "sk": "Váš príspevok je zverejnený.",
+    "bg": "Публикацията ви е онлайн.",
+    "hr": "Vaša je objava objavljena.",
+    "sl": "Vaša objava je objavljena.",
+    "lt": "Jūsų įrašas paskelbtas.",
+    "lv": "Jūsu ieraksts ir publicēts.",
+    "et": "Teie postitus on avaldatud."
   },
   "feed.deleted": {
     "fr": "Publication supprimée.",
@@ -816,7 +956,14 @@
     "hu": "Bejegyzés törölve.",
     "da": "Opslaget er slettet.",
     "fi": "Julkaisu poistettu.",
-    "nb": "Innlegget er slettet."
+    "nb": "Innlegget er slettet.",
+    "sk": "Príspevok odstránený.",
+    "bg": "Публикацията е изтрита.",
+    "hr": "Objava je izbrisana.",
+    "sl": "Objava izbrisana.",
+    "lt": "Įrašas ištrintas.",
+    "lv": "Ieraksts dzēsts.",
+    "et": "Postitus kustutatud."
   },
   "feed.err_empty": {
     "fr": "Écrivez un texte ou ajoutez une photo ou une vidéo.",
@@ -855,7 +1002,14 @@
     "hu": "Írjon valamit, vagy adjon hozzá fotót vagy videót.",
     "da": "Skriv noget, eller tilføj et foto eller en video.",
     "fi": "Kirjoita jotain tai lisää kuva tai video.",
-    "nb": "Skriv noe eller legg til et bilde eller en video."
+    "nb": "Skriv noe eller legg til et bilde eller en video.",
+    "sk": "Napíšte niečo alebo pridajte fotku či video.",
+    "bg": "Напишете нещо или добавете снимка или видео.",
+    "hr": "Napišite nešto ili dodajte fotografiju ili video.",
+    "sl": "Napišite nekaj ali dodajte fotografijo ali video.",
+    "lt": "Parašykite ką nors arba pridėkite nuotrauką ar vaizdo įrašą.",
+    "lv": "Uzrakstiet kaut ko vai pievienojiet fotoattēlu vai video.",
+    "et": "Kirjutage midagi või lisage foto või video."
   },
   "feed.err_format": {
     "fr": "Format non accepté. Photos : JPG, PNG, WebP, HEIC. Vidéos : MP4, MOV, WebM.",
@@ -894,7 +1048,14 @@
     "hu": "Nem támogatott formátum. Fotók: JPG, PNG, WebP, HEIC. Videók: MP4, MOV, WebM.",
     "da": "Formatet accepteres ikke. Fotos: JPG, PNG, WebP, HEIC. Videoer: MP4, MOV, WebM.",
     "fi": "Muotoa ei hyväksytä. Kuvat: JPG, PNG, WebP, HEIC. Videot: MP4, MOV, WebM.",
-    "nb": "Formatet støttes ikke. Bilder: JPG, PNG, WebP, HEIC. Videoer: MP4, MOV, WebM."
+    "nb": "Formatet støttes ikke. Bilder: JPG, PNG, WebP, HEIC. Videoer: MP4, MOV, WebM.",
+    "sk": "Formát nie je podporovaný. Fotky: JPG, PNG, WebP, HEIC. Videá: MP4, MOV, WebM.",
+    "bg": "Форматът не се приема. Снимки: JPG, PNG, WebP, HEIC. Видеа: MP4, MOV, WebM.",
+    "hr": "Format nije prihvaćen. Fotografije: JPG, PNG, WebP, HEIC. Videozapisi: MP4, MOV, WebM.",
+    "sl": "Oblika ni podprta. Fotografije: JPG, PNG, WebP, HEIC. Videi: MP4, MOV, WebM.",
+    "lt": "Formatas nepriimamas. Nuotraukos: JPG, PNG, WebP, HEIC. Vaizdo įrašai: MP4, MOV, WebM.",
+    "lv": "Formāts netiek pieņemts. Fotoattēli: JPG, PNG, WebP, HEIC. Video: MP4, MOV, WebM.",
+    "et": "Vormingut ei aktsepteerita. Fotod: JPG, PNG, WebP, HEIC. Videod: MP4, MOV, WebM."
   },
   "feed.err_size": {
     "fr": "Fichier trop lourd (max {mb} Mo).",
@@ -933,7 +1094,14 @@
     "hu": "A fájl túl nagy (legfeljebb {mb} MB).",
     "da": "Filen er for stor (maks. {mb} MB).",
     "fi": "Tiedosto on liian suuri (enintään {mb} Mt).",
-    "nb": "Filen er for stor (maks. {mb} MB)."
+    "nb": "Filen er for stor (maks. {mb} MB).",
+    "sk": "Súbor je príliš veľký (max. {mb} MB).",
+    "bg": "Файлът е твърде голям (макс. {mb} MB).",
+    "hr": "Datoteka je prevelika (najviše {mb} MB).",
+    "sl": "Datoteka je prevelika (največ {mb} MB).",
+    "lt": "Failas per didelis (daugiausia {mb} MB).",
+    "lv": "Fails ir pārāk liels (maks. {mb} MB).",
+    "et": "Fail on liiga suur (kuni {mb} MB)."
   },
   "feed.err_blocked": {
     "fr": "Vous ne pouvez pas réagir à cette publication.",
@@ -972,7 +1140,14 @@
     "hu": "Erre a bejegyzésre nem reagálhat.",
     "da": "Du kan ikke reagere på dette opslag.",
     "fi": "Et voi reagoida tähän julkaisuun.",
-    "nb": "Du kan ikke svare på dette innlegget."
+    "nb": "Du kan ikke svare på dette innlegget.",
+    "sk": "Na tento príspevok nemôžete reagovať.",
+    "bg": "Не можете да реагирате на тази публикация.",
+    "hr": "Ne možete odgovoriti na ovu objavu.",
+    "sl": "Na to objavo se ne morete odzvati.",
+    "lt": "Negalite atsiliepti į šį įrašą.",
+    "lv": "Jūs nevarat reaģēt uz šo ierakstu.",
+    "et": "Te ei saa sellele postitusele reageerida."
   },
   "feed.filter_all": {
     "fr": "Tout",
@@ -1011,7 +1186,14 @@
     "hu": "Mind",
     "da": "Alle",
     "fi": "Kaikki",
-    "nb": "Alle"
+    "nb": "Alle",
+    "sk": "Všetko",
+    "bg": "Всички",
+    "hr": "Sve",
+    "sl": "Vse",
+    "lt": "Visi",
+    "lv": "Visi",
+    "et": "Kõik"
   },
   "feed.filter_media": {
     "fr": "Photos et vidéos",
@@ -1050,7 +1232,14 @@
     "hu": "Fotók és videók",
     "da": "Fotos og videoer",
     "fi": "Kuvat ja videot",
-    "nb": "Bilder og videoer"
+    "nb": "Bilder og videoer",
+    "sk": "Fotky a videá",
+    "bg": "Снимки и видеа",
+    "hr": "Fotografije i videozapisi",
+    "sl": "Fotografije in videi",
+    "lt": "Nuotraukos ir vaizdo įrašai",
+    "lv": "Fotoattēli un video",
+    "et": "Fotod ja videod"
   },
   "feed.back": {
     "fr": "Retour au fil",
@@ -1089,7 +1278,14 @@
     "hu": "Vissza a hírfolyamhoz",
     "da": "Tilbage til feedet",
     "fi": "Takaisin syötteeseen",
-    "nb": "Tilbake til feeden"
+    "nb": "Tilbake til feeden",
+    "sk": "Späť do kanála",
+    "bg": "Обратно към потока",
+    "hr": "Natrag na feed",
+    "sl": "Nazaj na vir",
+    "lt": "Grįžti į srautą",
+    "lv": "Atpakaļ uz plūsmu",
+    "et": "Tagasi voogu"
   },
   "feed.media_hint": {
     "fr": "Une photo ou une vidéo, {mb} Mo max.",
@@ -1128,7 +1324,14 @@
     "hu": "Egy fotó vagy videó, legfeljebb {mb} MB.",
     "da": "Ét foto eller én video, maks. {mb} MB.",
     "fi": "Yksi kuva tai video, enintään {mb} Mt.",
-    "nb": "Ett bilde eller én video, maks. {mb} MB."
+    "nb": "Ett bilde eller én video, maks. {mb} MB.",
+    "sk": "Jedna fotka alebo video, max. {mb} MB.",
+    "bg": "Една снимка или видео, макс. {mb} MB.",
+    "hr": "Jedna fotografija ili video, najviše {mb} MB.",
+    "sl": "Ena fotografija ali video, največ {mb} MB.",
+    "lt": "Viena nuotrauka arba vaizdo įrašas, daugiausia {mb} MB.",
+    "lv": "Viens fotoattēls vai video, maks. {mb} MB.",
+    "et": "Üks foto või video, kuni {mb} MB."
   },
   "feed.client": {
     "fr": "Client",
@@ -1167,7 +1370,14 @@
     "hu": "Ügyfél",
     "da": "Kunde",
     "fi": "Asiakas",
-    "nb": "Kunde"
+    "nb": "Kunde",
+    "sk": "Klient",
+    "bg": "Клиент",
+    "hr": "Klijent",
+    "sl": "Naročnik",
+    "lt": "Klientas",
+    "lv": "Klients",
+    "et": "Klient"
   },
   "feed.copy_link": {
     "fr": "Copier le lien",
@@ -1206,7 +1416,14 @@
     "hu": "Link másolása",
     "da": "Kopiér link",
     "fi": "Kopioi linkki",
-    "nb": "Kopier lenke"
+    "nb": "Kopier lenke",
+    "sk": "Kopírovať odkaz",
+    "bg": "Копиране на връзката",
+    "hr": "Kopiraj poveznicu",
+    "sl": "Kopiraj povezavo",
+    "lt": "Kopijuoti nuorodą",
+    "lv": "Kopēt saiti",
+    "et": "Kopeeri link"
   },
   "feed.copied": {
     "fr": "Lien copié",
@@ -1245,6 +1462,13 @@
     "hu": "Link kimásolva",
     "da": "Link kopieret",
     "fi": "Linkki kopioitu",
-    "nb": "Lenke kopiert"
+    "nb": "Lenke kopiert",
+    "sk": "Odkaz skopírovaný",
+    "bg": "Връзката е копирана",
+    "hr": "Poveznica kopirana",
+    "sl": "Povezava kopirana",
+    "lt": "Nuoroda nukopijuota",
+    "lv": "Saite nokopēta",
+    "et": "Link kopeeritud"
   }
 }

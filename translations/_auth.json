@@ -36,6 +36,13 @@
   "hu": "Hibás felhasználónév vagy jelszó.",
   "da": "Forkert brugernavn eller adgangskode.",
   "fi": "Väärä käyttäjätunnus tai salasana.",
-  "nb": "Feil brukernavn eller passord."
+  "nb": "Feil brukernavn eller passord.",
+  "sk": "Nesprávne používateľské meno alebo heslo.",
+  "bg": "Грешно потребителско име или парола.",
+  "hr": "Pogrešno korisničko ime ili lozinka.",
+  "sl": "Napačno uporabniško ime ali geslo.",
+  "lt": "Neteisingas naudotojo vardas arba slaptažodis.",
+  "lv": "Nepareizs lietotājvārds vai parole.",
+  "et": "Vale kasutajanimi või parool."
  }
 }

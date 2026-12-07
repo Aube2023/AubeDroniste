@@ -1285,7 +1285,7 @@ img.avatar { object-fit: cover; }
 .lang-menu .lang-flag { font-size: 15px; line-height: 1; }
 .lang-menu .lang-caret { font-size: 9px; color: var(--ink-dim); transition: transform .15s; }
 .lang-menu[open] .lang-caret { transform: rotate(180deg); }
-/* 37 langues : trois colonnes sur grand écran (13 lignes, tout visible sans
+/* 44 langues : trois colonnes sur grand écran (15 lignes, tout visible sans
    défiler) ; sur téléphone une colonne bornée à l'écran, qui défile, avec un
    bord bas net et une ombre pour que la fin de liste soit évidente. */
 .lang-menu-list {
