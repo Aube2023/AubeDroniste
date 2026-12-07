@@ -30,7 +30,13 @@
   "ha": "Jefa fayil a nan ko danna don zaɓa",
   "nl": "Sleep hier een bestand naartoe of klik om er een te kiezen",
   "el": "Σύρετε ένα αρχείο εδώ ή κάντε κλικ για να επιλέξετε",
-  "ro": "Trage un fișier aici sau dă clic pentru a-l alege"
+  "ro": "Trage un fișier aici sau dă clic pentru a-l alege",
+  "sv": "Släpp en fil här eller klicka för att välja en",
+  "cs": "Přetáhněte sem soubor nebo klikněte a vyberte ho",
+  "hu": "Húzzon ide egy fájlt, vagy kattintson a kiválasztáshoz",
+  "da": "Slip en fil her, eller klik for at vælge en",
+  "fi": "Pudota tiedosto tähän tai valitse napsauttamalla",
+  "nb": "Slipp en fil her eller klikk for å velge en"
  },
  "plus.drop_many": {
   "fr": "Glissez vos fichiers ici ou cliquez pour les choisir",
@@ -63,7 +69,13 @@
   "ha": "Jefa fayilolinka a nan ko danna don zaɓa",
   "nl": "Sleep hier je bestanden naartoe of klik om ze te kiezen",
   "el": "Σύρετε τα αρχεία σας εδώ ή κάντε κλικ για να τα επιλέξετε",
-  "ro": "Trage fișierele aici sau dă clic pentru a le alege"
+  "ro": "Trage fișierele aici sau dă clic pentru a le alege",
+  "sv": "Släpp dina filer här eller klicka för att välja dem",
+  "cs": "Přetáhněte sem soubory nebo klikněte a vyberte je",
+  "hu": "Húzza ide a fájljait, vagy kattintson a kiválasztáshoz",
+  "da": "Slip dine filer her, eller klik for at vælge dem",
+  "fi": "Pudota tiedostosi tähän tai valitse napsauttamalla",
+  "nb": "Slipp filene dine her eller klikk for å velge dem"
  },
  "plus.sending": {
   "fr": "Envoi",
@@ -96,7 +108,13 @@
   "ha": "Ana lodawa",
   "nl": "Uploaden",
   "el": "Αποστολή",
-  "ro": "Se încarcă"
+  "ro": "Se încarcă",
+  "sv": "Laddar upp",
+  "cs": "Nahrávání",
+  "hu": "Feltöltés",
+  "da": "Uploader",
+  "fi": "Lähetetään",
+  "nb": "Laster opp"
  },
  "plus.processing": {
   "fr": "Traitement en cours…",
@@ -129,7 +147,13 @@
   "ha": "Ana sarrafawa…",
   "nl": "Bezig met verwerken…",
   "el": "Επεξεργασία…",
-  "ro": "Se procesează…"
+  "ro": "Se procesează…",
+  "sv": "Bearbetar…",
+  "cs": "Zpracování…",
+  "hu": "Feldolgozás…",
+  "da": "Behandler…",
+  "fi": "Käsitellään…",
+  "nb": "Behandler…"
  },
  "plus.upload_error": {
   "fr": "Échec de l'envoi. Vérifiez votre connexion et réessayez.",
@@ -162,7 +186,13 @@
   "ha": "Lodawa ta gaza. Duba haɗin intanet ɗinka ka sake gwadawa.",
   "nl": "Uploaden mislukt. Controleer je verbinding en probeer het opnieuw.",
   "el": "Η αποστολή απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
-  "ro": "Încărcarea a eșuat. Verifică conexiunea și încearcă din nou."
+  "ro": "Încărcarea a eșuat. Verifică conexiunea și încearcă din nou.",
+  "sv": "Uppladdningen misslyckades. Kontrollera din anslutning och försök igen.",
+  "cs": "Nahrávání se nezdařilo. Zkontrolujte připojení a zkuste to znovu.",
+  "hu": "A feltöltés nem sikerült. Ellenőrizze a kapcsolatot, és próbálja újra.",
+  "da": "Uploaden mislykkedes. Tjek din forbindelse, og prøv igen.",
+  "fi": "Lähetys epäonnistui. Tarkista yhteytesi ja yritä uudelleen.",
+  "nb": "Opplastingen mislyktes. Sjekk tilkoblingen og prøv igjen."
  },
  "plus.remove": {
   "fr": "Retirer",
@@ -195,7 +225,13 @@
   "ha": "Cire",
   "nl": "Verwijderen",
   "el": "Αφαίρεση",
-  "ro": "Elimină"
+  "ro": "Elimină",
+  "sv": "Ta bort",
+  "cs": "Odebrat",
+  "hu": "Eltávolítás",
+  "da": "Fjern",
+  "fi": "Poista",
+  "nb": "Fjern"
  },
  "plus.video_limit_why": {
   "fr": "Jusqu'à {n} vidéos : gardez vos meilleures. Chacune reçoit une image d'aperçu et une version allégée qui se lance vite chez le client.",
@@ -228,7 +264,13 @@
   "ha": "Har bidiyo {n}: ka ajiye mafi kyau. Kowanne yana samun hoton gani na farko da sigar mai sauƙi da ke buɗewa da sauri ga abokan ciniki.",
   "nl": "Tot {n} video's: houd je beste. Elke video krijgt een voorbeeldafbeelding en een lichtere versie die snel start bij klanten.",
   "el": "Έως {n} βίντεο: κρατήστε τα καλύτερα. Το καθένα παίρνει εικόνα προεπισκόπησης και ελαφρύτερη έκδοση που ξεκινά γρήγορα για τους πελάτες.",
-  "ro": "Până la {n} videoclipuri: păstrează-le pe cele mai bune. Fiecare primește o imagine de previzualizare și o versiune ușoară care pornește repede la clienți."
+  "ro": "Până la {n} videoclipuri: păstrează-le pe cele mai bune. Fiecare primește o imagine de previzualizare și o versiune ușoară care pornește repede la clienți.",
+  "sv": "Upp till {n} videor: behåll dina bästa. Varje video får en förhandsbild och en lättare version som startar snabbt för kunderna.",
+  "cs": "Videa: nejvýše {n}. Ponechte si ta nejlepší. Každé dostane náhledový obrázek a odlehčenou verzi, která se klientům rychle spustí.",
+  "hu": "Legfeljebb {n} videó: a legjobbakat tartsa meg. Mindegyik kap egy előnézeti képet és egy könnyített változatot, amely gyorsan elindul az ügyfeleknél.",
+  "da": "Op til {n} videoer: behold de bedste. Hver får et forhåndsvisningsbillede og en lettere version, der starter hurtigt for kunderne.",
+  "fi": "Enintään {n} videota: pidä parhaasi. Jokainen saa esikatselukuvan ja kevyemmän version, joka käynnistyy asiakkaille nopeasti.",
+  "nb": "Opptil {n} videoer: behold de beste. Hver av dem får et forhåndsvisningsbilde og en lettere versjon som starter raskt for kundene."
  },
  "plus.multi_title_hint": {
   "fr": "Plusieurs fichiers ? Le titre et la description vont au premier ; les autres prennent le nom du fichier, modifiable ensuite.",
@@ -261,7 +303,13 @@
   "ha": "Fayiloli da yawa? Take da bayani suna zuwa na farko; sauran suna ɗaukar sunan fayil, wanda za ka iya gyarawa daga baya.",
   "nl": "Meerdere bestanden? De titel en beschrijving gaan naar het eerste; de andere krijgen hun bestandsnaam, die je later kunt wijzigen.",
   "el": "Πολλά αρχεία; Ο τίτλος και η περιγραφή πάνε στο πρώτο· τα άλλα παίρνουν το όνομα του αρχείου, που μπορείτε να αλλάξετε αργότερα.",
-  "ro": "Mai multe fișiere? Titlul și descrierea merg la primul; celelalte primesc numele fișierului, pe care îl poți modifica apoi."
+  "ro": "Mai multe fișiere? Titlul și descrierea merg la primul; celelalte primesc numele fișierului, pe care îl poți modifica apoi.",
+  "sv": "Flera filer? Titeln och beskrivningen hamnar på den första; de andra får sitt filnamn, som du kan ändra senare.",
+  "cs": "Více souborů? Název a popis patří prvnímu z nich; ostatní dostanou název podle souboru, který můžete později upravit.",
+  "hu": "Több fájl? A cím és a leírás az elsőhöz kerül; a többi a fájlnevét kapja, amelyet később szerkeszthet.",
+  "da": "Flere filer? Titlen og beskrivelsen går til den første; de andre får deres filnavn, som du kan redigere senere.",
+  "fi": "Useita tiedostoja? Otsikko ja kuvaus menevät ensimmäiselle; muut saavat tiedostonimensä, jota voit muokata myöhemmin.",
+  "nb": "Flere filer? Tittelen og beskrivelsen går til den første; de andre får filnavnet sitt, som du kan endre senere."
  },
  "plus.order_hint": {
   "fr": "La première réalisation sert d'aperçu sur votre fiche et dans l'annuaire. Changez l'ordre avec les flèches.",
@@ -294,7 +342,13 @@
   "ha": "Aikinka na farko shi ne hoton gani a shafinka da cikin kundin adireshi. Canza tsari da kibiyoyi.",
   "nl": "Je eerste werk dient als voorbeeld op je profiel en in de gids. Wijzig de volgorde met de pijlen.",
   "el": "Το πρώτο σας έργο χρησιμεύει ως προεπισκόπηση στο προφίλ σας και στον κατάλογο. Αλλάξτε τη σειρά με τα βέλη.",
-  "ro": "Prima ta lucrare servește ca previzualizare pe profil și în director. Schimbă ordinea cu săgețile."
+  "ro": "Prima ta lucrare servește ca previzualizare pe profil și în director. Schimbă ordinea cu săgețile.",
+  "sv": "Ditt första objekt används som förhandsvisning på din profil och i katalogen. Ändra ordningen med pilarna.",
+  "cs": "Vaše první položka slouží jako náhled na vašem profilu a v adresáři. Pořadí změníte šipkami.",
+  "hu": "Az első elem lesz az előnézet a profilján és a címtárban. A sorrendet a nyilakkal módosíthatja.",
+  "da": "Dit første element bruges som forhåndsvisning på din profil og i oversigten. Skift rækkefølge med pilene.",
+  "fi": "Ensimmäistä kohdettasi käytetään esikatseluna profiilissasi ja hakemistossa. Muuta järjestystä nuolilla.",
+  "nb": "Det første elementet brukes som forhåndsvisning på profilen din og i katalogen. Endre rekkefølgen med pilene."
  },
  "plus.featured": {
   "fr": "À la une",
@@ -327,7 +381,13 @@
   "ha": "Fitacce",
   "nl": "Uitgelicht",
   "el": "Προβεβλημένο",
-  "ro": "Recomandat"
+  "ro": "Recomandat",
+  "sv": "Utvald",
+  "cs": "Zvýrazněno",
+  "hu": "Kiemelt",
+  "da": "Fremhævet",
+  "fi": "Nostettu",
+  "nb": "Fremhevet"
  },
  "plus.move_up": {
   "fr": "Monter",
@@ -360,7 +420,13 @@
   "ha": "Matsa sama",
   "nl": "Omhoog",
   "el": "Πάνω",
-  "ro": "Mută în sus"
+  "ro": "Mută în sus",
+  "sv": "Flytta upp",
+  "cs": "Posunout nahoru",
+  "hu": "Feljebb",
+  "da": "Flyt op",
+  "fi": "Siirrä ylös",
+  "nb": "Flytt opp"
  },
  "plus.move_down": {
   "fr": "Descendre",
@@ -393,7 +459,13 @@
   "ha": "Matsa ƙasa",
   "nl": "Omlaag",
   "el": "Κάτω",
-  "ro": "Mută în jos"
+  "ro": "Mută în jos",
+  "sv": "Flytta ner",
+  "cs": "Posunout dolů",
+  "hu": "Lejjebb",
+  "da": "Flyt ned",
+  "fi": "Siirrä alas",
+  "nb": "Flytt ned"
  },
  "plus.make_featured": {
   "fr": "Mettre à la une",
@@ -426,7 +498,13 @@
   "ha": "Mayar fitacce",
   "nl": "Uitlichten",
   "el": "Προβολή",
-  "ro": "Recomandă"
+  "ro": "Recomandă",
+  "sv": "Gör till utvald",
+  "cs": "Zvýraznit",
+  "hu": "Kiemelés",
+  "da": "Fremhæv",
+  "fi": "Nosta esiin",
+  "nb": "Fremhev"
  },
  "plus.share_feed": {
   "fr": "Partager dans le Fil",
@@ -459,7 +537,13 @@
   "ha": "Raba a Labarai",
   "nl": "Delen op de Tijdlijn",
   "el": "Κοινοποίηση στη Ροή",
-  "ro": "Distribuie în Flux"
+  "ro": "Distribuie în Flux",
+  "sv": "Dela i flödet",
+  "cs": "Sdílet do Kanálu",
+  "hu": "Megosztás a Hírfolyamon",
+  "da": "Del i feedet",
+  "fi": "Jaa syötteeseen",
+  "nb": "Del i feeden"
  },
  "plus.shared_feed": {
   "fr": "Publié dans le Fil.",
@@ -492,7 +576,13 @@
   "ha": "An wallafa a Labarai.",
   "nl": "Geplaatst op de Tijdlijn.",
   "el": "Δημοσιεύτηκε στη Ροή.",
-  "ro": "Publicat în Flux."
+  "ro": "Publicat în Flux.",
+  "sv": "Publicerat i flödet.",
+  "cs": "Zveřejněno v Kanálu.",
+  "hu": "Megjelent a Hírfolyamon.",
+  "da": "Delt i feedet.",
+  "fi": "Julkaistu syötteeseen.",
+  "nb": "Publisert i feeden."
  },
  "plus.posts_of": {
   "fr": "Publications de {name}",
@@ -525,7 +615,13 @@
   "ha": "Rubuce-rubucen {name}",
   "nl": "Berichten van {name}",
   "el": "Δημοσιεύσεις του/της {name}",
-  "ro": "Postările lui {name}"
+  "ro": "Postările lui {name}",
+  "sv": "Inlägg av {name}",
+  "cs": "Příspěvky od {name}",
+  "hu": "Bejegyzések – {name}",
+  "da": "Opslag fra {name}",
+  "fi": "Julkaisut: {name}",
+  "nb": "Innlegg fra {name}"
  },
  "plus.notifications": {
   "fr": "Notifications",
@@ -558,7 +654,13 @@
   "ha": "Sanarwa",
   "nl": "Meldingen",
   "el": "Ειδοποιήσεις",
-  "ro": "Notificări"
+  "ro": "Notificări",
+  "sv": "Aviseringar",
+  "cs": "Oznámení",
+  "hu": "Értesítések",
+  "da": "Notifikationer",
+  "fi": "Ilmoitukset",
+  "nb": "Varsler"
  },
  "plus.media_hint_multi": {
   "fr": "Jusqu'à {n} photos ou vidéos, {mb} Mo max chacune. Glissez-les ici.",
@@ -591,7 +693,13 @@
   "ha": "Har hotuna ko bidiyo {n}, kowanne bai wuce {mb} MB ba. Jefa su a nan.",
   "nl": "Tot {n} foto's of video's, max. {mb} MB per stuk. Sleep ze hierheen.",
   "el": "Έως {n} φωτογραφίες ή βίντεο, έως {mb} MB το καθένα. Σύρετέ τα εδώ.",
-  "ro": "Până la {n} fotografii sau videoclipuri, max. {mb} MB fiecare. Trage-le aici."
+  "ro": "Până la {n} fotografii sau videoclipuri, max. {mb} MB fiecare. Trage-le aici.",
+  "sv": "Upp till {n} foton eller videor, max {mb} MB vardera. Släpp dem här.",
+  "cs": "Fotky nebo videa (nejvýše {n}), každé max. {mb} MB. Přetáhněte je sem.",
+  "hu": "Legfeljebb {n} fotó vagy videó, egyenként legfeljebb {mb} MB. Húzza ide őket.",
+  "da": "Op til {n} fotos eller videoer, maks. {mb} MB pr. stk. Slip dem her.",
+  "fi": "Enintään {n} kuvaa tai videota, kukin enintään {mb} Mt. Pudota ne tähän.",
+  "nb": "Opptil {n} bilder eller videoer, maks. {mb} MB hver. Slipp dem her."
  },
  "plus.filter_following": {
   "fr": "Abonnements",
@@ -624,7 +732,13 @@
   "ha": "Waɗanda kake bi",
   "nl": "Gevolgd",
   "el": "Ακολουθείτε",
-  "ro": "Urmăriți"
+  "ro": "Urmăriți",
+  "sv": "Följer",
+  "cs": "Sledovaní",
+  "hu": "Követettek",
+  "da": "Følger",
+  "fi": "Seurattavat",
+  "nb": "Følger"
  },
  "plus.following_empty": {
   "fr": "Vous ne suivez encore personne. Appuyez sur « Suivre » à côté du nom d'un pilote pour voir ses publications ici.",
@@ -657,7 +771,13 @@
   "ha": "Ba ka bin kowa tukuna. Taɓa “Bi” kusa da sunan matuƙi don ganin rubuce-rubucensa a nan.",
   "nl": "Je volgt nog niemand. Tik op „Volgen” naast de naam van een piloot om hier zijn berichten te zien.",
   "el": "Δεν ακολουθείτε ακόμη κανέναν. Πατήστε «Ακολούθηση» δίπλα στο όνομα ενός πιλότου για να βλέπετε εδώ τις δημοσιεύσεις του.",
-  "ro": "Nu urmărești încă pe nimeni. Atinge „Urmărește” lângă numele unui pilot pentru a vedea aici postările lui."
+  "ro": "Nu urmărești încă pe nimeni. Atinge „Urmărește” lângă numele unui pilot pentru a vedea aici postările lui.",
+  "sv": "Du följer ingen ännu. Tryck på ”Följ” bredvid en pilots namn för att se pilotens inlägg här.",
+  "cs": "Zatím nikoho nesledujete. Klepněte na „Sledovat“ vedle jména pilota a jeho příspěvky uvidíte zde.",
+  "hu": "Még senkit sem követ. Koppintson a „Követés” gombra egy pilóta neve mellett, hogy itt lássa a bejegyzéseit.",
+  "da": "Du følger ikke nogen endnu. Tryk på “Følg” ved siden af en pilots navn for at se vedkommendes opslag her.",
+  "fi": "Et seuraa vielä ketään. Napauta ”Seuraa” lentäjän nimen vieressä nähdäksesi hänen julkaisunsa täällä.",
+  "nb": "Du følger ingen ennå. Trykk på «Følg» ved siden av navnet til en pilot for å se innleggene deres her."
  },
  "plus.photo_by": {
   "fr": "Photo publiée par {name}",
@@ -690,7 +810,13 @@
   "ha": "Hoton da {name} ya wallafa",
   "nl": "Foto geplaatst door {name}",
   "el": "Φωτογραφία από {name}",
-  "ro": "Fotografie publicată de {name}"
+  "ro": "Fotografie publicată de {name}",
+  "sv": "Foto publicerat av {name}",
+  "cs": "Fotku zveřejnil(a) {name}",
+  "hu": "Fotó – közzétette: {name}",
+  "da": "Foto lagt op af {name}",
+  "fi": "Kuvan julkaisi {name}",
+  "nb": "Bilde publisert av {name}"
  },
  "plus.prev": {
   "fr": "Précédente",
@@ -723,7 +849,13 @@
   "ha": "Na baya",
   "nl": "Vorige",
   "el": "Προηγούμενη",
-  "ro": "Anterioara"
+  "ro": "Anterioara",
+  "sv": "Föregående",
+  "cs": "Předchozí",
+  "hu": "Előző",
+  "da": "Forrige",
+  "fi": "Edellinen",
+  "nb": "Forrige"
  },
  "plus.next": {
   "fr": "Suivante",
@@ -756,7 +888,13 @@
   "ha": "Na gaba",
   "nl": "Volgende",
   "el": "Επόμενη",
-  "ro": "Următoarea"
+  "ro": "Următoarea",
+  "sv": "Nästa",
+  "cs": "Další",
+  "hu": "Következő",
+  "da": "Næste",
+  "fi": "Seuraava",
+  "nb": "Neste"
  },
  "plus.post_menu": {
   "fr": "Options de la publication",
@@ -789,7 +927,13 @@
   "ha": "Zaɓuɓɓukan rubutu",
   "nl": "Opties voor bericht",
   "el": "Επιλογές δημοσίευσης",
-  "ro": "Opțiunile postării"
+  "ro": "Opțiunile postării",
+  "sv": "Alternativ för inlägget",
+  "cs": "Možnosti příspěvku",
+  "hu": "Bejegyzés beállításai",
+  "da": "Indstillinger for opslag",
+  "fi": "Julkaisun asetukset",
+  "nb": "Innleggsvalg"
  },
  "plus.follow": {
   "fr": "Suivre",
@@ -822,7 +966,13 @@
   "ha": "Bi",
   "nl": "Volgen",
   "el": "Ακολούθηση",
-  "ro": "Urmărește"
+  "ro": "Urmărește",
+  "sv": "Följ",
+  "cs": "Sledovat",
+  "hu": "Követés",
+  "da": "Følg",
+  "fi": "Seuraa",
+  "nb": "Følg"
  },
  "plus.following": {
   "fr": "Abonné",
@@ -855,7 +1005,13 @@
   "ha": "Kana bi",
   "nl": "Volgend",
   "el": "Ακολουθείτε",
-  "ro": "Urmărești"
+  "ro": "Urmărești",
+  "sv": "Följer",
+  "cs": "Sledujete",
+  "hu": "Követve",
+  "da": "Følger",
+  "fi": "Seurataan",
+  "nb": "Følger"
  },
  "plus.theme_toggle": {
   "fr": "Changer de thème clair ou sombre",
@@ -888,7 +1044,13 @@
   "ha": "Sauya tsakanin jigo mai haske da mai duhu",
   "nl": "Wisselen tussen licht en donker thema",
   "el": "Εναλλαγή φωτεινού και σκοτεινού θέματος",
-  "ro": "Comută între tema deschisă și cea închisă"
+  "ro": "Comută între tema deschisă și cea închisă",
+  "sv": "Växla mellan ljust och mörkt tema",
+  "cs": "Přepnout mezi světlým a tmavým motivem",
+  "hu": "Váltás világos és sötét téma között",
+  "da": "Skift mellem lyst og mørkt tema",
+  "fi": "Vaihda vaalean ja tumman teeman välillä",
+  "nb": "Bytt mellom lyst og mørkt tema"
  },
  "plus.notif_like": {
   "fr": "a aimé votre publication.",
@@ -921,7 +1083,13 @@
   "ha": "ya so rubutunka.",
   "nl": "vindt je bericht leuk.",
   "el": "του άρεσε η δημοσίευσή σας.",
-  "ro": "a apreciat postarea ta."
+  "ro": "a apreciat postarea ta.",
+  "sv": "gillade ditt inlägg.",
+  "cs": "označil(a) váš příspěvek jako To se mi líbí.",
+  "hu": "kedvelte a bejegyzését.",
+  "da": "synes godt om dit opslag.",
+  "fi": "tykkäsi julkaisustasi.",
+  "nb": "likte innlegget ditt."
  },
  "plus.notif_comment": {
   "fr": "a commenté votre publication.",
@@ -954,7 +1122,13 @@
   "ha": "ya yi sharhi kan rubutunka.",
   "nl": "heeft gereageerd op je bericht.",
   "el": "σχολίασε τη δημοσίευσή σας.",
-  "ro": "a comentat la postarea ta."
+  "ro": "a comentat la postarea ta.",
+  "sv": "kommenterade ditt inlägg.",
+  "cs": "okomentoval(a) váš příspěvek.",
+  "hu": "hozzászólt a bejegyzéséhez.",
+  "da": "har kommenteret dit opslag.",
+  "fi": "kommentoi julkaisuasi.",
+  "nb": "kommenterte innlegget ditt."
  },
  "plus.notif_follow": {
   "fr": "vous suit maintenant.",
@@ -987,7 +1161,13 @@
   "ha": "yanzu yana binka.",
   "nl": "volgt je nu.",
   "el": "σας ακολουθεί πλέον.",
-  "ro": "te urmărește acum."
+  "ro": "te urmărește acum.",
+  "sv": "följer dig nu.",
+  "cs": "vás nyní sleduje.",
+  "hu": "mostantól követi Önt.",
+  "da": "følger dig nu.",
+  "fi": "seuraa nyt sinua.",
+  "nb": "følger deg nå."
  },
  "plus.see_post": {
   "fr": "Voir la publication",
@@ -1020,7 +1200,13 @@
   "ha": "Duba rubutun",
   "nl": "Bericht bekijken",
   "el": "Δείτε τη δημοσίευση",
-  "ro": "Vezi postarea"
+  "ro": "Vezi postarea",
+  "sv": "Se inlägget",
+  "cs": "Zobrazit příspěvek",
+  "hu": "Bejegyzés megtekintése",
+  "da": "Se opslaget",
+  "fi": "Näytä julkaisu",
+  "nb": "Se innlegget"
  },
  "plus.notif_empty": {
   "fr": "Aucune notification pour l'instant. Les j'aime, les commentaires et les nouveaux abonnés apparaîtront ici.",
@@ -1053,7 +1239,13 @@
   "ha": "Babu sanarwa tukuna. Abubuwan da aka so, sharhi da sababbin mabiya za su bayyana a nan.",
   "nl": "Nog geen meldingen. Likes, reacties en nieuwe volgers verschijnen hier.",
   "el": "Καμία ειδοποίηση ακόμη. Τα «μου αρέσει», τα σχόλια και οι νέοι ακόλουθοι θα εμφανίζονται εδώ.",
-  "ro": "Nicio notificare deocamdată. Aprecierile, comentariile și urmăritorii noi vor apărea aici."
+  "ro": "Nicio notificare deocamdată. Aprecierile, comentariile și urmăritorii noi vor apărea aici.",
+  "sv": "Inga aviseringar ännu. Gillningar, kommentarer och nya följare visas här.",
+  "cs": "Zatím žádná oznámení. Zobrazí se zde lajky, komentáře a noví sledující.",
+  "hu": "Még nincs értesítés. A kedvelések, hozzászólások és új követők itt jelennek meg.",
+  "da": "Ingen notifikationer endnu. Synes godt om, kommentarer og nye følgere vises her.",
+  "fi": "Ei vielä ilmoituksia. Tykkäykset, kommentit ja uudet seuraajat näkyvät täällä.",
+  "nb": "Ingen varsler ennå. Likerklikk, kommentarer og nye følgere vises her."
  },
  "plus.from": {
   "fr": "dès",
@@ -1086,7 +1278,13 @@
   "ha": "daga",
   "nl": "vanaf",
   "el": "από",
-  "ro": "de la"
+  "ro": "de la",
+  "sv": "från",
+  "cs": "od",
+  "hu": "kezdő ár:",
+  "da": "fra",
+  "fi": "alkaen",
+  "nb": "fra"
  },
  "plus.see_packages": {
   "fr": "Voir les forfaits",
@@ -1119,7 +1317,13 @@
   "ha": "Duba fakitoci",
   "nl": "Pakketten bekijken",
   "el": "Δείτε τα πακέτα",
-  "ro": "Vezi pachetele"
+  "ro": "Vezi pachetele",
+  "sv": "Se paket",
+  "cs": "Zobrazit balíčky",
+  "hu": "Csomagok megtekintése",
+  "da": "Se pakker",
+  "fi": "Näytä paketit",
+  "nb": "Se pakker"
  },
  "plus.per_day": {
   "fr": "jour",
@@ -1152,7 +1356,13 @@
   "ha": "rana",
   "nl": "dag",
   "el": "ημέρα",
-  "ro": "zi"
+  "ro": "zi",
+  "sv": "dag",
+  "cs": "den",
+  "hu": "nap",
+  "da": "dag",
+  "fi": "päivä",
+  "nb": "dag"
  },
  "plus.recent_posts": {
   "fr": "Dernières publications",
@@ -1185,7 +1395,13 @@
   "ha": "Sababbin rubuce-rubuce",
   "nl": "Nieuwste berichten",
   "el": "Πρόσφατες δημοσιεύσεις",
-  "ro": "Ultimele postări"
+  "ro": "Ultimele postări",
+  "sv": "Senaste inläggen",
+  "cs": "Nejnovější příspěvky",
+  "hu": "Legújabb bejegyzések",
+  "da": "Seneste opslag",
+  "fi": "Viimeisimmät julkaisut",
+  "nb": "Siste innlegg"
  },
  "plus.all_posts": {
   "fr": "Toutes ses publications",
@@ -1218,7 +1434,13 @@
   "ha": "Duk rubuce-rubucensa",
   "nl": "Alle berichten",
   "el": "Όλες οι δημοσιεύσεις",
-  "ro": "Toate postările"
+  "ro": "Toate postările",
+  "sv": "Alla inlägg",
+  "cs": "Všechny příspěvky",
+  "hu": "Összes bejegyzés",
+  "da": "Alle opslag",
+  "fi": "Kaikki julkaisut",
+  "nb": "Alle innlegg"
  },
  "plus.followers": {
   "fr": "abonné(s) sur le Fil",
@@ -1251,7 +1473,13 @@
   "ha": "mabiyi/mabiya a Labarai",
   "nl": "volger(s) op de Tijdlijn",
   "el": "ακόλουθος(οι) στη Ροή",
-  "ro": "urmăritor(i) în Flux"
+  "ro": "urmăritor(i) în Flux",
+  "sv": "följare i flödet",
+  "cs": "sledující v Kanálu",
+  "hu": "követő a Hírfolyamon",
+  "da": "følger(e) i feedet",
+  "fi": "seuraaja(a) syötteessä",
+  "nb": "følger(e) i feeden"
  },
  "plus.see_public": {
   "fr": "Voir ma fiche publique",
@@ -1284,7 +1512,13 @@
   "ha": "Duba shafina na jama'a",
   "nl": "Mijn openbare profiel bekijken",
   "el": "Δείτε το δημόσιο προφίλ μου",
-  "ro": "Vezi profilul meu public"
+  "ro": "Vezi profilul meu public",
+  "sv": "Visa min offentliga profil",
+  "cs": "Zobrazit můj veřejný profil",
+  "hu": "Nyilvános profilom megtekintése",
+  "da": "Se min offentlige profil",
+  "fi": "Näytä julkinen profiilini",
+  "nb": "Se den offentlige profilen min"
  },
  "plus.tab_profile": {
   "fr": "Profil",
@@ -1317,7 +1551,13 @@
   "ha": "Bayanan martaba",
   "nl": "Profiel",
   "el": "Προφίλ",
-  "ro": "Profil"
+  "ro": "Profil",
+  "sv": "Profil",
+  "cs": "Profil",
+  "hu": "Profil",
+  "da": "Profil",
+  "fi": "Profiili",
+  "nb": "Profil"
  },
  "plus.tab_media": {
   "fr": "Photos et vidéos",
@@ -1350,7 +1590,13 @@
   "ha": "Hotuna da bidiyo",
   "nl": "Foto's en video's",
   "el": "Φωτογραφίες και βίντεο",
-  "ro": "Fotografii și videoclipuri"
+  "ro": "Fotografii și videoclipuri",
+  "sv": "Foton och videor",
+  "cs": "Fotky a videa",
+  "hu": "Fotók és videók",
+  "da": "Fotos og videoer",
+  "fi": "Kuvat ja videot",
+  "nb": "Bilder og videoer"
  },
  "plus.tab_payment": {
   "fr": "Paiement",
@@ -1383,7 +1629,13 @@
   "ha": "Biya",
   "nl": "Betaling",
   "el": "Πληρωμή",
-  "ro": "Plată"
+  "ro": "Plată",
+  "sv": "Betalning",
+  "cs": "Platba",
+  "hu": "Fizetés",
+  "da": "Betaling",
+  "fi": "Maksu",
+  "nb": "Betaling"
  },
  "plus.tab_licences": {
   "fr": "Brevets et assurance",
@@ -1416,7 +1668,13 @@
   "ha": "Lasisi da inshora",
   "nl": "Brevetten en verzekering",
   "el": "Άδειες και ασφάλιση",
-  "ro": "Licențe și asigurare"
+  "ro": "Licențe și asigurare",
+  "sv": "Behörigheter och försäkring",
+  "cs": "Průkazy a pojištění",
+  "hu": "Képesítések és biztosítás",
+  "da": "Certifikater og forsikring",
+  "fi": "Pätevyydet ja vakuutus",
+  "nb": "Sertifikater og forsikring"
  },
  "plus.tab_fleet": {
   "fr": "Flotte",
@@ -1449,7 +1707,13 @@
   "ha": "Jirage",
   "nl": "Vloot",
   "el": "Στόλος",
-  "ro": "Flotă"
+  "ro": "Flotă",
+  "sv": "Flotta",
+  "cs": "Flotila",
+  "hu": "Flotta",
+  "da": "Flåde",
+  "fi": "Kalusto",
+  "nb": "Flåte"
  },
  "plus.attach": {
   "fr": "Joindre une photo, un plan ou un PDF",
@@ -1482,7 +1746,13 @@
   "ha": "Haɗa hoto, taswira ko PDF",
   "nl": "Een foto, plan of pdf bijvoegen",
   "el": "Επισύναψη φωτογραφίας, σχεδίου ή PDF",
-  "ro": "Atașează o fotografie, un plan sau un PDF"
+  "ro": "Atașează o fotografie, un plan sau un PDF",
+  "sv": "Bifoga ett foto, en ritning eller en PDF",
+  "cs": "Připojit fotku, plán nebo PDF",
+  "hu": "Fotó, terv vagy PDF csatolása",
+  "da": "Vedhæft et foto, en plan eller en PDF",
+  "fi": "Liitä kuva, piirustus tai PDF",
+  "nb": "Legg ved et bilde, en tegning eller en PDF"
  },
  "plus.views_rule": {
   "fr": "Depuis le 6 décembre 2026, une visite n'est comptée que si la fiche a réellement été affichée dans un navigateur pendant quelques secondes : les chiffres d'avant cette date comprennent des robots.",
@@ -1515,6 +1785,12 @@
   "ha": "Tun 6 ga Disamba 2026, ana ƙirga ziyara ne kawai idan an nuna shafin a cikin burauza na 'yan daƙiƙoƙi: alkaluman kafin wannan rana sun haɗa da robobi.",
   "nl": "Sinds 6 december 2026 telt een bezoek alleen als het profiel echt enkele seconden in een browser is getoond: cijfers van vóór die datum bevatten bots.",
   "el": "Από τις 6 Δεκεμβρίου 2026, μια επίσκεψη μετράει μόνο αν το προφίλ εμφανίστηκε πραγματικά σε πρόγραμμα περιήγησης για λίγα δευτερόλεπτα: τα στοιχεία πριν από αυτή την ημερομηνία περιλαμβάνουν bots.",
-  "ro": "Din 6 decembrie 2026, o vizită se numără doar dacă profilul a fost afișat cu adevărat într-un browser câteva secunde: cifrele dinainte de această dată includ roboți."
+  "ro": "Din 6 decembrie 2026, o vizită se numără doar dacă profilul a fost afișat cu adevărat într-un browser câteva secunde: cifrele dinainte de această dată includ roboți.",
+  "sv": "Sedan den 6 december 2026 räknas ett besök bara om profilen faktiskt visades i en webbläsare i några sekunder: siffrorna före det datumet innehåller robotar.",
+  "cs": "Od 6. prosince 2026 se návštěva započítá jen tehdy, když se profil skutečně zobrazil v prohlížeči alespoň několik sekund: údaje před tímto datem zahrnují roboty.",
+  "hu": "2026. december 6. óta egy látogatás csak akkor számít, ha a profil ténylegesen megjelent egy böngészőben néhány másodpercig: az ezt megelőző adatok robotokat is tartalmaznak.",
+  "da": "Siden 6. december 2026 tæller et besøg kun, hvis profilen faktisk blev vist i en browser i nogle sekunder: tal fra før den dato omfatter bots.",
+  "fi": "6. joulukuuta 2026 alkaen käynti lasketaan vain, jos profiili oli todella näkyvissä selaimessa muutaman sekunnin: sitä aiemmat luvut sisältävät botteja.",
+  "nb": "Siden 6. desember 2026 teller et besøk bare hvis profilen faktisk ble vist i en nettleser i noen sekunder: tall fra før denne datoen inkluderer roboter."
  }
 }

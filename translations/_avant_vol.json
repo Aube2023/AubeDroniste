@@ -30,7 +30,13 @@
   "ha": "Kafin tashi",
   "nl": "Voor de vlucht",
   "el": "Πριν από την πτήση",
-  "ro": "Înainte de zbor"
+  "ro": "Înainte de zbor",
+  "sv": "Innan du flyger",
+  "cs": "Než vzlétnete",
+  "hu": "Repülés előtt",
+  "da": "Før du flyver",
+  "fi": "Ennen lentoa",
+  "nb": "Før du flyr"
  },
  "fly.title": {
   "fr": "Avant de faire voler un drone : réglementation locale et pilote",
@@ -63,7 +69,13 @@
   "ha": "Kafin tashin jirgi mara matuƙi: dokokin wurin da matuƙin",
   "nl": "Voor een dronevlucht: lokale regels en de piloot",
   "el": "Πριν από μια πτήση drone: τοπικοί κανόνες και χειριστής",
-  "ro": "Înainte de un zbor cu drona: regulile locale și pilotul"
+  "ro": "Înainte de un zbor cu drona: regulile locale și pilotul",
+  "sv": "Före en drönarflygning: lokala regler och piloten",
+  "cs": "Před letem dronu: místní pravidla a pilot",
+  "hu": "Drónrepülés előtt: helyi szabályok és a pilóta",
+  "da": "Før en droneflyvning: lokale regler og piloten",
+  "fi": "Ennen drone-lentoa: paikalliset säännöt ja lentäjä",
+  "nb": "Før en droneflyging: lokale regler og piloten"
  },
  "fly.description": {
   "fr": "Avant une mission de drone, vérifiez la réglementation du pays et de la ville où aura lieu le vol, ainsi que le brevet et l'assurance du pilote.",
@@ -96,7 +108,13 @@
   "ha": "Kafin aikin jirgi mara matuƙi, duba dokokin ƙasa da birnin da za a tashi, kuma ka duba lasisi da inshorar matuƙin.",
   "nl": "Controleer voor een droneopdracht de regels van het land en de stad waar gevlogen wordt, en de licentie en verzekering van de piloot.",
   "el": "Πριν από μια εργασία με drone, ελέγξτε τους κανόνες της χώρας και της πόλης όπου θα γίνει η πτήση, καθώς και την άδεια και την ασφάλιση του χειριστή.",
-  "ro": "Înainte de o lucrare cu drona, verificați regulile țării și ale orașului unde va avea loc zborul, precum și licența și asigurarea pilotului."
+  "ro": "Înainte de o lucrare cu drona, verificați regulile țării și ale orașului unde va avea loc zborul, precum și licența și asigurarea pilotului.",
+  "sv": "Inför ett drönaruppdrag: kontrollera reglerna i landet och staden där flygningen ska ske, och kontrollera pilotens behörighet och försäkring.",
+  "cs": "Před zakázkou s dronem si ověřte pravidla země a města, kde se bude létat, a zkontrolujte průkaz a pojištění pilota.",
+  "hu": "Drónos megbízás előtt ellenőrizze a repülés helyszíne szerinti ország és település szabályait, valamint a pilóta képesítését és biztosítását.",
+  "da": "Før en droneopgave skal du tjekke reglerne i det land og den by, hvor flyvningen finder sted, og kontrollere pilotens certifikat og forsikring.",
+  "fi": "Tarkista ennen drone-toimeksiantoa sen maan ja kaupungin säännöt, jossa lento tehdään, sekä lentäjän pätevyys ja vakuutus.",
+  "nb": "Før et droneoppdrag bør du sjekke reglene i landet og byen der flygingen skal skje, og kontrollere pilotens sertifikat og forsikring."
  },
  "fly.eyebrow": {
   "fr": "Bon à savoir",
@@ -129,7 +147,13 @@
   "ha": "Abin da ya kamata a sani",
   "nl": "Goed om te weten",
   "el": "Καλό να ξέρετε",
-  "ro": "Bine de știut"
+  "ro": "Bine de știut",
+  "sv": "Bra att veta",
+  "cs": "Dobré vědět",
+  "hu": "Jó tudni",
+  "da": "Godt at vide",
+  "fi": "Hyvä tietää",
+  "nb": "Greit å vite"
  },
  "fly.h1": {
   "fr": "Avant de faire voler",
@@ -162,7 +186,13 @@
   "ha": "Kafin tashi",
   "nl": "Voor de vlucht",
   "el": "Πριν από την πτήση",
-  "ro": "Înainte de zbor"
+  "ro": "Înainte de zbor",
+  "sv": "Innan du flyger",
+  "cs": "Než vzlétnete",
+  "hu": "Repülés előtt",
+  "da": "Før du flyver",
+  "fi": "Ennen lentoa",
+  "nb": "Før du flyr"
  },
  "fly.lead": {
   "fr": "Les règles sur les drones changent d'un pays à l'autre, et parfois d'une ville à l'autre. Avant une mission, prenez deux minutes pour vérifier deux choses.",
@@ -195,7 +225,13 @@
   "ha": "Dokokin jirgi mara matuƙi sun bambanta daga ƙasa zuwa ƙasa, wani lokaci ma daga birni zuwa birni. Kafin aiki, ka ɗauki minti biyu ka duba abubuwa biyu.",
   "nl": "Droneregels verschillen per land en soms per stad. Neem voor een opdracht twee minuten om twee dingen te controleren.",
   "el": "Οι κανόνες για τα drone αλλάζουν από χώρα σε χώρα, και μερικές φορές από πόλη σε πόλη. Πριν από μια εργασία, αφιερώστε δύο λεπτά για να ελέγξετε δύο πράγματα.",
-  "ro": "Regulile pentru drone diferă de la o țară la alta și uneori de la un oraș la altul. Înainte de o lucrare, acordați două minute pentru a verifica două lucruri."
+  "ro": "Regulile pentru drone diferă de la o țară la alta și uneori de la un oraș la altul. Înainte de o lucrare, acordați două minute pentru a verifica două lucruri.",
+  "sv": "Reglerna för drönare skiljer sig från land till land, och ibland från stad till stad. Ta två minuter före ett uppdrag och kontrollera två saker.",
+  "cs": "Pravidla pro drony se liší země od země a někdy i město od města. Před zakázkou si udělejte dvě minuty a ověřte dvě věci.",
+  "hu": "A drónokra vonatkozó szabályok országonként, sőt néha településenként is eltérnek. Megbízás előtt szánjon két percet két dolog ellenőrzésére.",
+  "da": "Dronereglerne varierer fra land til land og nogle gange fra by til by. Brug to minutter før en opgave på at tjekke to ting.",
+  "fi": "Drone-säännöt vaihtelevat maasta toiseen ja joskus kaupungista toiseen. Käytä ennen toimeksiantoa pari minuuttia kahden asian tarkistamiseen.",
+  "nb": "Droneregler varierer fra land til land, og noen ganger fra by til by. Før et oppdrag bør du bruke to minutter på å sjekke to ting."
  },
  "fly.rules_h": {
   "fr": "1. La réglementation locale",
@@ -228,7 +264,13 @@
   "ha": "1. Dokokin wurin",
   "nl": "1. De lokale regels",
   "el": "1. Οι τοπικοί κανόνες",
-  "ro": "1. Regulile locale"
+  "ro": "1. Regulile locale",
+  "sv": "1. Lokala regler",
+  "cs": "1. Místní předpisy",
+  "hu": "1. Helyi szabályozás",
+  "da": "1. Lokale regler",
+  "fi": "1. Paikalliset määräykset",
+  "nb": "1. Lokale regler"
  },
  "fly.rules_p": {
   "fr": "Renseignez-vous auprès de l'autorité de l'aviation civile du pays où aura lieu le vol, et auprès de la ville au besoin : zones interdites, proximité des aéroports, autorisations à demander, respect de la vie privée.",
@@ -261,7 +303,13 @@
   "ha": "Ka tambayi hukumar sufurin jiragen sama ta ƙasar da za a tashi, da kuma hukumar birni idan ya cancanta: wuraren da aka hana, kusanci da filayen jirgin sama, izinin da ake buƙata, mutunta sirrin jama'a.",
   "nl": "Informeer bij de luchtvaartautoriteit van het land waar gevlogen wordt, en zo nodig bij de gemeente: verboden zones, nabijheid van luchthavens, aan te vragen vergunningen, respect voor privacy.",
   "el": "Ενημερωθείτε από την αρχή πολιτικής αεροπορίας της χώρας όπου θα γίνει η πτήση και, αν χρειάζεται, από τον δήμο: απαγορευμένες ζώνες, απόσταση από αεροδρόμια, άδειες που πρέπει να ζητηθούν, σεβασμός της ιδιωτικότητας.",
-  "ro": "Informați-vă la autoritatea aeronautică civilă din țara unde va avea loc zborul și, dacă e nevoie, la primărie: zone interzise, apropierea de aeroporturi, autorizații de cerut, respectarea vieții private."
+  "ro": "Informați-vă la autoritatea aeronautică civilă din țara unde va avea loc zborul și, dacă e nevoie, la primărie: zone interzise, apropierea de aeroporturi, autorizații de cerut, respectarea vieții private.",
+  "sv": "Kontrollera hos luftfartsmyndigheten i landet där flygningen ska ske, och vid behov hos kommunen: flygförbudszoner, avstånd till flygplatser, tillstånd som behöver sökas och respekt för privatlivet.",
+  "cs": "Informujte se u úřadu pro civilní letectví země, kde se bude létat, a v případě potřeby i u města: bezletové zóny, vzdálenost od letišť, potřebná povolení, ochrana soukromí.",
+  "hu": "Tájékozódjon a repülés helyszíne szerinti ország polgári légügyi hatóságánál, és szükség esetén az önkormányzatnál: tiltott légterek, repülőterektől tartandó távolság, szükséges engedélyek, a magánszféra tiszteletben tartása.",
+  "da": "Hør luftfartsmyndigheden i det land, hvor flyvningen finder sted, og om nødvendigt kommunen: flyveforbudszoner, afstand til lufthavne, tilladelser, der skal søges, og respekt for privatlivet.",
+  "fi": "Tarkista asia sen maan ilmailuviranomaiselta, jossa lento tehdään, ja tarvittaessa kaupungilta: lentokieltoalueet, etäisyys lentoasemista, haettavat luvat ja yksityisyyden suoja.",
+  "nb": "Sjekk med luftfartsmyndigheten i landet der flygingen skal skje, og med kommunen ved behov: forbudssoner, avstand til flyplasser, tillatelser som må søkes om og respekt for personvernet."
  },
  "fly.pilot_h": {
   "fr": "2. Le pilote",
@@ -294,7 +342,13 @@
   "ha": "2. Matuƙin",
   "nl": "2. De piloot",
   "el": "2. Ο χειριστής",
-  "ro": "2. Pilotul"
+  "ro": "2. Pilotul",
+  "sv": "2. Piloten",
+  "cs": "2. Pilot",
+  "hu": "2. A pilóta",
+  "da": "2. Piloten",
+  "fi": "2. Lentäjä",
+  "nb": "2. Piloten"
  },
  "fly.pilot_p": {
   "fr": "Demandez au pilote un brevet ou une licence valable dans ce pays et son assurance responsabilité civile, et s'il faut une autorisation pour ce lieu. Sur AubePilot, une pastille ✓ signale un document contrôlé par notre équipe.",
@@ -327,7 +381,13 @@
   "ha": "Ka nemi matuƙin ya nuna lasisin da ke aiki a wannan ƙasa da inshorar alhaki, kuma ka tambaye shi ko wannan wurin yana buƙatar izini. A AubePilot, alamar ✓ tana nuna takardar da ƙungiyarmu ta duba.",
   "nl": "Vraag de piloot om een licentie die in dat land geldig is en om een aansprakelijkheidsverzekering, en vraag of er voor deze plek een vergunning nodig is. Op AubePilot geeft een ✓-badge een document aan dat door ons team is gecontroleerd.",
   "el": "Ζητήστε από τον χειριστή άδεια σε ισχύ σε αυτή τη χώρα και ασφάλιση αστικής ευθύνης, και ρωτήστε αν ο χώρος απαιτεί άδεια. Στο AubePilot, το σήμα ✓ δείχνει έγγραφο που έλεγξε η ομάδα μας.",
-  "ro": "Cereți pilotului o licență valabilă în acea țară și asigurarea de răspundere civilă și întrebați dacă locul necesită o autorizație. Pe AubePilot, insigna ✓ marchează un document verificat de echipa noastră."
+  "ro": "Cereți pilotului o licență valabilă în acea țară și asigurarea de răspundere civilă și întrebați dacă locul necesită o autorizație. Pe AubePilot, insigna ✓ marchează un document verificat de echipa noastră.",
+  "sv": "Be piloten om en behörighet som gäller i landet och en ansvarsförsäkring, och fråga om platsen kräver tillstånd. På AubePilot visar en ✓-märkning att ett dokument har kontrollerats av vårt team.",
+  "cs": "Požádejte pilota o průkaz platný v dané zemi a o pojištění odpovědnosti a zeptejte se, zda je pro toto místo potřeba povolení. Na AubePilot označuje odznak ✓ dokument ověřený naším týmem.",
+  "hu": "Kérjen a pilótától az adott országban érvényes képesítést és felelősségbiztosítást, és kérdezze meg, kell-e engedély az adott helyszínre. Az AubePilot oldalon a ✓ jelvény a csapatunk által ellenőrzött dokumentumot jelöli.",
+  "da": "Bed piloten om et gyldigt dronebevis i det pågældende land og en ansvarsforsikring, og spørg, om stedet kræver en tilladelse. På AubePilot markerer et ✓-mærke et dokument, som vores team har kontrolleret.",
+  "fi": "Pyydä lentäjältä kyseisessä maassa voimassa oleva pätevyys ja vastuuvakuutus, ja kysy, tarvitaanko tähän paikkaan lupa. AubePilotissa ✓-merkki osoittaa tiimimme tarkistaman asiakirjan.",
+  "nb": "Be piloten om et sertifikat som gjelder i landet og om ansvarsforsikring, og spør om stedet krever tillatelse. På AubePilot markerer et ✓-merke et dokument som er kontrollert av teamet vårt."
  },
  "fly.note": {
   "fr": "Cette page donne des repères généraux, pas un avis juridique. En cas de doute, c'est l'autorité de votre pays qui fait foi.",
@@ -360,7 +420,13 @@
   "ha": "Wannan shafi yana ba da jagora gabaɗaya, ba shawarar shari'a ba. Idan akwai shakka, hukumar ƙasarka ce ke da magana ta ƙarshe.",
   "nl": "Deze pagina geeft algemene richtlijnen, geen juridisch advies. Bij twijfel heeft de autoriteit van uw land het laatste woord.",
   "el": "Η σελίδα αυτή δίνει γενικές οδηγίες, όχι νομική συμβουλή. Σε περίπτωση αμφιβολίας, ισχύει ό,τι ορίζει η αρχή της χώρας σας.",
-  "ro": "Această pagină oferă repere generale, nu consultanță juridică. În caz de îndoială, decide autoritatea din țara dvs."
+  "ro": "Această pagină oferă repere generale, nu consultanță juridică. În caz de îndoială, decide autoritatea din țara dvs.",
+  "sv": "Den här sidan ger allmän vägledning, inte juridisk rådgivning. Vid tveksamhet har myndigheten i ditt land sista ordet.",
+  "cs": "Tato stránka poskytuje obecné informace, nikoli právní poradenství. V případě pochybností má poslední slovo úřad vaší země.",
+  "hu": "Ez az oldal általános tájékoztatást ad, nem jogi tanácsot. Kétség esetén az Ön országának hatósága dönt.",
+  "da": "Denne side giver generel vejledning, ikke juridisk rådgivning. Er du i tvivl, har myndigheden i dit land det sidste ord.",
+  "fi": "Tämä sivu antaa yleistä ohjausta, ei oikeudellista neuvontaa. Epäselvissä tapauksissa maasi viranomaisella on viimeinen sana.",
+  "nb": "Denne siden gir generell veiledning, ikke juridisk rådgivning. Er du i tvil, er det myndigheten i ditt land som har siste ord."
  },
  "fly.cta": {
   "fr": "Voir les pilotes vérifiés",
@@ -393,6 +459,12 @@
   "ha": "Duba matuƙan da aka tabbatar",
   "nl": "Geverifieerde piloten bekijken",
   "el": "Δείτε επαληθευμένους χειριστές",
-  "ro": "Vedeți piloții verificați"
+  "ro": "Vedeți piloții verificați",
+  "sv": "Se verifierade piloter",
+  "cs": "Zobrazit ověřené piloty",
+  "hu": "Ellenőrzött pilóták megtekintése",
+  "da": "Se verificerede piloter",
+  "fi": "Katso tarkistetut lentäjät",
+  "nb": "Se verifiserte piloter"
  }
 }

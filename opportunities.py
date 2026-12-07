@@ -279,7 +279,8 @@ TED_COUNTRIES = {
 # Langues du site -> code de langue TED (ISO 639-3) pour le titre et le lien
 TED_LANGS = {"fr": "fra", "en": "eng", "es": "spa", "de": "deu", "it": "ita", "pt": "por", "nl": "nld", "pl": "pol",
              "ro": "ron", "el": "ell", "sw": "eng", "hu": "hun", "sv": "swe", "da": "dan", "fi": "fin", "cs": "ces"}
-TED_HTML_LANG = {"fra": "fr", "eng": "en", "spa": "es", "deu": "de", "ita": "it", "por": "pt", "nld": "nl", "pol": "pl", "ron": "ro", "ell": "el"}
+TED_HTML_LANG = {"fra": "fr", "eng": "en", "spa": "es", "deu": "de", "ita": "it", "por": "pt", "nld": "nl", "pol": "pl", "ron": "ro", "ell": "el",
+                 "swe": "sv", "ces": "cs", "hun": "hu", "dan": "da", "fin": "fi"}
 
 # Ce qui concerne un professionnel du drone. Le mot « aérien » seul ne suffit
 # pas (ravitailleurs, fret aérien...) : il faut un terme métier.

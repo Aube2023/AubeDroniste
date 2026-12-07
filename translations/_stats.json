@@ -30,7 +30,13 @@
   "ha": "Ƙididdigana",
   "nl": "Mijn statistieken",
   "el": "Τα στατιστικά μου",
-  "ro": "Statisticile mele"
+  "ro": "Statisticile mele",
+  "sv": "Min statistik",
+  "cs": "Moje statistiky",
+  "hu": "Statisztikáim",
+  "da": "Min statistik",
+  "fi": "Tilastoni",
+  "nb": "Min statistikk"
  },
  "stats.h2": {
   "fr": "Ce que votre fiche vous rapporte",
@@ -63,7 +69,13 @@
   "ha": "Abin da shafinka ke kawo maka",
   "nl": "Wat je profiel je oplevert",
   "el": "Τι σας αποφέρει το προφίλ σας",
-  "ro": "Ce vă aduce profilul dumneavoastră"
+  "ro": "Ce vă aduce profilul dumneavoastră",
+  "sv": "Vad din profil ger dig",
+  "cs": "Co vám váš profil přináší",
+  "hu": "Mit hoz Önnek a profilja",
+  "da": "Hvad din profil giver dig",
+  "fi": "Mitä profiilisi tuo sinulle",
+  "nb": "Hva profilen din gir deg"
  },
  "stats.period_label": {
   "fr": "Période",
@@ -96,7 +108,13 @@
   "ha": "Lokaci",
   "nl": "Periode",
   "el": "Περίοδος",
-  "ro": "Perioadă"
+  "ro": "Perioadă",
+  "sv": "Period",
+  "cs": "Období",
+  "hu": "Időszak",
+  "da": "Periode",
+  "fi": "Ajanjakso",
+  "nb": "Periode"
  },
  "stats.period_30": {
   "fr": "30 jours",
@@ -129,7 +147,13 @@
   "ha": "Kwanaki 30",
   "nl": "30 dagen",
   "el": "30 ημέρες",
-  "ro": "30 de zile"
+  "ro": "30 de zile",
+  "sv": "30 dagar",
+  "cs": "30 dní",
+  "hu": "30 nap",
+  "da": "30 dage",
+  "fi": "30 päivää",
+  "nb": "30 dager"
  },
  "stats.period_365": {
   "fr": "12 mois",
@@ -162,7 +186,13 @@
   "ha": "Watanni 12",
   "nl": "12 maanden",
   "el": "12 μήνες",
-  "ro": "12 luni"
+  "ro": "12 luni",
+  "sv": "12 månader",
+  "cs": "12 měsíců",
+  "hu": "12 hónap",
+  "da": "12 måneder",
+  "fi": "12 kuukautta",
+  "nb": "12 måneder"
  },
  "stats.period_all": {
   "fr": "Depuis le début",
@@ -195,7 +225,13 @@
   "ha": "Tun farko",
   "nl": "Sinds het begin",
   "el": "Από την αρχή",
-  "ro": "De la început"
+  "ro": "De la început",
+  "sv": "Hela tiden",
+  "cs": "Celkem",
+  "hu": "Teljes időszak",
+  "da": "Hele perioden",
+  "fi": "Koko ajalta",
+  "nb": "Hele perioden"
  },
  "stats.views": {
   "fr": "Visites de la fiche",
@@ -228,7 +264,13 @@
   "ha": "Ziyarar shafi",
   "nl": "Profielbezoeken",
   "el": "Επισκέψεις προφίλ",
-  "ro": "Vizite pe profil"
+  "ro": "Vizite pe profil",
+  "sv": "Profilbesök",
+  "cs": "Návštěvy profilu",
+  "hu": "Profillátogatások",
+  "da": "Profilbesøg",
+  "fi": "Profiilikäynnit",
+  "nb": "Profilbesøk"
  },
  "stats.conversion": {
   "fr": "Visite → demande : {pct} %",
@@ -261,7 +303,13 @@
   "ha": "Ziyara → buƙata: {pct}%",
   "nl": "Bezoek → aanvraag: {pct}%",
   "el": "Επίσκεψη → αίτημα: {pct}%",
-  "ro": "Vizită → cerere: {pct}%"
+  "ro": "Vizită → cerere: {pct}%",
+  "sv": "Besök → förfrågan: {pct}%",
+  "cs": "Návštěva → poptávka: {pct} %",
+  "hu": "Látogatás → kérés: {pct}%",
+  "da": "Besøg → forespørgsel: {pct}%",
+  "fi": "Käynti → pyyntö: {pct} %",
+  "nb": "Besøk → forespørsel: {pct} %"
  },
  "stats.weeks_caption": {
   "fr": "Visites par semaine, 12 dernières semaines",
@@ -294,7 +342,13 @@
   "ha": "Ziyara a kowane mako, makonni 12 da suka gabata",
   "nl": "Bezoeken per week, laatste 12 weken",
   "el": "Επισκέψεις ανά εβδομάδα, τελευταίες 12 εβδομάδες",
-  "ro": "Vizite pe săptămână, ultimele 12 săptămâni"
+  "ro": "Vizite pe săptămână, ultimele 12 săptămâni",
+  "sv": "Besök per vecka, de senaste 12 veckorna",
+  "cs": "Návštěvy za týden, posledních 12 týdnů",
+  "hu": "Heti látogatások, utolsó 12 hét",
+  "da": "Besøg pr. uge, de seneste 12 uger",
+  "fi": "Käynnit viikoittain, viimeiset 12 viikkoa",
+  "nb": "Besøk per uke, siste 12 uker"
  },
  "stats.week_tip": {
   "fr": "Semaine du {date} : {n}",
@@ -327,7 +381,13 @@
   "ha": "Makon da ya fara {date}: {n}",
   "nl": "Week van {date}: {n}",
   "el": "Εβδομάδα από {date}: {n}",
-  "ro": "Săptămâna din {date}: {n}"
+  "ro": "Săptămâna din {date}: {n}",
+  "sv": "Veckan som börjar {date}: {n}",
+  "cs": "Týden od {date}: {n}",
+  "hu": "Hét kezdete: {date}: {n}",
+  "da": "Ugen fra {date}: {n}",
+  "fi": "Viikko {date}: {n}",
+  "nb": "Uken som starter {date}: {n}"
  },
  "stats.requests": {
   "fr": "Demandes reçues",
@@ -360,7 +420,13 @@
   "ha": "Buƙatun da aka karɓa",
   "nl": "Ontvangen aanvragen",
   "el": "Αιτήματα που λάβατε",
-  "ro": "Cereri primite"
+  "ro": "Cereri primite",
+  "sv": "Mottagna förfrågningar",
+  "cs": "Přijaté poptávky",
+  "hu": "Beérkezett kérések",
+  "da": "Modtagne forespørgsler",
+  "fi": "Saadut pyynnöt",
+  "nb": "Mottatte forespørsler"
  },
  "stats.requests_split": {
   "fr": "Demandes de devis : {a} · Premiers messages : {b}",
@@ -393,7 +459,13 @@
   "ha": "Buƙatun ƙiyasi: {a} · Saƙonni na farko: {b}",
   "nl": "Offerteaanvragen: {a} · Eerste berichten: {b}",
   "el": "Αιτήματα προσφοράς: {a} · Πρώτα μηνύματα: {b}",
-  "ro": "Cereri de ofertă: {a} · Primele mesaje: {b}"
+  "ro": "Cereri de ofertă: {a} · Primele mesaje: {b}",
+  "sv": "Offertförfrågningar: {a} · Första meddelanden: {b}",
+  "cs": "Poptávky nabídek: {a} · První zprávy: {b}",
+  "hu": "Árajánlatkérések: {a} · Első üzenetek: {b}",
+  "da": "Tilbudsforespørgsler: {a} · Første beskeder: {b}",
+  "fi": "Tarjouspyynnöt: {a} · Ensimmäiset viestit: {b}",
+  "nb": "Tilbudsforespørsler: {a} · Første meldinger: {b}"
  },
  "stats.bids": {
   "fr": "Devis envoyés",
@@ -426,7 +498,13 @@
   "ha": "Ƙiyasin da aka aika",
   "nl": "Verstuurde offertes",
   "el": "Προσφορές που στείλατε",
-  "ro": "Oferte trimise"
+  "ro": "Oferte trimise",
+  "sv": "Skickade offerter",
+  "cs": "Odeslané nabídky",
+  "hu": "Elküldött árajánlatok",
+  "da": "Sendte tilbud",
+  "fi": "Lähetetyt tarjoukset",
+  "nb": "Sendte tilbud"
  },
  "stats.bids_accepted": {
   "fr": "Acceptés : {n}",
@@ -459,7 +537,13 @@
   "ha": "An karɓa: {n}",
   "nl": "Geaccepteerd: {n}",
   "el": "Εγκρίθηκαν: {n}",
-  "ro": "Acceptate: {n}"
+  "ro": "Acceptate: {n}",
+  "sv": "Godkända: {n}",
+  "cs": "Přijaté: {n}",
+  "hu": "Elfogadva: {n}",
+  "da": "Accepteret: {n}",
+  "fi": "Hyväksytty: {n}",
+  "nb": "Godtatt: {n}"
  },
  "stats.contracts": {
   "fr": "Mandats conclus",
@@ -492,7 +576,13 @@
   "ha": "Kwangilolin da aka samu",
   "nl": "Binnengehaalde opdrachten",
   "el": "Συμφωνίες που κλείσατε",
-  "ro": "Contracte încheiate"
+  "ro": "Contracte încheiate",
+  "sv": "Vunna kontrakt",
+  "cs": "Získané zakázky",
+  "hu": "Elnyert szerződések",
+  "da": "Vundne kontrakter",
+  "fi": "Voitetut sopimukset",
+  "nb": "Vunne kontrakter"
  },
  "stats.contracts_completed": {
   "fr": "Terminés : {n}",
@@ -525,7 +615,13 @@
   "ha": "An kammala: {n}",
   "nl": "Afgerond: {n}",
   "el": "Ολοκληρώθηκαν: {n}",
-  "ro": "Finalizate: {n}"
+  "ro": "Finalizate: {n}",
+  "sv": "Slutförda: {n}",
+  "cs": "Dokončené: {n}",
+  "hu": "Teljesítve: {n}",
+  "da": "Afsluttet: {n}",
+  "fi": "Valmiit: {n}",
+  "nb": "Fullført: {n}"
  },
  "stats.value": {
   "fr": "Valeur des mandats",
@@ -558,7 +654,13 @@
   "ha": "Darajar kwangiloli",
   "nl": "Waarde van de opdrachten",
   "el": "Αξία συμφωνιών",
-  "ro": "Valoarea contractelor"
+  "ro": "Valoarea contractelor",
+  "sv": "Kontraktsvärde",
+  "cs": "Hodnota zakázek",
+  "hu": "Szerződések értéke",
+  "da": "Kontraktværdi",
+  "fi": "Sopimusten arvo",
+  "nb": "Kontraktsverdi"
  },
  "stats.net": {
   "fr": "Votre part après commission",
@@ -591,7 +693,13 @@
   "ha": "Kasonka bayan kwamiti",
   "nl": "Jouw deel na commissie",
   "el": "Το μερίδιό σας μετά την προμήθεια",
-  "ro": "Partea dumneavoastră după comision"
+  "ro": "Partea dumneavoastră după comision",
+  "sv": "Din andel efter provision",
+  "cs": "Váš podíl po odečtení provize",
+  "hu": "Az Ön része a jutalék után",
+  "da": "Din andel efter kommission",
+  "fi": "Osuutesi palkkion jälkeen",
+  "nb": "Din andel etter provisjon"
  },
  "stats.types": {
   "fr": "Types de travaux",
@@ -624,7 +732,13 @@
   "ha": "Nau'in ayyuka",
   "nl": "Soorten werk",
   "el": "Είδη εργασιών",
-  "ro": "Tipuri de lucrări"
+  "ro": "Tipuri de lucrări",
+  "sv": "Typer av uppdrag",
+  "cs": "Druhy prací",
+  "hu": "Munkatípusok",
+  "da": "Opgavetyper",
+  "fi": "Työtyypit",
+  "nb": "Typer oppdrag"
  },
  "stats.tip_views": {
   "fr": "Personne n'a encore ouvert votre fiche sur cette période. Partagez son lien sur vos réseaux, votre site et dans vos courriels.",
@@ -657,7 +771,13 @@
   "ha": "Har yanzu babu wanda ya buɗe shafinka a wannan lokaci. Raba hanyar haɗinsa a kafofin sada zumunta, shafin yanar gizonka da imel ɗinka.",
   "nl": "Niemand heeft je profiel in deze periode nog geopend. Deel de link op je sociale media, je website en in je e-mails.",
   "el": "Κανείς δεν έχει ανοίξει ακόμη το προφίλ σας σε αυτή την περίοδο. Μοιραστείτε τον σύνδεσμό του στα κοινωνικά δίκτυα, στον ιστότοπο και στα email σας.",
-  "ro": "Nimeni nu v-a deschis încă profilul în această perioadă. Distribuiți linkul pe rețelele sociale, pe site și în e-mailurile dumneavoastră."
+  "ro": "Nimeni nu v-a deschis încă profilul în această perioadă. Distribuiți linkul pe rețelele sociale, pe site și în e-mailurile dumneavoastră.",
+  "sv": "Ingen har öppnat din profil under perioden ännu. Dela länken i sociala medier, på din webbplats och i dina mejl.",
+  "cs": "V tomto období zatím nikdo váš profil neotevřel. Sdílejte odkaz na něj na sociálních sítích, na svém webu a v e-mailech.",
+  "hu": "Ebben az időszakban még senki sem nyitotta meg a profilját. Ossza meg a linkjét a közösségi médiában, a weboldalán és az e-mailjeiben.",
+  "da": "Ingen har åbnet din profil i denne periode endnu. Del linket på dine sociale medier, dit website og i dine e-mails.",
+  "fi": "Kukaan ei ole vielä avannut profiiliasi tällä ajanjaksolla. Jaa sen linkki sosiaalisessa mediassa, verkkosivustollasi ja sähköposteissasi.",
+  "nb": "Ingen har åpnet profilen din i denne perioden ennå. Del lenken på sosiale medier, nettstedet ditt og i e-postene dine."
  },
  "stats.tip_requests": {
   "fr": "Aucune demande sur cette période. Des réalisations en photo et des forfaits à prix fixe aident les clients à vous choisir.",
@@ -690,7 +810,13 @@
   "ha": "Babu buƙata a wannan lokaci. Hotunan ayyukanka da fakitoci masu tsayayyen farashi suna taimaka wa abokan ciniki su zaɓe ka.",
   "nl": "Geen aanvragen in deze periode. Foto's van je werk en pakketten met een vaste prijs helpen klanten om voor jou te kiezen.",
   "el": "Κανένα αίτημα σε αυτή την περίοδο. Φωτογραφίες από τα έργα σας και πακέτα σταθερής τιμής βοηθούν τους πελάτες να σας επιλέξουν.",
-  "ro": "Nicio cerere în această perioadă. Fotografiile lucrărilor și pachetele cu preț fix îi ajută pe clienți să vă aleagă."
+  "ro": "Nicio cerere în această perioadă. Fotografiile lucrărilor și pachetele cu preț fix îi ajută pe clienți să vă aleagă.",
+  "sv": "Inga förfrågningar under perioden. Foton av dina arbeten och paket till fast pris hjälper kunder att välja dig.",
+  "cs": "V tomto období žádné poptávky. Fotky vašich prací a balíčky s pevnou cenou pomáhají klientům vybrat si právě vás.",
+  "hu": "Ebben az időszakban nem érkezett kérés. A munkáiról készült fotók és a fix árú csomagok segítenek az ügyfeleknek Önt választani.",
+  "da": "Ingen forespørgsler i denne periode. Fotos af dit arbejde og pakker til fast pris hjælper kunderne med at vælge dig.",
+  "fi": "Ei pyyntöjä tällä ajanjaksolla. Kuvat töistäsi ja kiinteähintaiset paketit auttavat asiakkaita valitsemaan sinut.",
+  "nb": "Ingen forespørsler i denne perioden. Bilder av arbeidene dine og fastprispakker hjelper kundene å velge deg."
  },
  "stats.tip_contracts": {
   "fr": "Aucun mandat payé sur cette période. Les appels d'offres publics sont une autre source de contrats.",
@@ -723,7 +849,13 @@
   "ha": "Babu kwangilar da aka biya a wannan lokaci. Tanda na gwamnati wata hanya ce ta samun kwangiloli.",
   "nl": "Geen betaalde opdrachten in deze periode. Openbare aanbestedingen zijn een andere bron van opdrachten.",
   "el": "Καμία πληρωμένη συμφωνία σε αυτή την περίοδο. Οι δημόσιοι διαγωνισμοί είναι μια ακόμη πηγή συμβάσεων.",
-  "ro": "Niciun contract plătit în această perioadă. Licitațiile publice sunt o altă sursă de contracte."
+  "ro": "Niciun contract plătit în această perioadă. Licitațiile publice sunt o altă sursă de contracte.",
+  "sv": "Inga betalda kontrakt under perioden. Offentliga upphandlingar är en annan källa till uppdrag.",
+  "cs": "V tomto období žádné zaplacené zakázky. Dalším zdrojem zakázek jsou veřejné zakázky.",
+  "hu": "Ebben az időszakban nincs kifizetett szerződés. A közbeszerzési pályázatok a szerződések egy másik forrását jelentik.",
+  "da": "Ingen betalte kontrakter i denne periode. Offentlige udbud er en anden kilde til kontrakter.",
+  "fi": "Ei maksettuja sopimuksia tällä ajanjaksolla. Julkiset tarjouskilpailut ovat toinen sopimusten lähde.",
+  "nb": "Ingen betalte kontrakter i denne perioden. Offentlige anbud er en annen kilde til kontrakter."
  },
  "stats.link_profile": {
   "fr": "Voir ma fiche publique",
@@ -756,7 +888,13 @@
   "ha": "Duba shafina na jama'a",
   "nl": "Mijn openbare profiel bekijken",
   "el": "Προβολή του δημόσιου προφίλ μου",
-  "ro": "Vedeți profilul meu public"
+  "ro": "Vedeți profilul meu public",
+  "sv": "Visa min offentliga profil",
+  "cs": "Zobrazit můj veřejný profil",
+  "hu": "Nyilvános profilom megtekintése",
+  "da": "Se min offentlige profil",
+  "fi": "Näytä julkinen profiilini",
+  "nb": "Se den offentlige profilen min"
  },
  "stats.link_portfolio": {
   "fr": "Ajouter des réalisations",
@@ -789,7 +927,13 @@
   "ha": "Ƙara ayyukanka",
   "nl": "Werk toevoegen",
   "el": "Προσθήκη έργων",
-  "ro": "Adăugați lucrări"
+  "ro": "Adăugați lucrări",
+  "sv": "Lägg till dina arbeten",
+  "cs": "Přidat své práce",
+  "hu": "Munkái feltöltése",
+  "da": "Tilføj dit arbejde",
+  "fi": "Lisää töitäsi",
+  "nb": "Legg til arbeidene dine"
  },
  "stats.link_packages": {
   "fr": "Créer un forfait",
@@ -822,7 +966,13 @@
   "ha": "Ƙirƙiri fakiti",
   "nl": "Pakket maken",
   "el": "Δημιουργία πακέτου",
-  "ro": "Creați un pachet"
+  "ro": "Creați un pachet",
+  "sv": "Skapa ett paket",
+  "cs": "Vytvořit balíček",
+  "hu": "Csomag létrehozása",
+  "da": "Opret en pakke",
+  "fi": "Luo paketti",
+  "nb": "Lag en pakke"
  },
  "stats.link_tenders": {
   "fr": "Voir les appels d'offres",
@@ -855,7 +1005,13 @@
   "ha": "Duba tanda",
   "nl": "Aanbestedingen bekijken",
   "el": "Προβολή διαγωνισμών",
-  "ro": "Vedeți licitațiile"
+  "ro": "Vedeți licitațiile",
+  "sv": "Se offentliga upphandlingar",
+  "cs": "Zobrazit veřejné zakázky",
+  "hu": "Közbeszerzési pályázatok megtekintése",
+  "da": "Se offentlige udbud",
+  "fi": "Katso julkiset tarjouskilpailut",
+  "nb": "Se offentlige anbud"
  },
  "stats.source": {
   "fr": "Chiffres tirés de l'activité réelle sur AubePilot (visites hors robots, mandats payés) : rien n'est déclaré à la main.",
@@ -888,7 +1044,13 @@
   "ha": "Alkaluman sun fito ne daga ainihin ayyuka a AubePilot (ziyara ban da bots, kwangilolin da aka biya): babu abin da aka bayyana da hannu.",
   "nl": "Cijfers uit echte activiteit op AubePilot (bezoeken zonder bots, betaalde opdrachten): niets wordt zelf opgegeven.",
   "el": "Στοιχεία από την πραγματική δραστηριότητα στο AubePilot (επισκέψεις χωρίς ρομπότ, πληρωμένες συμφωνίες): τίποτα δεν δηλώνεται με το χέρι.",
-  "ro": "Cifre din activitatea reală pe AubePilot (vizite fără roboți, contracte plătite): nimic nu este declarat manual."
+  "ro": "Cifre din activitatea reală pe AubePilot (vizite fără roboți, contracte plătite): nimic nu este declarat manual.",
+  "sv": "Siffror från verklig aktivitet på AubePilot (besök utan robotar, betalda kontrakt): inget är självrapporterat.",
+  "cs": "Údaje vycházejí ze skutečné aktivity na AubePilot (návštěvy bez robotů, zaplacené zakázky): nic není vykazováno samotnými uživateli.",
+  "hu": "Az adatok az AubePiloton végzett valós tevékenységből származnak (robotok nélküli látogatások, kifizetett szerződések): semmi sem saját bevalláson alapul.",
+  "da": "Tal baseret på reel aktivitet på AubePilot (besøg uden bots, betalte kontrakter): intet er selvrapporteret.",
+  "fi": "Luvut perustuvat todelliseen toimintaan AubePilotissa (käynnit ilman botteja, maksetut sopimukset): mitään ei ole ilmoitettu itse.",
+  "nb": "Tall hentet fra faktisk aktivitet på AubePilot (besøk uten roboter, betalte kontrakter): ingenting er selvrapportert."
  },
  "stats.countries": {
   "fr": "Pays des visiteurs",
@@ -921,7 +1083,13 @@
   "ha": "Ƙasashen masu ziyara",
   "nl": "Landen van bezoekers",
   "el": "Χώρες επισκεπτών",
-  "ro": "Țările vizitatorilor"
+  "ro": "Țările vizitatorilor",
+  "sv": "Besökarnas länder",
+  "cs": "Země návštěvníků",
+  "hu": "A látogatók országai",
+  "da": "Besøgendes lande",
+  "fi": "Kävijöiden maat",
+  "nb": "Besøkendes land"
  },
  "stats.countries_other": {
   "fr": "Autres pays",
@@ -954,7 +1122,13 @@
   "ha": "Wasu ƙasashe",
   "nl": "Andere landen",
   "el": "Άλλες χώρες",
-  "ro": "Alte țări"
+  "ro": "Alte țări",
+  "sv": "Övriga länder",
+  "cs": "Ostatní země",
+  "hu": "Egyéb országok",
+  "da": "Andre lande",
+  "fi": "Muut maat",
+  "nb": "Andre land"
  },
  "stats.countries_unknown": {
   "fr": "Non localisé",
@@ -987,7 +1161,13 @@
   "ha": "Ba a gano wuri ba",
   "nl": "Onbekend",
   "el": "Χωρίς εντοπισμό",
-  "ro": "Nelocalizat"
+  "ro": "Nelocalizat",
+  "sv": "Ej lokaliserade",
+  "cs": "Nelokalizováno",
+  "hu": "Nem azonosított hely",
+  "da": "Ikke lokaliseret",
+  "fi": "Sijainti tuntematon",
+  "nb": "Ikke lokalisert"
  },
  "stats.countries_since": {
   "fr": "Pays relevés depuis le {date}",
@@ -1020,7 +1200,13 @@
   "ha": "Ana rubuta ƙasashe tun {date}",
   "nl": "Landen geregistreerd sinds {date}",
   "el": "Οι χώρες καταγράφονται από {date}",
-  "ro": "Țări înregistrate din {date}"
+  "ro": "Țări înregistrate din {date}",
+  "sv": "Länder registrerade sedan {date}",
+  "cs": "Země zaznamenávané od {date}",
+  "hu": "Az országokat ekkortól rögzítjük: {date}",
+  "da": "Lande registreret siden {date}",
+  "fi": "Maat tallennettu alkaen {date}",
+  "nb": "Land registrert siden {date}"
  },
  "stats.sources": {
   "fr": "Provenance des visites",
@@ -1053,7 +1239,13 @@
   "ha": "Daga ina ziyarar ta fito",
   "nl": "Waar bezoeken vandaan komen",
   "el": "Από πού έρχονται οι επισκέψεις",
-  "ro": "De unde vin vizitele"
+  "ro": "De unde vin vizitele",
+  "sv": "Varifrån besöken kommer",
+  "cs": "Odkud návštěvy přicházejí",
+  "hu": "Honnan érkeznek a látogatások",
+  "da": "Hvor besøgene kommer fra",
+  "fi": "Mistä käynnit tulevat",
+  "nb": "Hvor besøkene kommer fra"
  },
  "stats.sources_other": {
   "fr": "Autres sites",
@@ -1086,7 +1278,13 @@
   "ha": "Wasu shafuka",
   "nl": "Andere sites",
   "el": "Άλλοι ιστότοποι",
-  "ro": "Alte site-uri"
+  "ro": "Alte site-uri",
+  "sv": "Andra webbplatser",
+  "cs": "Jiné weby",
+  "hu": "Egyéb oldalak",
+  "da": "Andre websites",
+  "fi": "Muut sivustot",
+  "nb": "Andre nettsteder"
  },
  "stats.source_search": {
   "fr": "Recherche AubePilot (accueil, carte, annuaire)",
@@ -1119,7 +1317,13 @@
   "ha": "Bincike a AubePilot (gida, taswira, jeri)",
   "nl": "Zoeken op AubePilot (home, kaart, overzicht)",
   "el": "Αναζήτηση στο AubePilot (αρχική, χάρτης, κατάλογος)",
-  "ro": "Căutare pe AubePilot (acasă, hartă, listă)"
+  "ro": "Căutare pe AubePilot (acasă, hartă, listă)",
+  "sv": "Sökning på AubePilot (startsida, karta, katalog)",
+  "cs": "Vyhledávání na AubePilot (úvod, mapa, adresář)",
+  "hu": "AubePilot-keresés (kezdőlap, térkép, címtár)",
+  "da": "Søgning på AubePilot (forside, kort, oversigt)",
+  "fi": "AubePilot-haku (etusivu, kartta, hakemisto)",
+  "nb": "AubePilot-søk (forside, kart, katalog)"
  },
  "stats.source_site": {
   "fr": "Autres pages d'AubePilot",
@@ -1152,7 +1356,13 @@
   "ha": "Wasu shafukan AubePilot",
   "nl": "Andere AubePilot-pagina's",
   "el": "Άλλες σελίδες του AubePilot",
-  "ro": "Alte pagini AubePilot"
+  "ro": "Alte pagini AubePilot",
+  "sv": "Andra sidor på AubePilot",
+  "cs": "Jiné stránky AubePilot",
+  "hu": "Egyéb AubePilot-oldalak",
+  "da": "Andre AubePilot-sider",
+  "fi": "Muut AubePilot-sivut",
+  "nb": "Andre AubePilot-sider"
  },
  "stats.source_direct": {
   "fr": "Accès direct (favori, courriel, appli)",
@@ -1185,7 +1395,13 @@
   "ha": "Kai tsaye (alamar shafi, imel, manhaja)",
   "nl": "Direct (bladwijzer, e-mail, app)",
   "el": "Απευθείας (σελιδοδείκτης, email, εφαρμογή)",
-  "ro": "Direct (marcaj, e-mail, aplicație)"
+  "ro": "Direct (marcaj, e-mail, aplicație)",
+  "sv": "Direkt (bokmärke, e-post, app)",
+  "cs": "Přímé (záložka, e-mail, aplikace)",
+  "hu": "Közvetlen (könyvjelző, e-mail, alkalmazás)",
+  "da": "Direkte (bogmærke, e-mail, app)",
+  "fi": "Suora (kirjanmerkki, sähköposti, sovellus)",
+  "nb": "Direkte (bokmerke, e-post, app)"
  },
  "stats.sources_since": {
   "fr": "Provenance relevée depuis le {date}",
@@ -1218,6 +1434,12 @@
   "ha": "Ana rubuta tushe tun {date}",
   "nl": "Herkomst geregistreerd sinds {date}",
   "el": "Η προέλευση καταγράφεται από {date}",
-  "ro": "Proveniența înregistrată din {date}"
+  "ro": "Proveniența înregistrată din {date}",
+  "sv": "Källor registrerade sedan {date}",
+  "cs": "Zdroje zaznamenávané od {date}",
+  "hu": "A forrásokat ekkortól rögzítjük: {date}",
+  "da": "Kilder registreret siden {date}",
+  "fi": "Lähteet tallennettu alkaen {date}",
+  "nb": "Kilder registrert siden {date}"
  }
 }

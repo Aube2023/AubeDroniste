@@ -30,7 +30,13 @@
     "ha": "Labarai",
     "nl": "Tijdlijn",
     "el": "Ροή",
-    "ro": "Flux"
+    "ro": "Flux",
+    "sv": "Flöde",
+    "cs": "Kanál",
+    "hu": "Hírfolyam",
+    "da": "Feed",
+    "fi": "Syöte",
+    "nb": "Feed"
   },
   "feed.h1": {
     "fr": "Fil des pilotes",
@@ -63,7 +69,13 @@
     "ha": "Labaran matuƙa",
     "nl": "Tijdlijn van piloten",
     "el": "Ροή πιλότων",
-    "ro": "Fluxul piloților"
+    "ro": "Fluxul piloților",
+    "sv": "Pilotflödet",
+    "cs": "Kanál pilotů",
+    "hu": "Pilóták hírfolyama",
+    "da": "Pilotfeed",
+    "fi": "Lentäjien syöte",
+    "nb": "Pilotfeed"
   },
   "feed.lead": {
     "fr": "Réalisations, vidéos, conseils et nouvelles des pilotes de drone du monde entier.",
@@ -96,7 +108,13 @@
     "ha": "Ayyuka, bidiyo, shawarwari da labarai daga matuƙan jirgi mara matuƙi a duniya.",
     "nl": "Werk, video's, tips en nieuws van dronepiloten uit de hele wereld.",
     "el": "Έργα, βίντεο, συμβουλές και νέα από πιλότους drone απ' όλο τον κόσμο.",
-    "ro": "Lucrări, videoclipuri, sfaturi și noutăți de la piloți de drone din toată lumea."
+    "ro": "Lucrări, videoclipuri, sfaturi și noutăți de la piloți de drone din toată lumea.",
+    "sv": "Uppdrag, videor, tips och nyheter från drönarpiloter världen över.",
+    "cs": "Práce, videa, tipy a novinky od pilotů dronů z celého světa.",
+    "hu": "Munkák, videók, tippek és hírek drónpilótáktól a világ minden tájáról.",
+    "da": "Opgaver, videoer, tips og nyheder fra dronepiloter over hele verden.",
+    "fi": "Töitä, videoita, vinkkejä ja uutisia drone-lentäjiltä ympäri maailmaa.",
+    "nb": "Arbeider, videoer, tips og nyheter fra dronepiloter over hele verden."
   },
   "feed.compose_ph": {
     "fr": "Partagez une réalisation, une vidéo, une question…",
@@ -129,7 +147,13 @@
     "ha": "Raba aiki, bidiyo ko tambaya…",
     "nl": "Deel een project, een video, een vraag…",
     "el": "Μοιραστείτε ένα έργο, ένα βίντεο, μια ερώτηση…",
-    "ro": "Distribuie o lucrare, un videoclip, o întrebare…"
+    "ro": "Distribuie o lucrare, un videoclip, o întrebare…",
+    "sv": "Dela ett projekt, en video, en fråga…",
+    "cs": "Sdílejte projekt, video, otázku…",
+    "hu": "Osszon meg egy projektet, videót vagy kérdést…",
+    "da": "Del et projekt, en video, et spørgsmål…",
+    "fi": "Jaa projekti, video tai kysymys…",
+    "nb": "Del et prosjekt, en video, et spørsmål…"
   },
   "feed.add_media": {
     "fr": "Photo ou vidéo",
@@ -162,7 +186,13 @@
     "ha": "Hoto ko bidiyo",
     "nl": "Foto of video",
     "el": "Φωτογραφία ή βίντεο",
-    "ro": "Fotografie sau videoclip"
+    "ro": "Fotografie sau videoclip",
+    "sv": "Foto eller video",
+    "cs": "Fotka nebo video",
+    "hu": "Fotó vagy videó",
+    "da": "Foto eller video",
+    "fi": "Kuva tai video",
+    "nb": "Bilde eller video"
   },
   "feed.publish": {
     "fr": "Publier",
@@ -195,7 +225,13 @@
     "ha": "Wallafa",
     "nl": "Plaatsen",
     "el": "Δημοσίευση",
-    "ro": "Publică"
+    "ro": "Publică",
+    "sv": "Publicera",
+    "cs": "Zveřejnit",
+    "hu": "Közzététel",
+    "da": "Slå op",
+    "fi": "Julkaise",
+    "nb": "Publiser"
   },
   "feed.login_cta": {
     "fr": "Connectez-vous pour publier, aimer et commenter.",
@@ -228,7 +264,13 @@
     "ha": "Shiga don wallafawa, so da yin sharhi.",
     "nl": "Log in om te plaatsen, te liken en te reageren.",
     "el": "Συνδεθείτε για να δημοσιεύετε, να κάνετε like και να σχολιάζετε.",
-    "ro": "Conectați-vă pentru a publica, aprecia și comenta."
+    "ro": "Conectați-vă pentru a publica, aprecia și comenta.",
+    "sv": "Logga in för att publicera, gilla och kommentera.",
+    "cs": "Přihlaste se, abyste mohli přispívat, dávat lajky a komentovat.",
+    "hu": "Jelentkezzen be a közzétételhez, kedveléshez és hozzászóláshoz.",
+    "da": "Log ind for at slå op, synes godt om og kommentere.",
+    "fi": "Kirjaudu sisään julkaistaksesi, tykätäksesi ja kommentoidaksesi.",
+    "nb": "Logg inn for å publisere, like og kommentere."
   },
   "feed.login_link": {
     "fr": "Se connecter",
@@ -261,7 +303,13 @@
     "ha": "Shiga",
     "nl": "Inloggen",
     "el": "Σύνδεση",
-    "ro": "Conectare"
+    "ro": "Conectare",
+    "sv": "Logga in",
+    "cs": "Přihlásit se",
+    "hu": "Bejelentkezés",
+    "da": "Log ind",
+    "fi": "Kirjaudu sisään",
+    "nb": "Logg inn"
   },
   "feed.pilots_only": {
     "fr": "Seuls les pilotes peuvent publier. Vous pouvez aimer et commenter.",
@@ -294,7 +342,13 @@
     "ha": "Matuƙa ne kaɗai za su iya wallafawa. Kuna iya so da yin sharhi.",
     "nl": "Alleen piloten kunnen plaatsen. U kunt liken en reageren.",
     "el": "Μόνο οι πιλότοι μπορούν να δημοσιεύουν. Μπορείτε να κάνετε like και να σχολιάζετε.",
-    "ro": "Doar piloții pot publica. Puteți aprecia și comenta."
+    "ro": "Doar piloții pot publica. Puteți aprecia și comenta.",
+    "sv": "Endast piloter kan publicera. Du kan gilla och kommentera.",
+    "cs": "Přispívat mohou jen piloti. Vy můžete dávat lajky a komentovat.",
+    "hu": "Csak pilóták tehetnek közzé bejegyzést. Ön kedvelhet és hozzászólhat.",
+    "da": "Kun piloter kan slå op. Du kan synes godt om og kommentere.",
+    "fi": "Vain lentäjät voivat julkaista. Voit tykätä ja kommentoida.",
+    "nb": "Bare piloter kan publisere. Du kan like og kommentere."
   },
   "feed.empty": {
     "fr": "Aucune publication pour l'instant. Soyez le premier à partager une réalisation.",
@@ -327,7 +381,13 @@
     "ha": "Babu wallafa tukuna. Ku zama na farko da zai raba aiki.",
     "nl": "Nog geen berichten. Deel als eerste uw werk.",
     "el": "Δεν υπάρχουν δημοσιεύσεις ακόμα. Γίνετε ο πρώτος που θα μοιραστεί ένα έργο.",
-    "ro": "Încă nicio postare. Fiți primul care distribuie o lucrare."
+    "ro": "Încă nicio postare. Fiți primul care distribuie o lucrare.",
+    "sv": "Inga inlägg ännu. Bli först med att dela ditt arbete.",
+    "cs": "Zatím žádné příspěvky. Buďte první, kdo se podělí o svou práci.",
+    "hu": "Még nincs bejegyzés. Ossza meg elsőként a munkáját.",
+    "da": "Ingen opslag endnu. Vær den første til at dele dit arbejde.",
+    "fi": "Ei vielä julkaisuja. Jaa työsi ensimmäisenä.",
+    "nb": "Ingen innlegg ennå. Bli den første som deler arbeidet sitt."
   },
   "feed.like": {
     "fr": "J'aime",
@@ -360,7 +420,13 @@
     "ha": "So",
     "nl": "Vind ik leuk",
     "el": "Μου αρέσει",
-    "ro": "Apreciez"
+    "ro": "Apreciez",
+    "sv": "Gilla",
+    "cs": "To se mi líbí",
+    "hu": "Tetszik",
+    "da": "Synes godt om",
+    "fi": "Tykkää",
+    "nb": "Lik"
   },
   "feed.likes_n": {
     "fr": "{n} j'aime",
@@ -393,7 +459,13 @@
     "ha": "{n} so",
     "nl": "{n} likes",
     "el": "{n} μου αρέσει",
-    "ro": "{n} aprecieri"
+    "ro": "{n} aprecieri",
+    "sv": "{n} gillningar",
+    "cs": "To se mi líbí: {n}",
+    "hu": "{n} kedvelés",
+    "da": "{n} synes godt om",
+    "fi": "Tykkäyksiä: {n}",
+    "nb": "{n} liker"
   },
   "feed.comment": {
     "fr": "Commenter",
@@ -426,7 +498,13 @@
     "ha": "Sharhi",
     "nl": "Reageren",
     "el": "Σχόλιο",
-    "ro": "Comentează"
+    "ro": "Comentează",
+    "sv": "Kommentera",
+    "cs": "Komentovat",
+    "hu": "Hozzászólás",
+    "da": "Kommentér",
+    "fi": "Kommentoi",
+    "nb": "Kommenter"
   },
   "feed.comments_n": {
     "fr": "{n} commentaires",
@@ -459,7 +537,13 @@
     "ha": "sharhi {n}",
     "nl": "{n} reacties",
     "el": "{n} σχόλια",
-    "ro": "{n} comentarii"
+    "ro": "{n} comentarii",
+    "sv": "{n} kommentarer",
+    "cs": "Komentáře: {n}",
+    "hu": "{n} hozzászólás",
+    "da": "{n} kommentarer",
+    "fi": "Kommentteja: {n}",
+    "nb": "{n} kommentarer"
   },
   "feed.comment_ph": {
     "fr": "Écrire un commentaire…",
@@ -492,7 +576,13 @@
     "ha": "Rubuta sharhi…",
     "nl": "Schrijf een reactie…",
     "el": "Γράψτε ένα σχόλιο…",
-    "ro": "Scrieți un comentariu…"
+    "ro": "Scrieți un comentariu…",
+    "sv": "Skriv en kommentar…",
+    "cs": "Napište komentář…",
+    "hu": "Írjon hozzászólást…",
+    "da": "Skriv en kommentar…",
+    "fi": "Kirjoita kommentti…",
+    "nb": "Skriv en kommentar…"
   },
   "feed.comment_send": {
     "fr": "Envoyer",
@@ -525,7 +615,13 @@
     "ha": "Aika",
     "nl": "Versturen",
     "el": "Αποστολή",
-    "ro": "Trimite"
+    "ro": "Trimite",
+    "sv": "Skicka",
+    "cs": "Odeslat",
+    "hu": "Küldés",
+    "da": "Send",
+    "fi": "Lähetä",
+    "nb": "Send"
   },
   "feed.see_all": {
     "fr": "Voir les {n} commentaires",
@@ -558,7 +654,13 @@
     "ha": "Duba dukkan sharhi {n}",
     "nl": "Alle {n} reacties bekijken",
     "el": "Δείτε και τα {n} σχόλια",
-    "ro": "Vedeți toate cele {n} comentarii"
+    "ro": "Vedeți toate cele {n} comentarii",
+    "sv": "Visa alla {n} kommentarer",
+    "cs": "Zobrazit všechny komentáře ({n})",
+    "hu": "Mind a(z) {n} hozzászólás megtekintése",
+    "da": "Se alle {n} kommentarer",
+    "fi": "Näytä kaikki kommentit ({n})",
+    "nb": "Se alle {n} kommentarene"
   },
   "feed.delete": {
     "fr": "Supprimer",
@@ -591,7 +693,13 @@
     "ha": "Share",
     "nl": "Verwijderen",
     "el": "Διαγραφή",
-    "ro": "Șterge"
+    "ro": "Șterge",
+    "sv": "Ta bort",
+    "cs": "Smazat",
+    "hu": "Törlés",
+    "da": "Slet",
+    "fi": "Poista",
+    "nb": "Slett"
   },
   "feed.more": {
     "fr": "Voir plus",
@@ -624,7 +732,13 @@
     "ha": "Duba ƙari",
     "nl": "Meer tonen",
     "el": "Περισσότερα",
-    "ro": "Arată mai mult"
+    "ro": "Arată mai mult",
+    "sv": "Visa mer",
+    "cs": "Zobrazit více",
+    "hu": "Továbbiak",
+    "da": "Vis mere",
+    "fi": "Näytä lisää",
+    "nb": "Vis mer"
   },
   "feed.posted": {
     "fr": "Publication en ligne.",
@@ -657,7 +771,13 @@
     "ha": "An wallafa.",
     "nl": "Uw bericht staat online.",
     "el": "Η δημοσίευση είναι online.",
-    "ro": "Postarea este online."
+    "ro": "Postarea este online.",
+    "sv": "Ditt inlägg är publicerat.",
+    "cs": "Váš příspěvek je zveřejněn.",
+    "hu": "A bejegyzése megjelent.",
+    "da": "Dit opslag er offentliggjort.",
+    "fi": "Julkaisusi on nyt näkyvissä.",
+    "nb": "Innlegget ditt er publisert."
   },
   "feed.deleted": {
     "fr": "Publication supprimée.",
@@ -690,7 +810,13 @@
     "ha": "An share wallafar.",
     "nl": "Bericht verwijderd.",
     "el": "Η δημοσίευση διαγράφηκε.",
-    "ro": "Postare ștearsă."
+    "ro": "Postare ștearsă.",
+    "sv": "Inlägget har tagits bort.",
+    "cs": "Příspěvek smazán.",
+    "hu": "Bejegyzés törölve.",
+    "da": "Opslaget er slettet.",
+    "fi": "Julkaisu poistettu.",
+    "nb": "Innlegget er slettet."
   },
   "feed.err_empty": {
     "fr": "Écrivez un texte ou ajoutez une photo ou une vidéo.",
@@ -723,7 +849,13 @@
     "ha": "Rubuta wani abu ko ƙara hoto ko bidiyo.",
     "nl": "Schrijf iets of voeg een foto of video toe.",
     "el": "Γράψτε κάτι ή προσθέστε φωτογραφία ή βίντεο.",
-    "ro": "Scrieți un text sau adăugați o fotografie ori un videoclip."
+    "ro": "Scrieți un text sau adăugați o fotografie ori un videoclip.",
+    "sv": "Skriv något eller lägg till ett foto eller en video.",
+    "cs": "Napište něco nebo přidejte fotku či video.",
+    "hu": "Írjon valamit, vagy adjon hozzá fotót vagy videót.",
+    "da": "Skriv noget, eller tilføj et foto eller en video.",
+    "fi": "Kirjoita jotain tai lisää kuva tai video.",
+    "nb": "Skriv noe eller legg til et bilde eller en video."
   },
   "feed.err_format": {
     "fr": "Format non accepté. Photos : JPG, PNG, WebP, HEIC. Vidéos : MP4, MOV, WebM.",
@@ -756,7 +888,13 @@
     "ha": "Ba a karɓi wannan tsari ba. Hotuna: JPG, PNG, WebP, HEIC. Bidiyo: MP4, MOV, WebM.",
     "nl": "Indeling niet ondersteund. Foto's: JPG, PNG, WebP, HEIC. Video's: MP4, MOV, WebM.",
     "el": "Μη αποδεκτή μορφή. Φωτογραφίες: JPG, PNG, WebP, HEIC. Βίντεο: MP4, MOV, WebM.",
-    "ro": "Format neacceptat. Fotografii: JPG, PNG, WebP, HEIC. Videoclipuri: MP4, MOV, WebM."
+    "ro": "Format neacceptat. Fotografii: JPG, PNG, WebP, HEIC. Videoclipuri: MP4, MOV, WebM.",
+    "sv": "Formatet stöds inte. Foton: JPG, PNG, WebP, HEIC. Videor: MP4, MOV, WebM.",
+    "cs": "Nepodporovaný formát. Fotky: JPG, PNG, WebP, HEIC. Videa: MP4, MOV, WebM.",
+    "hu": "Nem támogatott formátum. Fotók: JPG, PNG, WebP, HEIC. Videók: MP4, MOV, WebM.",
+    "da": "Formatet accepteres ikke. Fotos: JPG, PNG, WebP, HEIC. Videoer: MP4, MOV, WebM.",
+    "fi": "Muotoa ei hyväksytä. Kuvat: JPG, PNG, WebP, HEIC. Videot: MP4, MOV, WebM.",
+    "nb": "Formatet støttes ikke. Bilder: JPG, PNG, WebP, HEIC. Videoer: MP4, MOV, WebM."
   },
   "feed.err_size": {
     "fr": "Fichier trop lourd (max {mb} Mo).",
@@ -789,7 +927,13 @@
     "ha": "Fayil ɗin ya yi girma (iyaka {mb} MB).",
     "nl": "Bestand te groot (max. {mb} MB).",
     "el": "Πολύ μεγάλο αρχείο (έως {mb} MB).",
-    "ro": "Fișier prea mare (max. {mb} MB)."
+    "ro": "Fișier prea mare (max. {mb} MB).",
+    "sv": "Filen är för stor (max {mb} MB).",
+    "cs": "Soubor je příliš velký (max. {mb} MB).",
+    "hu": "A fájl túl nagy (legfeljebb {mb} MB).",
+    "da": "Filen er for stor (maks. {mb} MB).",
+    "fi": "Tiedosto on liian suuri (enintään {mb} Mt).",
+    "nb": "Filen er for stor (maks. {mb} MB)."
   },
   "feed.err_blocked": {
     "fr": "Vous ne pouvez pas réagir à cette publication.",
@@ -822,7 +966,13 @@
     "ha": "Ba za ku iya mayar da martani ga wannan wallafa ba.",
     "nl": "U kunt niet op dit bericht reageren.",
     "el": "Δεν μπορείτε να αντιδράσετε σε αυτή τη δημοσίευση.",
-    "ro": "Nu puteți reacționa la această postare."
+    "ro": "Nu puteți reacționa la această postare.",
+    "sv": "Du kan inte svara på det här inlägget.",
+    "cs": "Na tento příspěvek nemůžete reagovat.",
+    "hu": "Erre a bejegyzésre nem reagálhat.",
+    "da": "Du kan ikke reagere på dette opslag.",
+    "fi": "Et voi reagoida tähän julkaisuun.",
+    "nb": "Du kan ikke svare på dette innlegget."
   },
   "feed.filter_all": {
     "fr": "Tout",
@@ -855,7 +1005,13 @@
     "ha": "Duka",
     "nl": "Alles",
     "el": "Όλα",
-    "ro": "Toate"
+    "ro": "Toate",
+    "sv": "Alla",
+    "cs": "Vše",
+    "hu": "Mind",
+    "da": "Alle",
+    "fi": "Kaikki",
+    "nb": "Alle"
   },
   "feed.filter_media": {
     "fr": "Photos et vidéos",
@@ -888,7 +1044,13 @@
     "ha": "Hotuna da bidiyo",
     "nl": "Foto's en video's",
     "el": "Φωτογραφίες και βίντεο",
-    "ro": "Fotografii și videoclipuri"
+    "ro": "Fotografii și videoclipuri",
+    "sv": "Foton och videor",
+    "cs": "Fotky a videa",
+    "hu": "Fotók és videók",
+    "da": "Fotos og videoer",
+    "fi": "Kuvat ja videot",
+    "nb": "Bilder og videoer"
   },
   "feed.back": {
     "fr": "Retour au fil",
@@ -921,7 +1083,13 @@
     "ha": "Koma zuwa labarai",
     "nl": "Terug naar de tijdlijn",
     "el": "Επιστροφή στη ροή",
-    "ro": "Înapoi la flux"
+    "ro": "Înapoi la flux",
+    "sv": "Tillbaka till flödet",
+    "cs": "Zpět do Kanálu",
+    "hu": "Vissza a hírfolyamhoz",
+    "da": "Tilbage til feedet",
+    "fi": "Takaisin syötteeseen",
+    "nb": "Tilbake til feeden"
   },
   "feed.media_hint": {
     "fr": "Une photo ou une vidéo, {mb} Mo max.",
@@ -954,7 +1122,13 @@
     "ha": "Hoto ko bidiyo ɗaya, har {mb} MB.",
     "nl": "Eén foto of video, max. {mb} MB.",
     "el": "Μία φωτογραφία ή ένα βίντεο, έως {mb} MB.",
-    "ro": "O fotografie sau un videoclip, max. {mb} MB."
+    "ro": "O fotografie sau un videoclip, max. {mb} MB.",
+    "sv": "Ett foto eller en video, max {mb} MB.",
+    "cs": "Jedna fotka nebo video, max. {mb} MB.",
+    "hu": "Egy fotó vagy videó, legfeljebb {mb} MB.",
+    "da": "Ét foto eller én video, maks. {mb} MB.",
+    "fi": "Yksi kuva tai video, enintään {mb} Mt.",
+    "nb": "Ett bilde eller én video, maks. {mb} MB."
   },
   "feed.client": {
     "fr": "Client",
@@ -987,7 +1161,13 @@
     "ha": "Abokin ciniki",
     "nl": "Klant",
     "el": "Πελάτης",
-    "ro": "Client"
+    "ro": "Client",
+    "sv": "Kund",
+    "cs": "Klient",
+    "hu": "Ügyfél",
+    "da": "Kunde",
+    "fi": "Asiakas",
+    "nb": "Kunde"
   },
   "feed.copy_link": {
     "fr": "Copier le lien",
@@ -1020,7 +1200,13 @@
     "ha": "Kwafi mahaɗi",
     "nl": "Link kopiëren",
     "el": "Αντιγραφή συνδέσμου",
-    "ro": "Copiază linkul"
+    "ro": "Copiază linkul",
+    "sv": "Kopiera länk",
+    "cs": "Kopírovat odkaz",
+    "hu": "Link másolása",
+    "da": "Kopiér link",
+    "fi": "Kopioi linkki",
+    "nb": "Kopier lenke"
   },
   "feed.copied": {
     "fr": "Lien copié",
@@ -1053,6 +1239,12 @@
     "ha": "An kwafi mahaɗi",
     "nl": "Link gekopieerd",
     "el": "Ο σύνδεσμος αντιγράφηκε",
-    "ro": "Link copiat"
+    "ro": "Link copiat",
+    "sv": "Länken har kopierats",
+    "cs": "Odkaz zkopírován",
+    "hu": "Link kimásolva",
+    "da": "Link kopieret",
+    "fi": "Linkki kopioitu",
+    "nb": "Lenke kopiert"
   }
 }

@@ -30,7 +30,13 @@
     "ha": "GST",
     "nl": "GST",
     "el": "GST",
-    "ro": "GST"
+    "ro": "GST",
+    "sv": "GST",
+    "cs": "GST",
+    "hu": "GST",
+    "da": "GST",
+    "fi": "GST",
+    "nb": "GST"
   },
   "tax.HST": {
     "fr": "TVH",
@@ -63,7 +69,13 @@
     "ha": "HST",
     "nl": "HST",
     "el": "HST",
-    "ro": "HST"
+    "ro": "HST",
+    "sv": "HST",
+    "cs": "HST",
+    "hu": "HST",
+    "da": "HST",
+    "fi": "HST",
+    "nb": "HST"
   },
   "tax.QST": {
     "fr": "TVQ",
@@ -96,7 +108,13 @@
     "ha": "QST",
     "nl": "QST",
     "el": "QST",
-    "ro": "QST"
+    "ro": "QST",
+    "sv": "QST",
+    "cs": "QST",
+    "hu": "QST",
+    "da": "QST",
+    "fi": "QST",
+    "nb": "QST"
   },
   "tax.section_title": {
     "fr": "Taxes de vente (TPS/TVQ)",
@@ -129,7 +147,13 @@
     "ha": "Harajin tallace-tallace na Kanada (GST/HST, QST)",
     "nl": "Canadese omzetbelastingen (GST/HST, QST)",
     "el": "Φόροι πωλήσεων του Καναδά (GST/HST, QST)",
-    "ro": "Taxele pe vânzări din Canada (GST/HST, QST)"
+    "ro": "Taxele pe vânzări din Canada (GST/HST, QST)",
+    "sv": "Moms (GST/HST, QST)",
+    "cs": "Daň z prodeje (GST/HST, QST)",
+    "hu": "Forgalmi adó (GST/HST, QST)",
+    "da": "Salgsafgift (GST/HST, QST)",
+    "fi": "Myyntivero (GST/HST, QST)",
+    "nb": "Omsetningsavgift (GST/HST, QST)"
   },
   "tax.section_p": {
     "fr": "Vous êtes inscrit aux fichiers de la TPS/TVH (et de la TVQ au Québec) ? Indiquez vos numéros : vos taxes s'ajoutent alors à vos devis, le client les paie avec le prix et elles vous sont versées en entier ; vous les déclarez et les remettez vous-même. Petit fournisseur non inscrit (au plus 30 000 $ de ventes taxables sur quatre trimestres) : laissez vide, aucune taxe n'est ajoutée.",
@@ -162,7 +186,13 @@
     "ha": "Kana da rajista da GST/HST (da QST a Québec)? Shigar da lambobinka: sai a ƙara harajinka a farashin da kake bayarwa, abokin ciniki zai biya tare da farashin, kuma a ba ka duka; kai ne ke bayyanawa da biyan su. Ƙaramin mai sayarwa da ba shi da rajista (tallace-tallace masu haraji da ba su wuce 30,000 $ a cikin kwata huɗu): bar shi babu komai, ba za a ƙara haraji ba.",
     "nl": "Bent u geregistreerd voor de GST/HST (en in Québec voor de QST)? Vul uw nummers in: dan worden uw belastingen bij uw offertes opgeteld, betaalt de klant ze samen met de prijs en worden ze volledig aan u uitbetaald; u geeft ze zelf aan en draagt ze zelf af. Kleine niet-geregistreerde leverancier (hoogstens 30.000 $ belaste omzet over vier kwartalen): laat leeg, er wordt geen belasting toegevoegd.",
     "el": "Είστε εγγεγραμμένοι στον GST/HST (και στο Κεμπέκ στον QST); Εισαγάγετε τους αριθμούς σας: τότε οι φόροι σας προστίθενται στις προσφορές σας, ο πελάτης τους πληρώνει μαζί με την τιμή και σας αποδίδονται ολόκληροι· εσείς τους δηλώνετε και τους αποδίδετε. Μικρός μη εγγεγραμμένος προμηθευτής (έως 30.000 $ φορολογητέες πωλήσεις σε τέσσερα τρίμηνα): αφήστε το κενό, δεν προστίθεται φόρος.",
-    "ro": "Sunteți înregistrat pentru GST/HST (și pentru QST în Québec)? Introduceți numerele: taxele dumneavoastră se adaugă la oferte, clientul le plătește odată cu prețul și vă sunt virate integral; dumneavoastră le declarați și le plătiți. Furnizor mic neînregistrat (cel mult 30.000 $ vânzări impozabile în patru trimestre): lăsați gol, nu se adaugă nicio taxă."
+    "ro": "Sunteți înregistrat pentru GST/HST (și pentru QST în Québec)? Introduceți numerele: taxele dumneavoastră se adaugă la oferte, clientul le plătește odată cu prețul și vă sunt virate integral; dumneavoastră le declarați și le plătiți. Furnizor mic neînregistrat (cel mult 30.000 $ vânzări impozabile în patru trimestre): lăsați gol, nu se adaugă nicio taxă.",
+    "sv": "Registrerad för GST/HST (och QST i Québec)? Ange dina nummer: dina skatter läggs då till i dina offerter, kunden betalar dem tillsammans med priset och de betalas ut till dig i sin helhet; du redovisar och betalar in dem själv. Liten leverantör som inte är registrerad (högst 30 000 $ i skattepliktig försäljning under fyra kvartal): lämna tomt, ingen skatt läggs till.",
+    "cs": "Jste registrováni k GST/HST (a v Québecu k QST)? Zadejte svá čísla: daně se pak přičtou k vašim nabídkám, klient je zaplatí spolu s cenou a v plné výši se vyplatí vám; přiznáváte a odvádíte je sami. Malý dodavatel bez registrace (nejvýše 30 000 $ zdanitelného obratu za čtyři čtvrtletí): nechte prázdné, žádná daň se nepřičte.",
+    "hu": "Regisztrálva van GST/HST (és Québecben QST) alanyként? Adja meg az adószámait: az adói ezután hozzáadódnak az árajánlataihoz, az ügyfél az árral együtt fizeti meg, és teljes egészében Önhöz kerülnek; a bevallásukról és befizetésükről Ön gondoskodik. Kisvállalkozó, nem regisztrált (négy negyedév alatt legfeljebb 30 000 $ adóköteles forgalom): hagyja üresen, nem kerül hozzá adó.",
+    "da": "Registreret for GST/HST (og QST i Québec)? Indtast dine numre: afgifterne lægges så oven i dine tilbud, kunden betaler dem sammen med prisen, og de udbetales fuldt ud til dig; du indberetter og afregner dem selv. Lille leverandør, ikke registreret (højst 30.000 $ i afgiftspligtigt salg over fire kvartaler): lad felterne stå tomme, så lægges der ingen afgift på.",
+    "fi": "Rekisteröitynyt GST/HST:hen (ja Quebecissä QST:hen)? Anna numerosi: verosi lisätään silloin tarjouksiisi, asiakas maksaa ne hinnan mukana ja ne tilitetään sinulle kokonaan; ilmoitat ja tilität ne itse. Pieni toimittaja, ei rekisteröitynyt (verollista myyntiä enintään 30 000 $ neljän vuosineljänneksen aikana): jätä tyhjäksi, veroa ei lisätä.",
+    "nb": "Registrert for GST/HST (og QST i Québec)? Skriv inn numrene dine: avgiftene legges da til tilbudene dine, kunden betaler dem sammen med prisen, og de utbetales i sin helhet til deg; du rapporterer og innbetaler dem selv. Liten leverandør, ikke registrert (høyst 30 000 $ i avgiftspliktig omsetning over fire kvartaler): la feltene stå tomme, ingen avgift legges til."
   },
   "tax.gst_label": {
     "fr": "Numéro de TPS/TVH",
@@ -195,7 +225,13 @@
     "ha": "Lambar GST/HST",
     "nl": "GST/HST-nummer",
     "el": "Αριθμός GST/HST",
-    "ro": "Număr GST/HST"
+    "ro": "Număr GST/HST",
+    "sv": "GST/HST-nummer",
+    "cs": "Číslo GST/HST",
+    "hu": "GST/HST-szám",
+    "da": "GST/HST-nummer",
+    "fi": "GST/HST-numero",
+    "nb": "GST/HST-nummer"
   },
   "tax.qst_label": {
     "fr": "Numéro de TVQ (Québec)",
@@ -228,7 +264,13 @@
     "ha": "Lambar QST (Québec)",
     "nl": "QST-nummer (Québec)",
     "el": "Αριθμός QST (Κεμπέκ)",
-    "ro": "Număr QST (Québec)"
+    "ro": "Număr QST (Québec)",
+    "sv": "QST-nummer (Québec)",
+    "cs": "Číslo QST (Québec)",
+    "hu": "QST-szám (Québec)",
+    "da": "QST-nummer (Québec)",
+    "fi": "QST-numero (Quebec)",
+    "nb": "QST-nummer (Québec)"
   },
   "tax.save": {
     "fr": "Enregistrer mes numéros",
@@ -261,7 +303,13 @@
     "ha": "Ajiye lambobina",
     "nl": "Mijn nummers opslaan",
     "el": "Αποθήκευση των αριθμών μου",
-    "ro": "Salvează numerele mele"
+    "ro": "Salvează numerele mele",
+    "sv": "Spara mina nummer",
+    "cs": "Uložit moje čísla",
+    "hu": "Számaim mentése",
+    "da": "Gem mine numre",
+    "fi": "Tallenna numeroni",
+    "nb": "Lagre numrene mine"
   },
   "tax.saved": {
     "fr": "Numéros enregistrés : ils s'appliquent à vos prochains devis.",
@@ -294,7 +342,13 @@
     "ha": "An ajiye lambobin: za su yi aiki a farashinka na gaba.",
     "nl": "Nummers opgeslagen: ze gelden voor uw volgende offertes.",
     "el": "Οι αριθμοί αποθηκεύτηκαν: ισχύουν για τις επόμενες προσφορές σας.",
-    "ro": "Numere salvate: se aplică ofertelor dumneavoastră următoare."
+    "ro": "Numere salvate: se aplică ofertelor dumneavoastră următoare.",
+    "sv": "Numren har sparats: de gäller för dina nästa offerter.",
+    "cs": "Čísla uložena: platí pro vaše další nabídky.",
+    "hu": "Számok elmentve: a következő árajánlataira vonatkoznak.",
+    "da": "Numrene er gemt: de gælder for dine næste tilbud.",
+    "fi": "Numerot tallennettu: ne koskevat seuraavia tarjouksiasi.",
+    "nb": "Numrene er lagret: de gjelder for de neste tilbudene dine."
   },
   "tax.err_gst": {
     "fr": "Numéro de TPS/TVH invalide : 9 chiffres, puis RT0001 (ex. 123456789 RT0001).",
@@ -327,7 +381,13 @@
     "ha": "Lambar GST/HST ba daidai ba ce: lambobi 9, sannan RT0001 (misali 123456789 RT0001).",
     "nl": "Ongeldig GST/HST-nummer: 9 cijfers, daarna RT0001 (bijv. 123456789 RT0001).",
     "el": "Μη έγκυρος αριθμός GST/HST: 9 ψηφία και μετά RT0001 (π.χ. 123456789 RT0001).",
-    "ro": "Număr GST/HST invalid: 9 cifre, apoi RT0001 (ex. 123456789 RT0001)."
+    "ro": "Număr GST/HST invalid: 9 cifre, apoi RT0001 (ex. 123456789 RT0001).",
+    "sv": "Ogiltigt GST/HST-nummer: 9 siffror, sedan RT0001 (t.ex. 123456789 RT0001).",
+    "cs": "Neplatné číslo GST/HST: 9 číslic a pak RT0001 (např. 123456789 RT0001).",
+    "hu": "Érvénytelen GST/HST-szám: 9 számjegy, majd RT0001 (pl. 123456789 RT0001).",
+    "da": "Ugyldigt GST/HST-nummer: 9 cifre efterfulgt af RT0001 (f.eks. 123456789 RT0001).",
+    "fi": "Virheellinen GST/HST-numero: 9 numeroa ja sitten RT0001 (esim. 123456789 RT0001).",
+    "nb": "Ugyldig GST/HST-nummer: 9 sifre, deretter RT0001 (f.eks. 123456789 RT0001)."
   },
   "tax.err_qst": {
     "fr": "Numéro de TVQ invalide : 10 chiffres, puis TQ0001 (ex. 1234567890 TQ0001).",
@@ -360,7 +420,13 @@
     "ha": "Lambar QST ba daidai ba ce: lambobi 10, sannan TQ0001 (misali 1234567890 TQ0001).",
     "nl": "Ongeldig QST-nummer: 10 cijfers, daarna TQ0001 (bijv. 1234567890 TQ0001).",
     "el": "Μη έγκυρος αριθμός QST: 10 ψηφία και μετά TQ0001 (π.χ. 1234567890 TQ0001).",
-    "ro": "Număr QST invalid: 10 cifre, apoi TQ0001 (ex. 1234567890 TQ0001)."
+    "ro": "Număr QST invalid: 10 cifre, apoi TQ0001 (ex. 1234567890 TQ0001).",
+    "sv": "Ogiltigt QST-nummer: 10 siffror, sedan TQ0001 (t.ex. 1234567890 TQ0001).",
+    "cs": "Neplatné číslo QST: 10 číslic a pak TQ0001 (např. 1234567890 TQ0001).",
+    "hu": "Érvénytelen QST-szám: 10 számjegy, majd TQ0001 (pl. 1234567890 TQ0001).",
+    "da": "Ugyldigt QST-nummer: 10 cifre efterfulgt af TQ0001 (f.eks. 1234567890 TQ0001).",
+    "fi": "Virheellinen QST-numero: 10 numeroa ja sitten TQ0001 (esim. 1234567890 TQ0001).",
+    "nb": "Ugyldig QST-nummer: 10 sifre, deretter TQ0001 (f.eks. 1234567890 TQ0001)."
   },
   "tax.bid_none": {
     "fr": "Aucune taxe ajoutée à votre prix : vous n'avez pas indiqué de numéro de TPS/TVQ.",
@@ -393,7 +459,13 @@
     "ha": "Ba a ƙara haraji a farashinka ba: ba ka shigar da lambar GST/QST ba.",
     "nl": "Er wordt geen belasting bij uw prijs opgeteld: u hebt geen GST/QST-nummer ingevuld.",
     "el": "Δεν προστίθεται φόρος στην τιμή σας: δεν έχετε δηλώσει αριθμό GST/QST.",
-    "ro": "Nu se adaugă nicio taxă la prețul dumneavoastră: nu ați introdus un număr GST/QST."
+    "ro": "Nu se adaugă nicio taxă la prețul dumneavoastră: nu ați introdus un număr GST/QST.",
+    "sv": "Ingen skatt läggs till ditt pris: du har inte angett något GST/QST-nummer.",
+    "cs": "K vaší ceně se nepřičítá žádná daň: nezadali jste číslo GST/QST.",
+    "hu": "Az árához nem kerül adó: nem adott meg GST/QST-számot.",
+    "da": "Der lægges ingen afgift på din pris: du har ikke angivet et GST/QST-nummer.",
+    "fi": "Hintaasi ei lisätä veroa: et ole antanut GST/QST-numeroa.",
+    "nb": "Ingen avgift legges til prisen din: du har ikke registrert noe GST/QST-nummer."
   },
   "tax.bid_added": {
     "fr": "Prix avant taxes. Le client paiera en plus {taxes}, qui vous seront versées en entier.",
@@ -426,7 +498,13 @@
     "ha": "Farashi kafin haraji. Abokin ciniki zai ƙara biyan {taxes}, wanda za a ba ka duka.",
     "nl": "Prijs exclusief belastingen. De klant betaalt daarnaast {taxes}, die volledig aan u worden uitbetaald.",
     "el": "Τιμή προ φόρων. Ο πελάτης θα πληρώσει επιπλέον {taxes}, που σας αποδίδονται ολόκληροι.",
-    "ro": "Preț fără taxe. Clientul va plăti în plus {taxes}, care vă sunt virate integral."
+    "ro": "Preț fără taxe. Clientul va plăti în plus {taxes}, care vă sunt virate integral.",
+    "sv": "Pris exklusive skatt. Kunden betalar även {taxes}, som betalas ut till dig i sin helhet.",
+    "cs": "Cena bez daně. Klient zaplatí navíc {taxes}, které se v plné výši vyplatí vám.",
+    "hu": "Adó nélküli ár. Az ügyfél ezen felül fizeti: {taxes}, amely teljes egészében Önhöz kerül.",
+    "da": "Pris uden afgift. Kunden betaler desuden {taxes}, som udbetales fuldt ud til dig.",
+    "fi": "Veroton hinta. Asiakas maksaa lisäksi: {taxes}, joka tilitetään sinulle kokonaan.",
+    "nb": "Pris eksklusive avgift. Kunden betaler i tillegg {taxes}, som utbetales i sin helhet til deg."
   },
   "tax.before_tax": {
     "fr": "Prix avant taxes",
@@ -459,7 +537,13 @@
     "ha": "Farashi kafin haraji",
     "nl": "Prijs exclusief belastingen",
     "el": "Τιμή προ φόρων",
-    "ro": "Preț fără taxe"
+    "ro": "Preț fără taxe",
+    "sv": "Pris exkl. skatt",
+    "cs": "Cena bez daně",
+    "hu": "Adó nélküli ár",
+    "da": "Pris uden afgift",
+    "fi": "Veroton hinta",
+    "nb": "Pris eksklusive avgift"
   },
   "tax.total_incl": {
     "fr": "Total taxes comprises",
@@ -492,7 +576,13 @@
     "ha": "Jimilla tare da haraji",
     "nl": "Totaal inclusief belastingen",
     "el": "Σύνολο με φόρους",
-    "ro": "Total cu taxe incluse"
+    "ro": "Total cu taxe incluse",
+    "sv": "Totalt inkl. skatt",
+    "cs": "Celkem včetně daně",
+    "hu": "Végösszeg adóval",
+    "da": "I alt inkl. afgift",
+    "fi": "Yhteensä veroineen",
+    "nb": "Totalt inklusive avgift"
   },
   "tax.fee_included": {
     "fr": "taxes comprises",
@@ -525,7 +615,13 @@
     "ha": "haraji a ciki",
     "nl": "inclusief belastingen",
     "el": "με φόρους",
-    "ro": "taxe incluse"
+    "ro": "taxe incluse",
+    "sv": "inkl. skatt",
+    "cs": "včetně daně",
+    "hu": "adóval együtt",
+    "da": "inkl. afgift",
+    "fi": "sisältää veron",
+    "nb": "avgift inkludert"
   },
   "tax.billed_by": {
     "fr": "facturée par {name}",
@@ -558,7 +654,13 @@
     "ha": "{name} ne ya caje",
     "nl": "gefactureerd door {name}",
     "el": "τιμολογείται από {name}",
-    "ro": "facturată de {name}"
+    "ro": "facturată de {name}",
+    "sv": "faktureras av {name}",
+    "cs": "fakturuje {name}",
+    "hu": "számlázza: {name}",
+    "da": "faktureret af {name}",
+    "fi": "laskuttaja: {name}",
+    "nb": "fakturert av {name}"
   },
   "tax.pilot_taxes_short": {
     "fr": "ses taxes",
@@ -591,7 +693,13 @@
     "ha": "harajinsa",
     "nl": "zijn belastingen",
     "el": "οι φόροι του",
-    "ro": "taxele sale"
+    "ro": "taxele sale",
+    "sv": "pilotens försäljningsskatt",
+    "cs": "jeho daň z prodeje",
+    "hu": "a forgalmi adója",
+    "da": "pilotens salgsafgift",
+    "fi": "hänen myyntiveronsa",
+    "nb": "omsetningsavgiften deres"
   },
   "tax.PST": {
     "fr": "TVP",
@@ -624,7 +732,13 @@
     "ha": "PST",
     "nl": "PST",
     "el": "PST",
-    "ro": "PST"
+    "ro": "PST",
+    "sv": "PST",
+    "cs": "PST",
+    "hu": "PST",
+    "da": "PST",
+    "fi": "PST",
+    "nb": "PST"
   },
   "tax.RST": {
     "fr": "TVD",
@@ -657,7 +771,13 @@
     "ha": "RST",
     "nl": "RST",
     "el": "RST",
-    "ro": "RST"
+    "ro": "RST",
+    "sv": "RST",
+    "cs": "RST",
+    "hu": "RST",
+    "da": "RST",
+    "fi": "RST",
+    "nb": "RST"
   },
   "tax.collected_by": {
     "fr": "perçue et remise par {name}",
@@ -690,7 +810,13 @@
     "ha": "{name} ne ke karɓa ya kuma biya",
     "nl": "geïnd en afgedragen door {name}",
     "el": "εισπράττεται και αποδίδεται από {name}",
-    "ro": "încasată și virată de {name}"
+    "ro": "încasată și virată de {name}",
+    "sv": "tas ut och betalas in av {name}",
+    "cs": "vybírá a odvádí {name}",
+    "hu": "beszedi és befizeti: {name}",
+    "da": "opkrævet og afregnet af {name}",
+    "fi": "perijä ja tilittäjä: {name}",
+    "nb": "innkrevd og innbetalt av {name}"
   },
   "tax.bid_pst": {
     "fr": "Le client paiera aussi {taxes}, que la plateforme perçoit et remet elle-même : ce montant ne vous est pas versé.",
@@ -723,6 +849,12 @@
     "ha": "Abokin ciniki zai biya {taxes} kuma, wanda dandalin da kansa ke karɓa ya biya: ba a ba ka wannan kuɗin ba.",
     "nl": "De klant betaalt ook {taxes}, die het platform zelf int en afdraagt: dit bedrag wordt niet aan u uitbetaald.",
     "el": "Ο πελάτης θα πληρώσει επίσης {taxes}, που εισπράττει και αποδίδει η ίδια η πλατφόρμα: το ποσό αυτό δεν σας καταβάλλεται.",
-    "ro": "Clientul va plăti și {taxes}, pe care platforma o încasează și o virează ea însăși: această sumă nu vă este plătită."
+    "ro": "Clientul va plăti și {taxes}, pe care platforma o încasează și o virează ea însăși: această sumă nu vă este plătită.",
+    "sv": "Kunden betalar även {taxes}, som plattformen själv tar ut och betalar in: det beloppet betalas inte ut till dig.",
+    "cs": "Klient zaplatí navíc {taxes}, které platforma sama vybírá a odvádí: tato částka se vám nevyplácí.",
+    "hu": "Az ügyfél ezen felül fizeti: {taxes}, amelyet a platform maga szed be és fizet be: ezt az összeget nem Ön kapja.",
+    "da": "Kunden betaler desuden {taxes}, som platformen selv opkræver og afregner: beløbet udbetales ikke til dig.",
+    "fi": "Asiakas maksaa lisäksi: {taxes}, jonka alusta perii ja tilittää itse: tätä summaa ei makseta sinulle.",
+    "nb": "Kunden betaler i tillegg {taxes}, som plattformen selv krever inn og innbetaler: dette beløpet utbetales ikke til deg."
   }
 }

@@ -30,7 +30,13 @@
   "ha": "Ayyukan matuƙa",
   "nl": "Galerij",
   "el": "Συλλογή έργων",
-  "ro": "Galerie de lucrări"
+  "ro": "Galerie de lucrări",
+  "sv": "Galleri",
+  "cs": "Galerie",
+  "hu": "Galéria",
+  "da": "Galleri",
+  "fi": "Galleria",
+  "nb": "Galleri"
  },
  "gallery.title": {
   "fr": "Réalisations de pilotes de drone : photos et vidéos aériennes",
@@ -63,7 +69,13 @@
   "ha": "Ayyukan matuƙan jirgi mara matuƙi: hotuna da bidiyo daga sama",
   "nl": "Werk van dronepiloten: luchtfoto's en video's",
   "el": "Έργα χειριστών drone: αεροφωτογραφίες και βίντεο",
-  "ro": "Lucrări ale piloților de drone: fotografii și videoclipuri aeriene"
+  "ro": "Lucrări ale piloților de drone: fotografii și videoclipuri aeriene",
+  "sv": "Drönarpiloters arbeten: flygfoton och videor",
+  "cs": "Práce pilotů dronů: letecké fotky a videa",
+  "hu": "Drónpilóták munkái: légi fotók és videók",
+  "da": "Dronepiloters arbejde: luftfotos og -videoer",
+  "fi": "Drone-lentäjien töitä: ilmakuvia ja -videoita",
+  "nb": "Arbeider av dronepiloter: luftfoto og videoer"
  },
  "gallery.description": {
   "fr": "Photos et vidéos aériennes publiées par les pilotes de drone inscrits sur AubePilot. Chaque réalisation mène à la fiche du pilote, à ses forfaits et à la demande de devis.",
@@ -96,7 +108,13 @@
   "ha": "Hotuna da bidiyo daga sama da matuƙan jirgi mara matuƙi da suka yi rajista a AubePilot suka wallafa. Kowane aiki yana kai ga shafin matuƙin, fakitinsa da neman ƙiyasin farashi.",
   "nl": "Luchtfoto's en video's die dronepiloten op AubePilot hebben geplaatst. Elk werk leidt naar het profiel van de piloot, zijn pakketten en de offerteaanvraag.",
   "el": "Αεροφωτογραφίες και βίντεο που δημοσίευσαν οι χειριστές drone που είναι εγγεγραμμένοι στο AubePilot. Κάθε έργο οδηγεί στο προφίλ του χειριστή, στα πακέτα του και στο αίτημα προσφοράς.",
-  "ro": "Fotografii și videoclipuri aeriene publicate de piloții de drone înscriși pe AubePilot. Fiecare lucrare duce la profilul pilotului, la pachetele sale și la cererea de ofertă."
+  "ro": "Fotografii și videoclipuri aeriene publicate de piloții de drone înscriși pe AubePilot. Fiecare lucrare duce la profilul pilotului, la pachetele sale și la cererea de ofertă.",
+  "sv": "Flygfoton och videor publicerade av drönarpiloterna på AubePilot. Varje verk länkar till pilotens profil, paket och offertförfrågan.",
+  "cs": "Letecké fotky a videa zveřejněné piloty dronů registrovanými na AubePilot. Každé dílo odkazuje na profil pilota, jeho balíčky a poptávku cenové nabídky.",
+  "hu": "Az AubePiloton regisztrált drónpilóták által feltöltött légi fotók és videók. Minden munka a pilóta profiljára, csomagjaira és az árajánlatkérésre mutat.",
+  "da": "Luftfotos og -videoer fra dronepiloterne på AubePilot. Hvert værk linker til pilotens profil, pakker og tilbudsforespørgsel.",
+  "fi": "AubePilotiin rekisteröityneiden drone-lentäjien julkaisemia ilmakuvia ja -videoita. Jokaisesta työstä on linkki lentäjän profiiliin, paketteihin ja tarjouspyyntöön.",
+  "nb": "Luftfoto og videoer publisert av dronepilotene som er registrert på AubePilot. Hvert arbeid lenker til pilotens profil, pakker og tilbudsforespørsel."
  },
  "gallery.eyebrow": {
   "fr": "Galerie",
@@ -129,7 +147,13 @@
   "ha": "Baje koli",
   "nl": "Galerij",
   "el": "Συλλογή",
-  "ro": "Galerie"
+  "ro": "Galerie",
+  "sv": "Galleri",
+  "cs": "Galerie",
+  "hu": "Galéria",
+  "da": "Galleri",
+  "fi": "Galleria",
+  "nb": "Galleri"
  },
  "gallery.h1": {
   "fr": "Réalisations des pilotes",
@@ -162,7 +186,13 @@
   "ha": "Ayyukan matuƙa",
   "nl": "Werk van de piloten",
   "el": "Έργα των χειριστών",
-  "ro": "Lucrările piloților"
+  "ro": "Lucrările piloților",
+  "sv": "Arbeten av våra piloter",
+  "cs": "Práce našich pilotů",
+  "hu": "Pilótáink munkái",
+  "da": "Vores piloters arbejde",
+  "fi": "Lentäjiemme töitä",
+  "nb": "Arbeider fra pilotene våre"
  },
  "gallery.lead": {
   "fr": "Les photos et vidéos que les pilotes ont ajoutées à leur portfolio. Cliquez sur un nom pour voir la fiche, les forfaits et demander un devis.",
@@ -195,7 +225,13 @@
   "ha": "Hotuna da bidiyon da matuƙa suka ƙara a cikin tarin ayyukansu. Danna suna don ganin shafin da fakitoci, da neman ƙiyasin farashi.",
   "nl": "De foto's en video's die piloten aan hun portfolio hebben toegevoegd. Klik op een naam om het profiel en de pakketten te zien en een offerte te vragen.",
   "el": "Οι φωτογραφίες και τα βίντεο που πρόσθεσαν οι χειριστές στο χαρτοφυλάκιό τους. Πατήστε ένα όνομα για να δείτε το προφίλ και τα πακέτα και να ζητήσετε προσφορά.",
-  "ro": "Fotografiile și videoclipurile pe care piloții le-au adăugat în portofoliu. Apăsați pe un nume pentru a vedea profilul și pachetele și pentru a cere o ofertă."
+  "ro": "Fotografiile și videoclipurile pe care piloții le-au adăugat în portofoliu. Apăsați pe un nume pentru a vedea profilul și pachetele și pentru a cere o ofertă.",
+  "sv": "Foton och videor som piloterna har lagt till i sin portfolio. Klicka på ett namn för att se profilen och paketen och för att begära en offert.",
+  "cs": "Fotky a videa, která piloti přidali do svého portfolia. Kliknutím na jméno zobrazíte profil a balíčky a můžete požádat o cenovou nabídku.",
+  "hu": "A pilóták portfóliójukba feltöltött fotói és videói. Kattintson egy névre a profil és a csomagok megtekintéséhez, illetve árajánlat kéréséhez.",
+  "da": "De fotos og videoer, piloterne har lagt i deres portfolio. Klik på et navn for at se profilen og pakkerne og bede om et tilbud.",
+  "fi": "Kuvat ja videot, jotka lentäjät ovat lisänneet portfolioonsa. Napsauta nimeä nähdäksesi profiilin ja paketit sekä pyytääksesi tarjouksen.",
+  "nb": "Bildene og videoene pilotene har lagt til i porteføljen sin. Klikk på et navn for å se profilen og pakkene, og for å be om et tilbud."
  },
  "gallery.filter_label": {
   "fr": "Type de média",
@@ -228,7 +264,13 @@
   "ha": "Nau'in kafofin",
   "nl": "Soort media",
   "el": "Τύπος πολυμέσων",
-  "ro": "Tip de conținut"
+  "ro": "Tip de conținut",
+  "sv": "Mediatyp",
+  "cs": "Typ média",
+  "hu": "Médiatípus",
+  "da": "Medietype",
+  "fi": "Median tyyppi",
+  "nb": "Medietype"
  },
  "gallery.all": {
   "fr": "Tout",
@@ -261,7 +303,13 @@
   "ha": "Duka",
   "nl": "Alles",
   "el": "Όλα",
-  "ro": "Toate"
+  "ro": "Toate",
+  "sv": "Alla",
+  "cs": "Vše",
+  "hu": "Mind",
+  "da": "Alle",
+  "fi": "Kaikki",
+  "nb": "Alle"
  },
  "gallery.photos": {
   "fr": "Photos",
@@ -294,7 +342,13 @@
   "ha": "Hotuna",
   "nl": "Foto's",
   "el": "Φωτογραφίες",
-  "ro": "Fotografii"
+  "ro": "Fotografii",
+  "sv": "Foton",
+  "cs": "Fotky",
+  "hu": "Fotók",
+  "da": "Fotos",
+  "fi": "Kuvat",
+  "nb": "Bilder"
  },
  "gallery.videos": {
   "fr": "Vidéos",
@@ -327,7 +381,13 @@
   "ha": "Bidiyo",
   "nl": "Video's",
   "el": "Βίντεο",
-  "ro": "Videoclipuri"
+  "ro": "Videoclipuri",
+  "sv": "Videor",
+  "cs": "Videa",
+  "hu": "Videók",
+  "da": "Videoer",
+  "fi": "Videot",
+  "nb": "Videoer"
  },
  "gallery.empty": {
   "fr": "Aucune réalisation pour l'instant.",
@@ -360,7 +420,13 @@
   "ha": "Babu aikin da aka wallafa tukuna.",
   "nl": "Nog geen werk geplaatst.",
   "el": "Δεν έχουν δημοσιευτεί ακόμη έργα.",
-  "ro": "Încă nu există lucrări publicate."
+  "ro": "Încă nu există lucrări publicate.",
+  "sv": "Inga arbeten publicerade ännu.",
+  "cs": "Zatím nebyla zveřejněna žádná práce.",
+  "hu": "Még nincs feltöltött munka.",
+  "da": "Intet arbejde lagt op endnu.",
+  "fi": "Töitä ei ole vielä julkaistu.",
+  "nb": "Ingen arbeider publisert ennå."
  },
  "gallery.pilot_cta": {
   "fr": "Vous êtes pilote ? Les photos et vidéos de votre portfolio paraissent sur votre fiche et dans cette galerie.",
@@ -393,7 +459,13 @@
   "ha": "Kai matuƙi ne? Hotuna da bidiyon da ke cikin tarin ayyukanka suna bayyana a shafinka da kuma a wannan baje kolin.",
   "nl": "Bent u piloot? De foto's en video's in uw portfolio verschijnen op uw profiel en in deze galerij.",
   "el": "Είστε χειριστής; Οι φωτογραφίες και τα βίντεο του χαρτοφυλακίου σας εμφανίζονται στο προφίλ σας και σε αυτή τη συλλογή.",
-  "ro": "Sunteți pilot? Fotografiile și videoclipurile din portofoliul dvs. apar pe profilul dvs. și în această galerie."
+  "ro": "Sunteți pilot? Fotografiile și videoclipurile din portofoliul dvs. apar pe profilul dvs. și în această galerie.",
+  "sv": "Är du pilot? Foton och videor i din portfolio visas på din profil och i det här galleriet.",
+  "cs": "Jste pilot? Fotky a videa z vašeho portfolia se zobrazují na vašem profilu a v této galerii.",
+  "hu": "Ön pilóta? A portfóliójában lévő fotók és videók megjelennek a profilján és ebben a galériában.",
+  "da": "Er du pilot? Fotos og videoer i din portfolio vises på din profil og i dette galleri.",
+  "fi": "Oletko lentäjä? Portfoliosi kuvat ja videot näkyvät profiilissasi ja tässä galleriassa.",
+  "nb": "Er du pilot? Bildene og videoene i porteføljen din vises på profilen din og i dette galleriet."
  },
  "gallery.pilot_cta_btn": {
   "fr": "Ajouter des réalisations",
@@ -426,7 +498,13 @@
   "ha": "Ƙara ayyuka",
   "nl": "Werk toevoegen",
   "el": "Προσθήκη έργων",
-  "ro": "Adăugați lucrări"
+  "ro": "Adăugați lucrări",
+  "sv": "Lägg till dina arbeten",
+  "cs": "Přidat své práce",
+  "hu": "Munkái feltöltése",
+  "da": "Tilføj dit arbejde",
+  "fi": "Lisää töitäsi",
+  "nb": "Legg til arbeidene dine"
  },
  "gallery.client_cta": {
   "fr": "Un projet en tête ? Publiez une demande : les pilotes intéressés pourront vous faire une offre.",
@@ -459,7 +537,13 @@
   "ha": "Kana da wani aiki a zuciya? Wallafa buƙata: matuƙan da suke sha'awa za su iya aiko maka da tayi.",
   "nl": "Een project in gedachten? Plaats een aanvraag: geïnteresseerde piloten kunnen u een aanbod sturen.",
   "el": "Έχετε ένα έργο στο μυαλό σας; Δημοσιεύστε ένα αίτημα: οι ενδιαφερόμενοι χειριστές θα μπορούν να σας στείλουν προσφορά.",
-  "ro": "Aveți un proiect în minte? Publicați o cerere: piloții interesați vă vor putea trimite o ofertă."
+  "ro": "Aveți un proiect în minte? Publicați o cerere: piloții interesați vă vor putea trimite o ofertă.",
+  "sv": "Har du ett projekt på gång? Publicera en förfrågan: intresserade piloter kan skicka dig ett erbjudande.",
+  "cs": "Máte projekt na mysli? Zveřejněte poptávku: zájemci z řad pilotů vám mohou poslat nabídku.",
+  "hu": "Van egy projektötlete? Tegyen közzé egy kérést: az érdeklődő pilóták ajánlatot küldhetnek Önnek.",
+  "da": "Har du et projekt i tankerne? Opret en forespørgsel: interesserede piloter kan sende dig et tilbud.",
+  "fi": "Onko sinulla projekti mielessä? Julkaise pyyntö: kiinnostuneet lentäjät voivat lähettää sinulle tarjouksen.",
+  "nb": "Har du et prosjekt i tankene? Publiser en forespørsel: interesserte piloter kan sende deg et tilbud."
  },
  "gallery.home_h": {
   "fr": "Réalisations récentes",
@@ -492,7 +576,13 @@
   "ha": "Sabbin ayyuka",
   "nl": "Recent werk",
   "el": "Πρόσφατα έργα",
-  "ro": "Lucrări recente"
+  "ro": "Lucrări recente",
+  "sv": "Senaste arbeten",
+  "cs": "Nejnovější práce",
+  "hu": "Legutóbbi munkák",
+  "da": "Seneste arbejde",
+  "fi": "Viimeisimmät työt",
+  "nb": "Nylige arbeider"
  },
  "gallery.home_all": {
   "fr": "Toutes les réalisations",
@@ -525,7 +615,13 @@
   "ha": "Duba dukkan ayyuka",
   "nl": "Al het werk",
   "el": "Όλα τα έργα",
-  "ro": "Toate lucrările"
+  "ro": "Toate lucrările",
+  "sv": "Se alla arbeten",
+  "cs": "Zobrazit všechny práce",
+  "hu": "Összes munka megtekintése",
+  "da": "Se alt arbejde",
+  "fi": "Katso kaikki työt",
+  "nb": "Se alle arbeider"
  },
  "gallery.portfolio_note": {
   "fr": "Vos réalisations paraissent sur votre fiche publique et dans la galerie des réalisations, avec votre nom et un lien vers votre fiche.",
@@ -558,7 +654,13 @@
   "ha": "Ayyukanka suna bayyana a shafinka na jama'a da kuma a baje kolin ayyuka, tare da sunanka da hanyar haɗi zuwa shafinka.",
   "nl": "Uw werk verschijnt op uw openbare profiel en in de galerij, met uw naam en een link naar uw profiel.",
   "el": "Τα έργα σας εμφανίζονται στο δημόσιο προφίλ σας και στη συλλογή έργων, με το όνομά σας και σύνδεσμο προς το προφίλ σας.",
-  "ro": "Lucrările dvs. apar pe profilul public și în galeria de lucrări, cu numele dvs. și un link către profil."
+  "ro": "Lucrările dvs. apar pe profilul public și în galeria de lucrări, cu numele dvs. și un link către profil.",
+  "sv": "Dina arbeten visas på din offentliga profil och i galleriet, med ditt namn och en länk till din profil.",
+  "cs": "Vaše práce se zobrazují na vašem veřejném profilu a v galerii prací, s vaším jménem a odkazem na váš profil.",
+  "hu": "A munkái megjelennek a nyilvános profilján és a munkák galériájában, az Ön nevével és a profiljára mutató linkkel.",
+  "da": "Dit arbejde vises på din offentlige profil og i galleriet med dit navn og et link til din profil.",
+  "fi": "Työsi näkyvät julkisessa profiilissasi ja töiden galleriassa nimelläsi ja linkillä profiiliisi.",
+  "nb": "Arbeidene dine vises på den offentlige profilen din og i galleriet, med navnet ditt og en lenke til profilen."
  },
  "gallery.auto_note": {
   "fr": "Titres traduits automatiquement depuis la langue du pilote.",
@@ -591,7 +693,13 @@
   "ha": "An fassara taken ta atomatik daga harshen matuƙin.",
   "nl": "Titels automatisch vertaald uit de taal van de piloot.",
   "el": "Οι τίτλοι μεταφράστηκαν αυτόματα από τη γλώσσα του χειριστή.",
-  "ro": "Titluri traduse automat din limba pilotului."
+  "ro": "Titluri traduse automat din limba pilotului.",
+  "sv": "Titlarna har översatts automatiskt från pilotens språk.",
+  "cs": "Názvy automaticky přeložené z jazyka pilota.",
+  "hu": "A címeket automatikusan fordítottuk a pilóta nyelvéről.",
+  "da": "Titler oversat automatisk fra pilotens sprog.",
+  "fi": "Otsikot on käännetty automaattisesti lentäjän kielestä.",
+  "nb": "Titlene er automatisk oversatt fra pilotens språk."
  },
  "gallery.original": {
   "fr": "Titre d'origine : {text}",
@@ -624,6 +732,12 @@
   "ha": "Ainihin take: {text}",
   "nl": "Oorspronkelijke titel: {text}",
   "el": "Αρχικός τίτλος: {text}",
-  "ro": "Titlul original: {text}"
+  "ro": "Titlul original: {text}",
+  "sv": "Originaltitel: {text}",
+  "cs": "Původní název: {text}",
+  "hu": "Eredeti cím: {text}",
+  "da": "Originaltitel: {text}",
+  "fi": "Alkuperäinen otsikko: {text}",
+  "nb": "Originaltittel: {text}"
  }
 }

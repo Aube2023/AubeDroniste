@@ -30,7 +30,13 @@
     "ha": "Kammala tantancewar Stripe.",
     "nl": "Stripe-verificatie afronden.",
     "el": "Ολοκληρώστε την επαλήθευση Stripe.",
-    "ro": "Finalizați verificarea Stripe."
+    "ro": "Finalizați verificarea Stripe.",
+    "sv": "Stripe-verifieringen behöver slutföras.",
+    "cs": "Dokončete ověření u Stripe.",
+    "hu": "A Stripe-ellenőrzést be kell fejezni.",
+    "da": "Stripe-verificeringen mangler at blive gjort færdig.",
+    "fi": "Stripe-vahvistus on kesken.",
+    "nb": "Stripe-verifiseringen må fullføres."
   },
   "pay.banner_pending_p": {
     "fr": "Stripe attend encore une pièce d'identité, un selfie ou une adresse avant de verser votre argent à votre banque. D'ici là, vous ne pouvez pas envoyer de devis.",
@@ -63,7 +69,13 @@
     "ha": "Stripe har yanzu yana buƙatar takardar shaida, hoton selfie ko adireshi kafin ya tura kuɗinka zuwa bankinka. Har zuwa lokacin, ba za ka iya aika farashi ba.",
     "nl": "Stripe heeft nog een identiteitsbewijs, een selfie of een adres nodig voordat het uw geld naar uw bank kan overmaken. Tot die tijd kunt u geen offertes versturen.",
     "el": "Το Stripe χρειάζεται ακόμη έγγραφο ταυτότητας, σέλφι ή διεύθυνση πριν μεταφέρει τα χρήματά σας στην τράπεζά σας. Μέχρι τότε δεν μπορείτε να στέλνετε προσφορές.",
-    "ro": "Stripe mai are nevoie de un act de identitate, un selfie sau o adresă înainte de a vă vira banii în bancă. Până atunci, nu puteți trimite oferte."
+    "ro": "Stripe mai are nevoie de un act de identitate, un selfie sau o adresă înainte de a vă vira banii în bancă. Până atunci, nu puteți trimite oferte.",
+    "sv": "Stripe behöver fortfarande en id-handling, en selfie eller en adress innan pengarna kan skickas till din bank. Till dess kan du inte skicka offerter.",
+    "cs": "Stripe ještě potřebuje doklad totožnosti, selfie nebo adresu, než vám bude moci poslat peníze na účet. Do té doby nemůžete posílat cenové nabídky.",
+    "hu": "A Stripe-nak még szüksége van személyazonosító okmányra, szelfire vagy címre, mielőtt a pénzét a bankjába utalhatná. Addig nem küldhet árajánlatot.",
+    "da": "Stripe mangler stadig et ID-dokument, en selfie eller en adresse, før dine penge kan sendes til din bank. Indtil da kan du ikke sende tilbud.",
+    "fi": "Stripe tarvitsee vielä henkilöllisyystodistuksen, selfien tai osoitteen ennen kuin se voi siirtää rahasi pankkiisi. Siihen asti et voi lähettää tarjouksia.",
+    "nb": "Stripe trenger fortsatt et identitetsdokument, en selfie eller en adresse før pengene dine kan sendes til banken din. Inntil da kan du ikke sende tilbud."
   },
   "pay.verify_cta": {
     "fr": "Terminer la vérification →",
@@ -96,7 +108,13 @@
     "ha": "Kammala tantancewa →",
     "nl": "Verificatie afronden →",
     "el": "Ολοκλήρωση επαλήθευσης →",
-    "ro": "Finalizați verificarea →"
+    "ro": "Finalizați verificarea →",
+    "sv": "Slutför verifieringen →",
+    "cs": "Dokončit ověření →",
+    "hu": "Ellenőrzés befejezése →",
+    "da": "Gør verificeringen færdig →",
+    "fi": "Viimeistele vahvistus →",
+    "nb": "Fullfør verifiseringen →"
   },
   "pay.banner_none_lock": {
     "fr": "D'ici là, vous ne pouvez pas envoyer de devis.",
@@ -129,7 +147,13 @@
     "ha": "Har zuwa lokacin, ba za ka iya aika farashi ba.",
     "nl": "Tot die tijd kunt u geen offertes versturen.",
     "el": "Μέχρι τότε δεν μπορείτε να στέλνετε προσφορές.",
-    "ro": "Până atunci, nu puteți trimite oferte."
+    "ro": "Până atunci, nu puteți trimite oferte.",
+    "sv": "Till dess kan du inte skicka offerter.",
+    "cs": "Do té doby nemůžete posílat cenové nabídky.",
+    "hu": "Addig nem küldhet árajánlatot.",
+    "da": "Indtil da kan du ikke sende tilbud.",
+    "fi": "Siihen asti et voi lähettää tarjouksia.",
+    "nb": "Inntil da kan du ikke sende tilbud."
   },
   "pay.bid_locked_none": {
     "fr": "Activez d'abord votre compte de paiement Stripe (rubrique « Encaissement » de votre profil) : sans lui, vous ne pourriez pas être payé pour cette mission.",
@@ -162,7 +186,13 @@
     "ha": "Da farko ka kunna asusun biyan kuɗi na Stripe (sashen «Biyan kuɗi» na bayananka): idan babu shi, ba za a iya biyan ka don wannan aiki ba.",
     "nl": "Activeer eerst uw Stripe-betaalaccount (onderdeel ‘Betalingen’ van uw profiel): zonder dat account kunt u voor deze opdracht niet worden betaald.",
     "el": "Ενεργοποιήστε πρώτα τον λογαριασμό πληρωμών Stripe (ενότητα «Εισπράξεις» του προφίλ σας): χωρίς αυτόν δεν θα μπορούσατε να πληρωθείτε για αυτή την αποστολή.",
-    "ro": "Activați mai întâi contul de plată Stripe (secțiunea „Încasări” din profilul dumneavoastră): fără el, nu ați putea fi plătit pentru această misiune."
+    "ro": "Activați mai întâi contul de plată Stripe (secțiunea „Încasări” din profilul dumneavoastră): fără el, nu ați putea fi plătit pentru această misiune.",
+    "sv": "Aktivera först ditt betalkonto hos Stripe (avsnittet ”Betalningar” i din profil): utan det kan du inte få betalt för det här uppdraget.",
+    "cs": "Nejprve aktivujte svůj platební účet Stripe (sekce „Platby“ ve vašem profilu): bez něj byste za tuto zakázku nemohli dostat zaplaceno.",
+    "hu": "Előbb aktiválja Stripe-fizetési fiókját (a profilja „Fizetések” részében): enélkül nem kaphatna fizetést ezért a munkáért.",
+    "da": "Aktivér først din Stripe-betalingskonto (afsnittet “Betalinger” på din profil): uden den kan du ikke få betaling for denne opgave.",
+    "fi": "Aktivoi ensin Stripe-maksutilisi (profiilisi ”Maksut”-osio): ilman sitä et voisi saada maksua tästä työstä.",
+    "nb": "Aktiver først Stripe-betalingskontoen din (delen «Betalinger» i profilen din): uten den kan du ikke få betalt for dette oppdraget."
   },
   "pay.bid_locked_pending": {
     "fr": "Terminez d'abord la vérification de votre compte de paiement Stripe (rubrique « Encaissement » de votre profil) : tant qu'elle n'est pas faite, Stripe ne peut pas vous verser l'argent de la mission.",
@@ -195,7 +225,13 @@
     "ha": "Da farko ka kammala tantance asusun biyan kuɗi na Stripe (sashen «Biyan kuɗi» na bayananka): har sai an kammala, Stripe ba zai iya tura maka kuɗin aikin ba.",
     "nl": "Rond eerst de verificatie van uw Stripe-betaalaccount af (onderdeel ‘Betalingen’ van uw profiel): zolang die niet klaar is, kan Stripe u het geld voor de opdracht niet overmaken.",
     "el": "Ολοκληρώστε πρώτα την επαλήθευση του λογαριασμού πληρωμών Stripe (ενότητα «Εισπράξεις» του προφίλ σας): όσο δεν έχει ολοκληρωθεί, το Stripe δεν μπορεί να σας μεταφέρει τα χρήματα της αποστολής.",
-    "ro": "Finalizați mai întâi verificarea contului de plată Stripe (secțiunea „Încasări” din profilul dumneavoastră): până nu este gata, Stripe nu vă poate vira banii misiunii."
+    "ro": "Finalizați mai întâi verificarea contului de plată Stripe (secțiunea „Încasări” din profilul dumneavoastră): până nu este gata, Stripe nu vă poate vira banii misiunii.",
+    "sv": "Slutför först verifieringen av ditt betalkonto hos Stripe (avsnittet ”Betalningar” i din profil): innan den är klar kan Stripe inte skicka pengarna för det här uppdraget till dig.",
+    "cs": "Nejprve dokončete ověření svého platebního účtu Stripe (sekce „Platby“ ve vašem profilu): dokud nebude hotové, Stripe vám nemůže poslat peníze za tuto zakázku.",
+    "hu": "Előbb fejezze be Stripe-fizetési fiókja ellenőrzését (a profilja „Fizetések” részében): amíg ez nincs kész, a Stripe nem tudja átutalni Önnek a munka díját.",
+    "da": "Gør først verificeringen af din Stripe-betalingskonto færdig (afsnittet “Betalinger” på din profil): indtil da kan Stripe ikke sende dig pengene for denne opgave.",
+    "fi": "Viimeistele ensin Stripe-maksutilisi vahvistus (profiilisi ”Maksut”-osio): ennen sitä Stripe ei voi siirtää sinulle tämän työn rahoja.",
+    "nb": "Fullfør først verifiseringen av Stripe-betalingskontoen din (delen «Betalinger» i profilen din): før den er ferdig, kan ikke Stripe sende deg pengene for dette oppdraget."
   },
   "pay.lock_title": {
     "fr": "Compte de paiement à finaliser avant d'envoyer un devis",
@@ -228,7 +264,13 @@
     "ha": "Kammala asusun biyan kuɗinka kafin ka aika farashi",
     "nl": "Rond uw betaalaccount af voordat u een offerte verstuurt",
     "el": "Ολοκληρώστε τον λογαριασμό πληρωμών πριν στείλετε προσφορά",
-    "ro": "Finalizați contul de plată înainte de a trimite o ofertă"
+    "ro": "Finalizați contul de plată înainte de a trimite o ofertă",
+    "sv": "Slutför ditt betalkonto innan du skickar en offert",
+    "cs": "Před odesláním nabídky dokončete svůj platební účet",
+    "hu": "Árajánlat küldése előtt fejezze be a fizetési fiókja beállítását",
+    "da": "Gør din betalingskonto færdig, før du sender et tilbud",
+    "fi": "Viimeistele maksutilisi ennen tarjouksen lähettämistä",
+    "nb": "Fullfør betalingskontoen din før du sender et tilbud"
   },
   "pay.lock_p_none": {
     "fr": "AubePilot vous paie par Stripe. Ouvrez votre compte de paiement : Stripe vérifie votre identité et votre compte bancaire, puis vous pourrez envoyer vos devis.",
@@ -261,7 +303,13 @@
     "ha": "AubePilot yana biyan ka ta Stripe. Buɗe asusun biyan kuɗinka: Stripe zai tantance ko kai wane ne da asusun bankinka, sannan za ka iya aika farashinka.",
     "nl": "AubePilot betaalt u via Stripe. Open uw betaalaccount: Stripe controleert uw identiteit en bankrekening, daarna kunt u uw offertes versturen.",
     "el": "Το AubePilot σάς πληρώνει μέσω Stripe. Ανοίξτε τον λογαριασμό πληρωμών σας: το Stripe ελέγχει την ταυτότητα και τον τραπεζικό σας λογαριασμό και μετά μπορείτε να στέλνετε προσφορές.",
-    "ro": "AubePilot vă plătește prin Stripe. Deschideți contul de plată: Stripe vă verifică identitatea și contul bancar, apoi puteți trimite oferte."
+    "ro": "AubePilot vă plătește prin Stripe. Deschideți contul de plată: Stripe vă verifică identitatea și contul bancar, apoi puteți trimite oferte.",
+    "sv": "AubePilot betalar dig via Stripe. Öppna ditt betalkonto: Stripe kontrollerar din identitet och ditt bankkonto, sedan kan du skicka offerter.",
+    "cs": "AubePilot vám platí přes Stripe. Založte si platební účet: Stripe ověří vaši totožnost a bankovní účet a pak můžete posílat cenové nabídky.",
+    "hu": "Az AubePilot a Stripe-on keresztül fizet Önnek. Nyissa meg fizetési fiókját: a Stripe ellenőrzi személyazonosságát és bankszámláját, utána küldhet árajánlatokat.",
+    "da": "AubePilot betaler dig via Stripe. Opret din betalingskonto: Stripe kontrollerer din identitet og bankkonto, og derefter kan du sende dine tilbud.",
+    "fi": "AubePilot maksaa sinulle Stripen kautta. Avaa maksutilisi: Stripe tarkistaa henkilöllisyytesi ja pankkitilisi, minkä jälkeen voit lähettää tarjouksia.",
+    "nb": "AubePilot betaler deg via Stripe. Opprett betalingskontoen din: Stripe kontrollerer identiteten og bankkontoen din, og så kan du sende tilbud."
   },
   "pay.lock_p_pending": {
     "fr": "Votre compte de paiement est ouvert, mais Stripe attend encore des informations (pièce d'identité, selfie ou adresse). Une fois la vérification terminée, vous pourrez envoyer vos devis et recevoir votre argent.",
@@ -294,7 +342,13 @@
     "ha": "An buɗe asusun biyan kuɗinka, amma Stripe har yanzu yana buƙatar bayanai (takardar shaida, selfie ko adireshi). Idan an kammala tantancewa, za ka iya aika farashi kuma ka karɓi kuɗinka.",
     "nl": "Uw betaalaccount is geopend, maar Stripe heeft nog gegevens nodig (identiteitsbewijs, selfie of adres). Zodra de verificatie klaar is, kunt u offertes versturen en uw geld ontvangen.",
     "el": "Ο λογαριασμός πληρωμών σας είναι ανοιχτός, αλλά το Stripe χρειάζεται ακόμη στοιχεία (έγγραφο ταυτότητας, σέλφι ή διεύθυνση). Μόλις ολοκληρωθεί η επαλήθευση, μπορείτε να στέλνετε προσφορές και να λαμβάνετε τα χρήματά σας.",
-    "ro": "Contul dumneavoastră de plată este deschis, dar Stripe mai are nevoie de informații (act de identitate, selfie sau adresă). După finalizarea verificării, puteți trimite oferte și primi banii."
+    "ro": "Contul dumneavoastră de plată este deschis, dar Stripe mai are nevoie de informații (act de identitate, selfie sau adresă). După finalizarea verificării, puteți trimite oferte și primi banii.",
+    "sv": "Ditt betalkonto är öppnat, men Stripe behöver fortfarande uppgifter (id-handling, selfie eller adress). När verifieringen är klar kan du skicka offerter och ta emot dina pengar.",
+    "cs": "Váš platební účet je založen, ale Stripe ještě potřebuje údaje (doklad totožnosti, selfie nebo adresu). Po dokončení ověření můžete posílat nabídky a přijímat peníze.",
+    "hu": "A fizetési fiókja megnyílt, de a Stripe-nak még adatokra van szüksége (személyazonosító okmány, szelfi vagy cím). Az ellenőrzés után küldhet árajánlatokat, és megkaphatja a pénzét.",
+    "da": "Din betalingskonto er oprettet, men Stripe mangler stadig oplysninger (ID-dokument, selfie eller adresse). Når verificeringen er færdig, kan du sende tilbud og modtage dine penge.",
+    "fi": "Maksutilisi on avattu, mutta Stripe tarvitsee vielä tietoja (henkilöllisyystodistus, selfie tai osoite). Kun vahvistus on valmis, voit lähettää tarjouksia ja vastaanottaa rahasi.",
+    "nb": "Betalingskontoen din er opprettet, men Stripe trenger fortsatt opplysninger (identitetsdokument, selfie eller adresse). Når verifiseringen er ferdig, kan du sende tilbud og motta pengene dine."
   },
   "pay.paused_title": {
     "fr": "Paiements en pause",
@@ -327,7 +381,13 @@
     "ha": "An dakatar da biyan kuɗi",
     "nl": "Betalingen gepauzeerd",
     "el": "Οι πληρωμές σε παύση",
-    "ro": "Plăți suspendate"
+    "ro": "Plăți suspendate",
+    "sv": "Betalningar pausade",
+    "cs": "Platby pozastaveny",
+    "hu": "Fizetések szüneteltetve",
+    "da": "Betalinger sat på pause",
+    "fi": "Maksut tauolla",
+    "nb": "Betalinger på vent"
   },
   "pay.paused_p": {
     "fr": "Les devis et les paiements sont en pause quelques jours, le temps de vérifier le calcul des taxes. Aucun débit n'est fait. Les missions, les messages et les profils restent ouverts.",
@@ -360,7 +420,13 @@
     "ha": "An dakatar da ƙididdigar farashi da biyan kuɗi na ƴan kwanaki yayin da muke duba yadda ake lissafin haraji. Ba a cire kuɗi ko ɗaya ba. Ayyuka, saƙonni da shafuka suna nan a buɗe.",
     "nl": "Offertes en betalingen zijn enkele dagen gepauzeerd terwijl we de belastingberekening controleren. Er wordt niets afgeschreven. Opdrachten, berichten en profielen blijven toegankelijk.",
     "el": "Οι προσφορές και οι πληρωμές έχουν τεθεί σε παύση για λίγες ημέρες, όσο ελέγχουμε τον υπολογισμό των φόρων. Δεν γίνεται καμία χρέωση. Οι αποστολές, τα μηνύματα και τα προφίλ παραμένουν ανοιχτά.",
-    "ro": "Ofertele și plățile sunt suspendate câteva zile, cât verificăm calculul taxelor. Nu se încasează nimic. Misiunile, mesajele și profilurile rămân deschise."
+    "ro": "Ofertele și plățile sunt suspendate câteva zile, cât verificăm calculul taxelor. Nu se încasează nimic. Misiunile, mesajele și profilurile rămân deschise.",
+    "sv": "Offerter och betalningar är pausade i några dagar medan vi kontrollerar hur skatterna beräknas. Inget debiteras. Uppdrag, meddelanden och profiler är fortsatt öppna.",
+    "cs": "Nabídky a platby jsou na několik dní pozastaveny, zatímco kontrolujeme výpočet daní. Nic se neúčtuje. Zakázky, zprávy a profily zůstávají přístupné.",
+    "hu": "Az árajánlatok és fizetések néhány napig szünetelnek, amíg ellenőrizzük az adók számítását. Semmilyen terhelés nem történik. A megbízások, üzenetek és profilok továbbra is elérhetők.",
+    "da": "Tilbud og betalinger er sat på pause i nogle dage, mens vi kontrollerer, hvordan afgifterne beregnes. Intet bliver trukket. Opgaver, beskeder og profiler er stadig åbne.",
+    "fi": "Tarjoukset ja maksut ovat tauolla muutaman päivän, kun tarkistamme verojen laskentaa. Mitään ei veloiteta. Toimeksiannot, viestit ja profiilit pysyvät avoinna.",
+    "nb": "Tilbud og betalinger er satt på vent i noen dager mens vi kontrollerer hvordan avgiftene beregnes. Ingenting belastes. Oppdrag, meldinger og profiler er fortsatt åpne."
   },
   "pay.dashboard_cta": {
     "fr": "Voir mon solde et mes versements →",
@@ -393,7 +459,13 @@
     "ha": "Duba ma'auni da biyan kuɗina →",
     "nl": "Mijn saldo en uitbetalingen bekijken →",
     "el": "Το υπόλοιπο και οι πληρωμές μου →",
-    "ro": "Vedeți soldul și plățile mele →"
+    "ro": "Vedeți soldul și plățile mele →",
+    "sv": "Se mitt saldo och mina utbetalningar →",
+    "cs": "Zobrazit můj zůstatek a výplaty →",
+    "hu": "Egyenlegem és kifizetéseim →",
+    "da": "Se min saldo og mine udbetalinger →",
+    "fi": "Näytä saldoni ja tilitykseni →",
+    "nb": "Se saldo og utbetalinger →"
   },
   "pay.dashboard_p": {
     "fr": "Votre tableau de bord Stripe montre l'argent reçu, encore en attente ou disponible, et chaque versement vers votre banque avec sa date d'arrivée.",
@@ -426,7 +498,13 @@
     "ha": "Allon Stripe ɗinka yana nuna kuɗin da ka karɓa, masu jira ko waɗanda suke akwai, da kowace biya zuwa bankinka tare da ranar isowa.",
     "nl": "Uw Stripe-dashboard toont het ontvangen geld, nog in behandeling of beschikbaar, en elke uitbetaling naar uw bank met de datum van aankomst.",
     "el": "Ο πίνακας ελέγχου του Stripe δείχνει τα χρήματα που λάβατε, σε αναμονή ή διαθέσιμα, και κάθε πληρωμή προς την τράπεζά σας με την ημερομηνία άφιξης.",
-    "ro": "Panoul Stripe arată banii primiți, încă în așteptare sau disponibili, și fiecare plată către banca dumneavoastră cu data sosirii."
+    "ro": "Panoul Stripe arată banii primiți, încă în așteptare sau disponibili, și fiecare plată către banca dumneavoastră cu data sosirii.",
+    "sv": "Din Stripe-översikt visar pengarna du har fått, som väntar eller är tillgängliga, och varje utbetalning till din bank med ankomstdatum.",
+    "cs": "Váš přehled Stripe ukazuje přijaté peníze, peníze čekající nebo dostupné a každou výplatu na váš bankovní účet s datem připsání.",
+    "hu": "A Stripe-irányítópultja mutatja a beérkezett, függőben lévő vagy elérhető összegeket, valamint a bankjába indított minden kifizetést az érkezés dátumával.",
+    "da": "Dit Stripe-dashboard viser de penge, du har modtaget, som stadig afventer eller er disponible, og hver udbetaling til din bank med ankomstdato.",
+    "fi": "Stripe-hallintapaneelisi näyttää saamasi rahat, odottavat ja käytettävissä olevat varat sekä jokaisen tilityksen pankkiisi saapumispäivineen.",
+    "nb": "Stripe-oversikten din viser pengene du har mottatt, som venter eller er tilgjengelige, og hver utbetaling til banken din med ankomstdato."
   },
   "pay.dashboard_demo": {
     "fr": "Mode démo : il n'y a pas de tableau de bord Stripe à afficher.",
@@ -459,7 +537,13 @@
     "ha": "Yanayin gwaji: babu allon Stripe da za a nuna.",
     "nl": "Demomodus: er is geen Stripe-dashboard om te tonen.",
     "el": "Λειτουργία επίδειξης: δεν υπάρχει πίνακας ελέγχου Stripe για προβολή.",
-    "ro": "Mod demonstrativ: nu există niciun panou Stripe de afișat."
+    "ro": "Mod demonstrativ: nu există niciun panou Stripe de afișat.",
+    "sv": "Demoläge: det finns ingen Stripe-översikt att visa.",
+    "cs": "Ukázkový režim: není k dispozici žádný přehled Stripe.",
+    "hu": "Bemutató mód: nincs megjeleníthető Stripe-irányítópult.",
+    "da": "Demotilstand: der er intet Stripe-dashboard at vise.",
+    "fi": "Esittelytila: Stripe-hallintapaneelia ei ole näytettävänä.",
+    "nb": "Demomodus: det finnes ingen Stripe-oversikt å vise."
   },
   "pay.pilot_country_off": {
     "fr": "Paiement impossible : ce pilote est dans un pays où AubePilot ne peut pas verser l'argent des missions (seulement Canada, États-Unis, Royaume-Uni, Europe et Suisse). Aucun débit n'a été effectué.",
@@ -492,7 +576,13 @@
     "ha": "Ba za a iya biya ba: wannan matuƙin yana a ƙasar da AubePilot ba zai iya biyan kuɗin aiki ba (Kanada, Amurka, Birtaniya, Turai da Switzerland kawai). Ba a cire muku kuɗi ba.",
     "nl": "Betalen niet mogelijk: deze piloot bevindt zich in een land waar AubePilot geen opdrachtvergoedingen kan uitbetalen (alleen Canada, de Verenigde Staten, het Verenigd Koninkrijk, Europa en Zwitserland). Er is niets afgeschreven.",
     "el": "Η πληρωμή δεν είναι δυνατή: ο χειριστής βρίσκεται σε χώρα όπου το AubePilot δεν μπορεί να καταβάλει αμοιβές αποστολών (μόνο Καναδάς, ΗΠΑ, Ηνωμένο Βασίλειο, Ευρώπη και Ελβετία). Δεν έγινε καμία χρέωση.",
-    "ro": "Plată imposibilă: acest pilot se află într-o țară în care AubePilot nu poate plăti câștigurile din misiuni (doar Canada, Statele Unite, Regatul Unit, Europa și Elveția). Nu ați fost taxat."
+    "ro": "Plată imposibilă: acest pilot se află într-o țară în care AubePilot nu poate plăti câștigurile din misiuni (doar Canada, Statele Unite, Regatul Unit, Europa și Elveția). Nu ați fost taxat.",
+    "sv": "Betalning inte tillgänglig: den här piloten finns i ett land där AubePilot inte kan betala ut ersättning för uppdrag (endast Kanada, USA, Storbritannien, Europa och Schweiz). Du har inte debiterats.",
+    "cs": "Platba není dostupná: tento pilot je v zemi, kam AubePilot nemůže vyplácet výdělky ze zakázek (pouze Kanada, Spojené státy, Spojené království, Evropa a Švýcarsko). Nic vám nebylo účtováno.",
+    "hu": "A fizetés nem érhető el: ez a pilóta olyan országban van, ahová az AubePilot nem tud megbízási díjat kifizetni (csak Kanada, az Egyesült Államok, az Egyesült Királyság, Európa és Svájc). Önt nem terheltük meg.",
+    "da": "Betaling ikke mulig: denne pilot er i et land, hvor AubePilot ikke kan udbetale indtægter fra opgaver (kun Canada, USA, Storbritannien, Europa og Schweiz). Du er ikke blevet opkrævet.",
+    "fi": "Maksu ei ole käytettävissä: tämä lentäjä on maassa, johon AubePilot ei voi tilittää toimeksiantojen tuloja (vain Kanada, Yhdysvallat, Yhdistynyt kuningaskunta, Eurooppa ja Sveitsi). Sinua ei ole veloitettu.",
+    "nb": "Betaling utilgjengelig: denne piloten er i et land der AubePilot ikke kan utbetale oppdragsinntekter (bare Canada, USA, Storbritannia, Europa og Sveits). Du er ikke belastet."
   },
   "pay.pilot_country_off_msg": {
     "fr": "Paiement en ligne indisponible avec ce pilote : AubePilot ne verse pas encore l'argent des missions dans son pays. Échangez directement par message.",
@@ -525,6 +615,12 @@
     "ha": "Babu biyan kuɗi ta intanet da wannan matuƙi: AubePilot ba ta iya biyan kuɗin aiki a ƙasarsa tukuna. Ku yi magana kai tsaye ta saƙo.",
     "nl": "Online betalen is niet mogelijk bij deze piloot: AubePilot kan in dat land nog geen opdrachtgeld uitbetalen. Overleg rechtstreeks via berichten.",
     "el": "Η ηλεκτρονική πληρωμή δεν είναι διαθέσιμη με αυτόν τον πιλότο: η AubePilot δεν μπορεί ακόμη να πληρώσει αποστολές στη χώρα του. Μιλήστε απευθείας με μήνυμα.",
-    "ro": "Plata online nu este disponibilă cu acest pilot: AubePilot nu poate încă plăti misiunile în țara sa. Discutați direct prin mesaj."
+    "ro": "Plata online nu este disponibilă cu acest pilot: AubePilot nu poate încă plăti misiunile în țara sa. Discutați direct prin mesaj.",
+    "sv": "Onlinebetalning är inte tillgänglig med den här piloten: AubePilot kan ännu inte betala ut ersättning för uppdrag i pilotens land. Kommunicera direkt via meddelanden.",
+    "cs": "Online platba u tohoto pilota není dostupná: AubePilot zatím nemůže vyplácet výdělky ze zakázek v jeho zemi. Domluvte se přímo přes zprávy.",
+    "hu": "Ennél a pilótánál nem érhető el az online fizetés: az AubePilot az ő országában még nem tud megbízási díjat kifizetni. Egyeztessenek közvetlenül üzenetben.",
+    "da": "Onlinebetaling er ikke mulig med denne pilot: AubePilot kan endnu ikke udbetale indtægter fra opgaver i pilotens land. Tal sammen direkte via beskeder.",
+    "fi": "Verkkomaksu ei ole käytettävissä tämän lentäjän kanssa: AubePilot ei vielä voi tilittää toimeksiantojen tuloja hänen maahansa. Sopikaa asioista suoraan viesteillä.",
+    "nb": "Nettbetaling er ikke tilgjengelig med denne piloten: AubePilot kan ennå ikke utbetale oppdragsinntekter i landet deres. Snakk sammen direkte via meldinger."
   }
 }

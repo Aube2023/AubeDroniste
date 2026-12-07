@@ -57,6 +57,13 @@ def test_filipino_annonce_en_fil_par_le_navigateur(client):
     assert 'href="/zh/"' in html
 
 
+def test_norvegien_no_et_nn_menent_au_bokmal(client):
+    # Les navigateurs norvegiens annoncent « nb », « no » ou « nn » : tous vont a /nb/.
+    for header in ("nb-NO,nb;q=0.9", "no,en;q=0.5", "nn-NO,nn;q=0.9,en;q=0.5"):
+        html = client.get("/", headers={"Accept-Language": header}).get_data(as_text=True)
+        assert 'href="/nb/"' in html, header
+
+
 def test_plus_de_textes_en_dur_fr_sinon_anglais():
     # Les gabarits passaient par « 'texte' if fr else 'text' » : les 30 autres
     # langues voyaient l'anglais. Tout passe par t('tpl.…') depuis 2026-09-18.

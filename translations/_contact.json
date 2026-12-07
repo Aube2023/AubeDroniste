@@ -30,7 +30,13 @@
     "ha": "Aika saƙo",
     "nl": "Stuur een bericht",
     "el": "Αποστολή μηνύματος",
-    "ro": "Trimite un mesaj"
+    "ro": "Trimite un mesaj",
+    "sv": "Skicka ett meddelande",
+    "cs": "Poslat zprávu",
+    "hu": "Üzenet küldése",
+    "da": "Send en besked",
+    "fi": "Lähetä viesti",
+    "nb": "Send en melding"
   },
   "contact.request_quote": {
     "fr": "Demander un devis",
@@ -63,7 +69,13 @@
     "ha": "Nemi farashi",
     "nl": "Offerte aanvragen",
     "el": "Ζητήστε προσφορά",
-    "ro": "Cere o ofertă"
+    "ro": "Cere o ofertă",
+    "sv": "Begär offert",
+    "cs": "Požádat o cenovou nabídku",
+    "hu": "Árajánlat kérése",
+    "da": "Bed om et tilbud",
+    "fi": "Pyydä tarjous",
+    "nb": "Be om tilbud"
   },
   "contact.thread_label": {
     "fr": "Premier contact",
@@ -96,7 +108,13 @@
     "ha": "Tuntuɓar farko",
     "nl": "Eerste contact",
     "el": "Πρώτη επαφή",
-    "ro": "Primul contact"
+    "ro": "Primul contact",
+    "sv": "Första kontakt",
+    "cs": "První kontakt",
+    "hu": "Első kapcsolatfelvétel",
+    "da": "Første kontakt",
+    "fi": "Ensimmäinen yhteydenotto",
+    "nb": "Første kontakt"
   },
   "contact.intro_client": {
     "fr": "Décrivez votre besoin en quelques lignes : lieu, date, livrables attendus. {name} vous répond ici et vous propose un devis si le projet lui convient.",
@@ -129,7 +147,13 @@
     "ha": "Bayyana bukatarka a cikin ƴan layuka: wuri, rana, abin da ake sa ran samu. {name} zai amsa a nan ya kuma ba ka farashi idan aikin ya dace da shi.",
     "nl": "Beschrijf uw behoefte in enkele regels: plaats, datum, verwachte opleveringen. {name} antwoordt hier en stuurt u een offerte als het project past.",
     "el": "Περιγράψτε την ανάγκη σας σε λίγες γραμμές: τόπος, ημερομηνία, αναμενόμενα παραδοτέα. Ο/η {name} απαντά εδώ και σας προτείνει προσφορά αν του ταιριάζει το έργο.",
-    "ro": "Descrieți nevoia dumneavoastră în câteva rânduri: loc, dată, livrabile așteptate. {name} vă răspunde aici și vă propune o ofertă dacă proiectul i se potrivește."
+    "ro": "Descrieți nevoia dumneavoastră în câteva rânduri: loc, dată, livrabile așteptate. {name} vă răspunde aici și vă propune o ofertă dacă proiectul i se potrivește.",
+    "sv": "Beskriv ditt behov med några rader: plats, datum, förväntade leveranser. {name} svarar här och skickar en offert om projektet passar.",
+    "cs": "Popište svou potřebu v několika řádcích: místo, datum, očekávané výstupy. {name} vám odpoví zde a pošle cenovou nabídku, pokud mu projekt vyhovuje.",
+    "hu": "Írja le néhány sorban, mire van szüksége: helyszín, időpont, várt eredménytermékek. {name} itt válaszol, és árajánlatot küld, ha a projekt megfelel neki.",
+    "da": "Beskriv dit behov med få ord: sted, dato og forventede leverancer. {name} svarer her og sender dig et tilbud, hvis projektet passer.",
+    "fi": "Kuvaile tarpeesi muutamalla rivillä: paikka, päivämäärä, odotetut toimitukset. {name} vastaa tässä ja lähettää sinulle tarjouksen, jos projekti sopii.",
+    "nb": "Beskriv behovet ditt med noen få linjer: sted, dato, forventede leveranser. {name} svarer her og sender deg et tilbud hvis prosjektet passer."
   },
   "contact.intro_pilot": {
     "fr": "Ce client vous a écrit depuis votre fiche. Répondez-lui, puis proposez-lui un devis quand le besoin est clair : la demande et le devis seront créés d'un coup.",
@@ -162,7 +186,13 @@
     "ha": "Wannan abokin ciniki ya rubuto maka daga shafinka. Ka amsa, sannan ka ba da farashi idan bukatar ta bayyana: za a ƙirƙiri buƙatar da farashin a lokaci ɗaya.",
     "nl": "Deze klant heeft u via uw profiel geschreven. Antwoord en stel een offerte voor zodra de behoefte duidelijk is: de aanvraag en de offerte worden in één keer aangemaakt.",
     "el": "Αυτός ο πελάτης σας έγραψε από το προφίλ σας. Απαντήστε και προτείνετε προσφορά όταν η ανάγκη είναι σαφής: το αίτημα και η προσφορά δημιουργούνται με μία κίνηση.",
-    "ro": "Acest client v-a scris din pagina dumneavoastră. Răspundeți, apoi propuneți o ofertă când nevoia este clară: cererea și oferta se creează dintr-odată."
+    "ro": "Acest client v-a scris din pagina dumneavoastră. Răspundeți, apoi propuneți o ofertă când nevoia este clară: cererea și oferta se creează dintr-odată.",
+    "sv": "Den här kunden skrev till dig från din profil. Svara och föreslå sedan en offert när behovet är tydligt: förfrågan och offerten skapas i ett steg.",
+    "cs": "Tento klient vám napsal z vašeho profilu. Odpovězte a jakmile bude potřeba jasná, navrhněte cenovou nabídku: poptávka i nabídka se vytvoří najednou.",
+    "hu": "Ez az ügyfél a profiljáról írt Önnek. Válaszoljon, majd ha az igény világos, tegyen árajánlatot: a kérés és az árajánlat egy lépésben jön létre.",
+    "da": "Denne kunde har skrevet til dig fra din profil. Svar, og send et tilbud, når behovet er klart: forespørgslen og tilbuddet oprettes i ét hug.",
+    "fi": "Tämä asiakas kirjoitti sinulle profiilistasi. Vastaa ja tee tarjous, kun tarve on selvä: pyyntö ja tarjous luodaan samalla kertaa.",
+    "nb": "Denne kunden har skrevet til deg fra profilen din. Svar, og foreslå et tilbud når behovet er klart: forespørselen og tilbudet opprettes i én operasjon."
   },
   "contact.propose_quote": {
     "fr": "Proposer un devis",
@@ -195,7 +225,13 @@
     "ha": "Ba da farashi",
     "nl": "Offerte voorstellen",
     "el": "Πρόταση προσφοράς",
-    "ro": "Propune o ofertă"
+    "ro": "Propune o ofertă",
+    "sv": "Föreslå en offert",
+    "cs": "Navrhnout cenovou nabídku",
+    "hu": "Árajánlat készítése",
+    "da": "Send et tilbud",
+    "fi": "Tee tarjous",
+    "nb": "Foreslå et tilbud"
   },
   "contact.view_profile": {
     "fr": "Voir la fiche",
@@ -228,7 +264,13 @@
     "ha": "Duba shafin",
     "nl": "Profiel bekijken",
     "el": "Προβολή προφίλ",
-    "ro": "Vezi profilul"
+    "ro": "Vezi profilul",
+    "sv": "Visa profil",
+    "cs": "Zobrazit profil",
+    "hu": "Profil megtekintése",
+    "da": "Se profil",
+    "fi": "Näytä profiili",
+    "nb": "Se profil"
   },
   "contact.request_quote_form": {
     "fr": "Décrire ma demande en détail",
@@ -261,7 +303,13 @@
     "ha": "Bayyana buƙatata dalla-dalla",
     "nl": "Mijn aanvraag in detail beschrijven",
     "el": "Περιγραφή του αιτήματός μου αναλυτικά",
-    "ro": "Descrie cererea mea în detaliu"
+    "ro": "Descrie cererea mea în detaliu",
+    "sv": "Beskriv min förfrågan i detalj",
+    "cs": "Podrobně popsat mou poptávku",
+    "hu": "Kérésem részletes leírása",
+    "da": "Beskriv min forespørgsel i detaljer",
+    "fi": "Kuvaile pyyntöni tarkemmin",
+    "nb": "Beskriv forespørselen min i detalj"
   },
   "contact.empty_hint": {
     "fr": "Vous pouvez aussi écrire à un pilote directement depuis sa fiche, avant tout devis.",
@@ -294,7 +342,13 @@
     "ha": "Kana iya rubuta wa matuƙin jirgi kai tsaye daga shafinsa, kafin kowane farashi.",
     "nl": "U kunt een piloot ook rechtstreeks vanaf zijn profiel schrijven, nog vóór een offerte.",
     "el": "Μπορείτε επίσης να γράψετε σε έναν πιλότο απευθείας από το προφίλ του, πριν από κάθε προσφορά.",
-    "ro": "Puteți scrie și direct unui pilot din pagina lui, înainte de orice ofertă."
+    "ro": "Puteți scrie și direct unui pilot din pagina lui, înainte de orice ofertă.",
+    "sv": "Du kan också skriva direkt till en pilot från profilen, innan någon offert.",
+    "cs": "Pilotovi můžete napsat také přímo z jeho profilu, ještě před jakoukoli nabídkou.",
+    "hu": "A pilótáknak a profiljukról közvetlenül is írhat, még árajánlat előtt.",
+    "da": "Du kan også skrive direkte til en pilot fra vedkommendes profil, før der er et tilbud.",
+    "fi": "Voit myös kirjoittaa lentäjälle suoraan hänen profiilistaan ennen tarjousta.",
+    "nb": "Du kan også skrive direkte til en pilot fra profilen deres, før noe tilbud."
   },
   "contact.quote_title": {
     "fr": "Proposer un devis à {name}",
@@ -327,7 +381,13 @@
     "ha": "Ba {name} farashi",
     "nl": "Offerte voorstellen aan {name}",
     "el": "Πρόταση προσφοράς σε {name}",
-    "ro": "Propune o ofertă pentru {name}"
+    "ro": "Propune o ofertă pentru {name}",
+    "sv": "Föreslå en offert till {name}",
+    "cs": "Navrhnout cenovou nabídku pro {name}",
+    "hu": "Árajánlat neki: {name}",
+    "da": "Send et tilbud til {name}",
+    "fi": "Tee tarjous: {name}",
+    "nb": "Foreslå et tilbud til {name}"
   },
   "contact.quote_lead": {
     "fr": "Vous créez la demande au nom du client et votre devis en même temps. Le client la reçoit par courriel et l'accepte ou non ; la conversation continue sous la mission.",
@@ -360,7 +420,13 @@
     "ha": "Kana ƙirƙirar buƙatar a madadin abokin ciniki tare da farashinka a lokaci ɗaya. Abokin ciniki yana karɓa ta imel ya karɓa ko ya ƙi; tattaunawar tana ci gaba a ƙarƙashin aikin.",
     "nl": "U maakt de aanvraag namens de klant en uw offerte in één keer aan. De klant ontvangt ze per e-mail en aanvaardt ze al dan niet; het gesprek gaat verder onder de opdracht.",
     "el": "Δημιουργείτε το αίτημα εκ μέρους του πελάτη και την προσφορά σας ταυτόχρονα. Ο πελάτης το λαμβάνει με email και το αποδέχεται ή όχι· η συζήτηση συνεχίζεται κάτω από την αποστολή.",
-    "ro": "Creați cererea în numele clientului și oferta dumneavoastră în același timp. Clientul o primește prin e-mail și o acceptă sau nu; conversația continuă sub misiune."
+    "ro": "Creați cererea în numele clientului și oferta dumneavoastră în același timp. Clientul o primește prin e-mail și o acceptă sau nu; conversația continuă sub misiune.",
+    "sv": "Du skapar förfrågan åt kunden och din offert samtidigt. Kunden får den via e-post och tackar ja eller nej; konversationen fortsätter under uppdraget.",
+    "cs": "Vytváříte poptávku jménem klienta a zároveň svou cenovou nabídku. Klient ji obdrží e-mailem a přijme ji, nebo ne; konverzace pokračuje u zakázky.",
+    "hu": "Az ügyfél nevében létrehozza a kérést, és egyúttal az árajánlatát is. Az ügyfél e-mailben kapja meg, és elfogadja vagy elutasítja; a beszélgetés a megbízás alatt folytatódik.",
+    "da": "Du opretter forespørgslen på kundens vegne og dit tilbud på samme tid. Kunden modtager det på e-mail og accepterer det eller ej; samtalen fortsætter under opgaven.",
+    "fi": "Luot pyynnön asiakkaan puolesta ja tarjouksesi samalla kertaa. Asiakas saa sen sähköpostitse ja hyväksyy sen tai ei; keskustelu jatkuu toimeksiannon alla.",
+    "nb": "Du oppretter forespørselen på vegne av kunden og tilbudet ditt samtidig. Kunden får det på e-post og godtar det eller ikke; samtalen fortsetter under oppdraget."
   },
   "contact.quote_from_package": {
     "fr": "Partir d'un forfait",
@@ -393,7 +459,13 @@
     "ha": "Fara daga fakiti",
     "nl": "Vertrekken van een pakket",
     "el": "Ξεκινήστε από ένα πακέτο",
-    "ro": "Pornește de la un pachet"
+    "ro": "Pornește de la un pachet",
+    "sv": "Utgå från ett paket",
+    "cs": "Vycházet z balíčku",
+    "hu": "Kiindulás egy csomagból",
+    "da": "Tag udgangspunkt i en pakke",
+    "fi": "Aloita paketista",
+    "nb": "Ta utgangspunkt i en pakke"
   },
   "contact.quote_no_package": {
     "fr": "Sans forfait",
@@ -426,7 +498,13 @@
     "ha": "Ba tare da fakiti ba",
     "nl": "Zonder pakket",
     "el": "Χωρίς πακέτο",
-    "ro": "Fără pachet"
+    "ro": "Fără pachet",
+    "sv": "Inget paket",
+    "cs": "Bez balíčku",
+    "hu": "Csomag nélkül",
+    "da": "Ingen pakke",
+    "fi": "Ei pakettia",
+    "nb": "Ingen pakke"
   },
   "contact.quote_mission": {
     "fr": "La mission",
@@ -459,7 +537,13 @@
     "ha": "Aikin",
     "nl": "De opdracht",
     "el": "Η αποστολή",
-    "ro": "Misiunea"
+    "ro": "Misiunea",
+    "sv": "Uppdraget",
+    "cs": "Zakázka",
+    "hu": "A megbízás",
+    "da": "Opgaven",
+    "fi": "Toimeksianto",
+    "nb": "Oppdraget"
   },
   "contact.quote_offer": {
     "fr": "Votre devis",
@@ -492,7 +576,13 @@
     "ha": "Farashinka",
     "nl": "Uw offerte",
     "el": "Η προσφορά σας",
-    "ro": "Oferta dumneavoastră"
+    "ro": "Oferta dumneavoastră",
+    "sv": "Din offert",
+    "cs": "Vaše nabídka",
+    "hu": "Az Ön árajánlata",
+    "da": "Dit tilbud",
+    "fi": "Tarjouksesi",
+    "nb": "Ditt tilbud"
   },
   "contact.quote_context": {
     "fr": "Les derniers messages",
@@ -525,7 +615,13 @@
     "ha": "Saƙonnin baya-bayan nan",
     "nl": "De laatste berichten",
     "el": "Τα τελευταία μηνύματα",
-    "ro": "Ultimele mesaje"
+    "ro": "Ultimele mesaje",
+    "sv": "Senaste meddelanden",
+    "cs": "Poslední zprávy",
+    "hu": "Legutóbbi üzenetek",
+    "da": "Seneste beskeder",
+    "fi": "Viimeisimmät viestit",
+    "nb": "Siste meldinger"
   },
   "contact.quote_need": {
     "fr": "Le besoin du client, en résumé",
@@ -558,7 +654,13 @@
     "ha": "Bukatar abokin ciniki, a taƙaice",
     "nl": "De behoefte van de klant, in het kort",
     "el": "Η ανάγκη του πελάτη, εν συντομία",
-    "ro": "Nevoia clientului, pe scurt"
+    "ro": "Nevoia clientului, pe scurt",
+    "sv": "Kundens behov i korthet",
+    "cs": "Potřeba klienta ve zkratce",
+    "hu": "Az ügyfél igénye röviden",
+    "da": "Kundens behov kort fortalt",
+    "fi": "Asiakkaan tarve lyhyesti",
+    "nb": "Kundens behov, kort fortalt"
   },
   "contact.quote_desc": {
     "fr": "Votre proposition : approche, matériel, déroulé (30 caractères minimum)",
@@ -591,7 +693,13 @@
     "ha": "Shawararka: hanya, kayan aiki, tsari (aƙalla haruffa 30)",
     "nl": "Uw voorstel: aanpak, materiaal, verloop (minimaal 30 tekens)",
     "el": "Η πρότασή σας: προσέγγιση, εξοπλισμός, ροή (τουλάχιστον 30 χαρακτήρες)",
-    "ro": "Propunerea dumneavoastră: abordare, echipament, desfășurare (minimum 30 de caractere)"
+    "ro": "Propunerea dumneavoastră: abordare, echipament, desfășurare (minimum 30 de caractere)",
+    "sv": "Ditt förslag: upplägg, utrustning, tidsplan (minst 30 tecken)",
+    "cs": "Váš návrh: postup, vybavení, harmonogram (minimálně 30 znaků)",
+    "hu": "Az Ön javaslata: módszer, felszerelés, ütemezés (legalább 30 karakter)",
+    "da": "Dit forslag: fremgangsmåde, udstyr, tidsplan (mindst 30 tegn)",
+    "fi": "Ehdotuksesi: toteutustapa, kalusto, aikataulu (vähintään 30 merkkiä)",
+    "nb": "Ditt forslag: fremgangsmåte, utstyr, tidsplan (minst 30 tegn)"
   },
   "contact.quote_eta": {
     "fr": "Délai de livraison (h)",
@@ -624,7 +732,13 @@
     "ha": "Lokacin isarwa (awa)",
     "nl": "Levertijd (u)",
     "el": "Χρόνος παράδοσης (ώρες)",
-    "ro": "Termen de livrare (h)"
+    "ro": "Termen de livrare (h)",
+    "sv": "Leveranstid (h)",
+    "cs": "Doba dodání (h)",
+    "hu": "Teljesítési idő (óra)",
+    "da": "Leveringstid (t)",
+    "fi": "Toimitusaika (h)",
+    "nb": "Leveringstid (t)"
   },
   "contact.quote_terms": {
     "fr": "Conditions",
@@ -657,7 +771,13 @@
     "ha": "Sharuɗɗa",
     "nl": "Voorwaarden",
     "el": "Όροι",
-    "ro": "Condiții"
+    "ro": "Condiții",
+    "sv": "Villkor",
+    "cs": "Podmínky",
+    "hu": "Feltételek",
+    "da": "Betingelser",
+    "fi": "Ehdot",
+    "nb": "Vilkår"
   },
   "contact.quote_note": {
     "fr": "Mot d'accompagnement",
@@ -690,7 +810,13 @@
     "ha": "Bayanin rakiya",
     "nl": "Begeleidend woord",
     "el": "Συνοδευτικό σημείωμα",
-    "ro": "Notă de însoțire"
+    "ro": "Notă de însoțire",
+    "sv": "Följebrev",
+    "cs": "Průvodní zpráva",
+    "hu": "Kísérő üzenet",
+    "da": "Følgebesked",
+    "fi": "Saateviesti",
+    "nb": "Følgebrev"
   },
   "contact.quote_submit": {
     "fr": "Envoyer le devis",
@@ -723,7 +849,13 @@
     "ha": "Aika farashin",
     "nl": "Offerte verzenden",
     "el": "Αποστολή προσφοράς",
-    "ro": "Trimite oferta"
+    "ro": "Trimite oferta",
+    "sv": "Skicka offerten",
+    "cs": "Odeslat nabídku",
+    "hu": "Árajánlat elküldése",
+    "da": "Send tilbuddet",
+    "fi": "Lähetä tarjous",
+    "nb": "Send tilbudet"
   },
   "contact.quote_sent": {
     "fr": "Devis envoyé. La demande a été créée au nom du client, qui la reçoit par courriel.",
@@ -756,7 +888,13 @@
     "ha": "An aika farashin. An ƙirƙiri buƙatar a madadin abokin ciniki, zai karɓe ta ta imel.",
     "nl": "Offerte verzonden. De aanvraag is namens de klant aangemaakt; hij ontvangt ze per e-mail.",
     "el": "Η προσφορά στάλθηκε. Το αίτημα δημιουργήθηκε εκ μέρους του πελάτη, που το λαμβάνει με email.",
-    "ro": "Ofertă trimisă. Cererea a fost creată în numele clientului, care o primește prin e-mail."
+    "ro": "Ofertă trimisă. Cererea a fost creată în numele clientului, care o primește prin e-mail.",
+    "sv": "Offerten har skickats. Förfrågan skapades åt kunden, som får den via e-post.",
+    "cs": "Nabídka odeslána. Poptávka byla vytvořena jménem klienta, který ji obdrží e-mailem.",
+    "hu": "Árajánlat elküldve. A kérés az ügyfél nevében létrejött, és e-mailben megkapja.",
+    "da": "Tilbuddet er sendt. Forespørgslen er oprettet på kundens vegne, og kunden modtager den på e-mail.",
+    "fi": "Tarjous lähetetty. Pyyntö luotiin asiakkaan puolesta, ja hän saa sen sähköpostitse.",
+    "nb": "Tilbudet er sendt. Forespørselen ble opprettet på vegne av kunden, som får den på e-post."
   },
   "contact.quote_posted": {
     "fr": "Devis proposé : « {title} », {price} {currency}. Ouvrez la mission pour l'accepter.",
@@ -789,7 +927,13 @@
     "ha": "An ba da farashi: “{title}”, {price} {currency}. Buɗe aikin don karɓa.",
     "nl": "Offerte voorgesteld: “{title}”, {price} {currency}. Open de opdracht om ze te aanvaarden.",
     "el": "Προτάθηκε προσφορά: «{title}», {price} {currency}. Ανοίξτε την αποστολή για να την αποδεχθείτε.",
-    "ro": "Ofertă propusă: „{title}”, {price} {currency}. Deschideți misiunea pentru a o accepta."
+    "ro": "Ofertă propusă: „{title}”, {price} {currency}. Deschideți misiunea pentru a o accepta.",
+    "sv": "Offert föreslagen: ”{title}”, {price} {currency}. Öppna uppdraget för att godkänna den.",
+    "cs": "Navržená nabídka: „{title}“, {price} {currency}. Otevřete zakázku a přijměte ji.",
+    "hu": "Árajánlat elküldve: „{title}”, {price} {currency}. Az elfogadáshoz nyissa meg a megbízást.",
+    "da": "Tilbud sendt: “{title}”, {price} {currency}. Åbn opgaven for at acceptere det.",
+    "fi": "Tarjous tehty: ”{title}”, {price} {currency}. Hyväksy se avaamalla toimeksianto.",
+    "nb": "Tilbud foreslått: «{title}», {price} {currency}. Åpne oppdraget for å godta det."
   },
   "contact.email_subject": {
     "fr": "{name} vous a écrit sur AubePilot",
@@ -822,7 +966,13 @@
     "ha": "{name} ya rubuto maka a AubePilot",
     "nl": "{name} heeft u geschreven op AubePilot",
     "el": "Ο/η {name} σας έγραψε στο AubePilot",
-    "ro": "{name} v-a scris pe AubePilot"
+    "ro": "{name} v-a scris pe AubePilot",
+    "sv": "{name} har skickat ett meddelande till dig på AubePilot",
+    "cs": "{name} vám poslal(a) zprávu na AubePilot",
+    "hu": "Üzenete érkezett az AubePiloton – feladó: {name}",
+    "da": "{name} har sendt dig en besked på AubePilot",
+    "fi": "{name} lähetti sinulle viestin AubePilotissa",
+    "nb": "{name} har sendt deg en melding på AubePilot"
   },
   "contact.back_to_thread": {
     "fr": "Retour à la conversation",
@@ -855,6 +1005,12 @@
     "ha": "Koma zuwa tattaunawa",
     "nl": "Terug naar het gesprek",
     "el": "Πίσω στη συζήτηση",
-    "ro": "Înapoi la conversație"
+    "ro": "Înapoi la conversație",
+    "sv": "Tillbaka till konversationen",
+    "cs": "Zpět do konverzace",
+    "hu": "Vissza a beszélgetéshez",
+    "da": "Tilbage til samtalen",
+    "fi": "Takaisin keskusteluun",
+    "nb": "Tilbake til samtalen"
   }
 }

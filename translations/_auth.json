@@ -30,6 +30,12 @@
   "ha": "Sunan mai amfani ko kalmar sirri ba daidai ba ne.",
   "nl": "Gebruikersnaam of wachtwoord onjuist.",
   "el": "Λάθος όνομα χρήστη ή κωδικός πρόσβασης.",
-  "ro": "Nume de utilizator sau parolă incorectă."
+  "ro": "Nume de utilizator sau parolă incorectă.",
+  "sv": "Fel användarnamn eller lösenord.",
+  "cs": "Nesprávné uživatelské jméno nebo heslo.",
+  "hu": "Hibás felhasználónév vagy jelszó.",
+  "da": "Forkert brugernavn eller adgangskode.",
+  "fi": "Väärä käyttäjätunnus tai salasana.",
+  "nb": "Feil brukernavn eller passord."
  }
 }

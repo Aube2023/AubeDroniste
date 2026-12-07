@@ -30,7 +30,13 @@
   "ha": "Sunan kamfani",
   "nl": "Bedrijfsnaam",
   "el": "Επωνυμία εταιρείας",
-  "ro": "Numele firmei"
+  "ro": "Numele firmei",
+  "sv": "Företagsnamn",
+  "cs": "Název firmy",
+  "hu": "Cégnév",
+  "da": "Virksomhedens navn",
+  "fi": "Yrityksen nimi",
+  "nb": "Bedriftsnavn"
  },
  "org.name_school": {
   "fr": "Nom de l'école",
@@ -63,7 +69,13 @@
   "ha": "Sunan makaranta",
   "nl": "Naam van de school",
   "el": "Όνομα σχολής",
-  "ro": "Numele școlii"
+  "ro": "Numele școlii",
+  "sv": "Skolans namn",
+  "cs": "Název školy",
+  "hu": "Iskola neve",
+  "da": "Skolens navn",
+  "fi": "Oppilaitoksen nimi",
+  "nb": "Skolens navn"
  },
  "org.name_shop": {
   "fr": "Nom de la boutique",
@@ -96,7 +108,13 @@
   "ha": "Sunan shago",
   "nl": "Naam van de winkel",
   "el": "Όνομα καταστήματος",
-  "ro": "Numele magazinului"
+  "ro": "Numele magazinului",
+  "sv": "Butikens namn",
+  "cs": "Název obchodu",
+  "hu": "Üzlet neve",
+  "da": "Butikkens navn",
+  "fi": "Liikkeen nimi",
+  "nb": "Butikkens navn"
  },
  "org.name_hint": {
   "fr": "Il s'affiche en tête de votre fiche, sur la carte et dans les recherches.",
@@ -129,7 +147,13 @@
   "ha": "Yana bayyana a saman shafinka, a taswira da kuma a sakamakon bincike.",
   "nl": "Staat bovenaan uw profiel, op de kaart en in de zoekresultaten.",
   "el": "Εμφανίζεται στην κορυφή του προφίλ σας, στον χάρτη και στις αναζητήσεις.",
-  "ro": "Apare în partea de sus a profilului, pe hartă și în căutări."
+  "ro": "Apare în partea de sus a profilului, pe hartă și în căutări.",
+  "sv": "Visas högst upp på din profil, på kartan och i sökresultaten.",
+  "cs": "Zobrazuje se v horní části profilu, na mapě a ve výsledcích vyhledávání.",
+  "hu": "A profilja tetején, a térképen és a keresési találatokban jelenik meg.",
+  "da": "Vises øverst på din profil, på kortet og i søgeresultaterne.",
+  "fi": "Näytetään profiilisi yläosassa, kartalla ja hakutuloksissa.",
+  "nb": "Vises øverst på profilen din, på kartet og i søkeresultatene."
  },
  "org.represented_by": {
   "fr": "Représentée par {name}",
@@ -162,7 +186,13 @@
   "ha": "Wakilinta: {name}",
   "nl": "Vertegenwoordigd door {name}",
   "el": "Εκπροσωπείται από {name}",
-  "ro": "Reprezentată de {name}"
+  "ro": "Reprezentată de {name}",
+  "sv": "Representeras av {name}",
+  "cs": "Zastupuje {name}",
+  "hu": "Képviselő: {name}",
+  "da": "Repræsenteret af {name}",
+  "fi": "Edustaja: {name}",
+  "nb": "Representert av {name}"
  },
  "org.services": {
   "fr": "Services proposés",
@@ -195,7 +225,13 @@
   "ha": "Ayyukan da ake bayarwa",
   "nl": "Aangeboden diensten",
   "el": "Προσφερόμενες υπηρεσίες",
-  "ro": "Servicii oferite"
+  "ro": "Servicii oferite",
+  "sv": "Tjänster som erbjuds",
+  "cs": "Nabízené služby",
+  "hu": "Kínált szolgáltatások",
+  "da": "Tilbudte ydelser",
+  "fi": "Tarjotut palvelut",
+  "nb": "Tjenester som tilbys"
  },
  "org.reviews_empty": {
   "fr": "Pas encore d'avis. Soyez le premier à recommander cette entreprise.",
@@ -228,7 +264,13 @@
   "ha": "Babu sharhi tukuna. Ka zama na farko da zai ba da shawarar wannan kamfani.",
   "nl": "Nog geen beoordelingen. Wees de eerste die dit bedrijf aanbeveelt.",
   "el": "Δεν υπάρχουν ακόμη κριτικές. Γίνετε ο πρώτος που θα προτείνει αυτή την εταιρεία.",
-  "ro": "Încă nu există recenzii. Fiți primul care recomandă această firmă."
+  "ro": "Încă nu există recenzii. Fiți primul care recomandă această firmă.",
+  "sv": "Inga omdömen ännu. Bli först med att rekommendera det här företaget.",
+  "cs": "Zatím žádná hodnocení. Buďte první, kdo tuto firmu doporučí.",
+  "hu": "Még nincs értékelés. Ajánlja elsőként ezt a céget.",
+  "da": "Ingen anmeldelser endnu. Vær den første til at anbefale denne virksomhed.",
+  "fi": "Ei vielä arvioita. Suosittele tätä yritystä ensimmäisenä.",
+  "nb": "Ingen anmeldelser ennå. Bli den første til å anbefale denne bedriften."
  },
  "org.reviews_empty_shop": {
   "fr": "Pas encore d'avis. Soyez le premier à recommander cette boutique.",
@@ -261,7 +303,13 @@
   "ha": "Babu sharhi tukuna. Ka zama na farko da zai ba da shawarar wannan shago.",
   "nl": "Nog geen beoordelingen. Wees de eerste die deze winkel aanbeveelt.",
   "el": "Δεν υπάρχουν ακόμη κριτικές. Γίνετε ο πρώτος που θα προτείνει αυτό το κατάστημα.",
-  "ro": "Încă nu există recenzii. Fiți primul care recomandă acest magazin."
+  "ro": "Încă nu există recenzii. Fiți primul care recomandă acest magazin.",
+  "sv": "Inga omdömen ännu. Bli först med att rekommendera den här butiken.",
+  "cs": "Zatím žádná hodnocení. Buďte první, kdo tento obchod doporučí.",
+  "hu": "Még nincs értékelés. Ajánlja elsőként ezt az üzletet.",
+  "da": "Ingen anmeldelser endnu. Vær den første til at anbefale denne butik.",
+  "fi": "Ei vielä arvioita. Suosittele tätä liikettä ensimmäisenä.",
+  "nb": "Ingen anmeldelser ennå. Bli den første til å anbefale denne butikken."
  },
  "org.nudge_title": {
   "fr": "Votre fiche affiche votre nom personnel",
@@ -294,7 +342,13 @@
   "ha": "Shafinka yana nuna sunanka na kashin kai",
   "nl": "Uw profiel toont uw persoonlijke naam",
   "el": "Το προφίλ σας εμφανίζει το προσωπικό σας όνομα",
-  "ro": "Profilul dvs. afișează numele dvs. personal"
+  "ro": "Profilul dvs. afișează numele dvs. personal",
+  "sv": "Din profil visar ditt personliga namn",
+  "cs": "Váš profil zobrazuje vaše osobní jméno",
+  "hu": "A profilján a személyes neve látható",
+  "da": "Din profil viser dit personlige navn",
+  "fi": "Profiilissasi näkyy henkilökohtainen nimesi",
+  "nb": "Profilen din viser ditt personlige navn"
  },
  "org.nudge_body": {
   "fr": "Indiquez le nom de votre entreprise, école ou boutique dans votre profil : il remplacera votre nom en tête de la fiche, sur la carte et dans les recherches.",
@@ -327,7 +381,13 @@
   "ha": "Rubuta sunan kamfaninka, makarantarka ko shagonka a bayananka: zai maye gurbin sunanka a saman shafi, a taswira da kuma a sakamakon bincike.",
   "nl": "Vul in uw profiel de naam van uw bedrijf, school of winkel in: die vervangt uw naam bovenaan het profiel, op de kaart en in de zoekresultaten.",
   "el": "Συμπληρώστε στο προφίλ σας το όνομα της εταιρείας, της σχολής ή του καταστήματός σας: θα αντικαταστήσει το όνομά σας στην κορυφή του προφίλ, στον χάρτη και στις αναζητήσεις.",
-  "ro": "Indicați în profil numele firmei, școlii sau magazinului: va înlocui numele dvs. în partea de sus a profilului, pe hartă și în căutări."
+  "ro": "Indicați în profil numele firmei, școlii sau magazinului: va înlocui numele dvs. în partea de sus a profilului, pe hartă și în căutări.",
+  "sv": "Lägg till namnet på ditt företag, din skola eller din butik i profilen: det ersätter ditt namn högst upp på sidan, på kartan och i sökresultaten.",
+  "cs": "Přidejte do profilu název své firmy, školy nebo obchodu: nahradí vaše jméno v horní části stránky, na mapě a ve výsledcích vyhledávání.",
+  "hu": "Adja meg a profiljában cége, iskolája vagy üzlete nevét: ez váltja fel a nevét az oldal tetején, a térképen és a keresési találatokban.",
+  "da": "Tilføj navnet på din virksomhed, skole eller butik på din profil: det erstatter dit navn øverst på siden, på kortet og i søgeresultaterne.",
+  "fi": "Lisää profiiliisi yrityksesi, oppilaitoksesi tai liikkeesi nimi: se korvaa nimesi sivun yläosassa, kartalla ja hakutuloksissa.",
+  "nb": "Legg til navnet på bedriften, skolen eller butikken din i profilen: det erstatter navnet ditt øverst på siden, på kartet og i søkeresultatene."
  },
  "org.nudge_cta": {
   "fr": "Compléter ma fiche",
@@ -360,7 +420,13 @@
   "ha": "Kammala shafina",
   "nl": "Mijn profiel aanvullen",
   "el": "Ολοκλήρωση προφίλ",
-  "ro": "Completează profilul"
+  "ro": "Completează profilul",
+  "sv": "Komplettera min profil",
+  "cs": "Doplnit můj profil",
+  "hu": "Profilom kiegészítése",
+  "da": "Udfyld min profil",
+  "fi": "Täydennä profiilini",
+  "nb": "Fullfør profilen min"
  },
  "org.label_company": {
   "fr": "Fiche entreprise",
@@ -393,7 +459,13 @@
   "ha": "Shafin kamfani",
   "nl": "Bedrijfsprofiel",
   "el": "Προφίλ εταιρείας",
-  "ro": "Profil de firmă"
+  "ro": "Profil de firmă",
+  "sv": "Företagsprofil",
+  "cs": "Profil firmy",
+  "hu": "Céges profil",
+  "da": "Virksomhedsprofil",
+  "fi": "Yritysprofiili",
+  "nb": "Bedriftsprofil"
  },
  "org.label_school": {
   "fr": "Fiche école",
@@ -426,7 +498,13 @@
   "ha": "Shafin makaranta",
   "nl": "Schoolprofiel",
   "el": "Προφίλ σχολής",
-  "ro": "Profil de școală"
+  "ro": "Profil de școală",
+  "sv": "Skolprofil",
+  "cs": "Profil školy",
+  "hu": "Iskolai profil",
+  "da": "Skoleprofil",
+  "fi": "Oppilaitosprofiili",
+  "nb": "Skoleprofil"
  },
  "org.label_shop": {
   "fr": "Fiche boutique",
@@ -459,6 +537,12 @@
   "ha": "Shafin shago",
   "nl": "Winkelprofiel",
   "el": "Προφίλ καταστήματος",
-  "ro": "Profil de magazin"
+  "ro": "Profil de magazin",
+  "sv": "Butiksprofil",
+  "cs": "Profil obchodu",
+  "hu": "Üzleti profil",
+  "da": "Butiksprofil",
+  "fi": "Liikkeen profiili",
+  "nb": "Butikkprofil"
  }
 }

@@ -29,12 +29,14 @@ _FMT_DEFAULTS = {"fee": int(PLATFORM_FEE_PCT), "pilot_share": int(PILOT_SHARE_PC
 # translations/<code>.json et fusionnees a l'import (voir _load_extra).
 SUPPORTED = ("fr", "en", "es", "ru", "hi", "uk", "tr", "ur", "bn", "ar", "pt", "de", "vi", "id",
              "zh", "ja", "it", "sw", "tl", "fa", "ko", "pl",
-             "am", "ne", "th", "ta", "he", "ha", "nl", "el", "ro")
+             "am", "ne", "th", "ta", "he", "ha", "nl", "el", "ro",
+             "sv", "cs", "hu", "da", "fi", "nb")
 DEFAULT = "fr"
 COOKIE = "aube_lang"
 COOKIE_MAX_AGE = 60 * 60 * 24 * 365  # 1 an
 # Codes annonces par les navigateurs qui different du notre.
-ACCEPT_ALIASES = {"fil": "tl"}
+# Norvegien : « no » (generique) et « nn » (nynorsk) menent au bokmal.
+ACCEPT_ALIASES = {"fil": "tl", "no": "nb", "nn": "nb"}
 
 # Metadonnees d'affichage du selecteur : nom natif + drapeau. Seules les langues
 # de SUPPORTED apparaissent dans le menu ; les autres sont pretes pour le jour ou
@@ -71,6 +73,12 @@ LANGUAGE_META = {
     "nl": ("Nederlands", "🇳🇱"),
     "el": ("Ελληνικά",   "🇬🇷"),
     "ro": ("Română",     "🇷🇴"),
+    "sv": ("Svenska",    "🇸🇪"),
+    "cs": ("Čeština",    "🇨🇿"),
+    "hu": ("Magyar",     "🇭🇺"),
+    "da": ("Dansk",      "🇩🇰"),
+    "fi": ("Suomi",      "🇫🇮"),
+    "nb": ("Norsk",      "🇳🇴"),
 }
 
 # Palettes d'accent de l'interface : le nom est celui d'un ciel, la couleur
@@ -113,6 +121,7 @@ LOCALES = {
     "fr": "fr_CA", "en": "en_US", "es": "es_ES", "pt": "pt_BR", "de": "de_DE",
     "it": "it_IT", "ru": "ru_RU", "ar": "ar_AR", "zh": "zh_CN", "hi": "hi_IN",
     "uk": "uk_UA", "tr": "tr_TR", "ur": "ur_PK", "bn": "bn_BD", "vi": "vi_VN", "id": "id_ID",
+    "sv": "sv_SE", "cs": "cs_CZ", "hu": "hu_HU", "da": "da_DK", "fi": "fi_FI", "nb": "nb_NO",
 }
 
 
@@ -2029,7 +2038,7 @@ try:
 except (OSError, ValueError):
     pass
 
-# Offres d'emploi deposees par les entreprises (2026-09-25) : les 31 langues
+# Offres d'emploi deposees par les entreprises (2026-09-25) : toutes les langues
 # dans un seul fichier, translations/_jobs.json = {cle: {code: texte}}. Un
 # fichier illisible est journalise : ses cles manqueraient partout (le test
 # tests/test_opportunities_offres.py le verifie).
@@ -2043,7 +2052,7 @@ except (OSError, ValueError) as _exc:
     _logging.getLogger("aubepilot.i18n").error("translations/_jobs.json illisible : %s", _exc)
 
 # Premier contact (message direct au pilote depuis sa fiche, 2026-09-27) :
-# meme forme que _jobs.json, les 31 langues dans un seul fichier.
+# meme forme que _jobs.json, toutes les langues dans un seul fichier.
 _CONTACT_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "translations", "_contact.json")
 try:
     with open(_CONTACT_FILE, encoding="utf-8") as _f:
@@ -2166,7 +2175,8 @@ except (OSError, ValueError) as _exc:
     _logging.getLogger("aubepilot.i18n").error("translations/_livrables.json illisible : %s", _exc)
 
 EXTRA_LANGS = ("ar", "pt", "de", "vi", "id", "zh", "ja", "it", "sw", "tl", "fa", "ko", "pl",
-               "am", "ne", "th", "ta", "he", "ha", "nl", "el", "ro")
+               "am", "ne", "th", "ta", "he", "ha", "nl", "el", "ro",
+               "sv", "cs", "hu", "da", "fi", "nb")
 _TRANSLATIONS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "translations")
 
 

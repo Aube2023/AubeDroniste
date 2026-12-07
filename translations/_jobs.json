@@ -30,7 +30,13 @@
   "ha": "Saka tallan aiki kyauta",
   "nl": "Plaats gratis een vacature",
   "el": "Δημοσιεύστε αγγελία εργασίας δωρεάν",
-  "ro": "Publicați gratuit o ofertă de muncă"
+  "ro": "Publicați gratuit o ofertă de muncă",
+  "sv": "Publicera en tjänst gratis",
+  "cs": "Zveřejnit pracovní nabídku zdarma",
+  "hu": "Állásajánlat ingyenes közzététele",
+  "da": "Slå et job op gratis",
+  "fi": "Julkaise työpaikkailmoitus maksutta",
+  "nb": "Publiser en stilling gratis"
  },
  "job.cta_lead": {
   "fr": "Entreprises et écoles : publiez vos postes avec votre logo. C'est gratuit, et chaque offre est vérifiée avant sa mise en ligne.",
@@ -63,7 +69,13 @@
   "ha": "Kamfanoni da makarantu: ku saka guraben aikinku tare da tambarinku. Kyauta ne, kuma ana duba kowane talla kafin a wallafa shi.",
   "nl": "Bedrijven en scholen: plaats uw vacatures met uw logo. Het is gratis en elke vacature wordt gecontroleerd voordat ze online komt.",
   "el": "Εταιρείες και σχολές: δημοσιεύστε τις θέσεις σας με το λογότυπό σας. Είναι δωρεάν και κάθε αγγελία ελέγχεται πριν δημοσιευτεί.",
-  "ro": "Companii și școli: publicați posturile cu logoul dumneavoastră. Este gratuit, iar fiecare ofertă este verificată înainte de publicare."
+  "ro": "Companii și școli: publicați posturile cu logoul dumneavoastră. Este gratuit, iar fiecare ofertă este verificată înainte de publicare.",
+  "sv": "Företag och skolor: publicera era lediga tjänster med er logotyp. Det är gratis och varje annons granskas innan den publiceras.",
+  "cs": "Firmy a školy: zveřejněte svá volná místa i s logem. Je to zdarma a každý inzerát před zveřejněním kontrolujeme.",
+  "hu": "Cégek és iskolák: tegyék közzé álláshirdetéseiket a logójukkal. Ingyenes, és minden hirdetést ellenőrzünk a megjelenés előtt.",
+  "da": "Virksomheder og skoler: slå jeres ledige stillinger op med jeres logo. Det er gratis, og hvert opslag kontrolleres, før det går live.",
+  "fi": "Yritykset ja oppilaitokset: julkaiskaa avoimet paikkanne logonne kanssa. Se on maksutonta, ja jokainen ilmoitus tarkistetaan ennen julkaisua.",
+  "nb": "Bedrifter og skoler: publiser ledige stillinger med logoen deres. Det er gratis, og hver annonse kontrolleres før den publiseres."
  },
  "job.direct_source": {
   "fr": "Offre déposée sur AubePilot par l'employeur",
@@ -96,7 +108,13 @@
   "ha": "Ma'aikaci ne ya saka shi a AubePilot",
   "nl": "Door de werkgever op AubePilot geplaatst",
   "el": "Δημοσιεύτηκε στο AubePilot από τον εργοδότη",
-  "ro": "Ofertă publicată pe AubePilot de angajator"
+  "ro": "Ofertă publicată pe AubePilot de angajator",
+  "sv": "Publicerad på AubePilot av arbetsgivaren",
+  "cs": "Zveřejněno na AubePilot zaměstnavatelem",
+  "hu": "A munkáltató tette közzé az AubePiloton",
+  "da": "Slået op på AubePilot af arbejdsgiveren",
+  "fi": "Työnantajan julkaisema AubePilotissa",
+  "nb": "Publisert på AubePilot av arbeidsgiveren"
  },
  "job.form_h1": {
   "fr": "Publier une offre d'emploi",
@@ -129,7 +147,13 @@
   "ha": "Saka tallan aiki",
   "nl": "Een vacature plaatsen",
   "el": "Δημοσίευση αγγελίας εργασίας",
-  "ro": "Publicați o ofertă de muncă"
+  "ro": "Publicați o ofertă de muncă",
+  "sv": "Publicera en tjänst",
+  "cs": "Zveřejnit pracovní nabídku",
+  "hu": "Állásajánlat közzététele",
+  "da": "Slå et job op",
+  "fi": "Julkaise työpaikkailmoitus",
+  "nb": "Publiser en stilling"
  },
  "job.edit_h1": {
   "fr": "Modifier l'offre",
@@ -162,7 +186,13 @@
   "ha": "Gyara tallan",
   "nl": "Vacature bewerken",
   "el": "Επεξεργασία αγγελίας",
-  "ro": "Modificați oferta"
+  "ro": "Modificați oferta",
+  "sv": "Redigera platsannonsen",
+  "cs": "Upravit pracovní inzerát",
+  "hu": "Álláshirdetés szerkesztése",
+  "da": "Redigér jobopslaget",
+  "fi": "Muokkaa työpaikkailmoitusta",
+  "nb": "Rediger stillingsannonsen"
  },
  "job.form_lead": {
   "fr": "Gratuit. Chaque offre, et chaque modification, est vérifiée par l'équipe AubePilot avant sa mise en ligne, en général sous 24 h.",
@@ -195,7 +225,13 @@
   "ha": "Kyauta ne. Tawagar AubePilot na duba kowane talla, da kowane gyaransa, kafin a wallafa shi, yawanci cikin awa 24.",
   "nl": "Gratis. Elke vacature, en elke wijziging, wordt door het AubePilot-team gecontroleerd voordat ze online komt, meestal binnen 24 uur.",
   "el": "Δωρεάν. Κάθε αγγελία, και κάθε αλλαγή της, ελέγχεται από την ομάδα του AubePilot πριν δημοσιευτεί, συνήθως μέσα σε 24 ώρες.",
-  "ro": "Gratuit. Fiecare ofertă, și fiecare modificare, este verificată de echipa AubePilot înainte de publicare, de regulă în 24 de ore."
+  "ro": "Gratuit. Fiecare ofertă, și fiecare modificare, este verificată de echipa AubePilot înainte de publicare, de regulă în 24 de ore.",
+  "sv": "Gratis. Varje platsannons, och varje ändring av den, granskas av AubePilot-teamet innan den publiceras, oftast inom 24 h.",
+  "cs": "Zdarma. Každý pracovní inzerát i každou jeho změnu kontroluje tým AubePilot před zveřejněním, obvykle do 24 h.",
+  "hu": "Ingyenes. Minden álláshirdetést és annak minden módosítását az AubePilot csapata ellenőrzi a megjelenés előtt, általában 24 órán belül.",
+  "da": "Gratis. Hvert jobopslag og hver ændring kontrolleres af AubePilot-teamet, før det går live, normalt inden for 24 t.",
+  "fi": "Maksuton. AubePilot-tiimi tarkistaa jokaisen työpaikkailmoituksen ja sen jokaisen muutoksen ennen julkaisua, yleensä 24 tunnin kuluessa.",
+  "nb": "Gratis. Hver stillingsannonse, og hver endring av den, kontrolleres av AubePilot-teamet før publisering, vanligvis innen 24 t."
  },
  "job.aside_logo": {
   "fr": "Votre logo s'affiche sur l'offre et dans la liste des emplois.",
@@ -228,7 +264,13 @@
   "ha": "Tambarinku yana bayyana a kan tallan da cikin jerin ayyuka.",
   "nl": "Uw logo staat bij de vacature en in de vacaturelijst.",
   "el": "Το λογότυπό σας εμφανίζεται στην αγγελία και στη λίστα θέσεων.",
-  "ro": "Logoul dumneavoastră apare în ofertă și în lista de locuri de muncă."
+  "ro": "Logoul dumneavoastră apare în ofertă și în lista de locuri de muncă.",
+  "sv": "Er logotyp visas i annonsen och i listan över jobb.",
+  "cs": "Vaše logo se zobrazí u inzerátu a v seznamu pracovních nabídek.",
+  "hu": "A logója megjelenik a hirdetésen és az állások listájában.",
+  "da": "Dit logo vises på opslaget og i joblisten.",
+  "fi": "Logosi näkyy ilmoituksessa ja työpaikkaluettelossa.",
+  "nb": "Logoen din vises på annonsen og i stillingslisten."
  },
  "job.aside_alerts": {
   "fr": "Les pilotes de votre pays la reçoivent dans le courriel du lundi.",
@@ -261,7 +303,13 @@
   "ha": "Matuka jirage a ƙasarku suna samun sa a imel na ranar Litinin.",
   "nl": "Piloten in uw land ontvangen haar in de e-mail van maandag.",
   "el": "Οι χειριστές της χώρας σας τη λαμβάνουν στο email της Δευτέρας.",
-  "ro": "Piloții din țara dumneavoastră o primesc în e-mailul de luni."
+  "ro": "Piloții din țara dumneavoastră o primesc în e-mailul de luni.",
+  "sv": "Piloter i ert land får den i måndagsmejlet.",
+  "cs": "Piloti ve vaší zemi jej dostanou v pondělním e-mailu.",
+  "hu": "Az Ön országában lévő pilóták megkapják a hétfői e-mailben.",
+  "da": "Piloter i dit land modtager det i mandagsmailen.",
+  "fi": "Maasi lentäjät saavat sen maanantain sähköpostissa.",
+  "nb": "Piloter i landet ditt får den i e-posten på mandag."
  },
  "job.aside_google": {
   "fr": "La fiche est balisée pour les résultats emploi de Google.",
@@ -294,7 +342,13 @@
   "ha": "An shirya shafin tallan domin sakamakon neman aiki na Google.",
   "nl": "De vacaturepagina is opgemaakt voor de vacatureresultaten van Google.",
   "el": "Η σελίδα της αγγελίας είναι σημασμένη για τα αποτελέσματα εργασίας της Google.",
-  "ro": "Pagina ofertei este marcată pentru rezultatele de locuri de muncă Google."
+  "ro": "Pagina ofertei este marcată pentru rezultatele de locuri de muncă Google.",
+  "sv": "Annonsen är märkt för Googles jobbsökresultat.",
+  "cs": "Inzerát je označen pro výsledky vyhledávání pracovních nabídek Google.",
+  "hu": "A hirdetés jelölést kap a Google álláskeresési találataihoz.",
+  "da": "Opslaget er opmærket til Googles jobresultater.",
+  "fi": "Ilmoitus on merkitty Googlen työpaikkahakutuloksia varten.",
+  "nb": "Annonsen er merket for Googles stillingsresultater."
  },
  "job.f_title": {
   "fr": "Intitulé du poste",
@@ -327,7 +381,13 @@
   "ha": "Sunan matsayi",
   "nl": "Functietitel",
   "el": "Τίτλος θέσης",
-  "ro": "Denumirea postului"
+  "ro": "Denumirea postului",
+  "sv": "Tjänstens titel",
+  "cs": "Název pozice",
+  "hu": "Munkakör megnevezése",
+  "da": "Stillingsbetegnelse",
+  "fi": "Tehtävänimike",
+  "nb": "Stillingstittel"
  },
  "job.f_title_ph": {
   "fr": "Pilote de drone, opérations avancées",
@@ -360,7 +420,13 @@
   "ha": "Matukin jirgi mara matuki, ayyuka na gaba",
   "nl": "Dronepiloot, geavanceerde operaties",
   "el": "Χειριστής drone, προηγμένες επιχειρήσεις",
-  "ro": "Pilot de dronă, operațiuni avansate"
+  "ro": "Pilot de dronă, operațiuni avansate",
+  "sv": "Drönarpilot, avancerade operationer",
+  "cs": "Pilot dronu, pokročilé operace",
+  "hu": "Drónpilóta, speciális műveletek",
+  "da": "Dronepilot, avancerede operationer",
+  "fi": "Drone-lentäjä, vaativat lennot",
+  "nb": "Dronepilot, avanserte operasjoner"
  },
  "job.f_org": {
   "fr": "Entreprise ou organisme",
@@ -393,7 +459,13 @@
   "ha": "Kamfani ko ƙungiya",
   "nl": "Bedrijf of organisatie",
   "el": "Εταιρεία ή οργανισμός",
-  "ro": "Companie sau organizație"
+  "ro": "Companie sau organizație",
+  "sv": "Företag eller organisation",
+  "cs": "Firma nebo organizace",
+  "hu": "Cég vagy szervezet",
+  "da": "Virksomhed eller organisation",
+  "fi": "Yritys tai organisaatio",
+  "nb": "Bedrift eller organisasjon"
  },
  "job.f_region": {
   "fr": "Province, État ou région",
@@ -426,7 +498,13 @@
   "ha": "Lardi, jiha ko yanki",
   "nl": "Provincie, staat of regio",
   "el": "Επαρχία, πολιτεία ή περιφέρεια",
-  "ro": "Provincie, stat sau regiune"
+  "ro": "Provincie, stat sau regiune",
+  "sv": "Provins, delstat eller region",
+  "cs": "Kraj, stát nebo region",
+  "hu": "Megye, állam vagy régió",
+  "da": "Provins, stat eller region",
+  "fi": "Maakunta, osavaltio tai alue",
+  "nb": "Provins, delstat eller region"
  },
  "job.f_city": {
   "fr": "Ville",
@@ -459,7 +537,13 @@
   "ha": "Birni",
   "nl": "Plaats",
   "el": "Πόλη",
-  "ro": "Oraș"
+  "ro": "Oraș",
+  "sv": "Ort",
+  "cs": "Město",
+  "hu": "Település",
+  "da": "By",
+  "fi": "Kaupunki",
+  "nb": "By"
  },
  "job.f_choose": {
   "fr": "Choisir…",
@@ -492,7 +576,13 @@
   "ha": "Zaɓi…",
   "nl": "Kiezen…",
   "el": "Επιλέξτε…",
-  "ro": "Alegeți…"
+  "ro": "Alegeți…",
+  "sv": "Välj…",
+  "cs": "Vyberte…",
+  "hu": "Válasszon…",
+  "da": "Vælg…",
+  "fi": "Valitse…",
+  "nb": "Velg…"
  },
  "job.f_type": {
   "fr": "Type de poste",
@@ -525,7 +615,13 @@
   "ha": "Nau'in aiki",
   "nl": "Soort dienstverband",
   "el": "Είδος απασχόλησης",
-  "ro": "Tipul postului"
+  "ro": "Tipul postului",
+  "sv": "Anställningsform",
+  "cs": "Typ úvazku",
+  "hu": "Foglalkoztatás típusa",
+  "da": "Ansættelsesform",
+  "fi": "Työsuhteen tyyppi",
+  "nb": "Stillingstype"
  },
  "job.type.full_time": {
   "fr": "Temps plein",
@@ -558,7 +654,13 @@
   "ha": "Cikakken lokaci",
   "nl": "Voltijd",
   "el": "Πλήρης απασχόληση",
-  "ro": "Normă întreagă"
+  "ro": "Normă întreagă",
+  "sv": "Heltid",
+  "cs": "Plný úvazek",
+  "hu": "Teljes munkaidő",
+  "da": "Fuldtid",
+  "fi": "Kokoaikainen",
+  "nb": "Heltid"
  },
  "job.type.part_time": {
   "fr": "Temps partiel",
@@ -591,7 +693,13 @@
   "ha": "Rabin lokaci",
   "nl": "Deeltijd",
   "el": "Μερική απασχόληση",
-  "ro": "Normă parțială"
+  "ro": "Normă parțială",
+  "sv": "Deltid",
+  "cs": "Částečný úvazek",
+  "hu": "Részmunkaidő",
+  "da": "Deltid",
+  "fi": "Osa-aikainen",
+  "nb": "Deltid"
  },
  "job.type.contract": {
   "fr": "Contrat",
@@ -624,7 +732,13 @@
   "ha": "Kwangila",
   "nl": "Contract",
   "el": "Σύμβαση",
-  "ro": "Contract"
+  "ro": "Contract",
+  "sv": "Visstid/kontrakt",
+  "cs": "Smlouva",
+  "hu": "Szerződéses",
+  "da": "Kontrakt",
+  "fi": "Määräaikainen sopimus",
+  "nb": "Kontrakt"
  },
  "job.type.internship": {
   "fr": "Stage",
@@ -657,7 +771,13 @@
   "ha": "Horon aiki",
   "nl": "Stage",
   "el": "Πρακτική άσκηση",
-  "ro": "Stagiu"
+  "ro": "Stagiu",
+  "sv": "Praktik",
+  "cs": "Stáž",
+  "hu": "Szakmai gyakorlat",
+  "da": "Praktik",
+  "fi": "Harjoittelu",
+  "nb": "Praksisplass"
  },
  "job.type.seasonal": {
   "fr": "Saisonnier",
@@ -690,7 +810,13 @@
   "ha": "Na lokaci-lokaci",
   "nl": "Seizoenswerk",
   "el": "Εποχική",
-  "ro": "Sezonier"
+  "ro": "Sezonier",
+  "sv": "Säsongsanställning",
+  "cs": "Sezónní práce",
+  "hu": "Szezonális",
+  "da": "Sæsonarbejde",
+  "fi": "Kausityö",
+  "nb": "Sesong"
  },
  "job.type.freelance": {
   "fr": "Travailleur autonome",
@@ -723,7 +849,13 @@
   "ha": "Aikin kai",
   "nl": "Freelance",
   "el": "Ελεύθερος επαγγελματίας",
-  "ro": "Colaborator independent"
+  "ro": "Colaborator independent",
+  "sv": "Frilans",
+  "cs": "Na volné noze",
+  "hu": "Szabadúszó",
+  "da": "Freelance",
+  "fi": "Freelancer",
+  "nb": "Frilans"
  },
  "job.f_salary": {
   "fr": "Salaire (facultatif)",
@@ -756,7 +888,13 @@
   "ha": "Albashi (na zaɓi)",
   "nl": "Salaris (optioneel)",
   "el": "Μισθός (προαιρετικό)",
-  "ro": "Salariu (opțional)"
+  "ro": "Salariu (opțional)",
+  "sv": "Lön (valfritt)",
+  "cs": "Mzda (nepovinné)",
+  "hu": "Fizetés (nem kötelező)",
+  "da": "Løn (valgfrit)",
+  "fi": "Palkka (valinnainen)",
+  "nb": "Lønn (valgfritt)"
  },
  "job.f_salary_ph": {
   "fr": "Ex. 28 à 35 $ de l'heure",
@@ -789,7 +927,13 @@
   "ha": "Misali: $28 zuwa $35 a awa",
   "nl": "Bijv. 28 tot 35 $ per uur",
   "el": "Π.χ. 28 έως 35 $ την ώρα",
-  "ro": "De ex. 28–35 $ pe oră"
+  "ro": "De ex. 28–35 $ pe oră",
+  "sv": "T.ex. 280 till 350 kr i timmen",
+  "cs": "Např. 28 až 35 $ za hodinu",
+  "hu": "Pl. óránként 28–35 $",
+  "da": "F.eks. 28 til 35 $ i timen",
+  "fi": "Esim. 28–35 $ tunnilta",
+  "nb": "F.eks. 280 til 350 kr i timen"
  },
  "job.f_description": {
   "fr": "Description du poste",
@@ -822,7 +966,13 @@
   "ha": "Bayanin aiki",
   "nl": "Functieomschrijving",
   "el": "Περιγραφή θέσης",
-  "ro": "Descrierea postului"
+  "ro": "Descrierea postului",
+  "sv": "Beskrivning av tjänsten",
+  "cs": "Popis pozice",
+  "hu": "Munkaköri leírás",
+  "da": "Stillingsbeskrivelse",
+  "fi": "Työn kuvaus",
+  "nb": "Stillingsbeskrivelse"
  },
  "job.f_description_hint": {
   "fr": "Missions, brevet exigé, matériel, lieu, horaires, avantages. 80 caractères au moins.",
@@ -855,7 +1005,13 @@
   "ha": "Ayyuka, takardar shaidar da ake bukata, kayan aiki, wuri, lokutan aiki, alfanu. Aƙalla haruffa 80.",
   "nl": "Taken, vereist brevet, uitrusting, locatie, werktijden, voordelen. Minstens 80 tekens.",
   "el": "Καθήκοντα, απαιτούμενο πτυχίο, εξοπλισμός, τοποθεσία, ωράριο, παροχές. Τουλάχιστον 80 χαρακτήρες.",
-  "ro": "Sarcini, certificat cerut, echipament, loc, program, beneficii. Cel puțin 80 de caractere."
+  "ro": "Sarcini, certificat cerut, echipament, loc, program, beneficii. Cel puțin 80 de caractere.",
+  "sv": "Arbetsuppgifter, krav på certifikat, utrustning, plats, arbetstider, förmåner. Minst 80 tecken.",
+  "cs": "Náplň práce, požadované osvědčení, vybavení, místo, pracovní doba, benefity. Alespoň 80 znaků.",
+  "hu": "Feladatok, szükséges tanúsítvány, felszerelés, helyszín, munkarend, juttatások. Legalább 80 karakter.",
+  "da": "Opgaver, krævet certifikat, udstyr, arbejdssted, arbejdstider, goder. Mindst 80 tegn.",
+  "fi": "Tehtävät, vaadittava pätevyys, kalusto, sijainti, työajat, edut. Vähintään 80 merkkiä.",
+  "nb": "Oppgaver, påkrevd sertifikat, utstyr, sted, arbeidstid, goder. Minst 80 tegn."
  },
  "job.f_apply_url": {
   "fr": "Lien pour postuler",
@@ -888,7 +1044,13 @@
   "ha": "Mahaɗin neman aiki",
   "nl": "Link om te solliciteren",
   "el": "Σύνδεσμος αίτησης",
-  "ro": "Link pentru aplicare"
+  "ro": "Link pentru aplicare",
+  "sv": "Länk för ansökan",
+  "cs": "Odkaz pro podání přihlášky",
+  "hu": "Jelentkezési link",
+  "da": "Link til ansøgning",
+  "fi": "Hakulinkki",
+  "nb": "Søknadslenke"
  },
  "job.f_apply_email": {
   "fr": "Courriel pour postuler",
@@ -921,7 +1083,13 @@
   "ha": "Imel na neman aiki",
   "nl": "E-mailadres om te solliciteren",
   "el": "Email αίτησης",
-  "ro": "E-mail pentru aplicare"
+  "ro": "E-mail pentru aplicare",
+  "sv": "E-post för ansökan",
+  "cs": "E-mail pro přihlášky",
+  "hu": "Jelentkezési e-mail-cím",
+  "da": "E-mail til ansøgning",
+  "fi": "Hakemusten sähköposti",
+  "nb": "E-post for søknader"
  },
  "job.f_apply_hint": {
   "fr": "Remplissez au moins l'un des deux. Le courriel sera affiché sur l'offre.",
@@ -954,7 +1122,13 @@
   "ha": "Cika aƙalla ɗaya daga cikin biyun. Za a nuna imel ɗin a kan tallan.",
   "nl": "Vul minstens een van de twee in. Het e-mailadres wordt bij de vacature getoond.",
   "el": "Συμπληρώστε τουλάχιστον ένα από τα δύο. Το email θα εμφανίζεται στην αγγελία.",
-  "ro": "Completați cel puțin unul dintre cele două. Adresa de e-mail va fi afișată în ofertă."
+  "ro": "Completați cel puțin unul dintre cele două. Adresa de e-mail va fi afișată în ofertă.",
+  "sv": "Fyll i minst ett av de två fälten. E-postadressen visas i annonsen.",
+  "cs": "Vyplňte alespoň jedno z obou polí. E-mailová adresa se zobrazí v inzerátu.",
+  "hu": "A kettő közül legalább az egyiket töltse ki. Az e-mail-cím megjelenik a hirdetésen.",
+  "da": "Udfyld mindst ét af de to felter. E-mailadressen vises på opslaget.",
+  "fi": "Täytä vähintään toinen. Sähköpostiosoite näytetään ilmoituksessa.",
+  "nb": "Fyll ut minst ett av de to feltene. E-postadressen vises på annonsen."
  },
  "job.f_closes": {
   "fr": "Fin de publication (facultatif)",
@@ -987,7 +1161,13 @@
   "ha": "Ƙarshen wallafawa (na zaɓi)",
   "nl": "Einde van de publicatie (optioneel)",
   "el": "Λήξη δημοσίευσης (προαιρετικό)",
-  "ro": "Sfârșitul publicării (opțional)"
+  "ro": "Sfârșitul publicării (opțional)",
+  "sv": "Sista publiceringsdag (valfritt)",
+  "cs": "Konec zveřejnění (nepovinné)",
+  "hu": "Megjelenés vége (nem kötelező)",
+  "da": "Slutdato for opslaget (valgfrit)",
+  "fi": "Julkaisun päättyminen (valinnainen)",
+  "nb": "Publiseringsslutt (valgfritt)"
  },
  "job.f_closes_hint": {
   "fr": "Sans date, l'offre reste en ligne {days} jours. Au plus {max} jours.",
@@ -1020,7 +1200,13 @@
   "ha": "Idan babu kwanan wata, tallan zai kasance a kan layi na kwanaki {days}. Iyakar kwanaki {max}.",
   "nl": "Zonder datum blijft de vacature {days} dagen online. Hoogstens {max} dagen.",
   "el": "Χωρίς ημερομηνία, η αγγελία μένει online {days} ημέρες. Το πολύ {max} ημέρες.",
-  "ro": "Fără dată, oferta rămâne online {days} de zile. Cel mult {max} de zile."
+  "ro": "Fără dată, oferta rămâne online {days} de zile. Cel mult {max} de zile.",
+  "sv": "Utan datum ligger annonsen ute i {days} dagar. Högst {max} dagar.",
+  "cs": "Bez data zůstane inzerát online {days} dní. Nejvýše {max} dní.",
+  "hu": "Dátum nélkül a hirdetés {days} napig marad fenn. Legfeljebb {max} nap.",
+  "da": "Uden dato forbliver opslaget online i {days} dage. Højst {max} dage.",
+  "fi": "Ilman päivämäärää ilmoitus on verkossa {days} päivää. Enintään {max} päivää.",
+  "nb": "Uten dato ligger annonsen ute i {days} dager. Høyst {max} dager."
  },
  "job.f_logo": {
   "fr": "Logo de l'entreprise (facultatif)",
@@ -1053,7 +1239,13 @@
   "ha": "Tambarin kamfani (na zaɓi)",
   "nl": "Bedrijfslogo (optioneel)",
   "el": "Λογότυπο εταιρείας (προαιρετικό)",
-  "ro": "Logoul companiei (opțional)"
+  "ro": "Logoul companiei (opțional)",
+  "sv": "Företagets logotyp (valfritt)",
+  "cs": "Logo firmy (nepovinné)",
+  "hu": "Cég logója (nem kötelező)",
+  "da": "Virksomhedens logo (valgfrit)",
+  "fi": "Yrityksen logo (valinnainen)",
+  "nb": "Bedriftslogo (valgfritt)"
  },
  "job.f_logo_hint": {
   "fr": "PNG, JPG ou WebP, {mb} Mo au plus. Il s'affiche sur toutes vos offres.",
@@ -1086,7 +1278,13 @@
   "ha": "PNG, JPG ko WebP, bai wuce MB {mb} ba. Yana bayyana a kan dukan tallace-tallacenku.",
   "nl": "PNG, JPG of WebP, hoogstens {mb} MB. Het staat bij al uw vacatures.",
   "el": "PNG, JPG ή WebP, έως {mb} MB. Εμφανίζεται σε όλες τις αγγελίες σας.",
-  "ro": "PNG, JPG sau WebP, cel mult {mb} MB. Apare în toate ofertele dumneavoastră."
+  "ro": "PNG, JPG sau WebP, cel mult {mb} MB. Apare în toate ofertele dumneavoastră.",
+  "sv": "PNG, JPG eller WebP, högst {mb} MB. Den visas i alla era annonser.",
+  "cs": "PNG, JPG nebo WebP, nejvýše {mb} MB. Zobrazí se u všech vašich inzerátů.",
+  "hu": "PNG, JPG vagy WebP, legfeljebb {mb} MB. Minden hirdetésén megjelenik.",
+  "da": "PNG, JPG eller WebP, højst {mb} MB. Det vises på alle dine opslag.",
+  "fi": "PNG, JPG tai WebP, enintään {mb} Mt. Se näkyy kaikissa ilmoituksissasi.",
+  "nb": "PNG, JPG eller WebP, høyst {mb} MB. Den vises på alle annonsene dine."
  },
  "job.f_submit": {
   "fr": "Envoyer pour vérification",
@@ -1119,7 +1317,13 @@
   "ha": "Aika don a duba",
   "nl": "Ter controle versturen",
   "el": "Υποβολή για έλεγχο",
-  "ro": "Trimiteți spre verificare"
+  "ro": "Trimiteți spre verificare",
+  "sv": "Skicka för granskning",
+  "cs": "Odeslat ke kontrole",
+  "hu": "Beküldés ellenőrzésre",
+  "da": "Send til kontrol",
+  "fi": "Lähetä tarkistettavaksi",
+  "nb": "Send til kontroll"
  },
  "job.err_title": {
   "fr": "Indiquez l'intitulé du poste.",
@@ -1152,7 +1356,13 @@
   "ha": "Rubuta sunan matsayin.",
   "nl": "Vul de functietitel in.",
   "el": "Συμπληρώστε τον τίτλο της θέσης.",
-  "ro": "Indicați denumirea postului."
+  "ro": "Indicați denumirea postului.",
+  "sv": "Ange tjänstens titel.",
+  "cs": "Zadejte název pozice.",
+  "hu": "Adja meg a munkakör megnevezését.",
+  "da": "Angiv stillingsbetegnelsen.",
+  "fi": "Anna tehtävänimike.",
+  "nb": "Skriv inn stillingstittelen."
  },
  "job.err_org": {
   "fr": "Indiquez le nom de l'entreprise.",
@@ -1185,7 +1395,13 @@
   "ha": "Rubuta sunan kamfanin.",
   "nl": "Vul de bedrijfsnaam in.",
   "el": "Συμπληρώστε το όνομα της εταιρείας.",
-  "ro": "Indicați numele companiei."
+  "ro": "Indicați numele companiei.",
+  "sv": "Ange företagets namn.",
+  "cs": "Zadejte název firmy.",
+  "hu": "Adja meg a cég nevét.",
+  "da": "Angiv virksomhedens navn.",
+  "fi": "Anna yrityksen nimi.",
+  "nb": "Skriv inn bedriftsnavnet."
  },
  "job.err_country": {
   "fr": "Choisissez le pays du poste.",
@@ -1218,7 +1434,13 @@
   "ha": "Zaɓi ƙasar aikin.",
   "nl": "Kies het land van de vacature.",
   "el": "Επιλέξτε τη χώρα της θέσης.",
-  "ro": "Alegeți țara postului."
+  "ro": "Alegeți țara postului.",
+  "sv": "Välj land för tjänsten.",
+  "cs": "Vyberte zemi pracovního místa.",
+  "hu": "Válassza ki az állás országát.",
+  "da": "Vælg det land, jobbet er i.",
+  "fi": "Valitse työpaikan maa.",
+  "nb": "Velg landet stillingen er i."
  },
  "job.err_description": {
   "fr": "La description doit compter 80 caractères au moins.",
@@ -1251,7 +1473,13 @@
   "ha": "Dole bayanin ya kai aƙalla haruffa 80.",
   "nl": "De omschrijving moet minstens 80 tekens bevatten.",
   "el": "Η περιγραφή πρέπει να έχει τουλάχιστον 80 χαρακτήρες.",
-  "ro": "Descrierea trebuie să aibă cel puțin 80 de caractere."
+  "ro": "Descrierea trebuie să aibă cel puțin 80 de caractere.",
+  "sv": "Beskrivningen måste vara minst 80 tecken lång.",
+  "cs": "Popis musí mít alespoň 80 znaků.",
+  "hu": "A leírásnak legalább 80 karakter hosszúnak kell lennie.",
+  "da": "Beskrivelsen skal være på mindst 80 tegn.",
+  "fi": "Kuvauksen on oltava vähintään 80 merkkiä pitkä.",
+  "nb": "Beskrivelsen må være minst 80 tegn lang."
  },
  "job.err_apply": {
   "fr": "Indiquez un lien valide ou un courriel pour postuler.",
@@ -1284,7 +1512,13 @@
   "ha": "Rubuta ingantaccen mahaɗi ko imel na neman aiki.",
   "nl": "Vul een geldige link of een e-mailadres in om te solliciteren.",
   "el": "Συμπληρώστε έγκυρο σύνδεσμο ή email για αιτήσεις.",
-  "ro": "Indicați un link valid sau o adresă de e-mail pentru aplicare."
+  "ro": "Indicați un link valid sau o adresă de e-mail pentru aplicare.",
+  "sv": "Ange en giltig länk eller e-postadress för ansökningar.",
+  "cs": "Zadejte platný odkaz nebo e-mailovou adresu pro přihlášky.",
+  "hu": "Adjon meg érvényes linket vagy e-mail-címet a jelentkezésekhez.",
+  "da": "Angiv et gyldigt link eller en e-mailadresse til ansøgninger.",
+  "fi": "Anna kelvollinen linkki tai sähköpostiosoite hakemuksia varten.",
+  "nb": "Skriv inn en gyldig lenke eller e-postadresse for søknader."
  },
  "job.err_closes": {
   "fr": "La date de fin doit tomber dans les {max} prochains jours.",
@@ -1317,7 +1551,13 @@
   "ha": "Dole ranar ƙarshe ta kasance cikin kwanaki {max} masu zuwa.",
   "nl": "De einddatum moet binnen de komende {max} dagen vallen.",
   "el": "Η ημερομηνία λήξης πρέπει να είναι μέσα στις επόμενες {max} ημέρες.",
-  "ro": "Data de sfârșit trebuie să fie în următoarele {max} zile."
+  "ro": "Data de sfârșit trebuie să fie în următoarele {max} zile.",
+  "sv": "Slutdatumet måste ligga inom de kommande {max} dagarna.",
+  "cs": "Datum konce musí spadat do následujících {max} dní.",
+  "hu": "A befejezés dátumának a következő {max} napon belül kell lennie.",
+  "da": "Slutdatoen skal ligge inden for de næste {max} dage.",
+  "fi": "Päättymispäivän on oltava seuraavien {max} päivän sisällä.",
+  "nb": "Sluttdatoen må ligge innenfor de neste {max} dagene."
  },
  "job.err_logo": {
   "fr": "Logo refusé : image PNG, JPG ou WebP de {mb} Mo au plus.",
@@ -1350,7 +1590,13 @@
   "ha": "An ƙi tambarin: hoton PNG, JPG ko WebP wanda bai wuce MB {mb} ba.",
   "nl": "Logo geweigerd: PNG-, JPG- of WebP-afbeelding van hoogstens {mb} MB.",
   "el": "Το λογότυπο απορρίφθηκε: εικόνα PNG, JPG ή WebP έως {mb} MB.",
-  "ro": "Logo respins: imagine PNG, JPG sau WebP de cel mult {mb} MB."
+  "ro": "Logo respins: imagine PNG, JPG sau WebP de cel mult {mb} MB.",
+  "sv": "Logotypen avvisades: PNG-, JPG- eller WebP-bild på högst {mb} MB.",
+  "cs": "Logo odmítnuto: obrázek PNG, JPG nebo WebP o velikosti nejvýše {mb} MB.",
+  "hu": "A logó elutasítva: PNG, JPG vagy WebP kép, legfeljebb {mb} MB.",
+  "da": "Logoet blev afvist: PNG-, JPG- eller WebP-billede på højst {mb} MB.",
+  "fi": "Logo hylätty: PNG-, JPG- tai WebP-kuva, enintään {mb} Mt.",
+  "nb": "Logoen ble avvist: PNG-, JPG- eller WebP-bilde på høyst {mb} MB."
  },
  "job.err_limit": {
   "fr": "Vous avez déjà {n} offres en cours : fermez-en une avant d'en publier une autre.",
@@ -1383,7 +1629,13 @@
   "ha": "Kuna da tallace-tallace {n} masu aiki tuni: ku rufe ɗaya kafin ku saka wani.",
   "nl": "U hebt al {n} actieve vacatures: sluit er een voordat u een nieuwe plaatst.",
   "el": "Έχετε ήδη {n} ενεργές αγγελίες: κλείστε μία πριν δημοσιεύσετε νέα.",
-  "ro": "Aveți deja {n} oferte active: închideți una înainte de a publica alta."
+  "ro": "Aveți deja {n} oferte active: închideți una înainte de a publica alta.",
+  "sv": "Du har redan {n} aktiva annonser: stäng en innan du publicerar en till.",
+  "cs": "Počet vašich aktivních inzerátů: {n} (limit dosažen). Před zveřejněním dalšího jeden ukončete.",
+  "hu": "Már {n} aktív hirdetése van: zárjon le egyet, mielőtt újat tesz közzé.",
+  "da": "Du har allerede {n} aktive opslag: luk et, før du slår et nyt op.",
+  "fi": "Sinulla on jo {n} aktiivista ilmoitusta: sulje yksi ennen uuden julkaisemista.",
+  "nb": "Du har allerede {n} aktive annonser: avslutt én før du publiserer en ny."
  },
  "job.sent": {
   "fr": "Offre reçue. Elle sera publiée après vérification, en général sous 24 h, et un courriel vous le confirmera.",
@@ -1416,7 +1668,13 @@
   "ha": "An karɓi tallan. Za a wallafa shi bayan an duba, yawanci cikin awa 24, kuma imel zai tabbatar muku.",
   "nl": "Vacature ontvangen. Ze wordt na controle gepubliceerd, meestal binnen 24 uur, en u krijgt een bevestiging per e-mail.",
   "el": "Η αγγελία παραλήφθηκε. Θα δημοσιευτεί μετά τον έλεγχο, συνήθως μέσα σε 24 ώρες, και θα λάβετε επιβεβαίωση με email.",
-  "ro": "Oferta a fost primită. Va fi publicată după verificare, de regulă în 24 de ore, iar un e-mail vă va confirma."
+  "ro": "Oferta a fost primită. Va fi publicată după verificare, de regulă în 24 de ore, iar un e-mail vă va confirma.",
+  "sv": "Annonsen har tagits emot. Den publiceras efter granskning, oftast inom 24 h, och du får en bekräftelse via e-post.",
+  "cs": "Inzerát přijat. Zveřejní se po kontrole, obvykle do 24 h, a potvrdíme vám to e-mailem.",
+  "hu": "A hirdetés beérkezett. Ellenőrzés után jelenik meg, általában 24 órán belül, és e-mailben visszaigazoljuk.",
+  "da": "Opslaget er modtaget. Det går live efter kontrol, normalt inden for 24 t, og en e-mail bekræfter det.",
+  "fi": "Ilmoitus vastaanotettu. Se julkaistaan tarkistuksen jälkeen, yleensä 24 tunnin kuluessa, ja saat vahvistuksen sähköpostitse.",
+  "nb": "Annonsen er mottatt. Den publiseres etter kontroll, vanligvis innen 24 t, og du får en bekreftelse på e-post."
  },
  "job.updated": {
   "fr": "Modification reçue. L'offre repasse en vérification avant d'être publiée.",
@@ -1449,7 +1707,13 @@
   "ha": "An karɓi gyaran. Za a sake duba tallan kafin a wallafa shi.",
   "nl": "Wijziging ontvangen. De vacature wordt opnieuw gecontroleerd voordat ze online komt.",
   "el": "Η αλλαγή παραλήφθηκε. Η αγγελία θα ελεγχθεί ξανά πριν δημοσιευτεί.",
-  "ro": "Modificarea a fost primită. Oferta trece din nou prin verificare înainte de publicare."
+  "ro": "Modificarea a fost primită. Oferta trece din nou prin verificare înainte de publicare.",
+  "sv": "Ändringen har tagits emot. Annonsen granskas på nytt innan den publiceras.",
+  "cs": "Změna přijata. Inzerát se před zveřejněním znovu kontroluje.",
+  "hu": "A módosítás beérkezett. A hirdetés közzététel előtt újra ellenőrzésre kerül.",
+  "da": "Ændringen er modtaget. Opslaget kontrolleres igen, før det offentliggøres.",
+  "fi": "Muutos vastaanotettu. Ilmoitus tarkistetaan uudelleen ennen julkaisua.",
+  "nb": "Endringen er mottatt. Annonsen går tilbake til kontroll før den publiseres."
  },
  "job.closed_msg": {
   "fr": "Offre fermée : elle n'apparaît plus sur le site.",
@@ -1482,7 +1746,13 @@
   "ha": "An rufe tallan: ba ya bayyana a shafin kuma.",
   "nl": "Vacature gesloten: ze staat niet meer op de site.",
   "el": "Η αγγελία έκλεισε: δεν εμφανίζεται πλέον στον ιστότοπο.",
-  "ro": "Ofertă închisă: nu mai apare pe site."
+  "ro": "Ofertă închisă: nu mai apare pe site.",
+  "sv": "Annonsen är stängd: den visas inte längre på webbplatsen.",
+  "cs": "Inzerát ukončen: na webu se již nezobrazuje.",
+  "hu": "A hirdetés lezárva: már nem jelenik meg az oldalon.",
+  "da": "Opslaget er lukket: det vises ikke længere på siden.",
+  "fi": "Ilmoitus suljettu: se ei enää näy sivustolla.",
+  "nb": "Annonsen er avsluttet: den vises ikke lenger på nettstedet."
  },
  "job.deleted_msg": {
   "fr": "Offre supprimée.",
@@ -1515,7 +1785,13 @@
   "ha": "An goge tallan.",
   "nl": "Vacature verwijderd.",
   "el": "Η αγγελία διαγράφηκε.",
-  "ro": "Ofertă ștearsă."
+  "ro": "Ofertă ștearsă.",
+  "sv": "Annonsen har tagits bort.",
+  "cs": "Inzerát smazán.",
+  "hu": "Hirdetés törölve.",
+  "da": "Opslaget er slettet.",
+  "fi": "Ilmoitus poistettu.",
+  "nb": "Annonsen er slettet."
  },
  "job.logo_removed": {
   "fr": "Logo retiré.",
@@ -1548,7 +1824,13 @@
   "ha": "An cire tambarin.",
   "nl": "Logo verwijderd.",
   "el": "Το λογότυπο αφαιρέθηκε.",
-  "ro": "Logo eliminat."
+  "ro": "Logo eliminat.",
+  "sv": "Logotypen har tagits bort.",
+  "cs": "Logo odstraněno.",
+  "hu": "Logó eltávolítva.",
+  "da": "Logoet er fjernet.",
+  "fi": "Logo poistettu.",
+  "nb": "Logoen er fjernet."
  },
  "job.mine_h1": {
   "fr": "Mes offres d'emploi",
@@ -1581,7 +1863,13 @@
   "ha": "Tallace-tallacen aikina",
   "nl": "Mijn vacatures",
   "el": "Οι αγγελίες εργασίας μου",
-  "ro": "Ofertele mele de muncă"
+  "ro": "Ofertele mele de muncă",
+  "sv": "Mina platsannonser",
+  "cs": "Moje pracovní inzeráty",
+  "hu": "Álláshirdetéseim",
+  "da": "Mine jobopslag",
+  "fi": "Työpaikkailmoitukseni",
+  "nb": "Mine stillingsannonser"
  },
  "job.mine_empty": {
   "fr": "Aucune offre pour l'instant.",
@@ -1614,7 +1902,13 @@
   "ha": "Babu talla tukuna.",
   "nl": "Nog geen vacatures.",
   "el": "Καμία αγγελία ακόμη.",
-  "ro": "Nicio ofertă deocamdată."
+  "ro": "Nicio ofertă deocamdată.",
+  "sv": "Inga annonser ännu.",
+  "cs": "Zatím žádné inzeráty.",
+  "hu": "Még nincs hirdetés.",
+  "da": "Ingen opslag endnu.",
+  "fi": "Ei vielä ilmoituksia.",
+  "nb": "Ingen annonser ennå."
  },
  "job.status.pending": {
   "fr": "En vérification",
@@ -1647,7 +1941,13 @@
   "ha": "Ana dubawa",
   "nl": "In controle",
   "el": "Υπό έλεγχο",
-  "ro": "În verificare"
+  "ro": "În verificare",
+  "sv": "Granskas",
+  "cs": "Ve schvalování",
+  "hu": "Ellenőrzés alatt",
+  "da": "Under kontrol",
+  "fi": "Tarkistettavana",
+  "nb": "Under kontroll"
  },
  "job.status.published": {
   "fr": "En ligne",
@@ -1680,7 +1980,13 @@
   "ha": "An wallafa",
   "nl": "Online",
   "el": "Δημοσιευμένη",
-  "ro": "Publicată"
+  "ro": "Publicată",
+  "sv": "Publicerad",
+  "cs": "Zveřejněno",
+  "hu": "Közzétéve",
+  "da": "Live",
+  "fi": "Julkaistu",
+  "nb": "Publisert"
  },
  "job.status.rejected": {
   "fr": "Refusée",
@@ -1713,7 +2019,13 @@
   "ha": "An ƙi",
   "nl": "Geweigerd",
   "el": "Απορρίφθηκε",
-  "ro": "Respinsă"
+  "ro": "Respinsă",
+  "sv": "Avvisad",
+  "cs": "Zamítnuto",
+  "hu": "Elutasítva",
+  "da": "Afvist",
+  "fi": "Hylätty",
+  "nb": "Avvist"
  },
  "job.status.closed": {
   "fr": "Fermée",
@@ -1746,7 +2058,13 @@
   "ha": "An rufe",
   "nl": "Gesloten",
   "el": "Κλειστή",
-  "ro": "Închisă"
+  "ro": "Închisă",
+  "sv": "Stängd",
+  "cs": "Ukončeno",
+  "hu": "Lezárva",
+  "da": "Lukket",
+  "fi": "Suljettu",
+  "nb": "Avsluttet"
  },
  "job.status.hidden": {
   "fr": "Retirée par l'équipe",
@@ -1779,7 +2097,13 @@
   "ha": "Tawagar ta cire",
   "nl": "Door het team verwijderd",
   "el": "Αφαιρέθηκε από την ομάδα",
-  "ro": "Retrasă de echipă"
+  "ro": "Retrasă de echipă",
+  "sv": "Borttagen av teamet",
+  "cs": "Odstraněno týmem",
+  "hu": "A csapat eltávolította",
+  "da": "Fjernet af teamet",
+  "fi": "Tiimin poistama",
+  "nb": "Fjernet av teamet"
  },
  "job.edit": {
   "fr": "Modifier",
@@ -1812,7 +2136,13 @@
   "ha": "Gyara",
   "nl": "Bewerken",
   "el": "Επεξεργασία",
-  "ro": "Modificați"
+  "ro": "Modificați",
+  "sv": "Redigera",
+  "cs": "Upravit",
+  "hu": "Szerkesztés",
+  "da": "Redigér",
+  "fi": "Muokkaa",
+  "nb": "Rediger"
  },
  "job.close": {
   "fr": "Fermer",
@@ -1845,7 +2175,13 @@
   "ha": "Rufe",
   "nl": "Sluiten",
   "el": "Κλείσιμο",
-  "ro": "Închideți"
+  "ro": "Închideți",
+  "sv": "Stäng",
+  "cs": "Ukončit",
+  "hu": "Lezárás",
+  "da": "Luk",
+  "fi": "Sulje",
+  "nb": "Avslutt"
  },
  "job.delete": {
   "fr": "Supprimer",
@@ -1878,7 +2214,13 @@
   "ha": "Goge",
   "nl": "Verwijderen",
   "el": "Διαγραφή",
-  "ro": "Ștergeți"
+  "ro": "Ștergeți",
+  "sv": "Ta bort",
+  "cs": "Smazat",
+  "hu": "Törlés",
+  "da": "Slet",
+  "fi": "Poista",
+  "nb": "Slett"
  },
  "job.reject_reason": {
   "fr": "Motif du refus :",
@@ -1911,7 +2253,13 @@
   "ha": "Dalilin ƙi:",
   "nl": "Reden van weigering:",
   "el": "Λόγος απόρριψης:",
-  "ro": "Motivul respingerii:"
+  "ro": "Motivul respingerii:",
+  "sv": "Skäl till avvisning:",
+  "cs": "Důvod zamítnutí:",
+  "hu": "Az elutasítás oka:",
+  "da": "Årsag til afvisning:",
+  "fi": "Hylkäämisen syy:",
+  "nb": "Begrunnelse for avvisning:"
  },
  "job.logo_current": {
   "fr": "Votre logo",
@@ -1944,7 +2292,13 @@
   "ha": "Tambarinku",
   "nl": "Uw logo",
   "el": "Το λογότυπό σας",
-  "ro": "Logoul dumneavoastră"
+  "ro": "Logoul dumneavoastră",
+  "sv": "Er logotyp",
+  "cs": "Vaše logo",
+  "hu": "Az Ön logója",
+  "da": "Dit logo",
+  "fi": "Logosi",
+  "nb": "Logoen din"
  },
  "job.logo_remove": {
   "fr": "Retirer le logo",
@@ -1977,7 +2331,13 @@
   "ha": "Cire tambarin",
   "nl": "Logo verwijderen",
   "el": "Αφαίρεση λογοτύπου",
-  "ro": "Eliminați logoul"
+  "ro": "Eliminați logoul",
+  "sv": "Ta bort logotypen",
+  "cs": "Odstranit logo",
+  "hu": "Logó eltávolítása",
+  "da": "Fjern logoet",
+  "fi": "Poista logo",
+  "nb": "Fjern logoen"
  },
  "job.apply": {
   "fr": "Postuler",
@@ -2010,7 +2370,13 @@
   "ha": "Nemi aikin",
   "nl": "Solliciteren",
   "el": "Κάντε αίτηση",
-  "ro": "Aplicați"
+  "ro": "Aplicați",
+  "sv": "Sök tjänsten",
+  "cs": "Ucházet se",
+  "hu": "Jelentkezés",
+  "da": "Søg",
+  "fi": "Hae",
+  "nb": "Søk"
  },
  "job.apply_by_email": {
   "fr": "Postuler par courriel",
@@ -2043,7 +2409,13 @@
   "ha": "Nemi aiki ta imel",
   "nl": "Solliciteren per e-mail",
   "el": "Αίτηση μέσω email",
-  "ro": "Aplicați prin e-mail"
+  "ro": "Aplicați prin e-mail",
+  "sv": "Ansök via e-post",
+  "cs": "Ucházet se e-mailem",
+  "hu": "Jelentkezés e-mailben",
+  "da": "Søg via e-mail",
+  "fi": "Hae sähköpostitse",
+  "nb": "Søk via e-post"
  },
  "job.salary": {
   "fr": "Salaire",
@@ -2076,7 +2448,13 @@
   "ha": "Albashi",
   "nl": "Salaris",
   "el": "Μισθός",
-  "ro": "Salariu"
+  "ro": "Salariu",
+  "sv": "Lön",
+  "cs": "Mzda",
+  "hu": "Fizetés",
+  "da": "Løn",
+  "fi": "Palkka",
+  "nb": "Lønn"
  },
  "job.location": {
   "fr": "Lieu",
@@ -2109,7 +2487,13 @@
   "ha": "Wuri",
   "nl": "Locatie",
   "el": "Τοποθεσία",
-  "ro": "Locație"
+  "ro": "Locație",
+  "sv": "Plats",
+  "cs": "Místo",
+  "hu": "Helyszín",
+  "da": "Arbejdssted",
+  "fi": "Sijainti",
+  "nb": "Sted"
  },
  "job.pending_banner": {
   "fr": "Cette offre n'est pas en ligne ({status}) : seuls vous et l'équipe AubePilot la voyez.",
@@ -2142,7 +2526,13 @@
   "ha": "Ba a wallafa wannan tallan ba ({status}): kai da tawagar AubePilot kawai ke ganin sa.",
   "nl": "Deze vacature staat niet online ({status}): alleen u en het AubePilot-team zien haar.",
   "el": "Αυτή η αγγελία δεν είναι δημοσιευμένη ({status}): τη βλέπετε μόνο εσείς και η ομάδα του AubePilot.",
-  "ro": "Această ofertă nu este publicată ({status}): o vedeți doar dumneavoastră și echipa AubePilot."
+  "ro": "Această ofertă nu este publicată ({status}): o vedeți doar dumneavoastră și echipa AubePilot.",
+  "sv": "Den här annonsen är inte publicerad ({status}): bara du och AubePilot-teamet kan se den.",
+  "cs": "Tento inzerát není zveřejněn ({status}): vidíte ho jen vy a tým AubePilot.",
+  "hu": "Ez a hirdetés nincs közzétéve ({status}): csak Ön és az AubePilot csapata látja.",
+  "da": "Dette opslag er ikke live ({status}): kun du og AubePilot-teamet kan se det.",
+  "fi": "Tämä ilmoitus ei ole julkaistu ({status}): vain sinä ja AubePilot-tiimi näette sen.",
+  "nb": "Denne annonsen er ikke publisert ({status}): bare du og AubePilot-teamet kan se den."
  },
  "job.disclaimer": {
   "fr": "Offre publiée par l'employeur et vérifiée par l'équipe AubePilot, qui n'est pas l'employeur. Ne payez jamais pour postuler : signalez toute offre douteuse.",
@@ -2175,6 +2565,12 @@
   "ha": "Ma'aikaci ne ya saka shi, kuma tawagar AubePilot, wadda ba ita ce ma'aikaci ba, ta duba shi. Kada ku taɓa biyan kuɗi don neman aiki: ku kai rahoton duk wani tallan da ake shakka.",
   "nl": "Geplaatst door de werkgever en gecontroleerd door het AubePilot-team, dat niet de werkgever is. Betaal nooit om te solliciteren: meld elke verdachte vacature.",
   "el": "Δημοσιεύτηκε από τον εργοδότη και ελέγχθηκε από την ομάδα του AubePilot, που δεν είναι ο εργοδότης. Μην πληρώνετε ποτέ για να κάνετε αίτηση: αναφέρετε κάθε ύποπτη αγγελία.",
-  "ro": "Ofertă publicată de angajator și verificată de echipa AubePilot, care nu este angajatorul. Nu plătiți niciodată pentru a aplica: raportați orice ofertă suspectă."
+  "ro": "Ofertă publicată de angajator și verificată de echipa AubePilot, care nu este angajatorul. Nu plătiți niciodată pentru a aplica: raportați orice ofertă suspectă.",
+  "sv": "Publicerad av arbetsgivaren och granskad av AubePilot-teamet, som inte är arbetsgivaren. Betala aldrig för att söka ett jobb: rapportera misstänkta annonser.",
+  "cs": "Zveřejněno zaměstnavatelem a zkontrolováno týmem AubePilot, který není zaměstnavatelem. Nikdy neplaťte za podání přihlášky: každý podezřelý inzerát nahlaste.",
+  "hu": "A munkáltató tette közzé, és az AubePilot csapata ellenőrizte, amely nem a munkáltató. Soha ne fizessen a jelentkezésért: jelentse a gyanús hirdetéseket.",
+  "da": "Slået op af arbejdsgiveren og kontrolleret af AubePilot-teamet, som ikke er arbejdsgiveren. Betal aldrig for at søge: anmeld ethvert mistænkeligt opslag.",
+  "fi": "Työnantajan julkaisema ja AubePilot-tiimin tarkistama; AubePilot ei ole työnantaja. Älä koskaan maksa hakemisesta: ilmoita epäilyttävästä ilmoituksesta.",
+  "nb": "Publisert av arbeidsgiveren og kontrollert av AubePilot-teamet, som ikke er arbeidsgiveren. Betal aldri for å søke: meld fra om mistenkelige annonser."
  }
 }

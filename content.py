@@ -276,6 +276,14 @@ def faq_categories(lang: str = "fr") -> list:
 UPDATES_LANGS = ("fr", "en", "es")
 
 _UPDATES = [
+    ("2026-12", {"fr": "Décembre 2026", "en": "December 2026", "es": "Diciembre de 2026"}, [
+        {"fr": "Six nouvelles langues : suédois, tchèque, hongrois, danois, finnois et norvégien. Le site se "
+               "lit maintenant en 37 langues, chaque page avec sa propre adresse.",
+         "en": "Six new languages: Swedish, Czech, Hungarian, Danish, Finnish and Norwegian. The site now reads "
+               "in 37 languages, each page with its own address.",
+         "es": "Seis idiomas nuevos: sueco, checo, húngaro, danés, finés y noruego. El sitio se lee ahora en "
+               "37 idiomas, cada página con su propia dirección."},
+    ]),
     ("2026-10", {"fr": "Octobre 2026", "en": "October 2026", "es": "Octubre de 2026"}, [
         {"fr": "Les titres des réalisations s'affichent dans votre langue, traduits automatiquement depuis celle "
                "du pilote, dans la galerie, à l'accueil et sur les fiches. Le titre d'origine reste visible au survol.",
@@ -530,7 +538,7 @@ _PART107 = {
              "90210, 10001, 73301: a ZIP code, an address or a city, and pilots appear from nearest to "
              "farthest, on the map and in the list."),
             ("One platform, worldwide",
-             "Quotes, missions, messaging, reviews and portfolio, in 31 languages. A pilot in Texas and a "
+             "Quotes, missions, messaging, reviews and portfolio, in 37 languages. A pilot in Texas and a "
              "client in Québec work the same way."),
         ],
         "pilots_h": "Pilots listed in the United States",
@@ -556,7 +564,7 @@ _PART107 = {
              "90210, 10001, 73301 : un code ZIP, une adresse ou une ville, et les pilotes s'affichent du plus "
              "proche au plus loin, sur la carte et dans la liste."),
             ("Une seule plateforme, mondiale",
-             "Devis, missions, messagerie, avis et portfolio, en 31 langues. Un pilote au Texas et un client au "
+             "Devis, missions, messagerie, avis et portfolio, en 37 langues. Un pilote au Texas et un client au "
              "Québec travaillent de la même façon."),
         ],
         "pilots_h": "Pilotes inscrits aux États-Unis",
@@ -582,7 +590,7 @@ _PART107 = {
              "90210, 10001, 73301: un código ZIP, una dirección o una ciudad, y los pilotos aparecen del más "
              "cercano al más lejano, en el mapa y en la lista."),
             ("Una sola plataforma, mundial",
-             "Presupuestos, misiones, mensajería, reseñas y portafolio, en 31 idiomas. Un piloto en Texas y un "
+             "Presupuestos, misiones, mensajería, reseñas y portafolio, en 37 idiomas. Un piloto en Texas y un "
              "cliente en Quebec trabajan de la misma manera."),
         ],
         "pilots_h": "Pilotos inscritos en Estados Unidos",

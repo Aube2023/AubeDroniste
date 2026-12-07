@@ -30,7 +30,13 @@
     "ha": "Tasiri",
     "nl": "Effecten",
     "el": "Εφέ",
-    "ro": "Efecte"
+    "ro": "Efecte",
+    "sv": "Effekter",
+    "cs": "Efekty",
+    "hu": "Effektek",
+    "da": "Effekter",
+    "fi": "Tehosteet",
+    "nb": "Effekter"
   },
   "fx.drone": {
     "fr": "Drone",
@@ -63,7 +69,13 @@
     "ha": "Jirgi mara matuƙi",
     "nl": "Drone",
     "el": "Drone",
-    "ro": "Dronă"
+    "ro": "Dronă",
+    "sv": "Drönare",
+    "cs": "Dron",
+    "hu": "Drón",
+    "da": "Drone",
+    "fi": "Drone",
+    "nb": "Drone"
   },
   "fx.radar": {
     "fr": "Radar",
@@ -96,7 +108,13 @@
     "ha": "Radar",
     "nl": "Radar",
     "el": "Ραντάρ",
-    "ro": "Radar"
+    "ro": "Radar",
+    "sv": "Radar",
+    "cs": "Radar",
+    "hu": "Radar",
+    "da": "Radar",
+    "fi": "Tutka",
+    "nb": "Radar"
   },
   "fx.holo": {
     "fr": "Hologramme",
@@ -129,7 +147,13 @@
     "ha": "Hologram",
     "nl": "Hologram",
     "el": "Ολόγραμμα",
-    "ro": "Hologramă"
+    "ro": "Hologramă",
+    "sv": "Hologram",
+    "cs": "Hologram",
+    "hu": "Hologram",
+    "da": "Hologram",
+    "fi": "Hologrammi",
+    "nb": "Hologram"
   },
   "fx.trajet": {
     "fr": "Trajectoire",
@@ -162,7 +186,13 @@
     "ha": "Hanyar tashi",
     "nl": "Vliegroute",
     "el": "Διαδρομή",
-    "ro": "Traiectorie"
+    "ro": "Traiectorie",
+    "sv": "Flygrutt",
+    "cs": "Trasa letu",
+    "hu": "Repülési útvonal",
+    "da": "Flyverute",
+    "fi": "Lentoreitti",
+    "nb": "Flyrute"
   },
   "fx.none": {
     "fr": "Aucun",
@@ -195,6 +225,12 @@
     "ha": "Babu",
     "nl": "Geen",
     "el": "Κανένα",
-    "ro": "Niciunul"
+    "ro": "Niciunul",
+    "sv": "Ingen",
+    "cs": "Žádný",
+    "hu": "Nincs",
+    "da": "Ingen",
+    "fi": "Ei mitään",
+    "nb": "Ingen"
   }
 }

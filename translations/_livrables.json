@@ -30,7 +30,13 @@
   "ha": "“{name}” yanzu yana cikin {service} ɗinka.",
   "nl": "“{name}” staat nu in uw {service}.",
   "el": "Το «{name}» βρίσκεται πλέον στο {service} σας.",
-  "ro": "„{name}” este acum în contul dumneavoastră {service}."
+  "ro": "„{name}” este acum în contul dumneavoastră {service}.",
+  "sv": "”{name}” finns nu i din {service}.",
+  "cs": "„{name}“ je nyní ve vaší službě {service}.",
+  "hu": "„{name}” mostantól megtalálható itt: {service}.",
+  "da": "“{name}” ligger nu i din {service}.",
+  "fi": "”{name}” on nyt palvelussa {service}.",
+  "nb": "«{name}» ligger nå i {service}."
  },
  "push.open": {
   "fr": "Ouvrir dans {service}",
@@ -63,7 +69,13 @@
   "ha": "Buɗe a {service}",
   "nl": "Openen in {service}",
   "el": "Άνοιγμα στο {service}",
-  "ro": "Deschideți în {service}"
+  "ro": "Deschideți în {service}",
+  "sv": "Öppna i {service}",
+  "cs": "Otevřít v {service}",
+  "hu": "Megnyitás itt: {service}",
+  "da": "Åbn i {service}",
+  "fi": "Avaa palvelussa {service}",
+  "nb": "Åpne i {service}"
  },
  "push.sent_label": {
   "fr": "Envoyé dans {service}",
@@ -96,7 +108,13 @@
   "ha": "An aika zuwa {service}",
   "nl": "Verzonden naar {service}",
   "el": "Στάλθηκε στο {service}",
-  "ro": "Trimis în {service}"
+  "ro": "Trimis în {service}",
+  "sv": "Skickad till {service}",
+  "cs": "Odesláno do {service}",
+  "hu": "Elküldve ide: {service}",
+  "da": "Sendt til {service}",
+  "fi": "Lähetetty: {service}",
+  "nb": "Sendt til {service}"
  },
  "push.err_no_account": {
   "fr": "{service} ne trouve aucun compte à l'adresse {email}. Il faut un compte AubeMail pour l'utiliser.",
@@ -129,7 +147,13 @@
   "ha": "{service} bai sami wani asusu mai adireshin {email} ba. Kana buƙatar asusun AubeMail don amfani da shi.",
   "nl": "{service} vindt geen account met het adres {email}. U hebt een AubeMail-account nodig om het te gebruiken.",
   "el": "Το {service} δεν βρήκε λογαριασμό με τη διεύθυνση {email}. Χρειάζεστε λογαριασμό AubeMail για να το χρησιμοποιήσετε.",
-  "ro": "{service} nu a găsit niciun cont cu adresa {email}. Aveți nevoie de un cont AubeMail pentru a-l folosi."
+  "ro": "{service} nu a găsit niciun cont cu adresa {email}. Aveți nevoie de un cont AubeMail pentru a-l folosi.",
+  "sv": "{service} hittade inget konto för {email}. Du behöver ett AubeMail-konto för att använda tjänsten.",
+  "cs": "{service} nenašel žádný účet pro {email}. K jeho použití potřebujete účet AubeMail.",
+  "hu": "A(z) {service} nem talált fiókot ehhez a címhez: {email}. A használatához AubeMail-fiók szükséges.",
+  "da": "{service} fandt ingen konto for {email}. Du skal have en AubeMail-konto for at bruge tjenesten.",
+  "fi": "{service} ei löytänyt tiliä osoitteelle {email}. Tarvitset AubeMail-tilin sen käyttämiseen.",
+  "nb": "{service} fant ingen konto for {email}. Du trenger en AubeMail-konto for å bruke tjenesten."
  },
  "push.err_quota": {
   "fr": "Votre espace {service} est plein. Libérez de la place, puis réessayez.",
@@ -162,7 +186,13 @@
   "ha": "Wurin ajiyarka na {service} ya cika. Ka share wasu fayiloli, sannan ka sake gwadawa.",
   "nl": "Uw {service}-opslag is vol. Maak ruimte vrij en probeer het opnieuw.",
   "el": "Ο χώρος σας στο {service} είναι γεμάτος. Ελευθερώστε χώρο και δοκιμάστε ξανά.",
-  "ro": "Spațiul dumneavoastră {service} este plin. Eliberați spațiu, apoi încercați din nou."
+  "ro": "Spațiul dumneavoastră {service} este plin. Eliberați spațiu, apoi încercați din nou.",
+  "sv": "Ditt lagringsutrymme i {service} är fullt. Frigör utrymme och försök igen.",
+  "cs": "Vaše úložiště {service} je plné. Uvolněte místo a zkuste to znovu.",
+  "hu": "A(z) {service} tárhelye megtelt. Szabadítson fel helyet, majd próbálja újra.",
+  "da": "Din lagerplads i {service} er fuld. Frigør noget plads, og prøv igen.",
+  "fi": "Tallennustilasi on täynnä ({service}). Vapauta tilaa ja yritä uudelleen.",
+  "nb": "Lagringsplassen din i {service} er full. Frigjør litt plass og prøv igjen."
  },
  "push.err_locked": {
   "fr": "Votre compte {service} est verrouillé ou son forfait a expiré.",
@@ -195,7 +225,13 @@
   "ha": "An kulle asusunka na {service} ko kuma tsarinsa ya ƙare.",
   "nl": "Uw {service}-account is vergrendeld of het abonnement is verlopen.",
   "el": "Ο λογαριασμός σας στο {service} είναι κλειδωμένος ή το πρόγραμμά του έχει λήξει.",
-  "ro": "Contul dumneavoastră {service} este blocat sau abonamentul a expirat."
+  "ro": "Contul dumneavoastră {service} este blocat sau abonamentul a expirat.",
+  "sv": "Ditt {service}-konto är låst eller så har abonnemanget gått ut.",
+  "cs": "Váš účet {service} je zablokovaný nebo vypršelo jeho předplatné.",
+  "hu": "A(z) {service}-fiókja zárolva van, vagy lejárt az előfizetése.",
+  "da": "Din {service}-konto er låst, eller dit abonnement er udløbet.",
+  "fi": "Tilisi on lukittu tai sen tilaus on päättynyt ({service}).",
+  "nb": "{service}-kontoen din er låst, eller abonnementet har utløpt."
  },
  "push.err_type": {
   "fr": "{service} n'accepte pas ce type de fichier. Téléchargez-le plutôt.",
@@ -228,7 +264,13 @@
   "ha": "{service} ba ya karɓar irin wannan fayil. Ka sauke shi maimakon haka.",
   "nl": "{service} accepteert dit bestandstype niet. Download het bestand in plaats daarvan.",
   "el": "Το {service} δεν δέχεται αυτόν τον τύπο αρχείου. Κατεβάστε το αρχείο.",
-  "ro": "{service} nu acceptă acest tip de fișier. Descărcați-l în schimb."
+  "ro": "{service} nu acceptă acest tip de fișier. Descărcați-l în schimb.",
+  "sv": "{service} tar inte emot den här filtypen. Ladda ner den i stället.",
+  "cs": "{service} tento typ souboru nepřijímá. Stáhněte si ho místo toho.",
+  "hu": "A(z) {service} nem fogadja ezt a fájltípust. Töltse le inkább.",
+  "da": "{service} accepterer ikke denne filtype. Download den i stedet.",
+  "fi": "{service} ei hyväksy tätä tiedostotyyppiä. Lataa tiedosto sen sijaan.",
+  "nb": "{service} godtar ikke denne filtypen. Last den ned i stedet."
  },
  "push.err_down": {
   "fr": "{service} ne répond pas pour le moment. Réessayez plus tard ou téléchargez le fichier.",
@@ -261,7 +303,13 @@
   "ha": "{service} ba ya amsawa a yanzu. Ka sake gwadawa daga baya ko ka sauke fayil ɗin.",
   "nl": "{service} reageert op dit moment niet. Probeer het later opnieuw of download het bestand.",
   "el": "Το {service} δεν αποκρίνεται αυτή τη στιγμή. Δοκιμάστε αργότερα ή κατεβάστε το αρχείο.",
-  "ro": "{service} nu răspunde momentan. Încercați mai târziu sau descărcați fișierul."
+  "ro": "{service} nu răspunde momentan. Încercați mai târziu sau descărcați fișierul.",
+  "sv": "{service} svarar inte just nu. Försök igen senare eller ladda ner filen.",
+  "cs": "{service} právě neodpovídá. Zkuste to později nebo soubor stáhněte.",
+  "hu": "A(z) {service} jelenleg nem válaszol. Próbálja újra később, vagy töltse le a fájlt.",
+  "da": "{service} svarer ikke lige nu. Prøv igen senere, eller download filen.",
+  "fi": "{service} ei vastaa juuri nyt. Yritä myöhemmin uudelleen tai lataa tiedosto.",
+  "nb": "{service} svarer ikke akkurat nå. Prøv igjen senere eller last ned filen."
  },
  "push.err_file": {
   "fr": "Ce fichier est introuvable sur AubePilot. Demandez au pilote de le téléverser de nouveau.",
@@ -294,6 +342,12 @@
   "ha": "Ba a ƙara samun wannan fayil a AubePilot ba. Ka roƙi matuƙin ya sake ɗora shi.",
   "nl": "Dit bestand is niet meer te vinden op AubePilot. Vraag de piloot het opnieuw te uploaden.",
   "el": "Αυτό το αρχείο δεν υπάρχει πλέον στο AubePilot. Ζητήστε από τον χειριστή να το ανεβάσει ξανά.",
-  "ro": "Acest fișier nu mai există pe AubePilot. Cereți pilotului să îl încarce din nou."
+  "ro": "Acest fișier nu mai există pe AubePilot. Cereți pilotului să îl încarce din nou.",
+  "sv": "Filen finns inte längre på AubePilot. Be piloten att ladda upp den igen.",
+  "cs": "Tento soubor již na AubePilot nelze najít. Požádejte pilota, aby ho nahrál znovu.",
+  "hu": "Ez a fájl már nem található az AubePiloton. Kérje meg a pilótát, hogy töltse fel újra.",
+  "da": "Filen findes ikke længere på AubePilot. Bed piloten om at uploade den igen.",
+  "fi": "Tätä tiedostoa ei enää löydy AubePilotista. Pyydä lentäjää lataamaan se uudelleen.",
+  "nb": "Denne filen finnes ikke lenger på AubePilot. Be piloten laste den opp på nytt."
  }
 }
