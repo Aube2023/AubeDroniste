@@ -28,7 +28,7 @@
         <input type="file" name="media" multiple accept="image/jpeg,image/png,image/webp,image/heic,video/mp4,video/quicktime,video/webm,.heic,.m4v">
         <span>📷 {{ t('feed.add_media') }}</span>
       </label>
-      <span class="muted small fcompose-hint">{{ t('plus.media_hint_multi', n=media_max, mb=max_mb) }}</span>
+      <span class="muted small fcompose-hint">{{ t('plus.media_hint_multi', n=media_max, mb=max_mb) }}{% if video_max %} · <span class="fcompose-vquota">{{ t('feed.video_quota', used=video_used, max=video_max) }}</span>{% endif %}</span>
       <button type="submit" class="cta">{{ t('feed.publish') }}</button>
     </div>
   </form>

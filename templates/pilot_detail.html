@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_autotr.html" import autotr_note with context %}
 {% set fr = (lang == 'fr') %}
 {% set is_school = (pilot.kind == 'school') %}
 {% set is_shop = (pilot.kind == 'shop') %}
@@ -170,7 +171,8 @@
 {% if pilot.bio %}
 <div class="card">
   <span class="eyebrow">{{ t('tpl.note_du_pilote') }}</span>
-  <p style="font-family: var(--serif); font-size: 1.15rem; line-height: 1.65; color: var(--ink-soft); margin: 0;">{{ pilot.bio }}</p>
+  <p lang="{{ pilot.bio_tr.lang }}" dir="auto" style="font-family: var(--serif); font-size: 1.15rem; line-height: 1.65; color: var(--ink-soft); margin: 0;">{{ pilot.bio_tr.text }}</p>
+  {{ autotr_note(pilot.bio_tr) }}
 </div>
 {% endif %}
 
@@ -477,16 +479,17 @@
     {% for p in packages %}
     <article class="pkg-card">
       <header>
-        <h3>{{ p.title }}</h3>
+        <h3 lang="{{ p.title_tr.lang }}" dir="auto">{{ p.title_tr.text }}</h3>
         <div class="pkg-meta">
           {% if p.mission_type %}{{ mission_label(p.mission_type) }}{% else %}{% if is_school %}{{ t('tpl.formation') }}{% else %}{{ t('tpl.forfait_general') }}{% endif %}{% endif %}
           {% if p.duration_hours %} · {{ p.duration_hours }} h{% endif %}
         </div>
       </header>
-      <p class="prewrap" style="margin: 0; font-size: .95rem;">{{ p.description }}</p>
+      <p class="prewrap" lang="{{ p.description_tr.lang }}" dir="auto" style="margin: 0; font-size: .95rem;">{{ p.description_tr.text }}</p>
       {% if p.deliverables %}
-      <p class="muted small" style="margin: 0;"><strong>{{ t('tpl.inclus_2') }}</strong> {{ p.deliverables }}</p>
+      <p class="muted small" style="margin: 0;"><strong>{{ t('tpl.inclus_2') }}</strong> <span lang="{{ p.deliverables_tr.lang }}" dir="auto">{{ p.deliverables_tr.text }}</span></p>
       {% endif %}
+      {% if p.title_tr.original or p.description_tr.original or p.deliverables_tr.original %}{{ autotr_note({'original': [p.title, p.description, p.deliverables]|select|join('\n\n'), 'src': p.description_tr.src}) }}{% endif %}
       <footer class="pkg-foot">
         {% if p.price %}<div class="price big">{{ p.price|int }} <span class="cur">{{ p.currency }}</span></div>
         {% else %}<div class="price big" style="font-size: 1.1rem;">{{ t('tpl.sur_devis_2') }}</div>{% endif %}

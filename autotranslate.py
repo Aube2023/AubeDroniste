@@ -1,4 +1,6 @@
-"""Traduction automatique des titres de réalisations.
+"""Traduction automatique des textes publics des pilotes : titres des
+réalisations (2026-10-22), présentation (bio) et forfaits (titre,
+description, inclus ; 2026-12-07).
 
 Le pilote nomme ses photos et vidéos dans sa langue (« toiture », « pont
 Rem ») ; un visiteur qui lit le site dans une autre langue voit le titre
@@ -24,33 +26,33 @@ Implémentation :
 
 Langue de l'original : celle du compte du pilote (users.lang), le français
 sinon. `AUBEPILOT_AUTO_TRANSLATE=0` éteint tout (titres d'origine partout).
+
+Le moteur lui-même est dans translate_provider.py (une seule fonction,
+translate_text, choisie par AUBEPILOT_TRANSLATE_PROVIDER) : MyMemory
+aujourd'hui, un moteur maison demain, sans toucher à ce module. Les textes
+longs (bio, description) sont coupés en morceaux de quelques phrases
+(CHUNK_BYTES, MyMemory refuse au-delà de 500 octets) ; chaque morceau a sa
+ligne de cache, et le texte ne s'affiche traduit que quand tous ses morceaux
+le sont.
 """
-import html
-import json
 import logging
 import re
 import threading
 import time
-import urllib.error
-import urllib.parse
-import urllib.request
 from collections import deque
-from datetime import datetime, timedelta, timezone
 from typing import Optional
 
 import db
 import i18n
-from config import AUTO_TRANSLATE_ENABLED, MYMEMORY_URL
-from geocode import CONTACT, USER_AGENT
+import translate_provider
+from config import AUTO_TRANSLATE_ENABLED
 
 log = logging.getLogger("aubepilot.autotranslate")
 
 ENABLED = AUTO_TRANSLATE_ENABLED
-TIMEOUT_S = 8.0
 MIN_INTERVAL_S = 0.5          # un appel à la fois, une demi-seconde d'écart
-BACKOFF_S = 600               # panne réseau : on se tait 10 minutes
-MAX_LEN = 200                 # longueur d'un titre (services.add_portfolio_item)
-_CODES = {"zh": "zh-CN"}      # codes MyMemory qui diffèrent des nôtres
+MAX_LEN = translate_provider.MAX_LEN
+CHUNK_BYTES = 450             # morceau envoyé au moteur (MyMemory : 500 octets au plus)
 
 _lock = threading.Lock()      # protège tout ce qui suit
 _queue: deque = deque()       # (src_lang, texte, lang) à traduire
@@ -58,69 +60,91 @@ _pending: set = set()         # les mêmes, pour ne pas les demander deux fois
 _paused_until = 0.0
 _worker: Optional[threading.Thread] = None
 
-_PRUNE_SQL = ("DELETE FROM text_translations WHERE src_text NOT IN "
-              "(SELECT title FROM pilot_portfolio_items WHERE title IS NOT NULL)")
-
-
-class _Unavailable(Exception):
-    """MyMemory ne répond pas ou refuse (quota) : se taire `pause` secondes."""
-
-    def __init__(self, pause: float):
-        super().__init__(pause)
-        self.pause = pause
-
-
-def _until_tomorrow() -> float:
-    """Secondes jusqu'à minuit UTC passé de cinq minutes (remise du quota)."""
-    now = datetime.now(timezone.utc)
-    tomorrow = (now + timedelta(days=1)).replace(hour=0, minute=5, second=0, microsecond=0)
-    return (tomorrow - now).total_seconds()
-
-
-def _tidy(src: str, out: str) -> str:
-    """MyMemory rend sa traduction en minuscules (« rem bridge ») : on remet
-    les mots que le pilote a écrits avec une majuscule (« Rem », « Crémazie »,
-    des noms propres) et la casse de la première lettre de l'original."""
-    out = html.unescape(out).strip()
-    for word in set(re.findall(r"\w+", src)):
-        if word != word.lower():
-            out = re.sub(r"\b" + re.escape(word.lower()) + r"\b", word, out)
-    if out and src[:1].isupper():
-        out = out[:1].upper() + out[1:]
-    return out[:MAX_LEN]
+# Repris du module fournisseur (noms historiques, utilisés par les tests).
+_Unavailable = translate_provider.Unavailable
+_until_tomorrow = translate_provider.until_tomorrow
+_tidy = translate_provider.tidy
 
 
 def _fetch(text: str, src: str, lang: str) -> str:
-    """Appel réseau MyMemory. Isolé pour être mocké en test. Retourne la
-    traduction, '' quand MyMemory n'en propose pas ; lève _Unavailable en
-    cas de panne ou de quota épuisé (on réessaiera plus tard)."""
-    params = {"q": text, "langpair": f"{_CODES.get(src, src)}|{_CODES.get(lang, lang)}",
-              "mt": "1", "onlyprivate": "1"}
-    if CONTACT:
-        params["de"] = CONTACT
-    req = urllib.request.Request(MYMEMORY_URL + "?" + urllib.parse.urlencode(params),
-                                 headers={"User-Agent": USER_AGENT})
-    try:
-        with urllib.request.urlopen(req, timeout=TIMEOUT_S) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        log.warning("MyMemory HTTP %s pour %s|%s", exc.code, src, lang)
-        raise _Unavailable(_until_tomorrow() if exc.code == 429 else BACKOFF_S)
-    except (urllib.error.URLError, OSError, ValueError) as exc:
-        log.warning("MyMemory indisponible : %s", exc)
-        raise _Unavailable(BACKOFF_S)
-    status = str(data.get("responseStatus"))
-    if data.get("quotaFinished") or status == "429":
-        log.warning("MyMemory : quota du jour épuisé")
-        raise _Unavailable(_until_tomorrow())
-    if status != "200":
-        # 403 : paire de langues refusée, texte invalide. Rien à traduire.
-        log.info("MyMemory %s pour %s|%s : %s", status, src, lang, data.get("responseDetails"))
-        return ""
-    for match in data.get("matches") or []:
-        if match.get("created-by") == "MT!" and match.get("translation"):
-            return _tidy(text, str(match["translation"]))
-    return ""
+    """Un appel au moteur de traduction (translate_provider.translate_text).
+    Isolé pour être mocké en test. Retourne la traduction, '' quand le moteur
+    n'en propose pas ; lève _Unavailable en cas de panne ou de quota."""
+    return translate_provider.translate_text(text, src, lang)
+
+
+# ---------------------------------------------------------------------------
+# Découpage des textes longs
+# ---------------------------------------------------------------------------
+
+def _fits(s: str) -> bool:
+    return len(s.encode("utf-8")) <= CHUNK_BYTES
+
+
+def _hard_split(s: str) -> list:
+    """Phrase trop longue : coupée entre les mots (et un mot géant, au
+    caractère)."""
+    out, cur = [], ""
+    for w in s.split(" "):
+        cand = f"{cur} {w}" if cur else w
+        if _fits(cand):
+            cur = cand
+            continue
+        if cur:
+            out.append(cur)
+        cur = w
+        while not _fits(cur):
+            i = CHUNK_BYTES // 4
+            out.append(cur[:i])
+            cur = cur[i:]
+    if cur:
+        out.append(cur)
+    return out
+
+
+def split_text(text: str) -> list:
+    """[(est_texte, morceau)] : les morceaux à traduire (True), chacun de
+    CHUNK_BYTES octets au plus, et ce qui les sépare (False : sauts de ligne,
+    espaces), pour remonter le texte à l'identique."""
+    tokens: list = []
+    for part in re.split(r"(\n+)", text or ""):
+        if not part:
+            continue
+        if part.startswith("\n"):
+            tokens.append((False, part))
+            continue
+        core = part.strip()
+        lead = part[:len(part) - len(part.lstrip())]
+        trail = part[len(part.rstrip()):] if core else ""
+        if lead:
+            tokens.append((False, lead))
+        if not core:
+            continue
+        if _fits(core):
+            pieces = [core]
+        else:
+            pieces, cur = [], ""
+            for sent in re.split(r"(?<=[.!?…。！？])\s+", core):
+                cand = f"{cur} {sent}" if cur else sent
+                if _fits(cand):
+                    cur = cand
+                    continue
+                if cur:
+                    pieces.append(cur)
+                    cur = ""
+                if _fits(sent):
+                    cur = sent
+                else:
+                    pieces.extend(_hard_split(sent))
+            if cur:
+                pieces.append(cur)
+        for i, piece in enumerate(pieces):
+            if i:
+                tokens.append((False, " "))
+            tokens.append((True, piece))
+        if trail:
+            tokens.append((False, trail))
+    return tokens
 
 
 def _store(src: str, text: str, lang: str, out: str) -> None:
@@ -148,7 +172,7 @@ def _drain() -> None:
         if job is None:
             try:
                 with db.standalone() as conn:
-                    conn.execute(_PRUNE_SQL)
+                    _prune_with(conn)
             except Exception as exc:
                 log.warning("ménage du cache de traduction : %s", exc)
             return
@@ -237,10 +261,68 @@ def localize_titles(items: list, lang: str, src_lang: Optional[str] = None) -> l
     return items
 
 
+def localize_fields(objs: list, fields: tuple, lang: str, src_lang: Optional[str] = None) -> list:
+    """Textes longs (bio, forfaits) : pose sur chaque objet, pour chaque champ
+    `f`, `f + '_tr'` = {text, lang, original, src} : le texte dans la langue de la
+    page s'il est traduit (tous ses morceaux en cache), sinon l'original ;
+    `lang` pour l'attribut lang ; `original` seulement s'il est traduit. La
+    langue du pilote vient de `o['src_lang']`, sinon de `src_lang`. Jamais
+    d'appel réseau : les morceaux manquants partent au fil de fond."""
+    jobs = []
+    for o in objs:
+        src = o.get("src_lang") or src_lang
+        src = src if src in i18n.SUPPORTED else i18n.DEFAULT
+        for f in fields:
+            raw = o.get(f) or ""
+            o[f + "_tr"] = {"text": raw, "lang": src, "original": "", "src": src}
+            if raw.strip() and ENABLED and lang in i18n.SUPPORTED and lang != src:
+                jobs.append((o, f, raw, src, split_text(raw)))
+    if not jobs:
+        return objs
+    keys = {(src, piece) for *_, src, tokens in jobs for is_text, piece in tokens if is_text}
+    found = _cached(keys, lang)
+    missing = keys - set(found)
+    for o, f, raw, src, tokens in jobs:
+        if any(is_text and (src, piece) not in found for is_text, piece in tokens):
+            continue
+        out = "".join(found[(src, piece)] if is_text else piece for is_text, piece in tokens)
+        if out.strip() != raw.strip():
+            o[f + "_tr"] = {"text": out, "lang": lang, "original": raw, "src": src}
+    if missing:
+        _schedule(missing, lang)
+    return objs
+
+
+def _live_sources(conn) -> set:
+    """Tous les textes d'origine encore publiés, tels qu'ils sont envoyés au
+    moteur : titres des réalisations, morceaux des bios et des forfaits."""
+    live = {r[0] for r in conn.execute(
+        "SELECT title FROM pilot_portfolio_items WHERE title IS NOT NULL").fetchall()}
+    longs = [r[0] for r in conn.execute(
+        "SELECT bio FROM users WHERE bio IS NOT NULL AND bio <> '' AND deleted_at IS NULL").fetchall()]
+    for r in conn.execute("SELECT title, description, deliverables FROM pilot_packages").fetchall():
+        longs.extend(x for x in r if x)
+    for text in longs:
+        live.update(piece for is_text, piece in split_text(text) if is_text)
+    return live
+
+
+def _prune_with(conn) -> None:
+    live = _live_sources(conn)
+    stale = [r[0] for r in conn.execute("SELECT DISTINCT src_text FROM text_translations").fetchall()
+             if r[0] not in live]
+    for i in range(0, len(stale), 500):
+        part = stale[i:i + 500]
+        conn.execute(f"DELETE FROM text_translations WHERE src_text IN ({','.join('?' * len(part))})", part)
+
+
 def prune() -> None:
-    """Oublie les traductions des titres qui n'existent plus (pièce
-    supprimée, titre modifié, compte effacé) : rien ne survit à l'original."""
+    """Oublie les traductions des textes qui n'existent plus (pièce ou forfait
+    supprimé, titre ou bio modifié, compte effacé) : rien ne survit à
+    l'original."""
     try:
-        db.execute(_PRUNE_SQL)
+        conn = db.get_db()          # la connexion de la requête, comme db.execute
+        _prune_with(conn)
+        conn.commit()
     except Exception as exc:
         log.warning("ménage du cache de traduction : %s", exc)

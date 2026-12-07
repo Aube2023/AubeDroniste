@@ -128,6 +128,7 @@ PUBLIC_ROUTES = [
     ("/pilotes", "0.9", "daily"),
     ("/missions", "0.9", "daily"),
     ("/ecoles", "0.7", "weekly"),
+    ("/pays", "0.6", "weekly"),
     ("/opportunites", "0.8", "daily"),
     ("/emplois", "0.8", "daily"),
     ("/faq", "0.6", "monthly"),

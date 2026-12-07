@@ -79,6 +79,7 @@ from config import (
     MAX_COVER_MB,
     MAX_PORTFOLIO_MB,
     MAX_PORTFOLIO_VIDEOS,
+    MAX_FEED_VIDEOS,
     ALLOWED_DELIVERABLE_EXT,
     ALLOWED_AVATAR_EXT,
     ALLOWED_PORTFOLIO_EXT,
@@ -207,6 +208,30 @@ def _csrf_check():
     security.validate_csrf()
 
 
+# Liens d'inscription suivis (2026-12-07) : /inscription?src=linkedin-in,
+# /?src=courriel-mx... Le code (nettoye) reste dans la session signee jusqu'a
+# la creation du compte, qui l'enregistre dans users.signup_source ; l'admin
+# compte les inscriptions par source (/admin/visites). Rien d'autre n'est
+# garde sur le visiteur.
+SIGNUP_SRC_KEY = "signup_src"
+_SIGNUP_SRC_ENDPOINTS = ("index", "register")
+
+
+def clean_signup_source(raw) -> str:
+    """Lettres, chiffres et tirets seulement, en minuscules, 40 caracteres."""
+    return re.sub(r"[^a-z0-9-]", "", str(raw or "").strip().lower())[:40].strip("-")
+
+
+@app.before_request
+def _capture_signup_source():
+    if request.method != "GET" or request.endpoint not in _SIGNUP_SRC_ENDPOINTS:
+        return
+    src = clean_signup_source(request.args.get("src"))
+    if src:
+        from flask import session as flask_session
+        flask_session[SIGNUP_SRC_KEY] = src
+
+
 # Cache-busting des assets statiques : ajoute ?v=<mtime> a chaque URL
 # url_for('static', ...). Les fichiers sont mis en cache 30 jours cote nginx ;
 # sans version, un app.js/style.css modifie n'etait pas recharge (le bouton
@@ -234,6 +259,7 @@ LANG_ENDPOINTS = {
     "feed_index": None, "feed_post": None,
     "contact_form": None, "contact_submit": None, "login": None, "register": None,
     "pilots_by_specialty": None, "pilots_by_country": None, "pilots_by_city": None,
+    "countries_page": None,
     "faq": seo.FAQ_LANGS,
     "updates": content.UPDATES_LANGS,
     "part107": content.PART107_LANGS,
@@ -467,6 +493,8 @@ def _inject_globals():
         "contact_email": CONTACT_EMAIL,
         "contact_reply_hours": CONTACT_REPLY_HOURS,
         "social_links": SOCIAL_LINKS,
+        "company_name": config.COMPANY_NAME,
+        "company_address": config.COMPANY_ADDRESS,
         # Section partenaires : invisible tant qu'aucun partenaire n'est actif.
         "partners_visible": services.partners_visible(),
         "search_radius_choices": SEARCH_RADIUS_CHOICES,
@@ -1772,6 +1800,25 @@ def pilots_by_country(slug):
                            country=country["name"], country_slug=slug)
 
 
+@app.route("/pays")
+def countries_page():
+    """Pays couverts : carte du monde + liste des pays ou des pilotes sont
+    visibles, avec leur nombre. Un pays sans pilote visible n'apparait pas."""
+    lang = getattr(g, "lang", i18n.DEFAULT)
+    rows = services.covered_countries()
+    for r in rows:
+        r["label"] = i18n.country_name(r["name"], lang)
+        r["flag"] = geoip.flag(r["iso"]) if r["iso"] else "🌐"
+        r["url"] = url_for("pilots_by_country", slug=r["slug"])
+    rows.sort(key=lambda r: (-r["n"], r["label"]))
+    points = [{"lat": r["lat"], "lng": r["lng"], "n": r["n"], "name": r["label"], "url": r["url"]}
+              for r in rows if r["lat"] is not None]
+    return render_template(
+        "countries.html", rows=rows, points=points, total=sum(r["n"] for r in rows),
+        seo=seo.simple_page(lang, title_key="countries.h1", description_key="countries.lead"),
+    )
+
+
 @app.route("/pilotes/pays/<slug>/<city_slug>")
 def pilots_by_city(slug, city_slug):
     country = services.resolve_country_slug(slug)
@@ -1842,6 +1889,13 @@ def pilot_detail(user_id):
         headline=profile.get("headline") or "", bio=profile.get("bio") or "",
         rating=services.pilot_rating(user_id), image=avatar_url, user_id=user_id,
     )
+    # Bio et forfaits traduits dans la langue de la page (cache seulement,
+    # jamais d'appel reseau ici ; cf. autotranslate.localize_fields).
+    _page_lang = getattr(g, "lang", i18n.DEFAULT)
+    autotranslate.localize_fields([profile], ("bio",), _page_lang, profile.get("lang"))
+    packages = autotranslate.localize_fields(
+        services.list_pilot_packages(user_id, only_active=True),
+        ("title", "description", "deliverables"), _page_lang, profile.get("lang"))
     return render_template(
         "pilot_detail.html",
         pilot=profile,
@@ -1862,7 +1916,7 @@ def pilot_detail(user_id):
         contribution_presets=config.CONTRIBUTION_PRESETS,
         contribution_min=int(config.CONTRIBUTION_MIN), contribution_max=int(config.CONTRIBUTION_MAX),
         masked_name=masked,
-        packages=services.list_pilot_packages(user_id, only_active=True),
+        packages=packages,
         portfolio=autotranslate.localize_titles(services.list_portfolio_items(user_id),
                                                 getattr(g, "lang", i18n.DEFAULT), profile.get("lang")),
         my_review_booking=services.reviewable_booking_for(viewer_id, user_id),
@@ -2244,6 +2298,10 @@ def register():
                 "UPDATE users SET terms_version=?, terms_accepted_at=datetime('now') WHERE id=?",
                 (config.TERMS_VERSION, user_id),
             )
+            from flask import session as flask_session
+            _src = clean_signup_source(flask_session.pop(SIGNUP_SRC_KEY, None))
+            if _src:
+                db.execute("UPDATE users SET signup_source=? WHERE id=?", (_src, user_id))
             if role in ("pilot", "both") and kind in config.ORG_KINDS:
                 # Une ORGANISATION (entreprise, ecole, boutique) s'affiche sous
                 # sa raison sociale, pas sous un nom masque : on initialise avec
@@ -2299,7 +2357,22 @@ def register():
                         max_age=auth.session_cookie_max_age(True))
         flash("Bienvenue sur AubePilot.", "success")
         return resp
-    return render_template("register.html", seo=_register_seo())
+    # Arrivee depuis un courriel ou une invitation : ?pays=BR preselectionne
+    # le pays (la personne peut le changer). Code ISO2 inconnu : rien.
+    preset = {}
+    country = _country_from_iso(request.args.get("pays"))
+    if country:
+        preset["country"] = country
+    return render_template("register.html", seo=_register_seo(), form=preset)
+
+
+def _country_from_iso(code) -> str:
+    """'br' / 'BR' -> 'Brésil' (nom tel que stocke, config.COUNTRIES), ou ''."""
+    code = str(code or "").strip().upper()
+    if not re.fullmatch(r"[A-Z]{2}", code):
+        return ""
+    name = geoip.country_fr(code)
+    return name if name in COUNTRIES else ""
 
 
 @app.route("/espace/codes-aubemail")
@@ -3089,6 +3162,7 @@ def admin_visits():
         pages=services.visits_by_page(days, kind=kind),
         referrers=services.visits_by_referrer(days),
         top_profiles=services.most_viewed_profiles(days),
+        signups=services.signups_by_source(days),
         daily_detail=services.visits_daily_detail(days),
         country_name=lambda code: i18n.country_name(geoip.country_fr(code), lang),
         flag=geoip.flag,
@@ -5517,10 +5591,14 @@ for _path in ("/signup", "/sign-up", "/register", "/join"):
 _FEED_IMG_EXT = {"jpg", "jpeg", "png", "webp", "heic"}
 
 
+def _feed_ext(filename: str) -> str:
+    return filename.rsplit(".", 1)[-1].lower() if "." in (filename or "") else ""
+
+
 def _save_feed_media(user_id: int, f):
     """Enregistre la photo ou la video jointe. (chemin, type, mime) ou
     ValueError('format'|'size')."""
-    ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
+    ext = _feed_ext(f.filename)
     if ext not in ALLOWED_PORTFOLIO_EXT:
         raise ValueError("format")
     f.stream.seek(0, os.SEEK_END)
@@ -5566,6 +5644,14 @@ def feed_index():
         body = (request.form.get("body") or "").strip()
         medias = []
         files = [f for f in request.files.getlist("media") if f and f.filename][:feed.MEDIA_MAX]
+        # Plafond des videos du fil (place disque), verifie AVANT d'ecrire quoi
+        # que ce soit : la publication est refusee entiere, rien a moitie.
+        new_videos = sum(1 for f in files if _feed_ext(f.filename) in ALLOWED_PORTFOLIO_EXT
+                         and _feed_ext(f.filename) not in _FEED_IMG_EXT)
+        if (new_videos and MAX_FEED_VIDEOS
+                and feed.count_active_videos(viewer["id"]) + new_videos > MAX_FEED_VIDEOS):
+            flash(i18n.t("feed.err_video_cap", lang, max=MAX_FEED_VIDEOS), "error")
+            return redirect(url_for("feed_index"))
         for f in files:
             try:
                 medias.append(_save_feed_media(viewer["id"], f))
@@ -5596,7 +5682,9 @@ def feed_index():
                            author=author,
                            next_before=posts[-1]["id"] if (more and posts) else None,
                            can_post=feed.can_post(viewer), max_mb=MAX_PORTFOLIO_MB,
-                           media_max=feed.MEDIA_MAX)
+                           media_max=feed.MEDIA_MAX, video_max=MAX_FEED_VIDEOS,
+                           video_used=(feed.count_active_videos(viewer["id"])
+                                       if feed.can_post(viewer) and MAX_FEED_VIDEOS else 0))
 
 
 @app.route("/fil/<int:post_id>")
@@ -5693,6 +5781,17 @@ def feed_comment_delete(comment_id):
     if not feed.delete_comment(comment_id, g.user):
         abort(403)
     return _back("feed_index")
+
+
+@app.route("/fr/", defaults={"rest": ""})
+@app.route("/fr/<path:rest>")
+def french_prefix_redirect(rest):
+    """Le francais vit a la racine (/pays, /inscription) ; un lien ecrit avec
+    /fr/ (courriel, invitation) y est renvoye pour de bon, requete comprise."""
+    target = "/" + rest.lstrip("/\\")      # jamais « //autre-site » (redirection ouverte)
+    if request.query_string:
+        target += "?" + request.query_string.decode("latin-1")
+    return redirect(target, code=301)
 
 
 def _register_lang_routes():

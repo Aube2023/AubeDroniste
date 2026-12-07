@@ -228,4 +228,31 @@
 </div>
 {% endif %}
 
+<h2 id="inscriptions-par-source" style="margin-top: 36px; font-size: 1.1rem;">Inscriptions par source</h2>
+<p class="muted small" style="margin: 4px 0 12px;">Comptes créés sur les {{ days }} derniers jours, selon le code du lien suivi
+  (<code>?src=</code> sur l'accueil ou l'inscription, par exemple <code>/inscription?src=linkedin-in</code>).
+  Lettres, chiffres et tirets, 40 caractères au plus. « Direct » : arrivée sans code.</p>
+{% if signups %}
+<table class="table-simple" style="width: 100%; max-width: 560px; border-collapse: collapse;">
+  <thead>
+    <tr>
+      <th style="text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--rule);">Source</th>
+      <th style="text-align: end; padding: 8px 10px; border-bottom: 1px solid var(--rule);">Comptes</th>
+      <th style="text-align: end; padding: 8px 10px; border-bottom: 1px solid var(--rule);">Pilotes</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for s in signups %}
+    <tr>
+      <td class="mono small" style="padding: 7px 10px; border-bottom: 1px solid var(--rule);">{% if s.source %}{{ s.source }}{% else %}<span class="muted">Direct</span>{% endif %}</td>
+      <td class="mono" style="padding: 7px 10px; text-align: end; border-bottom: 1px solid var(--rule);">{{ s.accounts }}</td>
+      <td class="mono" style="padding: 7px 10px; text-align: end; border-bottom: 1px solid var(--rule);">{{ s.pilots or 0 }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="muted small">Aucune inscription sur cette période.</p>
+{% endif %}
+
 {% endblock %}

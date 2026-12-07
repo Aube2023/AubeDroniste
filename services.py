@@ -635,6 +635,21 @@ def visits_export_rows(days: int = 30) -> list:
         "ORDER BY day DESC, kind, views DESC", (f"-{max(1, int(days))} days",))]
 
 
+def signups_by_source(days: Optional[int] = None) -> list:
+    """Inscriptions par code de lien suivi (users.signup_source, ?src=) :
+    [{source, accounts, pilots}], les arrivees directes sous source=''.
+    `days` restreint aux comptes crees depuis ce nombre de jours. Les comptes
+    supprimes restent comptes : la question est « qui est venu par ou »."""
+    q = ("SELECT COALESCE(signup_source, '') AS source, COUNT(*) AS accounts, "
+         "SUM(CASE WHEN role IN ('pilot','both') THEN 1 ELSE 0 END) AS pilots FROM users ")
+    args: list = []
+    if days:
+        q += "WHERE created_at >= datetime('now', ?) "
+        args.append(f"-{int(days)} days")
+    q += "GROUP BY COALESCE(signup_source, '') ORDER BY accounts DESC, source"
+    return [dict(r) for r in db.fetchall(q, tuple(args))]
+
+
 def visits_totals(days: int = 30) -> dict:
     rows = db.fetchall(
         "SELECT kind, SUM(views) AS views FROM visit_countries "
@@ -1953,6 +1968,43 @@ def landing_countries() -> list:
         "AND u.country IS NOT NULL AND u.country <> '' GROUP BY u.country"
     )
     return _group_by_slug([dict(r) for r in rows], "name")
+
+
+def covered_countries() -> list:
+    """Page publique « Pays couverts » (/pays) : les pays qui ont au moins un
+    pilote VISIBLE (meme filtre que l'annuaire et ses pages par pays), avec
+    [{name, names, slug, n, iso, lat, lng}]. lat/lng = centre des positions
+    publiques de ces pilotes, arrondi au dixieme de degre (une dizaine de km),
+    pour poser un rond par pays sur la carte ; None sans position connue.
+    Aucun nom, aucun compte : seulement des comptes par pays."""
+    import geoip
+    groups = landing_countries()
+    if not groups:
+        return []
+    pos = {}
+    for r in db.fetchall(
+        "SELECT u.country AS name, AVG(u.lat) AS lat, AVG(u.lng) AS lng, COUNT(*) AS n " + _LANDING_BASE +
+        "AND u.country IS NOT NULL AND u.country <> '' AND u.lat IS NOT NULL AND u.lng IS NOT NULL "
+        "GROUP BY u.country"
+    ):
+        pos[r["name"]] = (r["lat"], r["lng"], r["n"])
+    iso_of = {v: k for k, v in geoip._NAMES.items() if len(k) == 2 and k.isalpha()}
+    out = []
+    for grp in groups:
+        lat_sum = lng_sum = weight = 0.0
+        for name in grp["names"]:
+            if name in pos:
+                la, ln, n = pos[name]
+                lat_sum += la * n
+                lng_sum += ln * n
+                weight += n
+        iso = next((iso_of[n] for n in grp["names"] if n in iso_of), "")
+        out.append({
+            **grp, "iso": iso,
+            "lat": round(lat_sum / weight, 1) if weight else None,
+            "lng": round(lng_sum / weight, 1) if weight else None,
+        })
+    return out
 
 
 def landing_cities(country: Optional[str] = None) -> list:
@@ -3749,6 +3801,7 @@ def delete_pilot_package(package_id: int, pilot_user_id: int) -> bool:
         "DELETE FROM pilot_packages WHERE id=? AND pilot_user_id=?",
         (package_id, pilot_user_id),
     )
+    autotranslate.prune()   # traductions du forfait retire
     return cur.rowcount > 0
 
 

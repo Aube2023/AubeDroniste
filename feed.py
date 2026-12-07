@@ -220,6 +220,23 @@ def create_post(author_id: int, body: str, media_path: Optional[str] = None,
     return pid
 
 
+def count_active_videos(user_id: int) -> int:
+    """Videos du fil qui occupent de la place pour ce compte : pieces video
+    des publications non supprimees, fichiers propres au fil (feed_u<id>/).
+    Une realisation partagee depuis le portfolio garde son fichier dans le
+    portfolio (deja plafonne) et ne compte pas. Les publications d'avant le
+    carrousel n'ont que feed_posts.media_* : comptees aussi."""
+    r = db.fetchone(
+        "SELECT (SELECT COUNT(*) FROM feed_media m JOIN feed_posts f ON f.id = m.post_id "
+        "        WHERE f.author_user_id=? AND f.deleted_at IS NULL AND m.kind='video' "
+        "        AND m.path LIKE 'feed_u%') "
+        "     + (SELECT COUNT(*) FROM feed_posts f WHERE f.author_user_id=? AND f.deleted_at IS NULL "
+        "        AND f.media_kind='video' AND f.media_path LIKE 'feed_u%' "
+        "        AND NOT EXISTS (SELECT 1 FROM feed_media m WHERE m.post_id = f.id)) AS n",
+        (user_id, user_id))
+    return int(r["n"]) if r else 0
+
+
 def post_media_paths(post_id: int) -> list:
     """Tous les fichiers d'une publication (pour les effacer avec elle)."""
     paths = [r["path"] for r in db.fetchall("SELECT path FROM feed_media WHERE post_id=?", (post_id,))]

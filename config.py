@@ -89,6 +89,9 @@ METEO_ENABLED = os.environ.get("AUBEPILOT_METEO_ENABLED", "0").strip().lower() i
 # AUBEPILOT_AUTO_TRANSLATE=0 : titres d'origine partout.
 AUTO_TRANSLATE_ENABLED = os.environ.get("AUBEPILOT_AUTO_TRANSLATE", "1").strip().lower() in ("1", "true", "yes", "on")
 MYMEMORY_URL = os.environ.get("AUBEPILOT_MYMEMORY_URL", "https://api.mymemory.translated.net/get").strip()
+# Moteur de traduction (translate_provider.py) : « mymemory » par defaut ; un
+# moteur maison (Argos / LibreTranslate) s'y branchera sous un autre nom.
+TRANSLATE_PROVIDER = os.environ.get("AUBEPILOT_TRANSLATE_PROVIDER", "mymemory").strip().lower() or "mymemory"
 
 # Fichiers
 MAX_UPLOAD_MB = 10
@@ -114,6 +117,11 @@ ALLOWED_PORTFOLIO_EXT = {
 # 2026-12-06 (37 Go libres sur un disque partage, videos de 100 Mo a 1 Go).
 # 0 = illimite. Surchargable via env pour ajuster sans toucher au code.
 MAX_PORTFOLIO_VIDEOS = int(os.environ.get("AUBEPILOT_MAX_PORTFOLIO_VIDEOS", "2"))
+# Fil /fil : videos actives par compte (publications non supprimees, fichiers
+# propres au fil ; une realisation partagee depuis le portfolio n'occupe pas de
+# place en plus et ne compte pas). Supprimer la publication libere la place.
+# 3, decision du 2026-12-07 (meme raison que le portfolio). 0 = illimite.
+MAX_FEED_VIDEOS = int(os.environ.get("AUBEPILOT_MAX_FEED_VIDEOS", "3"))
 
 # Livrables booking : limite specifique (videos & rushs lourds)
 MAX_DELIVERABLE_MB = int(os.environ.get("AUBEPILOT_MAX_DELIVERABLE_MB", "1024"))
@@ -231,6 +239,12 @@ CANCELLATION_GRACE_HOURS = 2
 # Version des CGU acceptee a l'inscription (users.terms_version). A changer
 # avec templates/legal_terms.html.
 TERMS_VERSION = "2.2"
+
+# Adresse postale de l'exploitant (mentions legales, CGU art. 30, politique de
+# confidentialite, pied de page). Donnee par Nicolas le 2026-12-07.
+COMPANY_NAME = "L'Aube Étoilée inc."
+COMPANY_ADDRESS = "8877 rue Lajeunesse, Montréal (Québec) H2M 1R8, Canada"
+
 CANCELLATION_PILOT_FEE_PCT = 10.0
 
 # Collectes « Soutenez ce pilote » : un pilote verifie explique quel materiel

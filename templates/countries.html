@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{# Pays couverts (/pays, 2026-12-07) : carte du monde + liste des pays ou des
+   pilotes sont visibles (meme filtre que l'annuaire). Un rond par pays, pose
+   au centre arrondi des positions publiques de ses pilotes ; aucune donnee
+   sur une personne. Fond OpenFreeMap, MapLibre comme _map.html (meme version,
+   meme SRI). #}
+{% block content %}
+
+<section class="section" style="padding-top: 28px;">
+  <div class="section-header">
+    <span class="eyebrow">{{ t('countries.nav') }}</span>
+    <h1>{{ t('countries.h1') }}</h1>
+    <p class="lead muted">{{ t('countries.lead') }}</p>
+  </div>
+
+  {% if rows %}
+  <div class="stat-rail" style="margin: 18px 0 22px;">
+    <div><span class="v">{{ rows|length }}</span><span class="k">{{ t('countries.col_country') }}</span></div>
+    <div><span class="v">{{ total }}</span><span class="k">{{ t('countries.col_pilots') }}</span></div>
+  </div>
+
+  <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+        integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous">
+  <style>
+    #countries-map{height:clamp(320px,52vh,560px);border-radius:14px;overflow:hidden;border:1px solid var(--rule)}
+    #countries-map .cmark{display:grid;place-items:center;border-radius:50%;background:rgba(59,130,246,.88);color:#fff;font:700 12px/1 system-ui;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);text-decoration:none;cursor:pointer}
+    #countries-map .cmark:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+    .countries-table{width:100%;border-collapse:collapse;margin-top:22px}
+    .countries-table th,.countries-table td{padding:9px 10px;border-bottom:1px solid var(--rule)}
+    .countries-table th{text-align:start}
+    .countries-table td.n,.countries-table th.n{text-align:end}
+  </style>
+  <div id="countries-map" role="region" aria-label="{{ t('countries.map_label') }}"></div>
+
+  <table class="countries-table">
+    <thead>
+      <tr><th>{{ t('countries.col_country') }}</th><th class="n">{{ t('countries.col_pilots') }}</th><th><span class="sr-only">{{ t('countries.see') }}</span></th></tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td><span aria-hidden="true">{{ r.flag }}</span> <a href="{{ r.url }}">{{ r.label }}</a></td>
+        <td class="n mono">{{ r.n }}</td>
+        <td><a class="small" href="{{ r.url }}">{{ t('countries.see') }} →</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"
+          integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
+  <script nonce="{{ csp_nonce }}">
+  (function () {
+    var el = document.getElementById('countries-map');
+    if (!el || typeof maplibregl === 'undefined') return;
+    var POINTS = {{ points | tojson }};
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    var map = new maplibregl.Map({
+      container: el,
+      style: dark ? 'https://tiles.openfreemap.org/styles/dark' : 'https://tiles.openfreemap.org/styles/positron',
+      center: [-20, 30], zoom: 1.2, attributionControl: true
+    });
+    map.addControl(new maplibregl.NavigationControl({showCompass: false}), 'top-right');
+    var max = 1;
+    POINTS.forEach(function (p) { if (p.n > max) max = p.n; });
+    var bounds = new maplibregl.LngLatBounds();
+    POINTS.forEach(function (p) {
+      var size = Math.round(24 + 26 * Math.sqrt(p.n / max));
+      var a = document.createElement('a');
+      a.className = 'cmark';
+      a.href = p.url;
+      a.style.width = a.style.height = size + 'px';
+      a.textContent = p.n;
+      a.setAttribute('aria-label', p.name + ' : ' + p.n);
+      a.title = p.name;
+      new maplibregl.Marker({element: a}).setLngLat([p.lng, p.lat]).addTo(map);
+      bounds.extend([p.lng, p.lat]);
+    });
+    if (POINTS.length > 1) map.fitBounds(bounds, {padding: 60, maxZoom: 4, duration: 0});
+    else if (POINTS.length === 1) map.jumpTo({center: [POINTS[0].lng, POINTS[0].lat], zoom: 3});
+  })();
+  </script>
+  {% else %}
+  <div class="empty-state"><strong>{{ t('countries.empty') }}</strong></div>
+  {% endif %}
+</section>
+
+{% endblock %}

@@ -228,6 +228,9 @@ _ADD_COLUMNS = [
     ("opportunities", "salary", "TEXT NOT NULL DEFAULT ''"),
     ("opportunities", "review_note", "TEXT NOT NULL DEFAULT ''"),
     ("users", "org_logo_path", "TEXT"),
+    # Code du lien d'inscription suivi (?src=..., 2026-12-07) : quelle
+    # invitation ou campagne a amene le compte. NULL = arrivee directe.
+    ("users", "signup_source", "TEXT"),
 ]
 
 # Rattrapage de donnees idempotent, joue apres les colonnes : aligne les

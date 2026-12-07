@@ -283,6 +283,19 @@ _UPDATES = [
                "in 37 languages, each page with its own address.",
          "es": "Seis idiomas nuevos: sueco, checo, húngaro, danés, finés y noruego. El sitio se lee ahora en "
                "37 idiomas, cada página con su propia dirección."},
+        {"fr": "Nouvelle page « Pays couverts » : la carte du monde et la liste des pays où des pilotes sont "
+               "inscrits, avec leur nombre et un lien vers les pilotes de chaque pays.",
+         "en": "New \"Countries covered\" page: a world map and the list of countries where pilots are "
+               "registered, with how many and a link to each country's pilots.",
+         "es": "Nueva página «Países cubiertos»: el mapa del mundo y la lista de los países con pilotos "
+               "registrados, con su número y un enlace a los pilotos de cada país."},
+        {"fr": "La présentation des pilotes et leurs forfaits s'affichent dans votre langue, traduits "
+               "automatiquement depuis celle du pilote, avec la mention « Traduit automatiquement » et l'original "
+               "à un clic.",
+         "en": "Pilot introductions and packages now show in your language, translated automatically from the "
+               "pilot's, marked \"Automatically translated\" with the original one click away.",
+         "es": "La presentación de los pilotos y sus paquetes aparecen en su idioma, traducidos automáticamente "
+               "del idioma del piloto, con la mención «Traducido automáticamente» y el original a un clic."},
     ]),
     ("2026-10", {"fr": "Octobre 2026", "en": "October 2026", "es": "Octubre de 2026"}, [
         {"fr": "Les titres des réalisations s'affichent dans votre langue, traduits automatiquement depuis celle "

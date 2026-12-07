@@ -2174,6 +2174,17 @@ except (OSError, ValueError) as _exc:
     import logging as _logging
     _logging.getLogger("aubepilot.i18n").error("translations/_livrables.json illisible : %s", _exc)
 
+# Croissance du 2026-12-07 (plafond des videos du fil, traduction des bios et
+# forfaits, page « Pays couverts », adresse postale) : meme forme.
+_GROWTH_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "translations", "_croissance.json")
+try:
+    with open(_GROWTH_FILE, encoding="utf-8") as _f:
+        for _key, _entry in json.load(_f).items():
+            _T[_key] = dict(_entry)
+except (OSError, ValueError) as _exc:
+    import logging as _logging
+    _logging.getLogger("aubepilot.i18n").error("translations/_croissance.json illisible : %s", _exc)
+
 EXTRA_LANGS = ("ar", "pt", "de", "vi", "id", "zh", "ja", "it", "sw", "tl", "fa", "ko", "pl",
                "am", "ne", "th", "ta", "he", "ha", "nl", "el", "ro",
                "sv", "cs", "hu", "da", "fi", "nb")

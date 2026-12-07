@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS users (
     avatar_path   TEXT,
     cover_path    TEXT,                             -- image de couverture (bandeau paysage de la fiche)
     org_logo_path TEXT,                             -- logo d'entreprise des offres d'emploi deposees (job_posts.py)
+    signup_source TEXT,                             -- code ?src= du lien d'inscription (campagne), NULL = direct
     bio           TEXT,
     is_verified   INTEGER NOT NULL DEFAULT 0,
     is_admin      INTEGER NOT NULL DEFAULT 0,

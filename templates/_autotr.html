@@ -1,0 +1,5 @@
+{# Mention d'un texte traduit automatiquement (bio, forfaits ; cf.
+   autotranslate.localize_fields) : « Traduit automatiquement · voir
+   l'original », l'original se deplie sans script. Importer « with context »
+   (t). #}
+{% macro autotr_note(tr, block=true) %}{% if tr and tr.original %}<details class="autotr-note muted small" style="margin: 6px 0 0;"><summary style="cursor: pointer;">{{ t('autotr.machine') }} · {{ t('autotr.see_original') }}</summary><div lang="{{ tr.src }}" dir="auto"{% if block %} class="prewrap"{% endif %} style="margin-top: 4px;">{{ tr.original }}</div></details>{% endif %}{% endmacro %}
