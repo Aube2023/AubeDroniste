@@ -254,6 +254,17 @@ def _urlquote(value) -> str:
     return quote(str(value or ""), safe="")
 
 
+@app.template_filter("money")
+def _money(value) -> str:
+    """Montant pour l'affichage : entier quand il tombe juste (2100), sinon
+    deux decimales (1.60). `|int` tronquait : 1,60 $ affiche « 1 »."""
+    try:
+        v = round(float(value or 0), 2)
+    except (TypeError, ValueError):
+        return str(value)
+    return str(int(v)) if v == int(v) else "%.2f" % v
+
+
 @app.url_value_preprocessor
 def _pull_lang(endpoint, values):
     # Retire <lang> des arguments de vue : les fonctions gardent leur signature.

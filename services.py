@@ -431,7 +431,11 @@ PROFILE_SOURCES_SINCE = "2026-10-11"     # premier jour de profile_view_sources
 def _money_lines(rows) -> list:
     """[{currency, gross, net}] -> textes « 1 250 CAD » (espace fine)."""
     def fmt(x, cur):
-        return f"{float(x or 0):,.0f}".replace(",", " ") + f" {cur}"
+        v = round(float(x or 0), 2)
+        # Decimales seulement si le montant ne tombe pas juste : arrondi a
+        # l'unite, 1,60 $ de part pilote s'affichait « 2 CAD ».
+        out = f"{v:,.0f}" if v == int(v) else f"{v:,.2f}"
+        return out.replace(",", " ") + f" {cur}"
     return [{"currency": r["currency"], "gross": fmt(r["gross"], r["currency"]),
              "net": fmt(r["net"], r["currency"])} for r in rows]
 
