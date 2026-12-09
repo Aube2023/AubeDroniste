@@ -3416,3 +3416,6 @@ form[data-drop-form].drag { outline: 2px dashed var(--amber); outline-offset: 2p
 
 /* Inscription : promesse aux pilotes (gratuit, prix libres, argent retenu) */
 .pilot-promise { margin: 0 0 14px; padding: 10px 14px; border-left: 3px solid var(--amber); background: var(--amber-soft); border-radius: 6px; color: var(--ink); font-size: .95em; line-height: 1.5; }
+/* Drapeaux du pays : lisibles a cote du texte en petites capitales (ils faisaient 10 px). */
+.cflag { font-size: 1.7em; line-height: 1; vertical-align: -0.2em; margin-right: 2px; letter-spacing: 0; }
+.pilot-card .loc .cflag { font-size: 1.8em; }
