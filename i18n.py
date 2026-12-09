@@ -43,10 +43,10 @@ ACCEPT_ALIASES = {"fil": "tl", "no": "nb", "nn": "nb"}
 # de SUPPORTED apparaissent dans le menu ; les autres sont pretes pour le jour ou
 # on les activera (il suffira de les ajouter a SUPPORTED une fois traduites).
 LANGUAGE_META = {
-    "fr": ("Francais",   "🇫🇷"),
+    "fr": ("Français",   "🇫🇷"),
     "en": ("English",    "🇬🇧"),
-    "es": ("Espanol",    "🇪🇸"),
-    "pt": ("Portugues",  "🇵🇹"),
+    "es": ("Español",    "🇪🇸"),
+    "pt": ("Português",  "🇵🇹"),
     "de": ("Deutsch",    "🇩🇪"),
     "it": ("Italiano",   "🇮🇹"),
     "ru": ("Русский",    "🇷🇺"),

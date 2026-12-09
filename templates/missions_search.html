@@ -95,6 +95,8 @@
       <div class="actions-row">
         <a href="{{ url_for('mission_create') if current_user else url_for('register') }}" class="cta">{{ t('nav.publish') }}</a>
         <a href="{{ url_for('pilots_search') }}" class="ghost">{{ t('nav.pilots') }} →</a>
+        <a href="{{ url_for('opportunities') }}" class="ghost">{{ t('opp.nav') }} →</a>
+        <a href="{{ url_for('jobs') }}" class="ghost">{{ t('opp.jobs_nav') }} →</a>
       </div>
       {% endif %}
     </div>

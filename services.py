@@ -4355,7 +4355,14 @@ def featured_pilots(limit: int = 6) -> list:
         "  FROM reviews GROUP BY target_user_id"
         ") r ON r.target_user_id = u.id "
         "WHERE u.role IN ('pilot','both') AND p.is_available=1 AND u.deleted_at IS NULL "
-        "ORDER BY p.pilot_no, u.id LIMIT ?",
+        # Les fiches les plus completes d'abord (avis, verification, photos, phrase
+        # d'accroche), puis les plus recentes : les nouveaux inscrits remontent
+        # au lieu de rester sous les 12 premiers numeros.
+        "ORDER BY COALESCE(r.review_count, 0) DESC, u.is_verified DESC, "
+        "  (u.cover_path IS NOT NULL AND u.cover_path<>'') "
+        "  + (u.avatar_path IS NOT NULL AND u.avatar_path<>'') "
+        "  + (p.headline IS NOT NULL AND p.headline<>'') DESC, "
+        "  u.id DESC LIMIT ?",
         (limit,),
     )
     out = []
