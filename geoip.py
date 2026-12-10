@@ -136,6 +136,7 @@ def flag_for_name(name: str) -> str:
     pour ne jamais afficher un drapeau faux."""
     if not _ISO_OF_NAME:
         _ISO_OF_NAME.update({v.casefold(): k for k, v in _NAMES.items() if len(k) == 2 and k.isalpha()})
+        _ISO_OF_NAME.setdefault("tchéquie", "CZ")   # nom court employé par les avis européens (TED)
     code = _ISO_OF_NAME.get((name or "").strip().casefold(), "")
     return flag(code) if code else ""
 

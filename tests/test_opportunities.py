@@ -592,3 +592,42 @@ def test_emplois_pagines(client):
     page2 = client.get("/emplois?page=2").get_data(as_text=True)
     assert "2 / 2" in page2 and page2.count("opp-card-full") == 30
     assert client.get("/emplois?page=abc").status_code == 200
+
+
+def test_appels_d_offres_hors_sujet_au_titre():
+    body = "drone drone UAS"
+    for t in ("Satellite Orthoimages in Finland 2027",
+              "E60PI-22SATL - Invitation supplémentaire à l’imagerie satellitaire commerciale",
+              "ASSURANCES POUR DES GARANTIES DE DOMMAGES-OUVRAGE - ASSURANCE DRONE POUR LE CHU",
+              "services de courtage visant l’obtention d’un aéronefs Cessna 208B EX Grand Caravan (usagés)"):
+        assert not opp.matches(t, body), t
+    for t in ("Coastal Monitoring Aerial Imagery and LiDAR Survey Spring 2027",
+              "Prise de photos aériennes et images satellite, production d'une orthophoto",
+              "Office Of Public Works - Drone Surveying Service", "UAS Quality Assurance Specialist"):
+        assert opp.matches(t, body), t
+
+
+def test_avis_republie_meme_portail_ferme():
+    import db
+    with db.standalone() as conn:
+        conn.execute("DELETE FROM opportunities")
+        for ref, pub, org in (("b1", "2026-11-21", "Grand port du Havre"), ("b2", "2026-12-03", "Grand port du Havre"),
+                              ("b3", "2026-12-01", "Ville de Lyon")):
+            conn.execute("INSERT INTO opportunities (source, source_ref, kind, title_fr, title_en, org, country, region, url_fr, "
+                         "status, published_at, first_seen_at, last_seen_at) VALUES ('boamp',?,'tender',?,?,?,'France','France',?,"
+                         "'published',?,?,?)", (ref, "Survols par drones", "Survols par drones", org, "https://example.org/" + ref, pub, pub, pub))
+        assert opp.dedupe_cross_sources(conn) == 1
+        live = {r[0] for r in conn.execute("SELECT source_ref FROM opportunities WHERE status='published'")}
+    assert live == {"b2", "b3"}    # la plus récente du même acheteur reste ; un autre acheteur aussi
+
+
+def test_drapeau_du_pays_sur_les_offres(client):
+    import db, geoip
+    with db.standalone() as conn:
+        conn.execute("DELETE FROM opportunities")
+        _job(conn, "f1", "Drohnenpilot (m/w/d)", "Firma", country="Allemagne")
+        _job(conn, "f2", "Piloto de drone agrícola", "Agro", country="Brésil")
+    page = client.get("/emplois").get_data(as_text=True)
+    assert geoip.flag_for_name("Allemagne") == "🇩🇪" and "🇩🇪" in page and "🇧🇷" in page
+    assert page.count('class="cflag"') == 2
+    assert geoip.flag_for_name("Tchéquie") == "🇨🇿" and geoip.flag_for_name("Pays inconnu") == ""

@@ -467,11 +467,29 @@ def summarize(text: str, limit: int = SUMMARY_CHARS) -> str:
     return cut.rstrip(" ,;:.") + "…"
 
 
+# Hors sujet reconnu au TITRE seul (dans un descriptif, « attestation
+# d'assurance » ou « image satellite de référence » sont banals) :
+# - marchés d'assurance (« Assurances … assurance drone pour le CHU ») et de
+#   courtage (achat d'un avion par courtier) ;
+# - imagerie SATELLITE sans aucun terme aérien : ce n'est pas un vol de drone.
+# « Quality Assurance » (anglais, singulier) n'est pas visé.
+TITLE_OFFTOPIC = re.compile(r"\bassurances\b|\bassurance (?:drones?|dommages?|responsabilit\w+)|versicherungsleistung\w*|"
+                            r"\bcourtage\b|\bbrokerage\b|\binsurance (?:services|cover|polic\w+|brok\w+)", re.I)
+_SATELLITE = re.compile(r"satellit", re.I)
+_AIRBORNE = re.compile(r"drones?\b|\bdron\b|drohne|dr[öo]nar|\buavs?\b|\buas\b|\brpas\b|unmanned|a[ée]rien|aerial|airborne|"
+                       r"a[ée]roport[ée]|luftbild|bildflug|t[ée]l[ée]pilot", re.I)
+
+
+def title_offtopic(title: str) -> bool:
+    t = title or ""
+    return bool(TITLE_OFFTOPIC.search(t) or (_SATELLITE.search(t) and not _AIRBORNE.search(t)))
+
+
 def matches(title: str, body: str = "") -> bool:
     """Pertinent si un terme métier figure dans le titre, ou revient au moins
     deux fois dans le corps ; un avis « anti-drone » ou « véhicule sans
     équipage » (bateau, engin terrestre) est écarté."""
-    if NOISE.search(title or ""):
+    if NOISE.search(title or "") or title_offtopic(title):
         return False
     if KEYWORDS.search(title or ""):
         return True
@@ -1769,6 +1787,13 @@ def dedupe_cross_sources(conn) -> int:
                 keys.append((r[2], core, "*"))
         else:
             keys = [(r[2], _norm_title(r[3]), "")]
+            # Un même avis republié par le même acheteur sur le même portail (rectificatif,
+            # report de la date limite) : la publication la plus récente reste.
+            same = (r[2], _norm_title(r[3]), r[1] + "|" + _norm_title(r[5]))
+            if same in seen:
+                conn.execute("UPDATE opportunities SET status='closed' WHERE id=?", (r[0],)); closed += 1
+                continue
+            keys.append(same)
         if r[1] in SECONDARY_SOURCES and any(k in seen for k in keys):
             conn.execute("UPDATE opportunities SET status='closed' WHERE id=?", (r[0],)); closed += 1
             continue
@@ -1790,6 +1815,10 @@ def purge_noise(conn) -> int:
             return not (JOB_NOISE.search(title or "") or NOISE.search(title or ""))
         return job_matches(title)
     bad = [r[0] for r in rows if not keep(r[1], r[2])]
+    # appels d'offres : seul le titre est relu (le descriptif complet n'est pas gardé)
+    bad += [r[0] for r in conn.execute("SELECT id, title_fr, title_en FROM opportunities WHERE status='published' "
+                                       "AND kind='tender'").fetchall()
+            if NOISE.search(r[1] or "") or title_offtopic(r[1]) or title_offtopic(r[2])]
     for oid in bad:
         conn.execute("UPDATE opportunities SET status='closed' WHERE id=?", (oid,))
     return len(bad)

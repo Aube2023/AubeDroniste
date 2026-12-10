@@ -30,7 +30,7 @@
       <span>{{ t('opp.filter_country') }}</span>
       <select name="country" data-action="submit-on-change-select" data-resets="region city">
         <option value="">{{ t('opp.all_countries') }}</option>
-        {% for c in countries %}<option value="{{ c.country }}"{% if c.country == country %} selected{% endif %}>{{ country_name(c.country) }} ({{ c.n }})</option>{% endfor %}
+        {% for c in countries %}<option value="{{ c.country }}"{% if c.country == country %} selected{% endif %}>{% set _fl = country_flag(c.country) %}{% if _fl %}{{ _fl }} {% endif %}{{ country_name(c.country) }} ({{ c.n }})</option>{% endfor %}
       </select>
     </label>
     {% if regions|length > 1 %}
@@ -76,7 +76,8 @@
   <article class="mission-card opp-card opp-card-full">
     <div class="header">
       <span class="tag">{{ t('opp.kind_' ~ o.kind) }}</span>
-      <span class="tag tag-open">{{ o.country_label }}{% if o.region and o.region != o.country %} · {{ o.region }}{% endif %}</span>
+      {# Drapeau du pays : une offre reste dans la langue de son pays, le drapeau dit d'où elle vient. #}
+      <span class="tag tag-open">{% set _fl = country_flag(o.country) %}{% if _fl %}<span class="cflag" aria-hidden="true">{{ _fl }}</span> {% endif %}{{ o.country_label }}{% if o.region and o.region != o.country %} · {{ o.region }}{% endif %}</span>
     </div>
     {% if o.internal %}
     {# Offre déposée sur AubePilot : fiche chez nous, logo de l'employeur. #}

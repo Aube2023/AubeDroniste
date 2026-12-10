@@ -3440,3 +3440,5 @@ form[data-drop-form].drag { outline: 2px dashed var(--amber); outline-offset: 2p
 
 /* Pagination des emplois et appels d'offres */
 .pager { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 28px 0 8px; flex-wrap: wrap; }
+/* Drapeau du pays dans l'étiquette d'une offre ou d'un appel d'offres */
+.opp-card .tag .cflag { font-size: 1.3em; vertical-align: -0.14em; margin-right: 1px; }

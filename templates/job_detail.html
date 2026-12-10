@@ -26,7 +26,7 @@
     <div class="mini-profile" style="margin-top: 18px;">
       <div class="row"><span>{{ t('job.f_type') }}</span><strong>{{ t('job.type.' ~ (post.employment_type or 'full_time')) }}</strong></div>
       {% if post.salary %}<div class="row"><span>{{ t('job.salary') }}</span><strong>{{ post.salary }}</strong></div>{% endif %}
-      {% if place %}<div class="row"><span>{{ t('job.location') }}</span><strong>{{ place }}</strong></div>{% endif %}
+      {% if place %}<div class="row"><span>{{ t('job.location') }}</span><strong>{% set _fl = country_flag(post.country) %}{% if _fl %}<span class="cflag" aria-hidden="true">{{ _fl }}</span> {% endif %}{{ place }}</strong></div>{% endif %}
       {% if post.published_at %}<div class="row"><span>{{ t('opp.posted') }}</span><strong>{{ post.published_at }}</strong></div>{% endif %}
       {% if post.closes_at %}<div class="row"><span>{{ t('opp.closes') }}</span><strong>{{ post.closes_at }}</strong></div>{% endif %}
     </div>
