@@ -171,6 +171,11 @@ document.addEventListener('click', function (e) {
       if (d) d.open = true;
       break;
     }
+    case 'copy-rich': {
+      e.preventDefault();
+      copyRich(t);
+      break;
+    }
     case 'copy-link': {
       e.preventDefault();
       copyLink(t);
@@ -227,6 +232,43 @@ function copyLink(btn) {
   } else {
     fallbackCopy(url, confirmCopy);
   }
+}
+
+/* Copie « riche » (image cliquable) : se colle telle quelle dans l'editeur de
+   signature de Gmail ou d'Outlook. Repli : selection d'un bloc invisible. */
+function copyRich(btn) {
+  var html = btn.getAttribute('data-html') || '';
+  var text = btn.getAttribute('data-text') || '';
+  var done = btn.getAttribute('data-done') || 'OK';
+  var back = btn.textContent;
+  function confirmCopy() {
+    btn.textContent = done;
+    setTimeout(function () { btn.textContent = back; }, 2000);
+  }
+  if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write && window.isSecureContext) {
+    navigator.clipboard.write([new ClipboardItem({
+      'text/html': new Blob([html], { type: 'text/html' }),
+      'text/plain': new Blob([text], { type: 'text/plain' })
+    })]).then(confirmCopy, function () { fallbackRich(html, confirmCopy); });
+  } else {
+    fallbackRich(html, confirmCopy);
+  }
+}
+
+function fallbackRich(html, done) {
+  var box = document.createElement('div');
+  box.innerHTML = html;
+  box.style.position = 'fixed';
+  box.style.opacity = '0';
+  document.body.appendChild(box);
+  var range = document.createRange();
+  range.selectNodeContents(box);
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+  try { document.execCommand('copy'); done(); } catch (err) { /* rien a faire */ }
+  sel.removeAllRanges();
+  document.body.removeChild(box);
 }
 
 function fallbackCopy(text, done) {

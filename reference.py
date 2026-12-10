@@ -131,6 +131,75 @@ def badge_svg(profile: dict, insurance: dict, lang: str) -> str:
     )
 
 
+def badge_png(profile: dict, insurance: dict, lang: str, scale: int = 2) -> bytes:
+    """Le meme badge en PNG : Gmail et Outlook n'affichent pas le SVG dans une
+    signature. Dessine avec DejaVu ; les ecritures qu'elle ne sait pas
+    composer (arabe, hindi, chinois...) passent en anglais, comme le CV."""
+    from PIL import Image, ImageDraw, ImageFont
+    lang = pdf_lang(lang)
+    tr = trust(profile, insurance)
+    name = (profile.get("full_name") or "").strip()[:40]
+    title = _t("ref.badge_verified" if tr["verified"] else "ref.badge_member", lang)
+    title = title.upper() if lang != "de" else title
+    checks = [("✓ " + _t(k, lang)) for k, ok in (("ref.badge_licence", tr["licence"]),
+                                                  ("ref.badge_insured", tr["insured"])) if ok]
+    line3 = "  ·  ".join(checks) or "pilot.aubeetoilee.com"
+    accent = (0x1e, 0x6f, 0x5e) if tr["verified"] else (0x08, 0x27, 0x44)
+
+    def font(bold, size):
+        for d in _FONT_DIRS:
+            path = os.path.join(d, "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf")
+            if os.path.exists(path):
+                return ImageFont.truetype(path, size * scale)
+        return ImageFont.load_default()
+
+    f_title, f_name, f_line = font(True, 10), font(True, 15), font(False, 10)
+    probe = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    text_w = max(probe.textlength(title, font=f_title), probe.textlength(name, font=f_name),
+                 probe.textlength(line3, font=f_line)) / scale
+    w, h = int(max(240, 76 + text_w + 18)), 72
+    img = Image.new("RGB", (w * scale, h * scale), "white")
+    d = ImageDraw.Draw(img)
+    # Fond de la couleur d'accent, puis carte blanche decalee de 4 px : le
+    # liseré gauche suit l'arrondi des coins.
+    d.rounded_rectangle((0, 0, w * scale - 1, h * scale - 1), radius=10 * scale, fill=accent)
+    d.rounded_rectangle((4 * scale, 0, w * scale - 1, h * scale - 1), radius=10 * scale,
+                        fill="white", outline=(0xd9, 0xd4, 0xc7), width=scale)
+    try:
+        with Image.open(os.path.join(HERE, "static", "brand", "logo-mark-512.png")) as logo:
+            logo = logo.convert("RGBA").resize((52 * scale, 52 * scale), Image.Resampling.LANCZOS)
+            img.paste(logo, (10 * scale, 10 * scale), logo)
+    except OSError:
+        pass
+    x = 76 * scale
+    d.text((x, 13 * scale), title, font=f_title, fill=accent)
+    d.text((x, 28 * scale), name, font=f_name, fill=(0x15, 0x18, 0x1f))
+    d.text((x, 50 * scale), line3, font=f_line, fill=(0x3b, 0x41, 0x4e))
+    out = BytesIO()
+    img.save(out, "PNG", optimize=True)
+    return out.getvalue()
+
+
+def linkedin_add_url(profile: dict, base_url: str, lang: str) -> str:
+    """Lien « Ajouter a mon profil » de LinkedIn : inscrit « Pilote verifie »
+    delivre par AubePilot dans Licences et certifications, avec la fiche
+    comme adresse de verification (date = premiere verification)."""
+    from urllib.parse import urlencode
+    issued = ""
+    for c in profile.get("certifications") or []:
+        if c.get("is_verified") and c.get("reviewed_at"):
+            stamp = str(c["reviewed_at"])[:7]
+            issued = min(issued, stamp) if issued else stamp
+    params = {"startTask": "CERTIFICATION_NAME",
+              "name": _t("ref.badge_verified", lang),
+              "organizationName": "AubePilot",
+              "certUrl": profile_url(base_url, profile["id"], "linkedin"),
+              "certId": f"AP-{int(profile.get('pilot_no') or profile['id'])}"}
+    if issued:
+        params["issueYear"], params["issueMonth"] = issued[:4], str(int(issued[5:7]))
+    return "https://www.linkedin.com/profile/add?" + urlencode(params)
+
+
 # ---------------------------------------------------------------------------
 # QR code
 # ---------------------------------------------------------------------------

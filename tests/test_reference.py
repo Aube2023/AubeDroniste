@@ -137,3 +137,33 @@ def test_courriel_rappel_rendu(app_ctx, make_user):
     p = make_user("ref_mail", role="pilot")
     assert mailer.send_expiry_reminder(pilot=p, kind="insurance", title="Acme",
                                        expires_at="2027-01-09", step=30, async_=False)
+
+
+def test_badge_png_pour_signature(client, make_user):
+    p, _ = _verified_pilot(make_user, "ref_png")
+    r = client.get(f"/pilotes/{p['id']}/badge.png?l=ar")   # ecriture non latine -> anglais
+    assert r.status_code == 200 and r.data[:8] == b"\x89PNG\r\n\x1a\n"
+
+
+def test_page_signature_et_linkedin(auth_client, make_user):
+    import html as _html
+    p, _ = _verified_pilot(make_user, "ref_li")
+    page = auth_client(p["id"]).get("/espace/badge-cv").get_data(as_text=True)
+    assert 'data-action="copy-rich"' in page
+    assert _html.escape(f"/pilotes/{p['id']}/badge.png") in page or f"/pilotes/{p['id']}/badge.png" in page
+    assert "linkedin.com/profile/add?startTask=CERTIFICATION_NAME" in page
+    assert "organizationName=AubePilot" in page
+
+
+def test_pas_de_linkedin_sans_verification(auth_client, make_user):
+    p = make_user("ref_noli", role="pilot")
+    page = auth_client(p["id"]).get("/espace/badge-cv").get_data(as_text=True)
+    assert "linkedin.com/profile/add" not in page
+
+
+def test_page_ne_promet_pas_les_rappels(auth_client, make_user):
+    # Rappels courriel mis de cote (decision du 2026-12-10) : rien ne les annonce.
+    import i18n
+    p, _ = _verified_pilot(make_user, "ref_norem")
+    page = auth_client(p["id"]).get("/espace/badge-cv").get_data(as_text=True)
+    assert i18n.t("ref.reminders", lang="fr")[:30] not in page

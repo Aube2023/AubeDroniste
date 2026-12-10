@@ -2,32 +2,54 @@
 {% block title %}{{ t('ref.nav') }} · AubePilot{% endblock %}
 {% block content %}
 {# La reference du pilote : badge a coller, QR code a imprimer, CV en PDF.
-   Tout pointe vers la fiche publique (?src=badge|qr|cv|lien pour les stats). #}
-<section class="section ref-page" style="margin: 32px 0;">
+   Tout pointe vers la fiche publique (?src=badge|qr|cv|lien|linkedin pour les stats).
+   Le pilote n'est pas webmestre : « Copier le badge » copie une image cliquable
+   (PNG, seule image que Gmail et Outlook affichent) prete a coller dans une
+   signature ; le code HTML reste replie pour qui a un site.
+   Rappels d'echeance (ref.reminders) : en attente de la decision de Nicolas
+   (2026-12-10), minuterie aubepilot-rappels NON installee : ne rien promettre ici. #}
+<section class="section ref-page">
   <span class="eyebrow">{{ t('ref.nav') }}</span>
   <h1>{{ t('ref.h1') }}</h1>
   <p class="lead">{{ t('ref.lead') }}</p>
 
   {% if not trust.verified %}
-  <p class="flash flash-info" style="margin-top: 16px;">{{ t('ref.tip_unverified') }}
-    <a href="{{ url_for('pilot_edit') }}#t-brevets">{{ t('tpl.completer') }} →</a></p>
+  <p class="flash flash-info ref-tip">{{ t('ref.tip_unverified') }}
+    <a href="{{ url_for('pilot_edit') }}#t-brevets">{{ t('tpl.completer') }}</a></p>
   {% endif %}
 
-  <div class="cockpit-grid" style="margin-top: 24px;">
-    <div class="cockpit-tile" id="badge">
+  <div class="ref-grid">
+    <div class="cockpit-tile ref-badge" id="badge">
       <span class="label">{{ t('ref.badge_h2') }}</span>
-      <p style="margin: 12px 0;"><img src="{{ badge_src }}" alt="{{ t('ref.badge_h2') }}" height="72" style="max-width: 100%; height: auto;"></p>
+      <p class="ref-badge-preview"><img src="{{ badge_src }}" alt="{{ t('ref.badge_h2') }}"></p>
       <p class="muted small">{{ t('ref.badge_help') }}</p>
-      <textarea readonly rows="4" class="mono" style="width: 100%; font-size: 12px;" aria-label="{{ t('ref.badge_h2') }}">{{ snippet }}</textarea>
-      <p style="margin-top: 8px;">
+      <p class="ref-actions">
+        <button type="button" class="cta" data-action="copy-rich" data-html="{{ signature_html }}"
+                data-text="{{ link }}" data-done="{{ t('share.copied') }}">{{ t('ref.copy_badge') }}</button>
+        {% if linkedin_url %}
+        <a class="ghost" href="{{ linkedin_url }}" target="_blank" rel="noopener noreferrer">{{ t('ref.linkedin') }}</a>
+        {% endif %}
+      </p>
+      {% if linkedin_url %}<p class="muted small">{{ t('ref.linkedin_help') }}</p>{% endif %}
+      <details class="ref-code">
+        <summary>{{ t('ref.html_code') }}</summary>
+        <textarea readonly rows="4" class="mono" aria-label="{{ t('ref.html_code') }}">{{ snippet }}</textarea>
         <button type="button" class="ghost" data-action="copy-link" data-url="{{ snippet }}"
-                data-done="{{ t('share.copied') }}">{{ t('share.copy') }}</button>
+                data-done="{{ t('share.copied') }}">{{ t('ref.copy_code') }}</button>
+      </details>
+    </div>
+
+    <div class="cockpit-tile" id="cv">
+      <span class="label">{{ t('ref.cv_h2') }}</span>
+      <p class="muted small ref-gap">{{ t('ref.cv_help') }}</p>
+      <p class="ref-gap">
+        <a class="cta" href="{{ url_for('pilot_cv_pdf', user_id=current_user.id, l=cv_lang) }}" target="_blank" rel="noopener">{{ t('ref.cv_download') }}</a>
       </p>
     </div>
 
     <div class="cockpit-tile" id="qr">
       <span class="label">{{ t('ref.qr_h2') }}</span>
-      <p style="margin: 12px 0;"><img src="{{ url_for('pilot_qr', user_id=current_user.id, fmt='svg') }}" alt="{{ t('ref.qr_h2') }}" width="160" height="160"></p>
+      <p class="ref-gap"><img src="{{ url_for('pilot_qr', user_id=current_user.id, fmt='svg') }}" alt="{{ t('ref.qr_h2') }}" width="160" height="160"></p>
       <p class="muted small">{{ t('ref.qr_help') }}</p>
       <p class="footnote">
         <a href="{{ url_for('pilot_qr', user_id=current_user.id, fmt='png', dl=1) }}">{{ t('ref.qr_png') }}</a>
@@ -36,22 +58,12 @@
       </p>
     </div>
 
-    <div class="cockpit-tile" id="cv">
-      <span class="label">{{ t('ref.cv_h2') }}</span>
-      <p class="muted small" style="margin-top: 12px;">{{ t('ref.cv_help') }}</p>
-      <p style="margin-top: 12px;">
-        <a class="cta" href="{{ url_for('pilot_cv_pdf', user_id=current_user.id, l=cv_lang) }}" target="_blank" rel="noopener">{{ t('ref.cv_download') }}</a>
-      </p>
-    </div>
-
     <div class="cockpit-tile" id="lien">
       <span class="label">{{ t('ref.link_h2') }}</span>
-      <p class="mono small" style="margin: 12px 0; word-break: break-all;">{{ link }}</p>
-      <p>
-        <button type="button" class="ghost" data-action="copy-link" data-url="{{ link }}"
-                data-done="{{ t('share.copied') }}">{{ t('share.copy') }}</button>
-      </p>
-      <p class="muted small" style="margin-top: 12px;">{{ t('ref.reminders') }}</p>
+      <p class="mono small ref-gap ref-link">{{ link }}</p>
+      {% set share_url = link %}
+      {% set share_text = profile.full_name ~ ((' · ' ~ profile.headline) if profile.headline else '') %}
+      {% include "_share.html" %}
     </div>
   </div>
 </section>

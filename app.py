@@ -1995,6 +1995,17 @@ def pilot_badge_svg(user_id):
     return _public_asset(svg, "image/svg+xml; charset=utf-8")
 
 
+@app.route("/pilotes/<int:user_id>/badge.png")
+def pilot_badge_png(user_id):
+    """Badge en PNG pour les signatures de courriel (Gmail et Outlook
+    n'affichent pas le SVG)."""
+    import reference
+    profile = _public_pilot_or_404(user_id)
+    lang = reference.badge_lang(request.args.get("l"), profile.get("lang"))
+    return _public_asset(reference.badge_png(profile, services.insurance_state(profile), lang),
+                         "image/png")
+
+
 @app.route("/pilotes/<int:user_id>/qr.<fmt>")
 def pilot_qr(user_id, fmt):
     import reference
@@ -2042,19 +2053,30 @@ def pilot_reference():
     lang = getattr(g, "lang", i18n.DEFAULT)
     insurance = services.insurance_state(profile)
     base = seo.CANONICAL_BASE
-    badge_url = f"{base}/pilotes/{uid}/badge.svg?l={lang}"
-    alt = (i18n.t("ref.badge_verified" if reference.trust(profile, insurance)["verified"]
-                  else "ref.badge_member", lang=lang) + " · " + (profile.get("full_name") or ""))
+    tr = reference.trust(profile, insurance)
+    alt = (i18n.t("ref.badge_verified" if tr["verified"] else "ref.badge_member", lang=lang)
+           + " · " + (profile.get("full_name") or ""))
     from markupsafe import escape as _esc
-    snippet = (f'<a href="{reference.profile_url(base, uid, "badge")}" target="_blank" rel="noopener">'
-               f'<img src="{badge_url}" alt="{_esc(alt)}" height="72"></a>')
+    badge_link = reference.profile_url(base, uid, "badge")
+    # Signature de courriel : image PNG cliquable (copie « riche »).
+    signature_html = (f'<a href="{badge_link}"><img src="{base}/pilotes/{uid}/badge.png?l={lang}" '
+                      f'alt="{_esc(alt)}" width="{{w}}" height="72" style="border:0"></a>')
+    from PIL import Image as _PILImage
+    from io import BytesIO as _BytesIO
+    with _PILImage.open(_BytesIO(reference.badge_png(profile, insurance, lang))) as _im:
+        signature_html = signature_html.replace("{w}", str(_im.width // 2))
+    # Site web : SVG (net a toutes les tailles).
+    snippet = (f'<a href="{badge_link}" target="_blank" rel="noopener">'
+               f'<img src="{base}/pilotes/{uid}/badge.svg?l={lang}" alt="{_esc(alt)}" height="72"></a>')
     return render_template(
         "pilot_reference.html",
         profile=profile,
-        trust=reference.trust(profile, insurance),
+        trust=tr,
         badge_src=url_for("pilot_badge_svg", user_id=uid, l=lang),
+        signature_html=signature_html,
         snippet=snippet,
         link=reference.profile_url(base, uid, "lien"),
+        linkedin_url=reference.linkedin_add_url(profile, base, lang) if tr["verified"] else "",
         cv_lang=reference.pdf_lang(lang),
         seo=_NOINDEX,
     )
