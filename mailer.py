@@ -470,3 +470,21 @@ def send_certification_reviewed(*, pilot: dict, cert: dict, decision: str,
         context={"pilot": pilot, "cert": cert, "decision": decision,
                  "note": note, "profile_verified": profile_verified},
     )
+
+
+def send_expiry_reminder(*, pilot: dict, kind: str, title: str, expires_at: str,
+                         step: int, async_: bool = True) -> bool:
+    """Rappel 30 j / 7 j avant l'echeance d'un brevet ou de l'attestation RC pro
+    (scripts/remind_expiries.py). async_=False depuis le script : sinon le
+    processus se termine avant que le fil d'envoi ait parle au serveur SMTP."""
+    what_fr = "votre brevet" if kind == "cert" else "votre assurance RC pro"
+    what_en = "your licence" if kind == "cert" else "your liability insurance"
+    return send(
+        to=pilot["email"],
+        subject=(f"Échéance dans {step} jours : {what_fr} / "
+                 f"{what_en.capitalize()} expires in {step} days — AubePilot"),
+        template="expiry_reminder",
+        context={"pilot": pilot, "kind": kind, "title": title, "expires_at": expires_at,
+                 "step": step, "what_fr": what_fr, "what_en": what_en},
+        async_=async_,
+    )

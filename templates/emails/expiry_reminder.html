@@ -1,0 +1,35 @@
+{% extends "emails/_layout.html" %}
+{% block subject %}Échéance dans {{ step }} jours / Expires in {{ step }} days — AubePilot{% endblock %}
+{% block preview %}{{ what_fr|capitalize }} arrive à échéance le {{ expires_at }} · {{ what_en|capitalize }} expires on {{ expires_at }}.{% endblock %}
+
+{% block content %}
+{% set anchor = 't-brevets' if kind == 'cert' else 'assurance' %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td style="padding:36px 32px 12px;">
+  <div style="font:700 10px/1 'Courier New',Courier,monospace;letter-spacing:0.22em;color:#b87519;text-transform:uppercase;margin-bottom:12px;">FR, échéance dans {{ step }} jours</div>
+  <h1 style="font-family:Georgia,serif;font-size:26px;line-height:1.1;font-weight:600;letter-spacing:-0.02em;color:#15181f;margin:0 0 18px;">
+    {{ what_fr|capitalize }} arrive à échéance le {{ expires_at }}.
+  </h1>
+  <p style="font-family:Georgia,serif;font-size:16px;line-height:1.6;color:#3b414e;margin:0 0 12px;">
+    Bonjour {{ pilot.full_name }},{% if title %} {{ what_fr }} (<strong>{{ title }}</strong>){% else %} {{ what_fr }}{% endif %} expire dans {{ step }} jours.
+    Pensez à le renouveler puis à déposer le nouveau justificatif dans votre espace : sans lui, le badge « vérifié » disparaît de votre fiche, de votre badge et de votre CV à l'échéance.
+  </p>
+  <p style="margin:20px 0 0;">
+    <a href="{{ site_url }}/espace/pilote#{{ anchor }}" style="display:inline-block;background:#b87519;color:#ffffff;padding:13px 24px;text-decoration:none;font:600 14px/1 'Helvetica Neue',Arial,sans-serif;">Déposer le nouveau justificatif</a>
+  </p>
+</td></tr>
+
+<tr><td style="padding:0 32px;"><div style="height:1px;background:#e3ded1;margin:24px 0;"></div></td></tr>
+
+<tr><td style="padding:0 32px 36px;">
+  <div style="font:700 10px/1 'Courier New',Courier,monospace;letter-spacing:0.22em;color:#b87519;text-transform:uppercase;margin-bottom:12px;">EN, expires in {{ step }} days</div>
+  <p style="font-family:Georgia,serif;font-size:16px;line-height:1.6;color:#3b414e;margin:0 0 12px;">
+    Hello {{ pilot.full_name }},{% if title %} {{ what_en }} (<strong>{{ title }}</strong>){% else %} {{ what_en }}{% endif %} expires on {{ expires_at }}, in {{ step }} days.
+    Renew it, then upload the new document from your dashboard: without it, the "verified" mark disappears from your profile, badge and CV on that date.
+  </p>
+  <p style="margin:18px 0 0;">
+    <a href="{{ site_url }}/espace/pilote#{{ anchor }}" style="display:inline-block;background:#b87519;color:#ffffff;padding:13px 24px;text-decoration:none;font:600 14px/1 'Helvetica Neue',Arial,sans-serif;">Upload the new document</a>
+  </p>
+</td></tr>
+</table>
+{% endblock %}

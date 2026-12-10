@@ -2194,6 +2194,16 @@ except (OSError, ValueError) as _exc:
     import logging as _logging
     _logging.getLogger("aubepilot.i18n").error("translations/_croissance.json illisible : %s", _exc)
 
+# Badge, QR code et CV du pilote (reference.py), 44 langues.
+_REFERENCE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "translations", "_reference.json")
+try:
+    with open(_REFERENCE_FILE, encoding="utf-8") as _f:
+        for _key, _entry in json.load(_f).items():
+            _T[_key] = dict(_entry)
+except (OSError, ValueError) as _exc:
+    import logging as _logging
+    _logging.getLogger("aubepilot.i18n").error("translations/_reference.json illisible : %s", _exc)
+
 EXTRA_LANGS = ("ar", "pt", "de", "vi", "id", "zh", "ja", "it", "sw", "tl", "fa", "ko", "pl",
                "am", "ne", "th", "ta", "he", "ha", "nl", "el", "ro",
                "sv", "cs", "hu", "da", "fi", "nb",

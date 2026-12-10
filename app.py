@@ -1965,6 +1965,101 @@ def pilot_view_beacon(user_id):
     return ("", 204)
 
 
+# ---------------------------------------------------------------------------
+# La reference du pilote : badge, QR code et CV (reference.py)
+# Tout est deja public sur la fiche ; ces adresses servent a l'emporter ailleurs.
+# ---------------------------------------------------------------------------
+
+def _public_pilot_or_404(user_id: int) -> dict:
+    profile = services.get_pilot_profile(user_id)
+    if not profile or profile.get("role") not in ("pilot", "both"):
+        abort(404)
+    return profile
+
+
+def _public_asset(body, mimetype: str, filename: str = "", max_age: int = 3600):
+    resp = make_response(body)
+    resp.headers["Content-Type"] = mimetype
+    resp.headers["Cache-Control"] = f"public, max-age={max_age}"
+    if filename:
+        resp.headers["Content-Disposition"] = f'attachment; filename="{filename}"'
+    return resp
+
+
+@app.route("/pilotes/<int:user_id>/badge.svg")
+def pilot_badge_svg(user_id):
+    import reference
+    profile = _public_pilot_or_404(user_id)
+    lang = reference.badge_lang(request.args.get("l"), profile.get("lang"))
+    svg = reference.badge_svg(profile, services.insurance_state(profile), lang)
+    return _public_asset(svg, "image/svg+xml; charset=utf-8")
+
+
+@app.route("/pilotes/<int:user_id>/qr.<fmt>")
+def pilot_qr(user_id, fmt):
+    import reference
+    if fmt not in ("svg", "png"):
+        abort(404)
+    _public_pilot_or_404(user_id)
+    url = reference.profile_url(seo.CANONICAL_BASE, user_id, "qr")
+    name = f"aubepilot-{user_id}-qr.{fmt}" if request.args.get("dl") else ""
+    if fmt == "svg":
+        return _public_asset(reference.qr_svg(url), "image/svg+xml; charset=utf-8", name, 86400)
+    return _public_asset(reference.qr_png(url), "image/png", name, 86400)
+
+
+@app.route("/pilotes/<int:user_id>/cv.pdf")
+@security.rate_limit(per_minute=10, per_hour=120)
+def pilot_cv_pdf(user_id):
+    import reference
+    profile = _public_pilot_or_404(user_id)
+    lang = reference.pdf_lang(request.args.get("l") or getattr(g, "lang", i18n.DEFAULT))
+    titles = [it.get("title") for it in services.list_portfolio_items(user_id)]
+    pdf = reference.cv_pdf(
+        profile, services.insurance_state(profile), lang=lang, base_url=seo.CANONICAL_BASE,
+        mission_label=lambda c: (i18n.t(f"mission.{c}", lang=lang) if i18n._T.get(f"mission.{c}")
+                                 else _label(MISSION_TYPES, c, c)),
+        drone_label=lambda c: _label(DRONE_CATEGORIES, c, c),
+        auth_label=lambda c: _label(LICENCE_AUTHORITIES, c, c),
+        portfolio_titles=titles, upload_dir=config.UPLOAD_DIR,
+    )
+    slug = re.sub(r"[^a-z0-9]+", "-", (profile.get("full_name") or "pilote").lower()).strip("-") or "pilote"
+    resp = make_response(pdf)
+    resp.headers["Content-Type"] = "application/pdf"
+    resp.headers["Content-Disposition"] = f'inline; filename="cv-{slug[:40]}-aubepilot.pdf"'
+    resp.headers["Cache-Control"] = "private, max-age=300"
+    return resp
+
+
+@app.route("/espace/badge-cv")
+@auth.login_required
+def pilot_reference():
+    import reference
+    if g.user["role"] not in ("pilot", "both"):
+        return redirect(url_for("pilot_edit"))
+    uid = g.user["id"]
+    profile = services.get_pilot_profile(uid) or {}
+    lang = getattr(g, "lang", i18n.DEFAULT)
+    insurance = services.insurance_state(profile)
+    base = seo.CANONICAL_BASE
+    badge_url = f"{base}/pilotes/{uid}/badge.svg?l={lang}"
+    alt = (i18n.t("ref.badge_verified" if reference.trust(profile, insurance)["verified"]
+                  else "ref.badge_member", lang=lang) + " · " + (profile.get("full_name") or ""))
+    from markupsafe import escape as _esc
+    snippet = (f'<a href="{reference.profile_url(base, uid, "badge")}" target="_blank" rel="noopener">'
+               f'<img src="{badge_url}" alt="{_esc(alt)}" height="72"></a>')
+    return render_template(
+        "pilot_reference.html",
+        profile=profile,
+        trust=reference.trust(profile, insurance),
+        badge_src=url_for("pilot_badge_svg", user_id=uid, l=lang),
+        snippet=snippet,
+        link=reference.profile_url(base, uid, "lien"),
+        cv_lang=reference.pdf_lang(lang),
+        seo=_NOINDEX,
+    )
+
+
 @app.route("/pilotes/<int:user_id>/avis", methods=["POST"])
 @auth.login_required
 def pilot_review(user_id):

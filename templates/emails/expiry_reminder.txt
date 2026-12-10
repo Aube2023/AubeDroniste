@@ -1,0 +1,19 @@
+AUBEPILOT, ÉCHÉANCE DANS {{ step }} JOURS / EXPIRES IN {{ step }} DAYS
+============================================
+
+[FR]
+Bonjour {{ pilot.full_name }},
+{{ what_fr|capitalize }}{% if title %} ({{ title }}){% endif %} arrive à échéance le {{ expires_at }}, dans {{ step }} jours.
+Renouvelez-le puis déposez le nouveau justificatif : sans lui, le badge « vérifié » disparaît de votre fiche, de votre badge et de votre CV à l'échéance.
+{{ site_url }}/espace/pilote
+
+------------------------------------------------------------
+
+[EN]
+Hello {{ pilot.full_name }},
+{{ what_en|capitalize }}{% if title %} ({{ title }}){% endif %} expires on {{ expires_at }}, in {{ step }} days.
+Renew it, then upload the new document: without it, the "verified" mark disappears from your profile, badge and CV on that date.
+{{ site_url }}/espace/pilote
+
+------------------------------------------------------------
+AubePilot · {{ year }} · pilot.aubeetoilee.com

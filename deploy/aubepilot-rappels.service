@@ -1,0 +1,19 @@
+# Rappels d'échéance (brevets, assurance RC pro) aux pilotes, 30 j et 7 j avant.
+# Installé dans /etc/systemd/system/ ; minuterie : aubepilot-rappels.timer.
+[Unit]
+Description=AubePilot - rappels d'echeance des brevets et assurances
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=aube
+WorkingDirectory=/srv/aubepilot
+EnvironmentFile=/etc/aubepilot.env
+Environment=HOME=/var/lib/aubepilot
+Environment=AUBEPILOT_DATA=/var/lib/aubepilot
+ExecStart=/srv/aubepilot/.venv/bin/python /srv/aubepilot/scripts/remind_expiries.py
+ProtectSystem=strict
+ReadWritePaths=/var/lib/aubepilot /var/log/aubepilot
+PrivateTmp=yes
+NoNewPrivileges=yes

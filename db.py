@@ -290,6 +290,17 @@ _ADD_INDEXES = [
 # Tables additives idempotentes (memes regles que les index : schema.sql ne
 # tourne que sur une base neuve, la prod passe par run_migrations()).
 _ADD_TABLES = [
+    # Rappels d'echeance deja envoyes (reference.py) : un courriel par
+    # brevet/attestation, par date d'echeance et par palier (30 j, 7 j).
+    """CREATE TABLE IF NOT EXISTS expiry_reminders (
+    kind        TEXT NOT NULL,                       -- cert | insurance
+    ref_id      INTEGER NOT NULL,                    -- id du brevet, ou user_id pour l'assurance
+    expires_at  TEXT NOT NULL,
+    step        INTEGER NOT NULL,                    -- 30 | 7
+    user_id     INTEGER REFERENCES users(id) ON DELETE CASCADE,
+    sent_at     TEXT NOT NULL DEFAULT (datetime('now')),
+    PRIMARY KEY (kind, ref_id, expires_at, step)
+)""",
     # Collectes « Soutenez ce pilote » + contributions (cf. services.campaign_*).
     """CREATE TABLE IF NOT EXISTS pilot_campaigns (
     id             INTEGER PRIMARY KEY AUTOINCREMENT,

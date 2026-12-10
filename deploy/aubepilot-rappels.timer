@@ -1,0 +1,11 @@
+[Unit]
+Description=AubePilot - rappels d'echeance, chaque jour a 13:00 UTC
+
+[Timer]
+OnCalendar=*-*-* 13:00:00 UTC
+RandomizedDelaySec=10min
+Persistent=true
+Unit=aubepilot-rappels.service
+
+[Install]
+WantedBy=timers.target
