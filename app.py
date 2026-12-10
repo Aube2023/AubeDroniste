@@ -1203,6 +1203,9 @@ def admin_partner_delete(partner_id):
     return redirect(url_for("admin_partners"))
 
 
+OPP_PER_PAGE = 100
+
+
 def _opportunities_page(kind: str):
     """Page commune aux appels d'offres (kind=tender) et aux emplois
     (kind=job) : mêmes filtres, mêmes fiches, onglet pour passer de l'un à
@@ -1218,11 +1221,19 @@ def _opportunities_page(kind: str):
         city = ""
     specialty = (request.args.get("mission_type") or "").strip()
     text = (request.args.get("q") or "").strip()[:80]
+    # Pages de 100 fiches : la liste entière (1 000 emplois) était coupée à 500 sans le dire.
+    filters = dict(kind=kind, country=country, region=region, city=city, specialty=specialty, text=text)
+    total = services.count_filtered_opportunities(**filters)
+    pages = max(1, -(-total // OPP_PER_PAGE))
+    try:
+        page = min(max(1, int(request.args.get("page") or 1)), pages)
+    except ValueError:
+        page = 1
     items = services.localize_opportunities(
-        services.list_opportunities(kind=kind, country=country, region=region, city=city, specialty=specialty,
-                                    text=text, limit=500 if kind == "job" else 200), lang)
+        services.list_opportunities(**filters, limit=OPP_PER_PAGE, offset=(page - 1) * OPP_PER_PAGE), lang)
+    page_url = lambda n: url_for(request.endpoint, **{**request.args.to_dict(), "page": n})   # noqa: E731
     return render_template(
-        "opportunities.html", kind=kind, items=items,
+        "opportunities.html", kind=kind, items=items, total=total, page=page, pages=pages, page_url=page_url,
         regions=services.opportunity_regions(country, kind) if country else [],
         cities=cities, city=city,
         countries=services.opportunity_countries(kind),

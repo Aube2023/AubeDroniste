@@ -148,7 +148,8 @@ def job_matches(title: str) -> bool:
 # Habillage des agrégateurs autour d'un même poste : « Wir suchen: »,
 # « gesucht », « - In 3 Minuten erfolgreich bewerben ». Retiré de l'intitulé
 # affiché ; job_core() va plus loin pour reconnaître les reprises.
-_TITLE_WRAP = re.compile(r"^\s*(?:wir suchen|gesucht|we are hiring|hiring|now hiring)\s*:\s*|"
+_TITLE_WRAP = re.compile(r"^\s*(?:wir suchen|gesucht|we are hiring|hiring|now hiring)\s*:\s*|^\s*stage\s*:\s*(?=stage\b)|"
+                         r"\s*\((?:cdi|cdd|stage|alternance|int[ée]rim|full[- ]time|part[- ]time)\)\s*$|"
                          r"\s*[-–|]\s*in \d+ minuten erfolgreich bewerben\s*$|\s+gesucht\b", re.I)
 
 
@@ -1736,7 +1737,12 @@ def verify_links(limit: int = 120) -> dict:
 # ---------------------------------------------------------------------------
 
 def _norm_title(t: str) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", (t or "").lower()).strip()[:80]
+    # Les lettres accentuées sont retirées, pas remplacées : certaines reprises
+    # arrivent sans leurs accents (« Ingnieur-e - valuation ») et doivent
+    # rejoindre l'original (« Ingénieur·e - Évaluation »).
+    t = re.sub(r"(?<=\w)[-·‐](?=\w)", "", (t or "").lower())   # « ingénieur·e » = « ingénieur-e » = « ingénieure »
+    t = re.sub(r"[^a-z0-9\s/&|,;:()\[\]-]+", "", t)
+    return re.sub(r"[^a-z0-9]+", " ", t).strip()[:80]
 
 
 SECONDARY_SOURCES = ("ted", "adzuna")   # agrégateurs : le doublon cède devant la source nationale

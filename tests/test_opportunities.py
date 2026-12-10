@@ -572,3 +572,23 @@ def test_purge_du_bruit_deja_publie():
         assert opp.purge_noise(conn) == 1
         live = {r[0] for r in conn.execute("SELECT source_ref FROM opportunities WHERE status='published'")}
     assert live == {"n2", "n3"}
+
+
+def test_reprise_sans_accents_et_habillage():
+    a = "Stage Ingénieur·e - Évaluation et Qualification Environnementale d'Équipements pour Drones H/F"
+    assert opp.job_core("Stage Ingnieur-e - valuation et qualification environnementale d'quipements pour drones F/H") == opp.job_core(a)
+    assert opp.job_core("Stage : " + a) == opp.job_core(a)
+    assert opp.job_core("Cdi - intégrateur logiciel drone steeris (h/f) (CDI)") == opp.job_core("CDI - Intégrateur logiciel Drone STEERIS (H/F)")
+
+
+def test_emplois_pagines(client):
+    import db
+    with db.standalone() as conn:
+        conn.execute("DELETE FROM opportunities")
+        for i in range(130):
+            _job(conn, f"p{i}", f"Drone pilot number {i}", f"Org{i}", country="Canada", published=f"2026-12-{1 + i % 9:02d}")
+    page1 = client.get("/emplois").get_data(as_text=True)
+    assert "130" in page1 and "1 / 2" in page1 and "page=2" in page1
+    page2 = client.get("/emplois?page=2").get_data(as_text=True)
+    assert "2 / 2" in page2 and page2.count("opp-card-full") == 30
+    assert client.get("/emplois?page=abc").status_code == 200

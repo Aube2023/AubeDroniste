@@ -5659,13 +5659,9 @@ def _rowcount(cur) -> int:
 # Opportunites (appels d'offres publics, cf. opportunities.py)
 # ---------------------------------------------------------------------------
 
-def list_opportunities(*, kind: str = "", country: str = "", region: str = "", city: str = "",
-                       specialty: str = "", text: str = "", limit: int = 200,
-                       include_hidden: bool = False) -> list:
-    """Fiches ouvertes : appels d'offres (kind=tender) les clôtures les plus
-    proches d'abord (celles sans date à la fin), emplois (kind=job) les plus
-    récents d'abord. L'admin voit aussi les fiches masquées et closes."""
-    q = ["SELECT * FROM opportunities WHERE 1=1"]
+def _opportunity_filters(*, kind: str = "", country: str = "", region: str = "", city: str = "",
+                         specialty: str = "", text: str = "", include_hidden: bool = False) -> tuple:
+    q: list = []
     args: list = []
     if not include_hidden:
         q.append("AND status='published' AND (closes_at IS NULL OR closes_at >= date('now'))")
@@ -5683,12 +5679,32 @@ def list_opportunities(*, kind: str = "", country: str = "", region: str = "", c
         like = f"%{text.strip().lower()}%"
         q.append("AND (lower(title_fr) LIKE ? OR lower(title_en) LIKE ? OR lower(org) LIKE ? OR lower(summary_fr) LIKE ?)")
         args.extend([like, like, like, like])
+    return q, args
+
+
+def count_filtered_opportunities(**filters) -> int:
+    """Nombre de fiches qui répondent aux filtres de la page (pour la pagination)."""
+    q, args = _opportunity_filters(**filters)
+    return db.fetchone("SELECT COUNT(*) AS n FROM opportunities WHERE 1=1 " + " ".join(q), args)["n"]
+
+
+def list_opportunities(*, kind: str = "", country: str = "", region: str = "", city: str = "",
+                       specialty: str = "", text: str = "", limit: int = 200, offset: int = 0,
+                       include_hidden: bool = False) -> list:
+    """Fiches ouvertes : appels d'offres (kind=tender) les clôtures les plus
+    proches d'abord (celles sans date à la fin), emplois (kind=job) les plus
+    récents d'abord. L'admin voit aussi les fiches masquées et closes."""
+    where, args = _opportunity_filters(kind=kind, country=country, region=region, city=city,
+                                       specialty=specialty, text=text, include_hidden=include_hidden)
+    q = ["SELECT * FROM opportunities WHERE 1=1", *where]
     if kind == "job":
         # Les offres déposées sur AubePilot par les employeurs d'abord (vérifiées, avec logo).
         q.append("ORDER BY status='published' DESC, source='aubepilot' DESC, published_at DESC, id DESC LIMIT ?")
     else:
         q.append("ORDER BY status='published' DESC, closes_at IS NULL, closes_at, id DESC LIMIT ?")
     args.append(limit)
+    if offset:
+        q.append("OFFSET ?"); args.append(offset)
     return [dict(r) for r in db.fetchall(" ".join(q), args)]
 
 

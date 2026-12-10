@@ -68,7 +68,7 @@
   </div>
 </form>
 
-<p class="muted small" style="text-align: center; margin: 10px 0 24px;">{{ t('opp.jobs_count', n=items|length) if is_job else t('opp.count', n=items|length) }}</p>
+<p class="muted small" style="text-align: center; margin: 10px 0 24px;">{{ t('opp.jobs_count', n=total) if is_job else t('opp.count', n=total) }}{% if pages > 1 %} · {{ page }} / {{ pages }}{% endif %}</p>
 
 {% if items %}
 <div class="grid-cards">
@@ -109,6 +109,13 @@
   </article>
   {% endfor %}
 </div>
+{% if pages > 1 %}
+<nav class="pager" aria-label="pages">
+  {% if page > 1 %}<a class="ghost" href="{{ page_url(page - 1) }}" rel="prev">‹ {{ t('plus.prev') }}</a>{% endif %}
+  <span class="muted">{{ page }} / {{ pages }}</span>
+  {% if page < pages %}<a class="ghost" href="{{ page_url(page + 1) }}" rel="next">{{ t('plus.next') }} ›</a>{% endif %}
+</nav>
+{% endif %}
 {% else %}
 <div class="empty-state" style="text-align: center; padding: 40px 0;">
   <strong>{{ t('opp.jobs_empty') if is_job else t('opp.empty') }}</strong>

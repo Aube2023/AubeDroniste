@@ -3437,3 +3437,6 @@ form[data-drop-form].drag { outline: 2px dashed var(--amber); outline-offset: 2p
 @media (max-width: 900px) { .ref-grid { grid-template-columns: 1fr; } }
 /* Espace : la colonne de boutons debordait de l'ecran du telephone. */
 @media (max-width: 720px) { .cockpit-banner { grid-template-columns: 1fr; } }
+
+/* Pagination des emplois et appels d'offres */
+.pager { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 28px 0 8px; flex-wrap: wrap; }
