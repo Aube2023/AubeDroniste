@@ -214,7 +214,9 @@ def _csrf_check():
 # compte les inscriptions par source (/admin/visites). Rien d'autre n'est
 # garde sur le visiteur.
 SIGNUP_SRC_KEY = "signup_src"
-_SIGNUP_SRC_ENDPOINTS = ("index", "register")
+# Les pages Emplois et Appels d'offres sont aussi des pages d'arrivée : les
+# publications LinkedIn/X y renvoient (/emplois?src=linkedin).
+_SIGNUP_SRC_ENDPOINTS = ("index", "register", "jobs", "opportunities")
 
 
 def clean_signup_source(raw) -> str:

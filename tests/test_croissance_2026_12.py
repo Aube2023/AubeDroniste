@@ -120,6 +120,20 @@ def test_source_posee_par_l_accueil_et_absente_sinon(client, app_ctx):
     assert db.fetchone("SELECT signup_source FROM users WHERE username='srcdirect1'")["signup_source"] is None
 
 
+def test_source_posee_par_la_page_emplois(client, app_ctx):
+    # Les publications renvoient vers /emplois?src=x : l'inscription qui suit garde la source.
+    import db
+    assert client.get("/en/emplois?src=x").status_code == 200
+    _register(client, "srcjobs1")
+    assert db.fetchone("SELECT signup_source FROM users WHERE username='srcjobs1'")["signup_source"] == "x"
+    client.post("/deconnexion")
+    client.delete_cookie("aubepilot_sid", domain="localhost.localdomain")
+    # le visiteur déjà en anglais est redirigé vers /en/opportunites : le ?src= suit
+    assert client.get("/opportunites?src=linkedin", follow_redirects=True).status_code == 200
+    _register(client, "srcopp1")
+    assert db.fetchone("SELECT signup_source FROM users WHERE username='srcopp1'")["signup_source"] == "linkedin"
+
+
 def test_admin_inscriptions_par_source(auth_client, make_user, client, app_ctx):
     import db
     client.get("/inscription?src=campagne-admin")
