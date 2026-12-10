@@ -88,7 +88,10 @@ SOURCES = {
 for _s in SOURCES.values():
     _s.setdefault("kind", "tender")
 AUSTENDER_RSS = "https://www.tenders.gov.au/public_data/rss/rss.xml"
-GETS_RSS = "https://www.gets.govt.nz/ExternalRSSFeed.htm"
+# L'adresse liée depuis l'accueil de GETS (/ExternalRSSFeed.htm) répond 403 à
+# tout le monde depuis 2026-12 (erreur CloudFront) ; le même flux public est
+# servi sous /rss/ (vérifié le 2026-12-10 : 306 avis ouverts).
+GETS_RSS = "https://www.gets.govt.nz/rss/ExternalRSSFeed.htm"
 SECOP_API = ("https://www.datos.gov.co/resource/p6dx-8zbt.json?$limit=200&$order=fecha_de_publicacion_del%20DESC"
              "&$where=fecha_de_recepcion_de%20%3E%3D%20'{today}'%20AND%20fecha_de_publicacion_del%20%3E%3D%20'{since}'%20AND%20"
              "fase%20in('Fase%20de%20ofertas','Presentaci%C3%B3n%20de%20oferta','Fase%20de%20Selecci%C3%B3n%20(Presentaci%C3%B3n%20de%20ofertas)','Manifestaci%C3%B3n%20de%20inter%C3%A9s%20(Menor%20Cuant%C3%ADa)')"
@@ -123,10 +126,51 @@ JOB_DAYS = 30                  # une offre sans date de fin est proposée 30 jou
 JOB_NOISE = re.compile(r"oracle retail|\bsiocs\b|\bmfcs\b|cronoshare|drones? e fotografia a[ée]rea em\b", re.I)
 
 
+# « UAS » a deux autres sens dans les offres : l'outil d'évaluation des soins à
+# domicile de l'État de New York (« RN UAS Assessor », « UAS Assessment
+# Nurse ») et, en Suisse et en Allemagne, la haute école (« University of
+# Applied Sciences » : « Professor UAS in Food Chemistry »). Quand « UAS » est
+# le seul terme drone de l'intitulé, ces mots l'écartent.
+UAS_OTHER = re.compile(r"\b(rn|bsn|nurses?|nursing|ltss|assessors?|assessments?|enrollment|clinical|home health|"
+                       r"care (?:manager|coordinat\w*)|service coordinator|professor\w*|lecturer|dozent\w*|food|nutrition\w*|"
+                       r"sensory|chemistry|hochschule)\b", re.I)
+
+
 def job_matches(title: str) -> bool:
     """Un intitulé de poste qui parle vraiment de drone (titre seul : le
     descriptif d'une offre cite « drone » pour un rien)."""
-    return bool(title) and not JOB_NOISE.search(title) and matches(title)
+    if not title or JOB_NOISE.search(title) or not matches(title):
+        return False
+    hits = {h.lower() for h in KEYWORDS.findall(title)}
+    return not (hits == {"uas"} and UAS_OTHER.search(title))
+
+
+# Habillage des agrégateurs autour d'un même poste : « Wir suchen: »,
+# « gesucht », « - In 3 Minuten erfolgreich bewerben ». Retiré de l'intitulé
+# affiché ; job_core() va plus loin pour reconnaître les reprises.
+_TITLE_WRAP = re.compile(r"^\s*(?:wir suchen|gesucht|we are hiring|hiring|now hiring)\s*:\s*|"
+                         r"\s*[-–|]\s*in \d+ minuten erfolgreich bewerben\s*$|\s+gesucht\b", re.I)
+
+
+def clean_job_title(title: str) -> str:
+    return re.sub(r"\s+", " ", _TITLE_WRAP.sub("", title or "")).strip(" -–|")
+
+
+_GENDER = re.compile(r"\((?:[mwfdxh]\s*/\s*)+[mwfdxh]\)|\b(?:[mwfdxh]/){1,3}[mwfdxh]\b|\(all genders?\)|\(all\)|\(\*\)|\*", re.I)
+_EMPLOYER_PREFIX = re.compile(r"^(?:airbus(?: upnext(?: spain)?)?)\s*[-:]\s*", re.I)
+_CLEARANCE = re.compile(r"\s*(?:with|w/)\s+(?:an?\s+)?(?:active\s+)?(?:security\s+)?clearance\b.*$", re.I)
+
+
+def job_core(title: str) -> str:
+    """Le poste sans son habillage : genre (m/w/d, H/F), « with Security
+    Clearance », préfixe d'employeur, et les derniers segments « - Ville »
+    ou « - Employeur » courts sans terme drone. Sert au dédoublonnage."""
+    t = _CLEARANCE.sub("", _EMPLOYER_PREFIX.sub("", clean_job_title(title)))
+    t = _GENDER.sub(" ", t)
+    parts = [p.strip() for p in re.split(r"\s+[-–|]\s+", t) if p.strip()]
+    while len(parts) > 1 and len(parts[-1].split()) <= 3 and not KEYWORDS.search(parts[-1]):
+        parts.pop()
+    return _norm_title(" ".join(parts))
 # Adzuna : API officielle (clé gratuite sur developer.adzuna.com), un appel
 # par pays et par nuit ; sans clé la source est sautée proprement.
 ADZUNA_APP_ID = os.environ.get("ADZUNA_APP_ID", "").strip()
@@ -321,7 +365,9 @@ NOISE = re.compile(r"anti-?drones?|contre les (?:drones|syst[èe]mes d.a[ée]ron
                    r"\bvsse\b|\busv\b|\bugv\b|munitions?|lõhkepea|minendetektion|mine ?detection|"
                    r"drohnenabwehr|drohnenboot\w*|dr[öo]narskydd|dr[öo]narbek[äa]mp\w*|antidron|contradron|anti-uav|dronebestrijding|drone ?afvær|"
                    r"p[óo]lizas? de seguro|seguros? de vida|contrat d.assurance|insurance polic|spectacle|pyrotechni|feu d.artifice|light show|"
-                   r"uav[- ]?gc|uav 2012|uav 1989", re.I)   # NL : « UAV » = Uniforme Administratieve Voorwaarden (conditions de marché), pas un drone
+                   r"uav[- ]?gc|uav 2012|uav 1989|"
+                   # contre-drone et frappe, écrits autrement : « C/UAS », « CUAS », « (C-)UAS », « drone d'interception »
+                   r"\bc\s?/\s?uas\b|\bcuas\b|\(c-\)\s?uas|offensive strike|interceptor|d.interception", re.I)   # NL : « UAV » = Uniforme Administratieve Voorwaarden (conditions de marché), pas un drone
 
 # Provinces et territoires : libellé de référence (français) et variantes.
 PROVINCES = {
@@ -1226,7 +1272,7 @@ def collect_jobbank(conn) -> dict:
 def parse_adzuna(data: dict, country: str) -> list:
     items = []
     for r in (data or {}).get("results") or []:
-        title = re.sub(r"\s+", " ", _strip_html(r.get("title") or "")).strip()
+        title = clean_job_title(_strip_html(r.get("title") or ""))
         desc = _strip_html(r.get("description") or "")
         url = (r.get("redirect_url") or "").strip()
         if not url or not job_matches(title):
@@ -1701,17 +1747,46 @@ def dedupe_cross_sources(conn) -> int:
     canadienne au Guichet-Emplois et chez Adzuna : on garde la fiche de la
     source nationale (lien direct, région) et on ferme le doublon de
     l'agrégateur. Pour un emploi, même titre ET même employeur."""
-    rows = conn.execute("SELECT id, source, country, title_fr, kind, org FROM opportunities WHERE status='published'").fetchall()
-    seen: dict = {}
+    rows = conn.execute("SELECT id, source, country, title_fr, kind, org, COALESCE(published_at, first_seen_at, '') "
+                        "FROM opportunities WHERE status='published'").fetchall()
+    seen: set = set()
     closed = 0
-    for r in sorted(rows, key=lambda r: (r[1] in SECONDARY_SOURCES,)):   # sources nationales d'abord
-        # employeur réduit à son premier mot : « Anduril » chez Adzuna, « Anduril Industries » sur sa page carrières
-        key = (r[2], _norm_title(r[3]), _norm_title(r[5]).split(" ")[0] if r[4] == "job" else "")
-        if key in seen and r[1] in SECONDARY_SOURCES:
-            conn.execute("UPDATE opportunities SET status='closed' WHERE id=?", (r[0],)); closed += 1
+    # sources nationales d'abord, puis la reprise la plus récente (lien le plus frais)
+    for r in sorted(rows, key=lambda r: (r[1] in SECONDARY_SOURCES, "".join(chr(0x10FFFF - ord(c)) for c in r[6]))):
+        if r[4] == "job":
+            core = job_core(r[3])
+            # employeur réduit à son premier mot : « Anduril » chez Adzuna, « Anduril Industries » sur sa page carrières
+            keys = [(r[2], core, _norm_title(r[5]).split(" ")[0])]
+            # Adzuna republie le même poste sous plusieurs annonceurs (l'employeur et des sites
+            # d'emploi) : un intitulé précis (3 mots ou plus) suffit dans le même pays.
+            if r[1] == "adzuna" and len(core.split()) >= 3:
+                keys.append((r[2], core, "*"))
         else:
-            seen.setdefault(key, r[0])
+            keys = [(r[2], _norm_title(r[3]), "")]
+        if r[1] in SECONDARY_SOURCES and any(k in seen for k in keys):
+            conn.execute("UPDATE opportunities SET status='closed' WHERE id=?", (r[0],)); closed += 1
+            continue
+        seen.update(keys)
+        if r[1] not in SECONDARY_SOURCES and r[4] == "job":
+            seen.add((r[2], keys[0][1], "*"))
     return closed
+
+
+def purge_noise(conn) -> int:
+    """Les règles de filtre s'affinent : une offre publiée avant une règle
+    et qui ne la passe plus est fermée (sinon elle resterait jusqu'à sa
+    date de fin)."""
+    rows = conn.execute("SELECT id, source, title_fr FROM opportunities WHERE status='published' AND kind='job' "
+                        "AND source != 'aubepilot'").fetchall()
+    # pages carrières des fabricants : tout poste y est un poste du drone, seul le bruit compte
+    def keep(source: str, title: str) -> bool:
+        if source == "employers":
+            return not (JOB_NOISE.search(title or "") or NOISE.search(title or ""))
+        return job_matches(title)
+    bad = [r[0] for r in rows if not keep(r[1], r[2])]
+    for oid in bad:
+        conn.execute("UPDATE opportunities SET status='closed' WHERE id=?", (oid,))
+    return len(bad)
 
 
 def expire(conn) -> int:
@@ -1743,6 +1818,7 @@ def collect(verify: bool = True) -> dict:
             log.warning("opportunites %s: %s", name, exc)
             report[name] = {"error": str(exc)[:200]}
     with db.standalone() as conn:
+        report["noise"] = purge_noise(conn)
         report["dedup"] = dedupe_cross_sources(conn)
         report["expired"] = expire(conn)
     if verify:

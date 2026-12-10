@@ -509,3 +509,66 @@ def test_parse_pages_carrieres_pinpoint_breezy_et_mots_nordiques():
         ("Electronics Engineering Technician", "États-Unis", "California", "Sunnyvale", "2026-04-23")]
     assert opp.job_matches("Dronepilot til inspeksjon") and opp.job_matches("Droneoperatør")
     assert not opp.job_matches("Er du den nye selgeren ved Narvesen Dronningens gt. 7")
+
+
+def test_uas_hors_drone_ecarte():
+    # « UAS » = évaluation des soins à domicile (New York) ou haute école (Suisse)
+    for t in ("RN Registered Nurse UAS Assessor *No Bedside Hybrid", "UAS Assessment Nurse (RN)",
+              "Enrollment / UAS Nurse", "LTSS Service Coordinator - Community RN (UAS)",
+              "Professor UAS in Food Chemistry", "Assistant UAS – Nutritional and Sensory Analysis"):
+        assert not opp.job_matches(t), t
+    for t in ("UAS Pilot I", "UAS Technician", "Junior UAS Surveyor", "UAS Operator, Energy, Utilities and Industrial Inspection"):
+        assert opp.job_matches(t), t
+
+
+def test_contre_drone_et_interception_ecartes():
+    for t in ("C/UAS Electrical Engineer (All Genders)", "CUAS/UAS Technical Project Manager",
+              "Onderofficier (C-)UAS Groep", "Field Engineer - Drone Interceptors",
+              "Ingénieur(e) Navigation, Guidage et Trajectographie Drone d'Interception",
+              "Instructor Operator Group III Offensive Strike UAS"):
+        assert not opp.job_matches(t), t
+
+
+def test_intitule_nettoye_et_noyau():
+    assert opp.clean_job_title("Lead UAS Systems & Edge AI Architect - In 3 Minuten erfolgreich bewerben") \
+        == "Lead UAS Systems & Edge AI Architect"
+    assert opp.clean_job_title("Wir suchen: Solution Architekt UAS (w/m/d)") == "Solution Architekt UAS (w/m/d)"
+    core = opp.job_core("Solution Architekt UAS (w/m/d)")
+    for t in ("Solution Architekt UAS (w/m/d) - Hensoldt - Fürstenfeldbruck", "Gesucht: Solution Architekt UAS (w/m/d)",
+              "Solution Architekt UAS (w/m/d) gesucht - Fürstenfeldbruck"):
+        assert opp.job_core(t) == core, t
+    assert opp.job_core("Chef de Projet Futures Capabilités Uas H/F") == opp.job_core("Chef de Projet futures capabilités UAS (F/H)")
+    # un segment final qui porte le terme drone reste : ce n'est pas une ville
+    assert "uas" in opp.job_core("Design Compliance Engineer (m/w/d) - UAS*")
+
+
+def _job(conn, ref, title, org, country="Allemagne", published="2026-12-01", source="adzuna"):
+    conn.execute("INSERT INTO opportunities (source, source_ref, kind, title_fr, title_en, org, country, region, "
+                 "url_fr, status, published_at, first_seen_at, last_seen_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                 (source, ref, "job", title, title, org, country, country, "https://example.org/" + ref,
+                  "published", published, published, published))
+
+
+def test_reprises_adzuna_fermees_garde_la_plus_recente():
+    import db
+    with db.standalone() as conn:
+        conn.execute("DELETE FROM opportunities")
+        _job(conn, "a1", "Solution Architekt UAS (w/m/d) - Fürstenfeldbruck", "Hensoldt", published="2026-11-20")
+        _job(conn, "a2", "Wir suchen: Solution Architekt UAS (w/m/d)", "The BIG Jobsite", published="2026-12-05")
+        _job(conn, "a3", "UAS Pilot", "Alpha Drones")
+        _job(conn, "a4", "UAS Pilot", "Beta Aero")    # intitulé court : deux employeurs distincts restent
+        closed = opp.dedupe_cross_sources(conn)
+        live = {r[0] for r in conn.execute("SELECT source_ref FROM opportunities WHERE status='published'")}
+    assert closed == 1 and live == {"a2", "a3", "a4"}
+
+
+def test_purge_du_bruit_deja_publie():
+    import db
+    with db.standalone() as conn:
+        conn.execute("DELETE FROM opportunities")
+        _job(conn, "n1", "UAS Assessment Nurse (RN)", "Clinic", country="États-Unis")
+        _job(conn, "n2", "UAS Pilot", "Firma", country="États-Unis")
+        _job(conn, "n3", "Operations Manager", "Zipline", country="États-Unis", source="employers")
+        assert opp.purge_noise(conn) == 1
+        live = {r[0] for r in conn.execute("SELECT source_ref FROM opportunities WHERE status='published'")}
+    assert live == {"n2", "n3"}
