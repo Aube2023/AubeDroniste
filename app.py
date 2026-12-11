@@ -2971,6 +2971,18 @@ def pilot_add_certification():
             safe = f"u{user['id']}_cert_{int(time.time())}.{ext}"
             f.save(os.path.join(UPLOAD_DIR, safe))
             doc_path = f"uploads/{safe}"
+    else:
+        # Un même document couvre souvent plusieurs catégories (A1/A3 et A2,
+        # STS-01 et STS-02) : le pilote reprend un justificatif déjà envoyé,
+        # seulement parmi SES brevets.
+        try:
+            reuse_id = int(request.form.get("reuse_document") or 0)
+        except ValueError:
+            reuse_id = 0
+        if reuse_id:
+            src = next((c for c in services.list_certifications(user["id"]) if c["id"] == reuse_id), None)
+            if src and src.get("document_path"):
+                doc_path = src["document_path"]
     services.add_certification(
         user["id"],
         authority=(request.form.get("authority") or "autre").strip(),
@@ -3445,9 +3457,11 @@ def admin_certifications():
     status = request.args.get("status", "pending")
     if status not in ("pending", "verified", "rejected", "all"):
         status = "pending"
+    certs = services.list_certifications_for_review(status)
     return render_template(
         "admin_certifications.html",
-        certifications=services.list_certifications_for_review(status),
+        certifications=certs,
+        twins=services.certification_document_twins(certs, UPLOAD_DIR),
         status=status,
         verify_hints=LICENCE_VERIFY_HINTS,
         counts={

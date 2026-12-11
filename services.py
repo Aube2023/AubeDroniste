@@ -994,6 +994,38 @@ def list_certifications_for_review(status: str = "pending", limit: int = 200) ->
     return [_decorate_cert(r) for r in db.fetchall(q, args)]
 
 
+def certification_document_twins(certs: list, upload_dir: str) -> dict:
+    """{id du brevet: [brevets du même pilote au fichier identique]}.
+    Un même document couvre souvent plusieurs catégories (le brevet DGAC
+    porte A1/A3 et A2, le certificat CATS couvre STS-01 et STS-02) : la revue
+    l'indique pour qu'on ne contrôle pas deux fois la même pièce."""
+    import hashlib
+    empreintes: dict = {}
+
+    def empreinte(rel):
+        if rel not in empreintes:
+            chemin = os.path.join(upload_dir, rel[len("uploads/"):]) if rel and rel.startswith("uploads/") else ""
+            try:
+                with open(chemin, "rb") as f:
+                    empreintes[rel] = hashlib.sha256(f.read()).hexdigest()
+            except OSError:
+                empreintes[rel] = None
+        return empreintes[rel]
+
+    out = {}
+    for c in certs:
+        h = empreinte(c.get("document_path") or "")
+        if not h:
+            continue
+        freres = []
+        for o in list_certifications(c["pilot_user_id"]):
+            if o["id"] != c["id"] and o.get("document_path") and empreinte(o["document_path"]) == h:
+                freres.append({"id": o["id"], "title": o.get("title") or "", "status": o.get("review_status") or ""})
+        if freres:
+            out[c["id"]] = freres
+    return out
+
+
 def list_pending_certifications() -> list:
     """Compat : brevets avec justificatif en attente de revue."""
     return list_certifications_for_review("pending")

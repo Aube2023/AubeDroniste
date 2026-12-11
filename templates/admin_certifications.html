@@ -81,6 +81,7 @@
   {% if doc_url %}
   <div class="row-between" style="margin: 6px 0 8px;">
     <span class="eyebrow" style="margin: 0;">Justificatif ({{ ext|upper }})</span>
+    {% for o in twins.get(c.id, []) %}<span class="badge" style="margin-left: 8px;">Même fichier que le brevet #{{ o.id }} « {{ o.title }} »{% if o.status == 'verified' %} (vérifié){% elif o.status == 'rejected' %} (refusé){% endif %}</span>{% endfor %}
     <a href="{{ doc_url }}" target="_blank" rel="noopener noreferrer" class="ghost">Ouvrir en plein écran →</a>
   </div>
   <div class="doc-preview">

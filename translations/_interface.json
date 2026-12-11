@@ -30289,5 +30289,20 @@
   "fr": "Réponse de l'équipe",
   "en": "Team reply",
   "es": "Respuesta del equipo"
+ },
+ "cert.reuse_label": {
+  "fr": "Ou reprendre un justificatif déjà envoyé",
+  "en": "Or reuse a document already sent",
+  "es": "O reutilizar un justificante ya enviado"
+ },
+ "cert.reuse_none": {
+  "fr": "Aucun (nouveau fichier ci-dessus)",
+  "en": "None (new file above)",
+  "es": "Ninguno (archivo nuevo arriba)"
+ },
+ "cert.reuse_hint": {
+  "fr": "Un même document couvre souvent plusieurs catégories (A1/A3 et A2, STS-01 et STS-02) : inutile de l'envoyer deux fois.",
+  "en": "One document often covers several categories (A1/A3 and A2, STS-01 and STS-02): no need to send it twice.",
+  "es": "Un mismo documento suele cubrir varias categorías (A1/A3 y A2, STS-01 y STS-02): no hace falta enviarlo dos veces."
  }
 }

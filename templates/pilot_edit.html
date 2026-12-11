@@ -450,6 +450,16 @@
             {{ t('tpl.scan_du_brevet_visible_uniquement_par') }}
           </small>
         </label>
+        {% set _docs = profile.certifications|selectattr('document_path')|list %}
+        {% if _docs %}
+        <label>{{ t('cert.reuse_label') }}
+          <select name="reuse_document">
+            <option value="">{{ t('cert.reuse_none') }}</option>
+            {% for c in _docs %}<option value="{{ c.id }}">{{ c.title }}{% if c.reference %} · {{ c.reference }}{% endif %}</option>{% endfor %}
+          </select>
+          <small class="muted" style="display: block; margin-top: 4px;">{{ t('cert.reuse_hint') }}</small>
+        </label>
+        {% endif %}
       </div>
       <button class="cta" type="submit">{{ t('tpl.ajouter') }}</button>
     </form>
