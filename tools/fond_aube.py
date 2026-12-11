@@ -82,8 +82,7 @@ def fond(c, doux=False):
     paysage = f'''{collines(760, 60, 210, 0.4, c["c1"], c["c1_op"])}
 {collines(830, 48, 160, 2.2, c["c2"], c["c2_op"])}
 {collines(905, 36, 120, 4.1, c["c3"], 1)}
-{trajet(c["trajet"], c["trajet_op"])}
-{drone(dx + 22, dy - 30, 0.75, c["drone"], c["rotor_op"])}'''
+'''
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMax slice">
 <!-- Fond « aube » d'AubePilot, dessiné par tools/fond_aube.py : ne pas modifier à la main. -->
 <defs>
@@ -108,7 +107,27 @@ SOMBRE = dict(ciel=[(0, "#07080c"), (0.5, "#0e1226"), (0.8, "#2a1f36"), (1, "#4a
               c1="#1a1f38", c1_op=0.9, c2="#13172b", c2_op=0.95, c3="#0b0d18",
               trajet="#8b9cf0", trajet_op=0.6, drone="#c9d1ff", rotor_op=0.4)
 
+# Le drone et son trajet ne sont plus dans le fond (fixe, il passait sur le texte
+# des écrans peu hauts) : ils forment une illustration posée DANS la page, sous
+# le texte de la connexion (templates/_drone_vol.html, couleur = currentColor).
+TRAJET_VIGNETTE = [(14, 190), (110, 150), (200, 168), (290, 110), (370, 122), (450, 58)]
+
+
+def vignette():
+    global TRAJET
+    garde, TRAJET = TRAJET, TRAJET_VIGNETTE
+    try:
+        corps = trajet("currentColor", 0.45) + "\n" + drone(486, 38, 0.62, "currentColor", 0.35)
+    finally:
+        TRAJET = garde
+    return ('{# Dessiné par tools/fond_aube.py : ne pas modifier à la main. #}\n'
+            '<svg class="drone-vol" viewBox="0 0 540 210" role="img" aria-hidden="true" focusable="false" '
+            'xmlns="http://www.w3.org/2000/svg">\n' + corps + "\n</svg>\n")
+
+
 if __name__ == "__main__":
+    with open(os.path.join(RACINE, "templates", "_drone_vol.html"), "w", encoding="utf-8") as f:
+        f.write(vignette())
     dossier = os.path.join(RACINE, "static", "img", "fonds")
     os.makedirs(dossier, exist_ok=True)
     for nom, c, doux in (("aube-clair", CLAIR, False), ("aube-sombre", SOMBRE, False),

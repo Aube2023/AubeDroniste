@@ -226,6 +226,7 @@
       <a href="{{ url_for('before_you_fly') }}">{{ t('fly.nav') }}</a>
       {% if partners_visible %}<a href="{{ url_for('partners') }}">{{ t('partners.nav') }}</a>{% endif %}
       <a href="{{ url_for('contact_form') }}">{{ t('footer.contact') }}</a>
+      <a href="{{ url_for('feedback_page', page=request.path) }}">{{ t('fb.nav') }}</a>
     </nav>
     {% if social_links %}
     <nav aria-label="{{ t('footer.follow') }}">

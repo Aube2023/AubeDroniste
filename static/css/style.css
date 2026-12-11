@@ -3484,3 +3484,6 @@ body:has(.fond-aube-doux) {
 }
 [data-theme="dark"] body:has(.fond-aube-doux) { background-image: url(/static/img/fonds/aube-sombre-doux.svg); }
 @media (prefers-reduced-data: reduce) { body:has(.fond-aube-doux) { background-image: none; } }
+/* Drone en vol sous le texte de la connexion : dans la page, jamais par-dessus. */
+.drone-vol { display: block; width: min(100%, 360px); height: auto; margin-top: 28px; color: var(--amber); }
+@media (max-width: 900px) { .drone-vol { display: none; } }
