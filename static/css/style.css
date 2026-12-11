@@ -1377,10 +1377,10 @@ img.avatar { object-fit: cover; }
    trajet de vol et drone, dessinés pour le site (static/img/fonds/, SVG de
    12 à 18 Ko, aucune image tierce). Le formulaire reste sur une carte pleine. */
 body:has(.fond-aube) {
-  background: var(--paper) url(/static/img/fonds/aube-clair.svg) center bottom / cover no-repeat fixed;
+  background: var(--paper) url(/static/img/fonds/aube-clair.svg?v=3) center bottom / cover no-repeat fixed;
 }
 [data-theme="dark"] body:has(.fond-aube) {
-  background-image: url(/static/img/fonds/aube-sombre.svg);
+  background-image: url(/static/img/fonds/aube-sombre.svg?v=3);
 }
 body:has(.fond-aube) .auth-form,
 body:has(.fond-aube) .wizard { box-shadow: 0 18px 50px rgba(20, 22, 40, .14); }
@@ -3480,9 +3480,9 @@ form[data-drop-form].drag { outline: 2px dashed var(--amber); outline-offset: 2p
 /* Variante douce (ciel et courbes de niveau, sans montagnes ni drone) pour les
    pages où le texte n'est pas sur une carte : espace pilote, offres, avis. */
 body:has(.fond-aube-doux) {
-  background: var(--paper) url(/static/img/fonds/aube-clair-doux.svg) center bottom / cover no-repeat fixed;
+  background: var(--paper) url(/static/img/fonds/aube-clair-doux.svg?v=3) center bottom / cover no-repeat fixed;
 }
-[data-theme="dark"] body:has(.fond-aube-doux) { background-image: url(/static/img/fonds/aube-sombre-doux.svg); }
+[data-theme="dark"] body:has(.fond-aube-doux) { background-image: url(/static/img/fonds/aube-sombre-doux.svg?v=3); }
 @media (prefers-reduced-data: reduce) { body:has(.fond-aube-doux) { background-image: none; } }
 /* Drone en vol sous le texte de la connexion : dans la page, jamais par-dessus. */
 .drone-vol { display: block; width: min(100%, 360px); height: auto; margin-top: 28px; color: var(--amber); }
