@@ -20,7 +20,7 @@ import random
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W, H = 1600, 1000
 # Trajet : part en bas à gauche, monte vers la zone libre sous le texte de gauche.
-TRAJET = [(40, 930), (170, 870), (300, 895), (420, 800), (520, 815), (610, 700)]
+TRAJET = [(40, 950), (160, 915), (280, 930), (380, 885), (470, 895), (560, 830)]
 
 
 def collines(base, amp, freq, phase, couleur, op):
@@ -91,7 +91,7 @@ def fond(c):
 {collines(830, 48, 160, 2.2, c["c2"], c["c2_op"])}
 {collines(905, 36, 120, 4.1, c["c3"], 1)}
 {trajet(c["trajet"], c["trajet_op"])}
-{drone(dx + 24, dy - 34, 0.9, c["drone"], c["rotor_op"])}
+{drone(dx + 22, dy - 30, 0.75, c["drone"], c["rotor_op"])}
 </svg>
 '''
 
