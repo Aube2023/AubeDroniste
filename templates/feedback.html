@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<span class="fond-aube-doux" hidden></span>{# fond d’aube derrière la page, cf. style.css #}
+
+<section class="auth-split">
+  <aside class="auth-aside">
+    <span class="eyebrow">{{ t('fb.eyebrow') }}</span>
+    <h1>{{ t('fb.h1') }}</h1>
+    <p class="lead muted">{{ t('fb.lead') }}</p>
+
+    <h2 style="margin-top: 28px; font-size: 1.1rem;">{{ t('fb.history_h') }}</h2>
+    {% if history %}
+    <ul class="feedback-history">
+      {% for f in history %}
+      <li>
+        <div class="feedback-meta">
+          <strong>{{ kind_by_topic.get(f.topic, f.topic) }}</strong>
+          · <span class="muted small">{{ f.created_at[:10] }}</span>
+          · <span class="badge feedback-{{ f.status }}">{{ t('fb.status_' ~ f.status) }}</span>
+        </div>
+        <p class="feedback-body">{{ f.body.split('\n\nLangue du site')[0] }}</p>
+        {% if f.reply_body %}
+        <div class="feedback-reply">
+          <span class="muted small">{{ t('fb.reply') }}{% if f.replied_at %} · {{ f.replied_at[:10] }}{% endif %}</span>
+          <p>{{ f.reply_body }}</p>
+        </div>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted small">{{ t('fb.history_empty') }}</p>
+    {% endif %}
+  </aside>
+
+  <form method="post" action="{{ url_for('feedback_submit') }}" class="auth-form" novalidate>
+    {{ csrf_input() }}
+    <h2>{{ t('fb.nav') }}</h2>
+
+    <fieldset class="feedback-kinds">
+      <legend>{{ t('fb.kind') }}</legend>
+      {% for code, label in kinds %}
+      <label class="feedback-kind">
+        <input type="radio" name="kind" value="{{ code }}" {% if form.kind == code %}checked{% endif %}>
+        {{ label }}
+      </label>
+      {% endfor %}
+    </fieldset>
+
+    <label>{{ t('fb.page') }}
+      <input name="page" value="{{ form.page }}" maxlength="300" placeholder="{{ t('fb.page_ph') }}">
+    </label>
+
+    <label>{{ t('fb.message') }}
+      <textarea name="message" rows="7" required minlength="10" maxlength="5000"
+                placeholder="{{ t('fb.message_ph') }}">{{ form.message }}</textarea>
+    </label>
+
+    <button class="cta btn-block" type="submit">{{ t('fb.submit') }}</button>
+  </form>
+</section>
+
+{% endblock %}

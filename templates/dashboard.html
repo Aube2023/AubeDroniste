@@ -23,6 +23,7 @@
     {% if not is_pilot %}<a class="ghost" href="{{ url_for('pilot_edit') }}">{{ t('tpl.devenir_pilote') }}</a>{% endif %}
     <a class="ghost" href="{{ url_for('my_job_posts') }}">{{ t('job.mine_h1') }}</a>
     <a class="ghost" href="{{ url_for('settings') }}">{{ t('tpl.parametres') }}</a>
+    <a class="ghost" href="{{ url_for('feedback_page') }}">{{ t('fb.nav') }}</a>
   </div>
 </section>
 

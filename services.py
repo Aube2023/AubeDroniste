@@ -5282,6 +5282,19 @@ def create_contact_message(*, name: str, email: str, topic: str, body: str,
     return int(cur.lastrowid or 0)
 
 
+FEEDBACK_PREFIX = "Avis : "   # sujet des retours envoyés depuis l'espace (/espace/avis)
+
+
+def list_user_feedback(user_id: int, limit: int = 50) -> list:
+    """Retours (idées, problèmes) qu'un usager a envoyés depuis son espace,
+    avec la réponse de l'équipe s'il y en a une."""
+    rows = db.fetchall(
+        "SELECT id, topic, body, status, reply_body, replied_at, created_at "
+        "FROM contact_messages WHERE user_id=? AND topic LIKE ? "
+        "ORDER BY id DESC LIMIT ?", (user_id, FEEDBACK_PREFIX + "%", limit))
+    return [dict(r) for r in rows]
+
+
 def mark_contact_notified(msg_id: int) -> None:
     db.execute("UPDATE contact_messages SET notified_at=datetime('now') WHERE id=?",
                (msg_id,))

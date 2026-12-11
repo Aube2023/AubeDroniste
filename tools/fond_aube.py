@@ -69,7 +69,7 @@ def trajet(couleur, op):
     return "\n".join(out)
 
 
-def fond(c):
+def fond(c, doux=False):
     random.seed(7)
     etoiles = "".join(
         f'<circle cx="{random.uniform(0, W):.0f}" cy="{random.uniform(0, H * 0.45):.0f}" '
@@ -77,6 +77,13 @@ def fond(c):
         for _ in range(c["n_etoiles"]))
     stops = "".join(f'<stop offset="{o}" stop-color="{col}"/>' for o, col in c["ciel"])
     dx, dy = TRAJET[-1]
+    # « doux » : ciel et courbes de niveau seulement, pour les pages où le
+    # texte n'est pas posé sur une carte (montagnes et drone passeraient dessous).
+    paysage = f'''{collines(760, 60, 210, 0.4, c["c1"], c["c1_op"])}
+{collines(830, 48, 160, 2.2, c["c2"], c["c2_op"])}
+{collines(905, 36, 120, 4.1, c["c3"], 1)}
+{trajet(c["trajet"], c["trajet_op"])}
+{drone(dx + 22, dy - 30, 0.75, c["drone"], c["rotor_op"])}'''
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMax slice">
 <!-- Fond « aube » d'AubePilot, dessiné par tools/fond_aube.py : ne pas modifier à la main. -->
 <defs>
@@ -87,11 +94,7 @@ def fond(c):
 <rect width="{W}" height="{H}" fill="url(#soleil)"/>
 {etoiles}
 {courbes_niveau(1240, 300, 7, c["niveau"], c["niveau_op"])}
-{collines(760, 60, 210, 0.4, c["c1"], c["c1_op"])}
-{collines(830, 48, 160, 2.2, c["c2"], c["c2_op"])}
-{collines(905, 36, 120, 4.1, c["c3"], 1)}
-{trajet(c["trajet"], c["trajet_op"])}
-{drone(dx + 22, dy - 30, 0.75, c["drone"], c["rotor_op"])}
+{"" if doux else paysage}
 </svg>
 '''
 
@@ -108,8 +111,9 @@ SOMBRE = dict(ciel=[(0, "#07080c"), (0.5, "#0e1226"), (0.8, "#2a1f36"), (1, "#4a
 if __name__ == "__main__":
     dossier = os.path.join(RACINE, "static", "img", "fonds")
     os.makedirs(dossier, exist_ok=True)
-    for nom, c in (("aube-clair", CLAIR), ("aube-sombre", SOMBRE)):
+    for nom, c, doux in (("aube-clair", CLAIR, False), ("aube-sombre", SOMBRE, False),
+                         ("aube-clair-doux", CLAIR, True), ("aube-sombre-doux", SOMBRE, True)):
         chemin = os.path.join(dossier, nom + ".svg")
         with open(chemin, "w", encoding="utf-8") as f:
-            f.write(fond(c))
+            f.write(fond(c, doux))
         print("écrit :", chemin, os.path.getsize(chemin), "octets")

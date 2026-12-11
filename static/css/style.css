@@ -3465,3 +3465,22 @@ form[data-drop-form].drag { outline: 2px dashed var(--amber); outline-offset: 2p
 .pager { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 28px 0 8px; flex-wrap: wrap; }
 /* Drapeau du pays dans l'étiquette d'une offre ou d'un appel d'offres */
 .opp-card .tag .cflag { font-size: 1.3em; vertical-align: -0.14em; margin-right: 1px; }
+
+/* Page « Donner mon avis » (/espace/avis) */
+.feedback-kinds { border: 0; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.feedback-kinds legend { font-weight: 500; margin-bottom: 8px; }
+.feedback-kind { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--line, #dfe3ee); border-radius: 10px; cursor: pointer; font-weight: 400; }
+.feedback-kind input { width: auto; margin: 0; }
+.feedback-history { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 12px; }
+.feedback-history li { border: 1px solid var(--line, #dfe3ee); border-radius: 12px; padding: 12px 14px; background: var(--card, #fff); }
+.feedback-body { white-space: pre-line; margin: 6px 0 0; }
+.feedback-reply { margin-top: 10px; padding: 10px 12px; border-left: 3px solid var(--amber); background: rgba(var(--amber-rgb), .06); border-radius: 6px; }
+.feedback-reply p { margin: 4px 0 0; white-space: pre-line; }
+.feedback-replied { color: #1d7a46; }
+/* Variante douce (ciel et courbes de niveau, sans montagnes ni drone) pour les
+   pages où le texte n'est pas sur une carte : espace pilote, offres, avis. */
+body:has(.fond-aube-doux) {
+  background: var(--paper) url(/static/img/fonds/aube-clair-doux.svg) center bottom / cover no-repeat fixed;
+}
+[data-theme="dark"] body:has(.fond-aube-doux) { background-image: url(/static/img/fonds/aube-sombre-doux.svg); }
+@media (prefers-reduced-data: reduce) { body:has(.fond-aube-doux) { background-image: none; } }

@@ -30184,5 +30184,110 @@
   "ur": "صفحات",
   "vi": "trang",
   "zh": "分页"
+ },
+ "fb.nav": {
+  "fr": "Donner mon avis",
+  "en": "Share feedback",
+  "es": "Dar mi opinión"
+ },
+ "fb.eyebrow": {
+  "fr": "Vos retours",
+  "en": "Your feedback",
+  "es": "Sus comentarios"
+ },
+ "fb.h1": {
+  "fr": "Aidez-nous à améliorer AubePilot.",
+  "en": "Help us improve AubePilot.",
+  "es": "Ayúdenos a mejorar AubePilot."
+ },
+ "fb.lead": {
+  "fr": "Une idée, un problème, une page qui ne marche pas comme prévu : écrivez-nous. Chaque message est lu par l'équipe, et notre réponse s'affiche ici.",
+  "en": "An idea, a problem, a page that does not work as expected: write to us. The team reads every message, and our reply appears here.",
+  "es": "Una idea, un problema, una página que no funciona como debería: escríbanos. El equipo lee cada mensaje y nuestra respuesta aparece aquí."
+ },
+ "fb.kind": {
+  "fr": "Type de retour",
+  "en": "Type of feedback",
+  "es": "Tipo de comentario"
+ },
+ "fb.kind_idea": {
+  "fr": "Idée d'amélioration",
+  "en": "Improvement idea",
+  "es": "Idea de mejora"
+ },
+ "fb.kind_bug": {
+  "fr": "Problème rencontré",
+  "en": "Problem encountered",
+  "es": "Problema encontrado"
+ },
+ "fb.kind_other": {
+  "fr": "Autre commentaire",
+  "en": "Other comment",
+  "es": "Otro comentario"
+ },
+ "fb.page": {
+  "fr": "Page concernée (facultatif)",
+  "en": "Page concerned (optional)",
+  "es": "Página afectada (opcional)"
+ },
+ "fb.page_ph": {
+  "fr": "Adresse ou nom de la page",
+  "en": "Page address or name",
+  "es": "Dirección o nombre de la página"
+ },
+ "fb.message": {
+  "fr": "Votre message",
+  "en": "Your message",
+  "es": "Su mensaje"
+ },
+ "fb.message_ph": {
+  "fr": "Décrivez votre idée ou ce qui s'est passé, et ce que vous attendiez.",
+  "en": "Describe your idea or what happened, and what you expected.",
+  "es": "Describa su idea o lo que pasó, y lo que esperaba."
+ },
+ "fb.submit": {
+  "fr": "Envoyer",
+  "en": "Send",
+  "es": "Enviar"
+ },
+ "fb.sent": {
+  "fr": "Merci ! Votre retour a été envoyé à l'équipe.",
+  "en": "Thank you! Your feedback has been sent to the team.",
+  "es": "¡Gracias! Su comentario se ha enviado al equipo."
+ },
+ "fb.err_kind": {
+  "fr": "Choisissez un type de retour.",
+  "en": "Choose a type of feedback.",
+  "es": "Elija un tipo de comentario."
+ },
+ "fb.history_h": {
+  "fr": "Vos retours envoyés",
+  "en": "Feedback you sent",
+  "es": "Comentarios enviados"
+ },
+ "fb.history_empty": {
+  "fr": "Vous n'avez encore envoyé aucun retour.",
+  "en": "You have not sent any feedback yet.",
+  "es": "Aún no ha enviado ningún comentario."
+ },
+ "fb.status_new": {
+  "fr": "Reçu",
+  "en": "Received",
+  "es": "Recibido"
+ },
+ "fb.status_replied": {
+  "fr": "Répondu",
+  "en": "Answered",
+  "es": "Respondido"
+ },
+ "fb.status_archived": {
+  "fr": "Traité",
+  "en": "Handled",
+  "es": "Tratado"
+ },
+ "fb.reply": {
+  "fr": "Réponse de l'équipe",
+  "en": "Team reply",
+  "es": "Respuesta del equipo"
  }
 }

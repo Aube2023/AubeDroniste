@@ -2649,6 +2649,69 @@ def _settings_context():
     }
 
 
+# Retours des usagers : idées d'amélioration et problèmes, envoyés depuis
+# l'espace. Rangés avec les messages de /contact (boîte /admin/messages, même
+# réponse par courriel) ; l'usager retrouve ses envois et nos réponses ici.
+FEEDBACK_KINDS = ("idea", "bug", "other")
+FEEDBACK_LABELS_FR = {"idea": "Idée d'amélioration", "bug": "Problème rencontré", "other": "Autre commentaire"}
+
+
+def _feedback_context(form: dict) -> dict:
+    lang = getattr(g, "lang", i18n.DEFAULT)
+    return {
+        "kinds": [(k, i18n.t(f"fb.kind_{k}", lang)) for k in FEEDBACK_KINDS],
+        "form": {"kind": form.get("kind") or "idea", "page": form.get("page") or "",
+                 "message": form.get("message") or ""},
+        "history": services.list_user_feedback(g.user["id"]),
+        "kind_by_topic": {services.FEEDBACK_PREFIX + FEEDBACK_LABELS_FR[k]: i18n.t(f"fb.kind_{k}", lang)
+                          for k in FEEDBACK_KINDS},
+    }
+
+
+@app.route("/espace/avis", methods=["GET"])
+@auth.login_required
+def feedback_page():
+    return render_template("feedback.html", **_feedback_context(
+        {"page": (request.args.get("page") or "")[:300]}))
+
+
+@app.route("/espace/avis", methods=["POST"])
+@auth.login_required
+@security.rate_limit(per_minute=3, per_hour=15)
+def feedback_submit():
+    lang = getattr(g, "lang", i18n.DEFAULT)
+    user = g.user
+    form = {k: (request.form.get(k) or "").strip() for k in ("kind", "page", "message")}
+    errors = []
+    if form["kind"] not in FEEDBACK_KINDS:
+        errors.append(i18n.t("fb.err_kind", lang))
+    if len(form["message"]) < 10:
+        errors.append(i18n.t("fl.contact_err_short", lang))
+    if len(form["message"]) > 5000:
+        errors.append(i18n.t("fl.contact_err_long", lang))
+    if errors:
+        for e in errors:
+            flash(e, "error")
+        return render_template("feedback.html", **_feedback_context(form)), 400
+    topic = services.FEEDBACK_PREFIX + FEEDBACK_LABELS_FR[form["kind"]]
+    body = form["message"]
+    if form["page"]:
+        body += "\n\nPage : " + form["page"][:300]
+    body += f"\n\nLangue du site : {lang} · rôle : {user['role']}"
+    ip = request.headers.get("X-Forwarded-For", request.remote_addr or "")
+    name = user.get("full_name") or user["username"]
+    email = user.get("email") or ""
+    msg_id = services.create_contact_message(name=name, email=email, topic=topic,
+                                             body=body, user_id=user["id"], ip=ip)
+    if mailer.send_contact_message(to=CONTACT_EMAIL, name=name, email=email, topic=topic,
+                                   body=body, user={"id": user["id"], "username": user["username"]},
+                                   ip=ip, async_=False):
+        services.mark_contact_notified(msg_id)
+    security.audit(user["id"], "feedback", target=str(msg_id), payload={"kind": form["kind"]})
+    flash(i18n.t("fb.sent", lang), "success")
+    return redirect(url_for("feedback_page"))
+
+
 @app.route("/espace/parametres")
 @auth.login_required
 def settings():
