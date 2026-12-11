@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Réservation #{{ booking.id }} · AubePilot{% endblock %}
+{% block title %}{{ t('bk.page_title', id=booking.id) }}{% endblock %}
 {% block content %}
 {% from "_upload.html" import dropzone, upload_attrs with context %}
 
@@ -18,10 +18,10 @@
 <div class="card">
   <div class="row-between" style="align-items: start;">
     <div>
-      <span class="eyebrow">Réservation #{{ booking.id }}</span>
+      <span class="eyebrow">{{ t('bk.booking_number', id=booking.id) }}</span>
       <h1>{{ booking.mission_title }}</h1>
       <div class="muted mono small" style="text-transform: uppercase; letter-spacing: .12em;">
-        {{ booking.country }}{% if booking.city %} · {{ booking.city }}{% endif %} ·
+        {{ country_name(booking.country) }}{% if booking.city %} · {{ booking.city }}{% endif %} ·
         {{ mission_label(booking.mission_type) }}
       </div>
     </div>
@@ -35,26 +35,26 @@
   <div class="stat-rail" style="margin-top: 22px;">
     <div>
       <span class="v">{{ pilot_amount|money }}<span style="font-size: 1rem; color: var(--ink-dim);"> {{ booking.currency }}</span></span>
-      <span class="k">Net pilote ({{ 100 - fee_pct }}%{% if btax %} + {{ t('tax.pilot_taxes_short') }}{% endif %})</span>
+      <span class="k">{% if btax %}{{ t('bk.pilot_net_label_taxes', pct=100 - fee_pct, taxes=t('tax.pilot_taxes_short')) }}{% else %}{{ t('bk.pilot_net_label', pct=100 - fee_pct) }}{% endif %}</span>
     </div>
     <div>
       <span class="v">{{ platform_fee|money }}<span style="font-size: 1rem; color: var(--ink-dim);"> {{ booking.currency }}</span></span>
-      <span class="k">Commission Aube ({{ fee_pct }}%{% if ftax %}, {{ t('tax.fee_included') }}{% endif %})</span>
+      <span class="k">{% if ftax %}{{ t('bk.fee_label_taxes', pct=fee_pct, taxes=t('tax.fee_included')) }}{% else %}{{ t('bk.fee_label', pct=fee_pct) }}{% endif %}</span>
     </div>
     <div>
       <span class="v" style="font-size: 1.1rem;">
         {% if is_client %}{{ booking.pilot_name }}{% else %}{{ booking.client_name }}{% endif %}
       </span>
-      <span class="k">{% if is_client %}Pilote{% else %}Client{% endif %}</span>
+      <span class="k">{% if is_client %}{{ t('bk.pilot') }}{% else %}{{ t('bk.client') }}{% endif %}</span>
     </div>
     <div>
       <span class="v" style="font-size: 1rem;">{{ booking.created_at[:10] }}</span>
-      <span class="k">Réservée le</span>
+      <span class="k">{{ t('bk.booked_on') }}</span>
     </div>
     {% if booking.paid_at %}
     <div>
       <span class="v" style="font-size: 1rem;">{{ booking.paid_at[:10] }}</span>
-      <span class="k">Payée le</span>
+      <span class="k">{{ t('bk.paid_on') }}</span>
     </div>
     {% endif %}
   </div>
@@ -63,33 +63,33 @@
 {# ============ Détail du devis accepté ============ #}
 {% if booking.bid_description or booking.bid_deliverables or booking.bid_terms or booking.bid_message %}
 <div class="card">
-  <span class="eyebrow">Devis accepté</span>
-  <h2 style="font-size: 1.3rem; margin: 4px 0 14px;">Ce qui a été convenu avec {% if is_client %}{{ booking.pilot_name }}{% else %}le client{% endif %}</h2>
+  <span class="eyebrow">{{ t('bk.quote_accepted') }}</span>
+  <h2 style="font-size: 1.3rem; margin: 4px 0 14px;">{% if is_client %}{{ t('bk.agreed_with_name', name=booking.pilot_name) }}{% else %}{{ t('bk.agreed_with_client') }}{% endif %}</h2>
 
   <div class="pay-recap" style="margin-bottom: 16px;">
-    <div class="row-between"><span class="muted">{% if btax %}{{ t('tax.before_tax') }}{% else %}Prix convenu{% endif %}</span><strong>{{ booking.agreed_price|money }} {{ booking.currency }}</strong></div>
+    <div class="row-between"><span class="muted">{% if btax %}{{ t('tax.before_tax') }}{% else %}{{ t('bk.agreed_price') }}{% endif %}</span><strong>{{ booking.agreed_price|money }} {{ booking.currency }}</strong></div>
     {% for l in btax %}
-    <div class="row-between"><span class="muted">{{ tax_rates([l]) }} · n° {{ l.number }}{% if l.by == 'platform' %} · {{ t('tax.collected_by', name=platform_tax_ids.name) }}{% endif %}</span><span>{{ '%.2f'|format(l.amount) }} {{ booking.currency }}</span></div>
+    <div class="row-between"><span class="muted">{{ tax_rates([l]) }} · {{ t('bk.tax_number', number=l.number) }}{% if l.by == 'platform' %} · {{ t('tax.collected_by', name=platform_tax_ids.name) }}{% endif %}</span><span>{{ '%.2f'|format(l.amount) }} {{ booking.currency }}</span></div>
     {% endfor %}
     {% if btax %}<div class="row-between"><span class="muted">{{ t('tax.total_incl') }}</span><strong>{{ '%.2f'|format(total) }} {{ booking.currency }}</strong></div>{% endif %}
-    {% if booking.bid_eta_hours %}<div class="row-between"><span class="muted">Délai estimé</span><span>{{ booking.bid_eta_hours }} h</span></div>{% endif %}
+    {% if booking.bid_eta_hours %}<div class="row-between"><span class="muted">{{ t('bk.eta') }}</span><span>{{ booking.bid_eta_hours }} h</span></div>{% endif %}
   </div>
 
   {% if booking.bid_description %}
   <div style="margin-top: 12px;">
-    <div class="eyebrow">Prestation</div>
+    <div class="eyebrow">{{ t('bk.service') }}</div>
     <p style="margin: 6px 0 0; white-space: pre-line;">{{ booking.bid_description }}</p>
   </div>
   {% endif %}
   {% if booking.bid_deliverables %}
   <div style="margin-top: 14px;">
-    <div class="eyebrow">Livrables</div>
+    <div class="eyebrow">{{ t('bk.deliverables') }}</div>
     <p style="margin: 6px 0 0; white-space: pre-line;">{{ booking.bid_deliverables }}</p>
   </div>
   {% endif %}
   {% if booking.bid_terms %}
   <div style="margin-top: 14px;">
-    <div class="eyebrow">Conditions / détails techniques</div>
+    <div class="eyebrow">{{ t('bk.terms') }}</div>
     <p style="margin: 6px 0 0; white-space: pre-line;">{{ booking.bid_terms }}</p>
   </div>
   {% endif %}
@@ -98,7 +98,7 @@
   {% endif %}
 
   <div style="margin-top: 18px;">
-    <a href="{{ url_for('booking_devis_pdf', booking_id=booking.id) }}" class="ghost">⬇ Télécharger le devis (PDF)</a>
+    <a href="{{ url_for('booking_devis_pdf', booking_id=booking.id) }}" class="ghost">⬇ {{ t('bk.download_quote_pdf') }}</a>
   </div>
 </div>
 {% endif %}
@@ -113,69 +113,61 @@
   {% elif not stripe_connect_enabled %}
   {# Sans Connect, le bouton « Payer » se heurte a un mur : ne pas le montrer,
      et ne pas promettre un sequestre que la plateforme ne peut pas denouer. #}
-  <span class="eyebrow">Paiement</span>
-  <h2 style="font-size: 1.4rem; margin: 4px 0 8px;">Le paiement en ligne n'est pas encore ouvert</h2>
+  <span class="eyebrow">{{ t('bk.payment') }}</span>
+  <h2 style="font-size: 1.4rem; margin: 4px 0 8px;">{{ t('bk.pay_closed_title') }}</h2>
   <p class="muted" style="max-width: 60ch;">
-    Convenez du règlement directement avec le pilote (virement, Interac, chèque).
-    Votre réservation reste enregistrée ici avec le devis, les fichiers et la
-    messagerie. Nous vous préviendrons dès que le paiement sécurisé sera
-    disponible sur la plateforme.
+    {{ t('bk.pay_closed_p') }}
   </p>
   <div class="alert alert-warn" style="margin-top: 14px;">
-    <span class="eyebrow">Ce que vous perdez en réglant en direct</span>
+    <span class="eyebrow">{{ t('bk.offline_loss_title') }}</span>
     <p style="margin: 6px 0 0;">
-      Les fonds ne passent pas par AubePilot : <strong>pas de séquestre, pas de
-      remboursement possible par la plateforme</strong> en cas de litige. Ne
-      confirmez qu'une fois le paiement réellement envoyé au pilote.
+      {{ t('bk.offline_loss_p')|safe }}
     </p>
   </div>
   <form method="post" action="{{ url_for('booking_settle_offline', booking_id=booking.id) }}"
         style="margin-top: 16px;"
-        data-confirm="Confirmer que vous avez réglé {{ '%.2f'|format(total) if btax else booking.agreed_price|money }} {{ booking.currency }} au pilote en direct ? La mission pourra alors avancer.">
+        data-confirm="{{ t('bk.settle_offline_confirm', amount=('%.2f'|format(total) if btax else booking.agreed_price|money), currency=booking.currency) }}">
     {{ csrf_input() }}
-    <button type="submit" class="cta">J'ai réglé le pilote en direct →</button>
+    <button type="submit" class="cta">{{ t('bk.settle_offline_button') }} →</button>
   </form>
   {% elif stripe_mode == 'DISABLED' %}
-  <span class="eyebrow">Paiement indisponible</span>
-  <h2 style="font-size: 1.4rem; margin: 4px 0 8px;">Votre réservation est conservée</h2>
+  <span class="eyebrow">{{ t('bk.pay_unavailable') }}</span>
+  <h2 style="font-size: 1.4rem; margin: 4px 0 8px;">{{ t('bk.booking_kept') }}</h2>
   <p class="muted" style="max-width: 60ch;">
-    Le paiement en ligne est temporairement indisponible. Aucun débit ne peut
-    être simulé ou enregistré tant que le service sécurisé n'est pas configuré.
+    {{ t('bk.pay_unavailable_p') }}
   </p>
   {% else %}
-  <span class="eyebrow">Dernière étape</span>
-  <h2 style="font-size: 1.4rem; margin: 4px 0 8px;">Réglez la mission pour la confirmer</h2>
+  <span class="eyebrow">{{ t('bk.last_step') }}</span>
+  <h2 style="font-size: 1.4rem; margin: 4px 0 8px;">{{ t('bk.pay_to_confirm') }}</h2>
   <p class="muted" style="max-width: 60ch;">
-    Votre devis est accepté. Le paiement est <strong>sécurisé</strong> : vos fonds
-    sont conservés en <strong>séquestre (escrow)</strong> par AubePilot et ne sont
-    versés au pilote qu'<strong>après votre validation</strong> de la livraison.
+    {{ t('bk.pay_escrow_p')|safe }}
   </p>
 
   {% if payment_expires_on %}
-  <p class="muted small">Sans paiement, cette réservation sera close automatiquement le <strong>{{ payment_expires_on }}</strong>. Vous n'en avez plus besoin ? Annulez-la gratuitement plus bas.</p>
+  <p class="muted small">{{ t('bk.pay_expiry_client', date=(payment_expires_on|e))|safe }}</p>
   {% endif %}
 
   <ol class="pay-steps">
-    <li><span>1</span> Vous payez — les fonds sont bloqués en séquestre</li>
-    <li><span>2</span> Le pilote réalise la mission et livre les fichiers</li>
-    <li><span>3</span> Vous validez — le pilote est payé{% if booking.agreed_price %}, sinon vous êtes remboursé{% endif %}</li>
+    <li><span>1</span> {{ t('bk.step_pay') }}</li>
+    <li><span>2</span> {{ t('bk.step_deliver') }}</li>
+    <li><span>3</span> {% if booking.agreed_price %}{{ t('bk.step_validate_or_refund') }}{% else %}{{ t('bk.step_validate') }}{% endif %}</li>
   </ol>
 
   <div class="pay-recap">
-    <div class="row-between"><span class="muted">Montant de la mission</span><strong>{{ booking.agreed_price|money }} {{ booking.currency }}</strong></div>
+    <div class="row-between"><span class="muted">{{ t('bk.mission_amount') }}</span><strong>{{ booking.agreed_price|money }} {{ booking.currency }}</strong></div>
     {% for l in btax %}
     <div class="row-between"><span class="muted">{{ tax_rates([l]) }}</span><span>{{ '%.2f'|format(l.amount) }} {{ booking.currency }}</span></div>
     {% endfor %}
-    <div class="row-between"><span class="muted">Conservé en séquestre</span><span>{{ '%.2f'|format(total) if btax else booking.agreed_price|money }} {{ booking.currency }}</span></div>
+    <div class="row-between"><span class="muted">{{ t('bk.held_in_escrow') }}</span><span>{{ '%.2f'|format(total) if btax else booking.agreed_price|money }} {{ booking.currency }}</span></div>
   </div>
 
   <div class="cta-row" style="margin-top: 18px;">
     <a href="{{ url_for('booking_pay', booking_id=booking.id) }}" class="cta cta-big">
-      Payer {{ '%.2f'|format(total) if btax else booking.agreed_price|money }} {{ booking.currency }}
+      {{ t('bk.pay_button', amount=('%.2f'|format(total) if btax else booking.agreed_price|money), currency=booking.currency) }}
     </a>
     <span class="muted small" style="align-self: center;">
-      🔒 Paiement sécurisé via Stripe
-      {% if stripe_mode == 'TEST' %} · mode test{% elif stripe_mode == 'FAKE' %} · mode démo{% endif %}
+      🔒 {{ t('bk.secure_stripe') }}
+      {% if stripe_mode == 'TEST' %} · {{ t('bk.mode_test') }}{% elif stripe_mode == 'FAKE' %} · {{ t('bk.mode_demo') }}{% endif %}
     </span>
   </div>
   {% endif %}
@@ -184,11 +176,9 @@
 
 {% if booking.settled_offline %}
 <div class="alert alert-info">
-  <span class="eyebrow">Réglé en direct</span>
+  <span class="eyebrow">{{ t('bk.settled_offline') }}</span>
   <p style="margin: 6px 0 0;">
-    Le règlement de cette mission a été convenu directement entre le client et le
-    pilote, hors AubePilot. Aucun séquestre, aucune commission prélevée, et aucun
-    remboursement possible par la plateforme.
+    {{ t('bk.settled_offline_p') }}
   </p>
 </div>
 {% endif %}
@@ -196,23 +186,21 @@
 {% if booking.status == 'pending_payment' and is_pilot %}
 <div class="card" style="border-left: 3px solid var(--gold);">
   {% if not stripe_connect_enabled %}
-  <h2 style="font-size: 1.3rem; margin: 0 0 6px;">Votre offre est acceptée</h2>
+  <h2 style="font-size: 1.3rem; margin: 0 0 6px;">{{ t('bk.offer_accepted') }}</h2>
   <p class="muted">
-    Le paiement en ligne n'est pas encore ouvert : convenez du règlement
-    directement avec le client (virement, Interac, chèque). Le devis, les
-    fichiers et la messagerie restent ici.
+    {{ t('bk.offer_accepted_offline_p') }}
   </p>
   {% else %}
-  <h2 style="font-size: 1.3rem; margin: 0 0 6px;">En attente du paiement client</h2>
+  <h2 style="font-size: 1.3rem; margin: 0 0 6px;">{{ t('bk.awaiting_client_payment') }}</h2>
   <p class="muted">
-    Votre offre a été acceptée. Le client doit régler la mission pour qu'elle soit confirmée. Vous serez notifié dès que c'est fait.
+    {{ t('bk.awaiting_client_payment_p') }}
   </p>
 
   {% endif %}
   {% if payment_expires_on %}
   <p class="muted small">
-    {% if booking.payment_reminded_at %}Le client a été relancé le {{ booking.payment_reminded_at[:10] }}. {% else %}Le client sera relancé automatiquement s'il n'a pas payé sous 3 jours. {% endif %}
-    Sans paiement, la réservation sera close le <strong>{{ payment_expires_on }}</strong> et vous serez libre pour d'autres missions.
+    {% if booking.payment_reminded_at %}{{ t('bk.client_reminded_on', date=booking.payment_reminded_at[:10]) }} {% else %}{{ t('bk.client_will_be_reminded') }} {% endif %}
+    {{ t('bk.pay_expiry_pilot', date=(payment_expires_on|e))|safe }}
   </p>
   {% endif %}
 </div>
@@ -220,47 +208,47 @@
 
 {% if booking.status == 'funded' and is_client %}
 <div class="card" style="border-left: 3px solid var(--teal);">
-  <h2 style="font-size: 1.4rem; margin: 0 0 6px;">Mission financée, En attente de livraison</h2>
+  <h2 style="font-size: 1.4rem; margin: 0 0 6px;">{{ t('bk.funded_client_title') }}</h2>
   <p class="muted">
-    Le pilote a {{ auto_release_days }} jours pour livrer. À réception des rushs, validez la mission pour libérer les fonds. Sans action de votre part, les fonds seront automatiquement libérés au pilote au bout de {{ auto_release_days }} jours.
+    {{ t('bk.funded_client_p', days=auto_release_days) }}
   </p>
-  <form method="post" action="{{ url_for('booking_confirm', booking_id=booking.id) }}" style="display: inline-block;" data-confirm="Valider la livraison ? Les fonds seront libérés au pilote.">
+  <form method="post" action="{{ url_for('booking_confirm', booking_id=booking.id) }}" style="display: inline-block;" data-confirm="{{ t('bk.confirm_delivery_confirm') }}">
         {{ csrf_input() }}
-    <button class="cta cta-big" type="submit">✓ Valider la mission terminée</button>
+    <button class="cta cta-big" type="submit">✓ {{ t('bk.confirm_delivery_button') }}</button>
   </form>
-  <form method="post" action="{{ url_for('booking_dispute_open', booking_id=booking.id) }}" style="display: inline-block;" data-confirm="Ouvrir un litige sur cette mission ?">
+  <form method="post" action="{{ url_for('booking_dispute_open', booking_id=booking.id) }}" style="display: inline-block;" data-confirm="{{ t('bk.dispute_confirm_mission') }}">
         {{ csrf_input() }}
     <input type="hidden" name="reason" value="">
-    <button class="ghost danger" type="submit">⚠ Signaler un problème</button>
+    <button class="ghost danger" type="submit">⚠ {{ t('bk.report_problem') }}</button>
   </form>
 </div>
 {% endif %}
 
 {% if booking.status == 'funded' and is_pilot %}
 <div class="card" style="border-left: 3px solid var(--teal);">
-  <h2 style="font-size: 1.3rem; margin: 0 0 6px;">Mission payée, Vous pouvez décoller 🛫</h2>
+  <h2 style="font-size: 1.3rem; margin: 0 0 6px;">{{ t('bk.funded_pilot_title') }} 🛫</h2>
   <p class="muted">
-    Les fonds sont en escrow chez AubePilot. Exécutez la mission, livrez les rushs au client. Dès qu'il valide la livraison, votre part ({{ pilot_amount|money }} {{ booking.currency }}) est virée sur votre compte.
+    {{ t('bk.funded_pilot_p', amount=pilot_amount|money, currency=booking.currency) }}
   </p>
-  <form method="post" action="{{ url_for('booking_dispute_open', booking_id=booking.id) }}" style="display: inline-block;" data-confirm="Ouvrir un litige ?">
+  <form method="post" action="{{ url_for('booking_dispute_open', booking_id=booking.id) }}" style="display: inline-block;" data-confirm="{{ t('bk.dispute_confirm') }}">
         {{ csrf_input() }}
-    <button class="ghost danger" type="submit">⚠ Signaler un problème</button>
+    <button class="ghost danger" type="submit">⚠ {{ t('bk.report_problem') }}</button>
   </form>
 </div>
 {% endif %}
 
 {% if booking.status == 'completed' %}
 <div class="card" style="border-left: 3px solid var(--teal);">
-  <h2 style="font-size: 1.3rem; margin: 0 0 6px;">✓ Mission livrée &amp; soldée</h2>
+  <h2 style="font-size: 1.3rem; margin: 0 0 6px;">✓ {{ t('bk.completed_title') }}</h2>
   <p class="muted">
-    {% if booking.released_at %}Fonds libérés le {{ booking.released_at[:10] }} ·{% endif %}
-    Net pilote : <strong>{{ pilot_amount|money }} {{ booking.currency }}</strong>
-    · Commission Aube : {{ platform_fee|money }} {{ booking.currency }}
+    {% if booking.released_at %}{{ t('bk.funds_released_on', date=booking.released_at[:10]) }} ·{% endif %}
+    {{ t('bk.pilot_net_amount', amount=pilot_amount|money, currency=(booking.currency|e))|safe }}
+    · {{ t('bk.fee_amount', amount=platform_fee|money, currency=booking.currency) }}
   </p>
   {% if is_pilot and ftax %}
   {# Mentions pour le pilote inscrit qui reclame ses credits de taxe (CTI/RTI). #}
   <p class="muted small mono" style="margin-top: 6px;">
-    {{ t('tax.fee_included') }} :
+    {{ t('tax.fee_included') }}{{ colon }}
     {% for l in ftax %}{{ tax_rates([l]) }} {{ '%.2f'|format(l.amount) }}{% if not loop.last %} · {% endif %}{% endfor %}
     — {{ t('tax.billed_by', name=platform_tax_ids.name) }} · {{ tax_label('GST') }} {{ platform_tax_ids.gst }} · {{ tax_label('QST') }} {{ platform_tax_ids.qst }}{% for l in ftax if l.code == 'PST' %} · {{ tax_label('PST') }} {{ l.number }}{% endfor %}
   </p>
@@ -270,8 +258,8 @@
 
 {% if booking.status == 'disputed' %}
 <div class="card" style="border-left: 3px solid var(--signal);">
-  <h2 style="font-size: 1.3rem; margin: 0 0 6px;">⚠ Litige en cours</h2>
-  <p class="muted">L'équipe AubePilot va vous contacter sous 48 h pour médiation. Les fonds restent bloqués en escrow.</p>
+  <h2 style="font-size: 1.3rem; margin: 0 0 6px;">⚠ {{ t('bk.dispute_title') }}</h2>
+  <p class="muted">{{ t('bk.dispute_p') }}</p>
   {% if booking.dispute_reason %}
   <p class="serif-italic" style="background: var(--paper-3); padding: 12px 16px; border-left: 2px solid var(--signal);">« {{ booking.dispute_reason }} »</p>
   {% endif %}
@@ -280,17 +268,17 @@
 
 {% if booking.status == 'cancelled' %}
 <div class="card">
-  <h2 style="font-size: 1.3rem; margin: 0 0 6px;">Réservation annulée</h2>
+  <h2 style="font-size: 1.3rem; margin: 0 0 6px;">{{ t('bk.cancelled_title') }}</h2>
   <p class="muted">
-    {% if booking.cancelled_by == 'expired' %}Le paiement n'a pas été fait dans les délais : la réservation a été close automatiquement{% elif booking.cancelled_by == 'pilot' %}Le pilote s'est désisté{% elif booking.cancelled_by == 'client' %}Le client a annulé{% else %}Annulée{% endif %}{% if booking.cancelled_at %} le {{ booking.cancelled_at[:10] }}{% endif %}.
+    {% if booking.cancelled_by == 'expired' %}{% if booking.cancelled_at %}{{ t('bk.cancelled_expired_on', date=booking.cancelled_at[:10]) }}{% else %}{{ t('bk.cancelled_expired') }}{% endif %}{% elif booking.cancelled_by == 'pilot' %}{% if booking.cancelled_at %}{{ t('bk.cancelled_pilot_on', date=booking.cancelled_at[:10]) }}{% else %}{{ t('bk.cancelled_pilot') }}{% endif %}{% elif booking.cancelled_by == 'client' %}{% if booking.cancelled_at %}{{ t('bk.cancelled_client_on', date=booking.cancelled_at[:10]) }}{% else %}{{ t('bk.cancelled_client') }}{% endif %}{% else %}{% if booking.cancelled_at %}{{ t('bk.cancelled_other_on', date=booking.cancelled_at[:10]) }}{% else %}{{ t('bk.cancelled_other') }}{% endif %}{% endif %}
   </p>
 </div>
 {% endif %}
 
 {% if booking.status == 'refunded' %}
 <div class="card">
-  <h2 style="font-size: 1.3rem; margin: 0 0 6px;">↩ Mission remboursée</h2>
-  <p class="muted">Le client a été remboursé{% if booking.refunded_at %} le {{ booking.refunded_at[:10] }}{% endif %}.</p>
+  <h2 style="font-size: 1.3rem; margin: 0 0 6px;">↩ {{ t('bk.refunded_title') }}</h2>
+  <p class="muted">{% if booking.refunded_at %}{{ t('bk.refunded_p_on', date=booking.refunded_at[:10]) }}{% else %}{{ t('bk.refunded_p') }}{% endif %}</p>
 </div>
 {% endif %}
 
@@ -300,35 +288,35 @@
 <section class="card" id="livrables">
   <div class="row-between" style="align-items: baseline; gap: 10px; flex-wrap: wrap;">
     <div>
-      <span class="eyebrow">Livrables</span>
+      <span class="eyebrow">{{ t('bk.deliverables') }}</span>
       <h2 style="font-size: 1.3rem; margin: 4px 0 12px;">
-        {% if deliverables %}{{ deliverables|length }} fichier(s) livré(s){% else %}Aucun livrable pour le moment{% endif %}
+        {% if deliverables %}{{ t('bk.files_delivered', n=deliverables|length) }}{% else %}{{ t('bk.no_deliverables') }}{% endif %}
       </h2>
     </div>
     {% if deliverables|length > 1 %}
     {% set total_mb = (deliverables|sum(attribute='size_bytes')) / 1048576.0 %}
-    <a class="cta" href="{{ url_for('booking_deliverables_zip', booking_id=booking.id) }}">⤓ Tout télécharger (ZIP, {{ '%.0f'|format(total_mb) if total_mb >= 10 else '%.1f'|format(total_mb) }} Mo)</a>
+    <a class="cta" href="{{ url_for('booking_deliverables_zip', booking_id=booking.id) }}">⤓ {{ t('bk.download_all_zip', size=('%.0f'|format(total_mb) if total_mb >= 10 else '%.1f'|format(total_mb))) }}</a>
     {% endif %}
   </div>
   {% if deliverables_locked and deliverables %}
-  <p class="muted small">🔒 Mission soldée : les livrables sont verrouillés et ne peuvent plus être supprimés. {% if is_pilot %}Vous pouvez encore en ajouter.{% endif %}</p>
+  <p class="muted small">🔒 {{ t('bk.deliverables_locked') }} {% if is_pilot %}{{ t('bk.deliverables_can_add') }}{% endif %}</p>
   {% endif %}
   <p class="muted small">
     {% if is_pilot %}
-      Téléversez photos, vidéos, ortho, ZIP, PDF (max {{ max_deliverable_mb }} Mo par fichier). Formats acceptés : JPEG/RAW/PNG/HEIC/TIFF, MP4/MOV/MKV, ZIP/7Z, PDF, LAS/LAZ/KML/GeoJSON, etc.
+      {{ t('bk.upload_help', mb=max_deliverable_mb) }}
     {% else %}
-      Téléchargez vos rushs, ou envoyez-les directement sur votre <strong>AubeDrive</strong> (tous fichiers, dossier AubePilot) ou <strong>AubePhotos</strong> (photos et vidéos, album AubePilot).
+      {{ t('bk.download_help')|safe }}
     {% endif %}
   </p>
 
   {% if is_pilot %}
   <form method="post" action="{{ url_for('booking_deliverable_upload', booking_id=booking.id) }}" enctype="multipart/form-data" style="margin-top: 14px;" {{ upload_attrs() }}>
         {{ csrf_input() }}
-    {{ dropzone('file', multiple=True, hint='Jusqu\'à 50 fichiers d\'un coup, ' ~ max_deliverable_mb ~ ' Mo max chacun') }}
-    <label>Étiquette (optionnel, pour un seul fichier)
-      <input name="label" maxlength="200" placeholder="Photos retouchées · 100 JPG">
+    {{ dropzone('file', multiple=True, hint=t('bk.upload_hint', mb=max_deliverable_mb)) }}
+    <label>{{ t('bk.label_field') }}
+      <input name="label" maxlength="200" placeholder="{{ t('bk.label_placeholder') }}">
     </label>
-    <button class="cta" type="submit">⬆ Téléverser</button>
+    <button class="cta" type="submit">⬆ {{ t('bk.upload_button') }}</button>
   </form>
   {% endif %}
 
@@ -348,9 +336,9 @@
           <div class="mono small muted" style="text-transform: uppercase; letter-spacing: .1em; margin-top: 4px;">
             {{ d.kind }} ·
             {% set kb = d.size_bytes / 1024.0 %}
-            {% if kb >= 1024 %}{{ '%.1f'|format(kb / 1024.0) }} Mo{% else %}{{ '%.0f'|format(kb) }} Ko{% endif %}
+            {% if kb >= 1024 %}{{ t('bk.size_mb', n='%.1f'|format(kb / 1024.0)) }}{% else %}{{ t('bk.size_kb', n='%.0f'|format(kb)) }}{% endif %}
             · {{ d.created_at[:16] }}
-            · uploadé par {{ d.uploader_name or '—' }}
+            · {{ t('bk.uploaded_by', name=(d.uploader_name or '—')) }}
           </div>
           {% if d.label %}
           <div class="muted small" style="margin-top: 4px;">{{ d.original_filename }}</div>
@@ -358,7 +346,7 @@
         </div>
         <div style="display: flex; gap: 6px; flex-wrap: wrap;">
           <a class="ghost" href="{{ url_for('booking_deliverable_download', booking_id=booking.id, deliv_id=d.id) }}" download>
-            ⤓ Télécharger
+            ⤓ {{ t('bk.download') }}
           </a>
           {% if is_client %}
             {% if d.aubedrive_sent_at %}
@@ -381,9 +369,9 @@
             {% endif %}
           {% endif %}
           {% if is_pilot and not deliverables_locked %}
-          <form method="post" action="{{ url_for('booking_deliverable_delete', booking_id=booking.id, deliv_id=d.id) }}" style="display: inline-block;" data-confirm="Supprimer ce livrable ? Le client ne pourra plus le télécharger.">
+          <form method="post" action="{{ url_for('booking_deliverable_delete', booking_id=booking.id, deliv_id=d.id) }}" style="display: inline-block;" data-confirm="{{ t('bk.delete_deliverable_confirm') }}">
                 {{ csrf_input() }}
-            <button class="ghost danger" type="submit">Supprimer</button>
+            <button class="ghost danger" type="submit">{{ t('bk.delete') }}</button>
           </form>
           {% endif %}
         </div>
@@ -406,35 +394,35 @@
 
 <section class="card">
   <div class="row-between" style="align-items: baseline; flex-wrap: wrap; gap: 8px;">
-    <h2 style="font-size: 1.3rem; margin: 0;">Messagerie de mission</h2>
+    <h2 style="font-size: 1.3rem; margin: 0;">{{ t('bk.messaging_title') }}</h2>
     <a class="ghost" href="{{ url_for('messages_thread', mission_id=booking.mission_id, peer_id=peer_id) }}">{{ t('messages.open') }} →</a>
   </div>
   {% if not funded %}
   <p class="muted small">
-    🔒 <strong>Avant paiement</strong> : les coordonnées externes (email, téléphone, réseaux sociaux) sont bloquées dans la messagerie pour protéger les deux parties. Cette restriction est levée dès que le client a payé.
+    🔒 {{ t('bk.contacts_blocked')|safe }}
   </p>
   {% endif %}
   <div class="chat">
     {% for m in thread %}
     {% set mine_msg = m.sender_user_id == current_user.id %}
     <div class="msg {% if mine_msg %}msg-mine{% endif %}">
-      <div class="muted small"><strong>{% if mine_msg %}Vous{% else %}{{ m.sender_name or m.sender_username or '—' }}{% endif %}</strong> · {{ m.created_at[:16] }}</div>
+      <div class="muted small"><strong>{% if mine_msg %}{{ t('bk.you') }}{% else %}{{ m.sender_name or m.sender_username or '—' }}{% endif %}</strong> · {{ m.created_at[:16] }}</div>
       {% if m.attachment_path %}{% set att_url = url_for('message_attachment', kind='m', msg_id=m.id) %}
         {% if thumb_ok(m.attachment_path) %}<a class="bubble-att-img" href="{{ att_url }}" target="_blank" rel="noopener"><img src="{{ att_url }}?apercu=1" alt="{{ m.attachment_name }}" loading="lazy"></a>
         {% else %}<a class="bubble-att" href="{{ att_url }}" target="_blank" rel="noopener">📎 {{ m.attachment_name }}</a>{% endif %}
       {% endif %}
       {% if m.body and m.body != '📎' %}<div>{{ m.body }}</div>{% endif %}
     </div>
-    {% else %}<p class="muted">Pas encore de messages.</p>{% endfor %}
+    {% else %}<p class="muted">{{ t('bk.no_messages') }}</p>{% endfor %}
   </div>
   <form method="post" action="{{ url_for('mission_message', mission_id=booking.mission_id) }}" style="margin-top: 12px;" enctype="multipart/form-data">
         {{ csrf_input() }}
     <input type="hidden" name="peer_id" value="{{ peer_id }}">
-    <textarea name="body" rows="2" placeholder="Votre message…"></textarea>
-    <label class="small">📎 Joindre une photo, un plan ou un PDF (facultatif)
+    <textarea name="body" rows="2" placeholder="{{ t('bk.message_placeholder') }}"></textarea>
+    <label class="small">📎 {{ t('bk.attach_label') }}
       <input type="file" name="attachment" accept="image/*,.pdf,.kml,.kmz,.geojson,.gpx{% if funded %},.dxf,.dwg,.zip,.docx,.xlsx,.csv,.txt{% endif %}">
     </label>
-    <button class="cta" type="submit">Envoyer</button>
+    <button class="cta" type="submit">{{ t('bk.send') }}</button>
   </form>
 </section>
 
@@ -443,66 +431,64 @@
 {% if cancellation_preview %}
 {% set cp = cancellation_preview %}
 <section class="card" style="border-left: 3px solid var(--terracotta, #c4633f);">
-  <span class="eyebrow">Annuler la réservation</span>
-  <h2 style="font-size: 1.2rem; margin-top: 6px;">Politique d'annulation</h2>
+  <span class="eyebrow">{{ t('bk.cancel_booking') }}</span>
+  <h2 style="font-size: 1.2rem; margin-top: 6px;">{{ t('bk.cancel_policy_title') }}</h2>
   <ul class="muted small" style="margin-top: 6px;">
-    <li>Avant paiement : annulation libre.</li>
-    <li>Jusqu'à <strong>{{ cp.grace_h }} h après le paiement</strong> : remboursement intégral (fenêtre de grâce).</li>
-    <li>Ensuite : le pilote, dont la journée était réservée, reçoit <strong>{{ cancellation_pilot_fee_pct }} %</strong> du devis (max {{ cancellation_pilot_fee_cap }} {{ booking.currency }}).</li>
-    <li>À moins de <strong>{{ cp.preavis_h }} h</strong> de la mission : le pilote reçoit <strong>{{ late_cancellation_fee_pct }} %</strong> du devis, au lieu des {{ cancellation_pilot_fee_pct }} % (pas de cumul).</li>
-    <li>AubePilot ne garde rien sur une annulation : tout ce qui est retenu va au pilote.</li>
-    <li>Si c'est le pilote qui se désiste : remboursement intégral, sans frais.</li>
+    <li>{{ t('bk.policy_before_payment') }}</li>
+    <li>{{ t('bk.policy_grace', h=cp.grace_h)|safe }}</li>
+    <li>{{ t('bk.policy_fee', pct=cancellation_pilot_fee_pct, cap=cancellation_pilot_fee_cap, currency=(booking.currency|e))|safe }}</li>
+    <li>{{ t('bk.policy_late', h=cp.preavis_h, late_pct=late_cancellation_fee_pct, pct=cancellation_pilot_fee_pct)|safe }}</li>
+    <li>{{ t('bk.policy_platform_keeps_nothing') }}</li>
+    <li>{{ t('bk.policy_pilot_withdraws') }}</li>
   </ul>
 
   {% if booking.status == 'pending_payment' %}
-  <p class="mono small" style="margin-top: 10px;">Aucun paiement effectué : l'annulation est gratuite.</p>
+  <p class="mono small" style="margin-top: 10px;">{{ t('bk.cancel_free_now') }}</p>
   {% else %}
   <div class="mono small" style="margin-top: 10px;">
-    {% if cp.hours_until is not none %}Mission prévue dans <strong>{{ '%.1f'|format(cp.hours_until) }} h</strong>.{% else %}Date de mission non renseignée.{% endif %}
-    Si vous annulez maintenant :
+    {% if cp.hours_until is not none %}{{ t('bk.mission_in_hours', h='%.1f'|format(cp.hours_until))|safe }}{% else %}{{ t('bk.mission_date_unknown') }}{% endif %}
+    {{ t('bk.if_cancel_now') }}
   </div>
   <ul class="muted small" style="margin-top: 6px;">
     {% if cp.within_grace %}
-      <li>✓ Fenêtre de grâce (encore {{ '%.1f'|format(cp.grace_hours_left or 0) }} h) · remboursement intégral</li>
+      <li>✓ {{ t('bk.grace_window_left', h='%.1f'|format(cp.grace_hours_left or 0)) }}</li>
     {% elif cp.fee_amount > 0 %}
-      <li>{% if cp.is_late %}⚠ <strong>Moins de {{ cp.preavis_h }} h avant la mission</strong>{% else %}Dédommagement du pilote{% endif %} ({{ '%g'|format(cp.fee_pct) }} %) · <strong>{{ '%.2f'|format(cp.fee_amount) }} {{ booking.currency }}</strong> versés au pilote</li>
+      <li>{% if cp.is_late %}⚠ {{ t('bk.cancel_fee_late', h=cp.preavis_h, pct='%g'|format(cp.fee_pct), amount='%.2f'|format(cp.fee_amount), currency=(booking.currency|e))|safe }}{% else %}{{ t('bk.cancel_fee_standard', pct='%g'|format(cp.fee_pct), amount='%.2f'|format(cp.fee_amount), currency=(booking.currency|e))|safe }}{% endif %}</li>
     {% endif %}
-    <li>Remboursé au client · <strong>{{ '%.2f'|format(cp.refund_amount) }} {{ booking.currency }}</strong></li>
+    <li>{{ t('bk.refunded_to_client', amount='%.2f'|format(cp.refund_amount), currency=(booking.currency|e))|safe }}</li>
   </ul>
   {% endif %}
 
   <form method="post" action="{{ url_for('booking_cancel_client', booking_id=booking.id) }}"
-        data-confirm="Confirmer l'annulation ?
+        data-confirm="{{ t('bk.cancel_confirm') }}
 
-{% if booking.status == 'pending_payment' %}Aucun paiement effectué, annulation gratuite.{% else %}Remboursé : {{ '%.2f'|format(cp.refund_amount) }} {{ booking.currency }}{% if cp.fee_amount > 0 %} (dédommagement versé au pilote : {{ '%.2f'|format(cp.fee_amount) }}){% endif %}.{% endif %}"
+{% if booking.status == 'pending_payment' %}{{ t('bk.cancel_confirm_free') }}{% else %}{% if cp.fee_amount > 0 %}{{ t('bk.cancel_confirm_refund_fee', amount='%.2f'|format(cp.refund_amount), currency=booking.currency, fee='%.2f'|format(cp.fee_amount)) }}{% else %}{{ t('bk.cancel_confirm_refund', amount='%.2f'|format(cp.refund_amount), currency=booking.currency) }}{% endif %}{% endif %}"
         style="margin-top: 14px;">
     {{ csrf_input() }}
-    <label class="small">Motif (facultatif)<textarea name="reason" rows="2" maxlength="500" placeholder="Empêchement, météo, changement de planning…"></textarea></label>
-    <button class="ghost danger" type="submit">Annuler la réservation</button>
+    <label class="small">{{ t('bk.reason_optional') }}<textarea name="reason" rows="2" maxlength="500" placeholder="{{ t('bk.cancel_reason_placeholder') }}"></textarea></label>
+    <button class="ghost danger" type="submit">{{ t('bk.cancel_booking') }}</button>
   </form>
 </section>
 {% endif %}
 
 {% if pilot_can_cancel %}
 <section class="card" style="border-left: 3px solid var(--terracotta, #c4633f);">
-  <span class="eyebrow">Me désister</span>
-  <h2 style="font-size: 1.2rem; margin-top: 6px;">Vous ne pouvez plus assurer cette mission ?</h2>
+  <span class="eyebrow">{{ t('bk.withdraw') }}</span>
+  <h2 style="font-size: 1.2rem; margin-top: 6px;">{{ t('bk.withdraw_title') }}</h2>
   <p class="muted small" style="margin-top: 6px;">
     {% if booking.status == 'pending_payment' %}
-    Le client n'a encore rien payé : il n'y a rien à rembourser.
+    {{ t('bk.withdraw_unpaid')|safe }}
     {% else %}
-    Le client est <strong>remboursé intégralement</strong>, sans frais.
+    {{ t('bk.withdraw_refund')|safe }}
     {% endif %}
-    Votre devis est retiré et la mission est remise en ligne pour qu'il choisisse un autre pilote.
-    Les désistements répétés entraînent la suspension du profil.
-    Un empêchement météo ou réglementaire ? Parlez-en d'abord au client dans la messagerie.
+    {{ t('bk.withdraw_consequences') }}
   </p>
   <form method="post" action="{{ url_for('booking_cancel_pilot', booking_id=booking.id) }}"
-        data-confirm="Confirmer votre désistement ? {% if booking.status == 'pending_payment' %}Aucun paiement n'avait été fait.{% else %}Le client sera remboursé intégralement.{% endif %} La mission sera remise en ligne."
+        data-confirm="{% if booking.status == 'pending_payment' %}{{ t('bk.withdraw_confirm_unpaid') }}{% else %}{{ t('bk.withdraw_confirm_paid') }}{% endif %}"
         style="margin-top: 14px;">
     {{ csrf_input() }}
-    <label class="small">Motif (transmis au client)<textarea name="reason" rows="2" maxlength="500" placeholder="Météo, panne matériel, autorisation refusée…"></textarea></label>
-    <button class="ghost danger" type="submit">Me désister de la mission</button>
+    <label class="small">{{ t('bk.reason_sent_to_client') }}<textarea name="reason" rows="2" maxlength="500" placeholder="{{ t('bk.withdraw_reason_placeholder') }}"></textarea></label>
+    <button class="ghost danger" type="submit">{{ t('bk.withdraw_button') }}</button>
   </form>
 </section>
 {% endif %}
@@ -511,16 +497,16 @@
 
 {% if booking.status == 'completed' %}
 <section class="card">
-  <h2 style="font-size: 1.3rem;">Laisser un avis</h2>
+  <h2 style="font-size: 1.3rem;">{{ t('bk.review_title') }}</h2>
   <form method="post" action="{{ url_for('booking_review', booking_id=booking.id) }}">
         {{ csrf_input() }}
-    <label>Note
+    <label>{{ t('bk.rating') }}
       <select name="rating">
         {% for n in [5,4,3,2,1] %}<option value="{{ n }}">{{ n }} ★</option>{% endfor %}
       </select>
     </label>
-    <label>Commentaire<textarea name="comment" rows="3"></textarea></label>
-    <button class="cta" type="submit">Publier l'avis</button>
+    <label>{{ t('bk.comment') }}<textarea name="comment" rows="3"></textarea></label>
+    <button class="cta" type="submit">{{ t('bk.publish_review') }}</button>
   </form>
 </section>
 {% endif %}

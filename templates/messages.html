@@ -35,7 +35,7 @@
           <span class="when" data-utc="{{ c.last_at }}" data-fmt="date">{{ c.last_at[:10] }}</span>
         </span>
         <span class="mission">{% if c.kind == 'contact' %}✉ {{ t('contact.thread_label') }}{% else %}{{ c.mission_title }}{% endif %}</span>
-        <span class="preview">{% if c.last_mine %}{{ t('messages.you') }} : {% endif %}{{ c.last_body[:90] }}{% if c.last_body|length > 90 %}…{% endif %}</span>
+        <span class="preview">{% if c.last_mine %}{{ t('messages.you') }}{{ colon }} {% endif %}{{ c.last_body[:90] }}{% if c.last_body|length > 90 %}…{% endif %}</span>
       </span>
       {% if c.unread %}<span class="badge-count">{{ c.unread }}</span>{% endif %}
     </a>

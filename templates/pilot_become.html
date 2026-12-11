@@ -1,21 +1,21 @@
 {% extends "base.html" %}
-{% block title %}Devenir pilote · AubePilot{% endblock %}
+{% block title %}{{ t('tpl.devenir_pilote') }} · AubePilot{% endblock %}
 {% block content %}
 <div class="card form-card">
-  <h1>Devenez pilote sur AubePilot</h1>
-  <p>Activez votre profil pilote pour recevoir des missions près de chez vous, mettre en avant vos formations (DGAC, EASA, Transport Canada, FAA, ASECNA…) et votre flotte.</p>
+  <h1>{{ t('pg.become_h1') }}</h1>
+  <p>{{ t('pg.become_lead') }}</p>
   <ul>
-    <li>Profil avec photos, drones, certifications</li>
-    <li>Recherche géolocalisée par pays/ville</li>
-    <li>Paiement sécurisé par <strong>Stripe Connect</strong>, fonds en escrow jusqu'à validation client</li>
-    <li>Encaissement à la mission terminée (commission {{ platform_fee_pct }} %)</li>
-    <li>Système d'avis bidirectionnel</li>
+    <li>{{ t('pg.become_li_profile') }}</li>
+    <li>{{ t('pg.become_li_search') }}</li>
+    <li>{{ t('pg.become_li_payment')|safe }}</li>
+    <li>{{ t('pg.become_li_payout', pct=platform_fee_pct) }}</li>
+    <li>{{ t('pg.become_li_reviews') }}</li>
   </ul>
   <form method="post">
         {{ csrf_input() }}
     <input type="hidden" name="become_pilot" value="1">
     <fieldset class="fieldset-block">
-      <legend>Type de profil</legend>
+      <legend>{{ t('tpl.type_de_profil') }}</legend>
       <div class="role-cards">
         {% for code, lbl in profile_kinds %}
         <label>
@@ -25,7 +25,7 @@
         {% endfor %}
       </div>
     </fieldset>
-    <button class="cta" type="submit">Activer mon profil</button>
+    <button class="cta" type="submit">{{ t('pg.become_submit') }}</button>
   </form>
 </div>
 {% endblock %}

@@ -208,7 +208,7 @@
     <h3 style="margin-top: 24px;">{{ t('tpl.territoires_operes') }}</h3>
     <ul class="chips" style="margin: 6px 0;">
       {% for terr in pilot.territories %}
-        <li class="tag">{% set _fl = country_flag(terr.country) %}{% if _fl %}<span class="cflag" aria-hidden="true">{{ _fl }}</span> {% endif %}{{ terr.country }}{% if terr.region %} · {{ terr.region }}{% endif %}</li>
+        <li class="tag">{% set _fl = country_flag(terr.country) %}{% if _fl %}<span class="cflag" aria-hidden="true">{{ _fl }}</span> {% endif %}{{ country_name(terr.country) }}{% if terr.region %} · {{ terr.region }}{% endif %}</li>
       {% else %}
         <li class="muted">{% set _fl = country_flag(pilot.country) %}{% if _fl %}<span class="cflag" aria-hidden="true">{{ _fl }}</span> {% endif %}{{ pilot.country or '—' }}</li>
       {% endfor %}
@@ -363,7 +363,7 @@
 
 {% if portfolio %}
 <section class="card">
-  <span class="eyebrow">Showreel</span>
+  <span class="eyebrow">{{ t('pg.showreel') }}</span>
   <h2 class="card-title">{{ t('tpl.portfolio') }} · {{ portfolio|length }} {{ t('tpl.realisation_s') }}</h2>
   <div class="media-grid">
     {% for it in portfolio %}

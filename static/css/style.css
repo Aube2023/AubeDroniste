@@ -1285,9 +1285,10 @@ img.avatar { object-fit: cover; }
 .lang-menu .lang-flag { font-size: 15px; line-height: 1; }
 .lang-menu .lang-caret { font-size: 9px; color: var(--ink-dim); transition: transform .15s; }
 .lang-menu[open] .lang-caret { transform: rotate(180deg); }
-/* 44 langues : trois colonnes sur grand écran (15 lignes, tout visible sans
-   défiler) ; sur téléphone une colonne bornée à l'écran, qui défile, avec un
-   bord bas net et une ombre pour que la fin de liste soit évidente. */
+/* 64 langues : quatre colonnes sur grand écran (16 lignes, tout visible sans
+   défiler), trois sur écran moyen ; sur téléphone deux colonnes bornées à
+   l'écran, qui défilent, avec un bord bas net et une ombre pour que la fin
+   de liste soit évidente. */
 .lang-menu-list {
   position: absolute; inset-inline-end: 0; top: calc(100% + 6px);
   min-width: 172px;
@@ -1297,14 +1298,15 @@ img.avatar { object-fit: cover; }
   border-radius: 10px;
   box-shadow: 0 12px 34px rgba(0,0,0,.18);
   z-index: 60;
-  display: grid; grid-template-columns: repeat(3, minmax(150px, 1fr)); gap: 2px 8px;
+  display: grid; grid-template-columns: repeat(4, minmax(150px, 1fr)); gap: 2px 8px;
   max-height: min(80vh, 640px); overflow-y: auto; overscroll-behavior: contain;
   animation: langpop .14s ease;
 }
+@media (max-width: 900px) { .lang-menu-list { grid-template-columns: repeat(3, minmax(150px, 1fr)); } }
 @media (max-width: 600px) {
   /* Téléphone : le panneau prend toute la largeur sous la barre (la barre,
-     collante, sert de repère) et garde deux colonnes : 11 lignes, tout
-     tient à l'écran, rien n'est coupé. */
+     collante, sert de repère) et garde deux colonnes ; la liste défile
+     dans le panneau, rien n'est coupé. */
   .lang-menu { position: static; }
   .lang-menu-list {
     inset-inline: 10px; top: calc(100% + 4px);
@@ -1370,6 +1372,19 @@ img.avatar { object-fit: cover; }
 [data-theme="dark"] .theme-toggle .label-dark  { display: none; }
 
 /* ============ Inscription / Connexion (split éditorial) ============ */
+
+/* Fond « aube » de la connexion et de l'inscription : ciel d'aube, relief,
+   trajet de vol et drone, dessinés pour le site (static/img/fonds/, SVG de
+   12 à 18 Ko, aucune image tierce). Le formulaire reste sur une carte pleine. */
+body:has(.fond-aube) {
+  background: var(--paper) url(/static/img/fonds/aube-clair.svg) center bottom / cover no-repeat fixed;
+}
+[data-theme="dark"] body:has(.fond-aube) {
+  background-image: url(/static/img/fonds/aube-sombre.svg);
+}
+body:has(.fond-aube) .auth-form,
+body:has(.fond-aube) .wizard { box-shadow: 0 18px 50px rgba(20, 22, 40, .14); }
+@media (prefers-reduced-data: reduce) { body:has(.fond-aube) { background-image: none; } }
 
 .auth-split {
   display: grid; gap: 56px;
@@ -2884,6 +2899,11 @@ html.in-app .topnav > a:not(.account-chip):not(.zone-pill), html.in-app .topnav 
    prend maintenant l'essentiel de l'ecran (svh : barre du navigateur deduite). */
 @media (max-width: 760px) { .map-wrap #aube-map { height: clamp(420px, 70svh, 640px) !important; } }
 
+/* Géorgien : pas de capitales. « text-transform: uppercase » y produit du
+   mtavruli (Unicode 11), que presque aucune police n'a : des carrés à la
+   place des intertitres. On garde donc l'écriture courante partout. */
+html[lang="ka"] body, html[lang="ka"] body * { text-transform: none !important; }
+
 /* ============ Écritures ourdou et bengalie ============
    Les polices ne sont chargées que pour la langue concernée (base.html).
    Le nastaliq ourdou monte et descend beaucoup : il lui faut de
@@ -2898,17 +2918,20 @@ html[lang="ur"] textarea {
   letter-spacing: normal;
 }
 html[lang="ur"] body { line-height: 2.05; }
-/* Arabe et persan : naskh, plus compact que le nastaliq, mais même règle sur la chasse. */
-html[lang="ar"] body, html[lang="fa"] body,
+/* Arabe, persan et pachto : naskh, plus compact que le nastaliq, mais même règle sur la chasse. */
+html[lang="ar"] body, html[lang="fa"] body, html[lang="ps"] body,
 html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3,
 html[lang="fa"] h1, html[lang="fa"] h2, html[lang="fa"] h3,
+html[lang="ps"] h1, html[lang="ps"] h2, html[lang="ps"] h3,
 html[lang="ar"] .lead, html[lang="ar"] .eyebrow, html[lang="fa"] .lead, html[lang="fa"] .eyebrow,
+html[lang="ps"] .lead, html[lang="ps"] .eyebrow,
 html[lang="ar"] button, html[lang="ar"] input, html[lang="ar"] select, html[lang="ar"] textarea,
-html[lang="fa"] button, html[lang="fa"] input, html[lang="fa"] select, html[lang="fa"] textarea {
+html[lang="fa"] button, html[lang="fa"] input, html[lang="fa"] select, html[lang="fa"] textarea,
+html[lang="ps"] button, html[lang="ps"] input, html[lang="ps"] select, html[lang="ps"] textarea {
   font-family: 'Noto Naskh Arabic', var(--sans);
   letter-spacing: normal;
 }
-html[lang="ar"] body, html[lang="fa"] body { line-height: 1.75; }
+html[lang="ar"] body, html[lang="fa"] body, html[lang="ps"] body { line-height: 1.75; }
 html[lang="ur"] h1 { line-height: 1.55; }
 html[lang="ur"] h2, html[lang="ur"] h3 { line-height: 1.7; }
 html[lang="ur"] .eyebrow { font-size: 13px; }

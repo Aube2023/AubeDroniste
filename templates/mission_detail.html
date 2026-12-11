@@ -5,7 +5,7 @@
   <div class="actions-row" style="margin-bottom: 14px;">
     <span class="tag">{{ mission_label(mission.mission_type) }}</span>
     <span class="tag tag-{{ mission.status }}">{{ status_label(mission.status) }}</span>
-    {% if mission.is_urgent %}<span class="tag tag-urgent">⚡ urgent</span>{% endif %}
+    {% if mission.is_urgent %}<span class="tag tag-urgent">{{ t('md.urgent_tag') }}</span>{% endif %}
     {% if mission.is_private %}<span class="tag">{{ t('tpl.demande_privee') }}</span>{% endif %}
   </div>
   <h1>{{ mission.title }}</h1>
@@ -13,9 +13,9 @@
   <p class="notice" style="margin: 10px 0 14px;">{% if mission.is_private %}{{ t('tpl.cette_demande_vous_est_reservee_le') }}{% else %}{{ t('tpl.cette_demande_vous_est_adressee_directement') }}{% endif %}</p>
   {% endif %}
   <div class="meta">
-    {{ mission.country }}{% if mission.city %} · {{ mission.city }}{% endif %}
+    {{ country_name(mission.country) }}{% if mission.city %} · {{ mission.city }}{% endif %}
     <br>
-    Dépôt par {% if current_user and current_user.id == mission.client_user_id %}{{ mission.client_name }}{% else %}{{ mask_name(mission.client_name) }}{% endif %} · {{ mission.created_at[:16] }}
+    {{ t('md.posted_by', name=(mission.client_name if current_user and current_user.id == mission.client_user_id else mask_name(mission.client_name))) }} · {{ mission.created_at[:16] }}
   </div>
   <p class="desc">{{ mission.description }}</p>
 
@@ -23,18 +23,18 @@
     {% if mission.budget_min or mission.budget_max %}
       <li><strong>{% if mission.budget_min and mission.budget_max %}{{ mission.budget_min|int }}–{{ mission.budget_max|int }}{% else %}{{ (mission.budget_max or mission.budget_min)|int }}{% endif %}</strong>{{ mission.currency }}</li>
     {% endif %}
-    {% if mission.duration_hours %}<li><strong>{{ mission.duration_hours }}</strong>h estimées</li>{% endif %}
-    {% if mission.start_date %}<li>Début · {{ mission.start_date }}</li>{% endif %}
-    {% if mission.end_date %}<li>Fin · {{ mission.end_date }}</li>{% endif %}
-    {% if mission.requires_insurance %}<li>RC pro requise</li>{% endif %}
+    {% if mission.duration_hours %}<li>{{ t('md.estimated_hours', n=(mission.duration_hours|e))|safe }}</li>{% endif %}
+    {% if mission.start_date %}<li>{{ t('md.start_date', date=mission.start_date) }}</li>{% endif %}
+    {% if mission.end_date %}<li>{{ t('md.end_date', date=mission.end_date) }}</li>{% endif %}
+    {% if mission.requires_insurance %}<li>{{ t('md.insurance_required') }}</li>{% endif %}
     {% if mission.requires_capabilities %}<li>{{ mission.requires_capabilities }}</li>{% endif %}
     {% if mission.requires_certifications %}<li>{{ mission.requires_certifications }}</li>{% endif %}
   </ul>
 
   {% if current_user and current_user.id == mission.client_user_id and mission.status == 'open' %}
-  <form method="post" action="{{ url_for('mission_close', mission_id=mission.id) }}" data-confirm="Annuler cette mission ?">
+  <form method="post" action="{{ url_for('mission_close', mission_id=mission.id) }}" data-confirm="{{ t('md.cancel_confirm') }}">
         {{ csrf_input() }}
-    <button class="ghost danger" type="submit">Annuler la mission</button>
+    <button class="ghost danger" type="submit">{{ t('md.cancel_button') }}</button>
   </form>
   {% endif %}
 </div>
@@ -54,27 +54,24 @@
 <section class="card">
   {% if french_only %}
   <div class="alert alert-warn" style="margin: 0 0 14px;">
-    <strong>Devis québécois · français obligatoire.</strong>
-    Une partie réside au Québec. Conformément à la <em>Charte de la
-    langue française</em> (Loi 101, renforcée par la Loi 96), le devis
-    signé doit être rédigé <strong>en français</strong>. N'utilisez pas
-    l'anglais dans la description, les livrables ou les conditions.
+    <strong>{{ t('md.fr_quote_title') }}</strong>
+    {{ t('md.fr_quote_body')|safe }}
   </div>
   {% endif %}
-  <span class="eyebrow">{% if my_bid_rejected %}Réviser mon devis{% elif has_my_bid %}Mettre à jour mon devis{% else %}Envoyer un devis au client{% endif %}</span>
+  <span class="eyebrow">{% if my_bid_rejected %}{{ t('md.form_eyebrow_revise') }}{% elif has_my_bid %}{{ t('md.form_eyebrow_update') }}{% else %}{{ t('md.form_eyebrow_new') }}{% endif %}</span>
   <h2>
     {% if my_bid_rejected %}
-      Le client a refusé votre devis · proposez une nouvelle version
+      {{ t('md.form_title_rejected') }}
     {% elif has_my_bid %}
-      Modifier mon devis (révision {{ my_bid.revision_no }})
+      {{ t('md.form_title_update', n=my_bid.revision_no) }}
     {% else %}
-      Préparez votre devis pour cette mission
+      {{ t('md.form_title_new') }}
     {% endif %}
   </h2>
 
   {% if my_bid_rejected and my_bid.client_response %}
     <div class="alert alert-warn">
-      <div class="eyebrow">Retour du client</div>
+      <div class="eyebrow">{{ t('md.client_feedback') }}</div>
       <p class="quote">« {{ my_bid.client_response }} »</p>
     </div>
   {% endif %}
@@ -82,35 +79,35 @@
   <form method="post" action="{{ url_for('bid_place', mission_id=mission.id) }}">
         {{ csrf_input() }}
     <div class="grid-3">
-      <label>Mon prix<input name="price" type="number" step="0.01" required value="{{ my_bid.price if my_bid else '' }}"></label>
-      <label>Devise
+      <label>{{ t('md.price_label') }}<input name="price" type="number" step="0.01" required value="{{ my_bid.price if my_bid else '' }}"></label>
+      <label>{{ t('md.currency_label') }}
         <select name="currency">
           {% for c in currencies %}<option value="{{ c }}" {% if (my_bid and c == my_bid.currency) or (not my_bid and c == mission.currency) %}selected{% endif %}>{{ c }}</option>{% endfor %}
         </select>
       </label>
-      <label>Délai estimé (h)<input name="eta_hours" type="number" step="0.5" value="{{ my_bid.eta_hours if my_bid and my_bid.eta_hours else '' }}"></label>
+      <label>{{ t('md.eta_label') }}<input name="eta_hours" type="number" step="0.5" value="{{ my_bid.eta_hours if my_bid and my_bid.eta_hours else '' }}"></label>
     </div>
     {% if bid_tax_note %}<p class="muted small" style="margin: -4px 0 12px;">{{ bid_tax_note }} <a href="{{ url_for('pilot_edit') }}#taxes">{{ t('tax.section_title') }} →</a></p>{% endif %}
 
-    <label>Description du devis <span class="muted small">(obligatoire, ≥ 30 caractères)</span>
-      <textarea name="description" rows="4" required minlength="30" placeholder="Approche, matériel, déroulé de la mission, hypothèses, exclusions…">{{ my_bid.description if my_bid else '' }}</textarea>
+    <label>{{ t('md.description_label') }} <span class="muted small">{{ t('md.description_hint') }}</span>
+      <textarea name="description" rows="4" required minlength="30" placeholder="{{ t('md.description_ph') }}">{{ my_bid.description if my_bid else '' }}</textarea>
     </label>
 
     <div class="grid-2">
-      <label>Livrables
-        <textarea name="deliverables" rows="3" placeholder="Photos RAW + JPG retouchées, vidéo 4K montée 3 min, plan PDF géoréférencé…">{{ my_bid.deliverables if my_bid else '' }}</textarea>
+      <label>{{ t('md.deliverables') }}
+        <textarea name="deliverables" rows="3" placeholder="{{ t('md.deliverables_ph') }}">{{ my_bid.deliverables if my_bid else '' }}</textarea>
       </label>
-      <label>Conditions / détails techniques
-        <textarea name="terms" rows="3" placeholder="RTK requis sur site, fenêtre météo, conditions paiement, droits d'usage…">{{ my_bid.terms if my_bid else '' }}</textarea>
+      <label>{{ t('md.terms_label') }}
+        <textarea name="terms" rows="3" placeholder="{{ t('md.terms_ph') }}">{{ my_bid.terms if my_bid else '' }}</textarea>
       </label>
     </div>
 
-    <label>Mot d'accompagnement (court)
-      <textarea name="message" rows="2" placeholder="Quelques lignes pour vous présenter et rassurer le client.">{{ my_bid.message if my_bid else '' }}</textarea>
+    <label>{{ t('md.message_label') }}
+      <textarea name="message" rows="2" placeholder="{{ t('md.message_ph') }}">{{ my_bid.message if my_bid else '' }}</textarea>
     </label>
 
     <button class="cta" type="submit">
-      {% if my_bid_rejected %}Envoyer le devis révisé{% elif has_my_bid %}Mettre à jour le devis{% else %}Envoyer le devis au client{% endif %}
+      {% if my_bid_rejected %}{{ t('md.submit_revised') }}{% elif has_my_bid %}{{ t('md.submit_update') }}{% else %}{{ t('md.submit_new') }}{% endif %}
     </button>
   </form>
 </section>
@@ -119,28 +116,26 @@
 <section class="section">
   <div class="row-between" style="align-items: end;">
     <div>
-      <span class="eyebrow">Devis reçus</span>
-      <h2>{{ bid_count }} pilote(s) ont répondu.</h2>
+      <span class="eyebrow">{{ t('md.bids_eyebrow') }}</span>
+      <h2>{{ t('md.bids_count', n=bid_count) }}</h2>
     </div>
   </div>
 
   {% if french_only and is_client and bid_count > 0 %}
   <div class="alert alert-warn" style="margin: 10px 0 16px;">
-    <strong>Contrat québécois · français obligatoire.</strong>
-    Validez uniquement un devis rédigé <strong>en français</strong>.
-    Un devis en anglais ne respecte pas la Charte de la langue française
-    (Loi 101 / Loi 96) et exposerait les deux parties juridiquement.
+    <strong>{{ t('md.fr_contract_title') }}</strong>
+    {{ t('md.fr_contract_body')|safe }}
   </div>
   {% endif %}
 
   {% if bid_count == 0 %}
     {% if not current_user %}
-    <p class="muted">Aucun devis pour le moment.
-      <a href="{{ url_for('login', next=request.path) }}">Connectez-vous pour répondre</a> en tant que pilote.</p>
+    <p class="muted">{{ t('md.no_bids') }}
+      {{ t('md.no_bids_login', url=(url_for('login', next=request.path)|e))|safe }}</p>
     {% elif can_bid %}
-    <p class="muted">Aucun devis pour le moment. Soyez le premier pilote à répondre.</p>
+    <p class="muted">{{ t('md.no_bids') }} {{ t('md.be_first') }}</p>
     {% else %}
-    <p class="muted">Aucun devis pour le moment.</p>
+    <p class="muted">{{ t('md.no_bids') }}</p>
     {% endif %}
   {% endif %}
 
@@ -151,8 +146,8 @@
       <div class="bid-head">
         <div class="bid-id">
           <a class="bid-name" href="{{ url_for('pilot_detail', user_id=b.pilot_user_id) }}">{{ b.pilot_name }}</a>
-          {% if b.is_verified %}<span class="badge verified">vérifié</span>{% endif %}
-          {% if b.revision_no and b.revision_no > 1 %}<span class="badge">révision {{ b.revision_no }}</span>{% endif %}
+          {% if b.is_verified %}<span class="badge verified">{{ t('md.verified_badge') }}</span>{% endif %}
+          {% if b.revision_no and b.revision_no > 1 %}<span class="badge">{{ t('md.revision_badge', n=b.revision_no) }}</span>{% endif %}
           <div class="bid-sub muted small mono">
             ★ {{ '%.1f' % b.pilot_rating.avg }} ({{ b.pilot_rating.count }}){% if b.pilot_country %} · {% set _fl = country_flag(b.pilot_country) %}{% if _fl %}<span class="cflag" aria-hidden="true">{{ _fl }}</span> {% endif %}{{ b.pilot_country }}{% endif %}
           </div>
@@ -163,23 +158,23 @@
           <span class="tag tag-{{ b.status }}">{{ status_label(b.status) }}</span>
         </div>
       </div>
-      {% if b.eta_hours %}<div class="bid-facts"><span>Délai · <strong>{{ b.eta_hours }} h</strong></span></div>{% endif %}
+      {% if b.eta_hours %}<div class="bid-facts"><span>{{ t('md.eta_fact', n=(b.eta_hours|e))|safe }}</span></div>{% endif %}
 
       {% if b.description %}
       <div class="bid-block">
-        <div class="eyebrow">Description</div>
+        <div class="eyebrow">{{ t('md.description_heading') }}</div>
         <p class="prewrap">{{ b.description }}</p>
       </div>
       {% endif %}
       {% if b.deliverables %}
       <div class="bid-block">
-        <div class="eyebrow">Livrables</div>
+        <div class="eyebrow">{{ t('md.deliverables') }}</div>
         <p class="prewrap">{{ b.deliverables }}</p>
       </div>
       {% endif %}
       {% if b.terms %}
       <div class="bid-block">
-        <div class="eyebrow">Conditions / technique</div>
+        <div class="eyebrow">{{ t('md.terms_heading') }}</div>
         <p class="prewrap">{{ b.terms }}</p>
       </div>
       {% endif %}
@@ -187,23 +182,23 @@
 
       {% if b.status == 'rejected' and b.client_response %}
       <div class="alert alert-neutral">
-        <div class="eyebrow">Votre refus</div>
+        <div class="eyebrow">{{ t('md.your_refusal') }}</div>
         <p class="quote">« {{ b.client_response }} »</p>
       </div>
       {% endif %}
 
       {% if bid_revisions.get(b.id) %}
       <details class="disclosure">
-        <summary>Historique · {{ bid_revisions[b.id]|length }} version(s) antérieure(s)</summary>
+        <summary>{{ t('md.history_summary', n=(bid_revisions[b.id]|length)) }}</summary>
         <ul class="stack-list">
           {% for r in bid_revisions[b.id] %}
           <li>
             <div class="row-between">
-              <span class="mono small">Révision {{ r.revision_no }} · {{ r.created_at[:16] }}</span>
+              <span class="mono small">{{ t('md.revision_line', n=r.revision_no, date=r.created_at[:16]) }}</span>
               <span>{{ r.price|int }} {{ r.currency }} · <span class="tag tag-{{ r.status }}">{{ status_label(r.status) }}</span></span>
             </div>
             {% if r.description %}<p class="prewrap" style="margin: 6px 0 0; font-size: .9em;">{{ r.description }}</p>{% endif %}
-            {% if r.client_response %}<p style="margin: 6px 0 0; font-size: .9em; color: var(--ink-soft); font-style: italic;">Refus client : « {{ r.client_response }} »</p>{% endif %}
+            {% if r.client_response %}<p style="margin: 6px 0 0; font-size: .9em; color: var(--ink-soft); font-style: italic;">{{ t('md.client_refusal_quote', text=r.client_response) }}</p>{% endif %}
           </li>
           {% endfor %}
         </ul>
@@ -216,29 +211,29 @@
       <div class="actions-row mt">
         <form method="post" action="{{ url_for('bid_accept', mission_id=mission.id, bid_id=b.id) }}">
             {{ csrf_input() }}
-          <button class="cta" type="submit">Valider ce devis</button>
+          <button class="cta" type="submit">{{ t('md.accept_button') }}</button>
         </form>
-        <button class="ghost" type="button" data-action="show" data-target="reject-{{ b.id }}">Refuser</button>
+        <button class="ghost" type="button" data-action="show" data-target="reject-{{ b.id }}">{{ t('md.reject_button') }}</button>
       </div>
       <form id="reject-{{ b.id }}" method="post" action="{{ url_for('bid_reject', mission_id=mission.id, bid_id=b.id) }}" style="display: none; margin-top: 12px;">
             {{ csrf_input() }}
-        <label>Raison du refus (optionnel, transmis au pilote)
-          <textarea name="reason" rows="2" maxlength="1000" placeholder="Budget trop élevé, délai trop long, livrable manquant…"></textarea>
+        <label>{{ t('md.reject_reason_label') }}
+          <textarea name="reason" rows="2" maxlength="1000" placeholder="{{ t('md.reject_reason_ph') }}"></textarea>
         </label>
-        <button class="ghost danger" type="submit">Confirmer le refus</button>
+        <button class="ghost danger" type="submit">{{ t('md.reject_confirm_button') }}</button>
       </form>
       {% endif %}
 
       {% if b.status == 'accepted' and bookings_by_bid.get(b.id) %}
       {% set bk = bookings_by_bid.get(b.id) %}
       <div class="alert alert-ok">
-        <div class="eyebrow">Devis accepté</div>
+        <div class="eyebrow">{{ t('md.accepted_eyebrow') }}</div>
         <p>
-          {% if bk.status == 'pending_payment' %}Réglez la mission pour la confirmer — les fonds restent en séquestre jusqu'à votre validation.
-          {% else %}Suivez l'avancement et validez la livraison depuis la réservation.{% endif %}
+          {% if bk.status == 'pending_payment' %}{{ t('md.accepted_pay_p') }}
+          {% else %}{{ t('md.accepted_follow_p') }}{% endif %}
         </p>
         <a href="{{ url_for('booking_detail', booking_id=bk.id) }}" class="cta" style="margin-top: 12px;">
-          {% if bk.status == 'pending_payment' %}Régler la mission{% else %}Ouvrir la réservation #{{ bk.id }}{% endif %}
+          {% if bk.status == 'pending_payment' %}{{ t('md.pay_button') }}{% else %}{{ t('md.open_booking', id=bk.id) }}{% endif %}
         </a>
       </div>
       {% endif %}
@@ -247,24 +242,24 @@
       {# `fil`, pas `t` : `t` est la fonction de traduction, écrasée sinon pour tout le reste du gabarit #}
       {% set fil = threads.get(b.pilot_user_id, []) %}
       <details class="disclosure" {% if fil %}open{% endif %}>
-        <summary>Discussion · {{ fil|length }} message(s){% if fil %} · <a href="{{ url_for('messages_thread', mission_id=mission.id, peer_id=b.pilot_user_id) }}">{{ t('messages.open') }} →</a>{% endif %}</summary>
+        <summary>{{ t('md.thread_summary', n=(fil|length)) }}{% if fil %} · <a href="{{ url_for('messages_thread', mission_id=mission.id, peer_id=b.pilot_user_id) }}">{{ t('messages.open') }} →</a>{% endif %}</summary>
         <ul class="stack-list scroll">
           {% for m in fil %}
           <li>
-            <div class="who">{% if m.sender_user_id == current_user.id %}Vous{% else %}{{ b.pilot_name }}{% endif %} · {{ m.created_at[:16] }}</div>
+            <div class="who">{% if m.sender_user_id == current_user.id %}{{ t('md.you') }}{% else %}{{ b.pilot_name }}{% endif %} · {{ m.created_at[:16] }}</div>
             <div class="body">{{ m.body }}</div>
           </li>
           {% else %}
-          <li class="muted small">Aucun message. Demandez des précisions avant de valider.</li>
+          <li class="muted small">{{ t('md.no_messages_client') }}</li>
           {% endfor %}
         </ul>
         <form method="post" action="{{ url_for('mission_message', mission_id=mission.id) }}" style="margin-top: 10px;">
             {{ csrf_input() }}
           <input type="hidden" name="peer_id" value="{{ b.pilot_user_id }}">
-          <label>Écrire au pilote
-            <textarea name="body" rows="2" required placeholder="Demandez une précision sur le devis…"></textarea>
+          <label>{{ t('md.write_to_pilot') }}
+            <textarea name="body" rows="2" required placeholder="{{ t('md.write_to_pilot_ph') }}"></textarea>
           </label>
-          <button class="ghost" type="submit">Envoyer</button>
+          <button class="ghost" type="submit">{{ t('md.send_button') }}</button>
         </form>
       </details>
     </div>
@@ -274,7 +269,7 @@
     {# Pilote ou visiteur, résumé Upwork-style : noms seulement, pas de prix/message #}
     {% if has_my_bid %}
     <div class="card bid-card mine">
-      <span class="eyebrow">Mon devis · révision {{ my_bid.revision_no or 1 }}</span>
+      <span class="eyebrow">{{ t('md.my_bid_eyebrow', n=(my_bid.revision_no or 1)) }}</span>
       <div class="bid-head" style="margin-top: 6px;">
         <div class="bid-id">
           <span class="bid-name">{{ my_bid.pilot_name }}</span>
@@ -285,41 +280,41 @@
           <span class="tag tag-{{ my_bid.status }}">{{ status_label(my_bid.status) }}</span>
         </div>
       </div>
-      {% if my_bid.eta_hours %}<div class="bid-facts"><span>Délai · <strong>{{ my_bid.eta_hours }} h</strong></span></div>{% endif %}
+      {% if my_bid.eta_hours %}<div class="bid-facts"><span>{{ t('md.eta_fact', n=(my_bid.eta_hours|e))|safe }}</span></div>{% endif %}
       {% if my_bid.description %}<p class="prewrap" style="margin-top: 10px;">{{ my_bid.description }}</p>{% endif %}
       {% if my_bid.message %}<p class="serif-italic bid-message">« {{ my_bid.message }} »</p>{% endif %}
 
       {% if my_bid.status == 'rejected' and my_bid.client_response %}
       <div class="alert alert-warn">
-        <div class="eyebrow">Refus du client</div>
+        <div class="eyebrow">{{ t('md.client_refusal') }}</div>
         <p class="quote">« {{ my_bid.client_response }} »</p>
-        <p class="muted small" style="margin-top: 8px;">Vous pouvez réviser et resoumettre votre devis ci-dessus.</p>
+        <p class="muted small" style="margin-top: 8px;">{{ t('md.can_revise') }}</p>
       </div>
       {% endif %}
 
       {% if my_bid.status == 'pending' %}
       <form method="post" action="{{ url_for('bid_withdraw', bid_id=my_bid.id) }}" style="margin-top: 14px;">
           {{ csrf_input() }}
-        <button class="ghost" type="submit">Retirer mon devis</button>
+        <button class="ghost" type="submit">{{ t('md.withdraw_button') }}</button>
       </form>
       {% endif %}
 
       {% if my_bid.status == 'accepted' %}
       {% set my_booking = bookings_by_bid.get(my_bid.id) %}
       <div class="alert alert-ok">
-        <div class="eyebrow">Devis accepté 🎉</div>
+        <div class="eyebrow">{{ t('md.accepted_eyebrow_pilot') }}</div>
         <p>
-          Le client a retenu votre devis. {% if my_booking and my_booking.status == 'pending_payment' %}
-          Il doit maintenant <strong>régler la mission</strong> ; les fonds seront placés en séquestre et vous serez notifié pour démarrer.
+          {{ t('md.pilot_accepted_p') }} {% if my_booking and my_booking.status == 'pending_payment' %}
+          {{ t('md.pilot_accepted_pay')|safe }}
           {% elif my_booking %}
-          Suivez l'avancement et déposez vos livrables depuis la page de réservation.
+          {{ t('md.pilot_accepted_follow') }}
           {% else %}
-          La réservation est en cours de création.
+          {{ t('md.pilot_accepted_creating') }}
           {% endif %}
         </p>
         {% if my_booking %}
         <a href="{{ url_for('booking_detail', booking_id=my_booking.id) }}" class="cta" style="margin-top: 12px;">
-          Ouvrir la réservation #{{ my_booking.id }}
+          {{ t('md.open_booking', id=my_booking.id) }}
         </a>
         {% endif %}
       </div>
@@ -327,15 +322,15 @@
 
       {% if bid_revisions.get(my_bid.id) %}
       <details class="disclosure">
-        <summary>Mes versions précédentes · {{ bid_revisions[my_bid.id]|length }}</summary>
+        <summary>{{ t('md.my_versions_summary', n=(bid_revisions[my_bid.id]|length)) }}</summary>
         <ul class="stack-list">
           {% for r in bid_revisions[my_bid.id] %}
           <li>
             <div class="row-between">
-              <span class="mono small">Révision {{ r.revision_no }} · {{ r.created_at[:16] }}</span>
+              <span class="mono small">{{ t('md.revision_line', n=r.revision_no, date=r.created_at[:16]) }}</span>
               <span>{{ r.price|int }} {{ r.currency }} · <span class="tag tag-{{ r.status }}">{{ status_label(r.status) }}</span></span>
             </div>
-            {% if r.client_response %}<p style="margin: 6px 0 0; font-size: .9em; color: var(--ink-soft); font-style: italic;">Refus client : « {{ r.client_response }} »</p>{% endif %}
+            {% if r.client_response %}<p style="margin: 6px 0 0; font-size: .9em; color: var(--ink-soft); font-style: italic;">{{ t('md.client_refusal_quote', text=r.client_response) }}</p>{% endif %}
           </li>
           {% endfor %}
         </ul>
@@ -345,24 +340,24 @@
       {# Discussion pilote <-> client #}
       {% set fil = threads.get(mission.client_user_id, []) %}
       <details class="disclosure" {% if fil %}open{% endif %}>
-        <summary>Discussion avec le client · {{ fil|length }} message(s){% if fil %} · <a href="{{ url_for('messages_thread', mission_id=mission.id, peer_id=mission.client_user_id) }}">{{ t('messages.open') }} →</a>{% endif %}</summary>
+        <summary>{{ t('md.thread_summary_pilot', n=(fil|length)) }}{% if fil %} · <a href="{{ url_for('messages_thread', mission_id=mission.id, peer_id=mission.client_user_id) }}">{{ t('messages.open') }} →</a>{% endif %}</summary>
         <ul class="stack-list scroll">
           {% for m in fil %}
           <li>
-            <div class="who">{% if m.sender_user_id == current_user.id %}Vous{% else %}{{ mission.client_name }}{% endif %} · {{ m.created_at[:16] }}</div>
+            <div class="who">{% if m.sender_user_id == current_user.id %}{{ t('md.you') }}{% else %}{{ mission.client_name }}{% endif %} · {{ m.created_at[:16] }}</div>
             <div class="body">{{ m.body }}</div>
           </li>
           {% else %}
-          <li class="muted small">Aucun message pour l'instant.</li>
+          <li class="muted small">{{ t('md.no_messages') }}</li>
           {% endfor %}
         </ul>
         <form method="post" action="{{ url_for('mission_message', mission_id=mission.id) }}" style="margin-top: 10px;">
             {{ csrf_input() }}
           <input type="hidden" name="peer_id" value="{{ mission.client_user_id }}">
-          <label>Écrire au client
-            <textarea name="body" rows="2" required placeholder="Précisez votre approche, posez une question…"></textarea>
+          <label>{{ t('md.write_to_client') }}
+            <textarea name="body" rows="2" required placeholder="{{ t('md.write_to_client_ph') }}"></textarea>
           </label>
-          <button class="ghost" type="submit">Envoyer</button>
+          <button class="ghost" type="submit">{{ t('md.send_button') }}</button>
         </form>
       </details>
     </div>
@@ -371,17 +366,17 @@
     {% set others = mission.bids | rejectattr('pilot_user_id', 'equalto', (current_user.id if current_user else 0)) | list %}
     {% if others %}
     <div class="card bid-card">
-      <span class="eyebrow">Autres pilotes en lice</span>
+      <span class="eyebrow">{{ t('md.other_pilots') }}</span>
       <ul class="bid-roster">
         {% for b in others %}
         <li>
           <a href="{{ url_for('pilot_detail', user_id=b.pilot_user_id) }}">{{ b.pilot_name }}</a>
-          {% if b.is_verified %}<span class="badge verified">vérifié</span>{% endif %}
+          {% if b.is_verified %}<span class="badge verified">{{ t('md.verified_badge') }}</span>{% endif %}
           {% if b.pilot_rating.count > 0 %}<span class="muted small mono">★ {{ '%.1f' % b.pilot_rating.avg }} ({{ b.pilot_rating.count }})</span>{% endif %}
         </li>
         {% endfor %}
       </ul>
-      <p class="muted small" style="margin-top: 10px;">Les détails des devis (prix, livrables, message) ne sont visibles que par l'auteur de la mission.</p>
+      <p class="muted small" style="margin-top: 10px;">{{ t('md.details_private') }}</p>
     </div>
     {% endif %}
 

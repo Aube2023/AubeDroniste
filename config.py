@@ -368,7 +368,9 @@ ORG_KINDS = ("company", "school", "shop")
 NO_MISSION_KINDS = ("shop",)
 PROFILE_KIND_CODES = tuple(k for k, _ in PROFILE_KINDS)
 
-# Types de drones (catalogue)
+# Types de drones (catalogue). Libelles traduits sous la cle
+# `dronecat.<code>` ; ce francais est le repli et la reference. Les exemples de
+# modeles restent entre parentheses, apres une espace : les gabarits coupent la.
 DRONE_CATEGORIES = [
     ("micro",        "Micro / sous 250 g"),
     ("loisir",       "Loisir / FPV"),
@@ -390,6 +392,8 @@ DRONE_CAPABILITIES = [
 ]
 
 # Libelles lisibles des capacites (au lieu du code brut « camera_4k »).
+# Traduits sous la cle `cap.<code>` (translations/) ; ce francais est le repli
+# et la reference. « LiDAR » et « RTK / PPK » sont des sigles : pas de cle.
 DRONE_CAPABILITY_LABELS = {
     "camera_4k":      "Caméra 4K",
     "camera_6k":      "Caméra 6K",
@@ -424,12 +428,20 @@ DELIVERABLE_GROUPS = [
     ("Mesure & 3D", ["orthophoto", "modele_3d", "nuage_points", "mnt", "ndvi"]),
     ("Rapports & remise", ["rapport_inspection", "rapport_thermique", "cloud"]),
 ]
+# Titre du groupe -> cle de traduction `delgroup.<code>`.
+DELIVERABLE_GROUP_KEYS = {
+    "Images & vidéo": "media",
+    "Mesure & 3D": "survey",
+    "Rapports & remise": "reports",
+}
 
 # ---------------------------------------------------------------------------
 # Liens professionnels d'un pilote : preuves qui existent HORS de la
 # plateforme (site, avis Google, reseaux). Pour un pilote individuel, ils
 # revelent son identite : ils suivent donc la meme regle que portfolio_url
 # (visibles pour une organisation, sinon apres une mission payee).
+# Libelles traduits sous la cle `linkkind.<code>` quand ce n'est pas un nom de
+# reseau (website, google, other).
 # ---------------------------------------------------------------------------
 PILOT_LINK_KINDS = [
     ("website", "Site web"),
@@ -450,6 +462,12 @@ DRONE_CAPABILITY_GROUPS = [
     ("Capteurs & mesure",          ["lidar", "rtk"]),
     ("Charge utile & équipements", ["haut_parleur", "projecteur", "largage", "epandage"]),
 ]
+# Titre du groupe -> cle de traduction `cap.group.<code>`.
+DRONE_CAPABILITY_GROUP_KEYS = {
+    "Caméra & imagerie": "camera",
+    "Capteurs & mesure": "sensors",
+    "Charge utile & équipements": "payload",
+}
 
 # Marques de drones connues (catalogue indicatif, non exhaustif)
 DRONE_BRANDS = [
@@ -528,7 +546,9 @@ DRONE_MODELS_BY_BRAND = {
     ],
 }
 
-# Autorites de certification (catalogue indicatif, monde entier)
+# Autorites de certification (catalogue indicatif, monde entier).
+# Libelles traduits sous la cle `autho.<code>` (code en minuscules, espace ->
+# tiret bas : autho.transport_canada) ; ce francais est le repli et la reference.
 LICENCE_AUTHORITIES = [
     # Europe
     ("EASA",     "EASA - A1/A2/A3 / STS (UE)"),
@@ -595,6 +615,17 @@ LICENCE_AUTHORITY_GROUPS = [
     ("Moyen-Orient",       ["GCAA_AE", "GACA_SA", "CAAI_IL", "SHGM_TR", "QCAA_QA"]),
     ("Autre",              ["autre"]),
 ]
+# Titre du groupe -> cle de traduction `autho.group.<code>`.
+LICENCE_AUTHORITY_GROUP_KEYS = {
+    "Europe": "europe",
+    "Amérique du Nord": "north_america",
+    "Amérique latine": "latin_america",
+    "Maghreb & Afrique": "africa",
+    "Russie & CEI": "russia_cis",
+    "Asie-Pacifique": "asia_pacific",
+    "Moyen-Orient": "middle_east",
+    "Autre": "other",
+}
 
 # Aide a la verification manuelle des justificatifs (back-office) : pour
 # chaque autorite, comment controler l'authenticite. (url, conseil) ; url vide

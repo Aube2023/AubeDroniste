@@ -218,7 +218,7 @@
       <small class="muted" style="display:block; margin-top:4px;">{{ t('tpl.onglet_de_l_annuaire_ou_vous') }}</small>
     </label>
     <label id="school-programs" {% if (profile.kind or 'pro') not in ('school', 'shop') %}style="display:none;"{% endif %}><span data-kl="school"{% if profile.kind == 'shop' %} hidden{% endif %}>{{ t('tpl.formations_proposees_une_par_ligne') }}</span><span data-kl="shop"{% if profile.kind != 'shop' %} hidden{% endif %}>{{ t('tpl.produits_services_une_par_ligne') }}</span>
-      <textarea name="school_programs" rows="3" maxlength="2000" placeholder="Opérations de base (Transports Canada)&#10;Opérations avancées (Transports Canada)&#10;A1/A3 · A2 (EASA)">{{ profile.school_programs or '' }}</textarea>
+      <textarea name="school_programs" rows="3" maxlength="2000" placeholder="{{ t('pg.programs_ph_edit') }}">{{ profile.school_programs or '' }}</textarea>
       <small class="muted" style="display:block; margin-top:4px;">{{ t('tpl.affichees_sur_votre_fiche_publique_le') }}</small>
     </label>
     <label>{{ t('tpl.nom_complet') }}
@@ -529,7 +529,7 @@
         </label>
         <label>{{ t('tpl.marque') }}
           <input name="brand" id="drone-brand" list="drone-brands"
-                 placeholder="DJI, Autel, Parrot, Skydio, custom…" autocomplete="off">
+                 placeholder="{{ t('pg.drone_brand_ph') }}" autocomplete="off">
           <datalist id="drone-brands">
             {% for b in drone_brands %}<option value="{{ b }}">{% endfor %}
           </datalist>
@@ -585,9 +585,9 @@ function addTerritory() {
   const div = document.createElement('div');
   div.className = 'row-territory';
   div.innerHTML =
-    '<input name="territory_country" placeholder="Pays">' +
-    '<input name="territory_region" placeholder="Région (optionnel)">' +
-    '<button type="button" class="ghost danger row-remove" title="Retirer">✕</button>';
+    '<input name="territory_country" placeholder="' + {{ t('tpl.pays')|e|tojson }} + '">' +
+    '<input name="territory_region" placeholder="' + {{ t('tpl.region_optionnel')|e|tojson }} + '">' +
+    '<button type="button" class="ghost danger row-remove" title="' + {{ t('tpl.retirer')|e|tojson }} + '">✕</button>';
   wrap.appendChild(div);
   div.querySelector('input').focus();
 }
@@ -670,8 +670,8 @@ function refreshCustomState() {
     notes.style.borderColor = custom ? 'var(--amber)' : '';
   }
   if (lbl) lbl.textContent = custom
-    ? 'Description du drone custom (obligatoire)'
-    : 'Notes / specificites';
+    ? {{ t('pg.custom_drone_notes')|tojson }}
+    : {{ t('tpl.notes_specificites')|tojson }};
 }
 
 document.addEventListener('DOMContentLoaded', function () {

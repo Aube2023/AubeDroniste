@@ -46,6 +46,19 @@ SEAO_WEEKLY_FILES = 6          # fichiers hebdomadaires relus (un avis ouvert re
 SUMMARY_CHARS = 400
 STATE_FILE = os.path.join(DATA_DIR, "opportunities_state.json")
 
+# Listes de noms citées dans la source « employers » : hors du texte à
+# traduire (variables {names} et {systems} des clés src.employers.*).
+_EMPLOYER_NAMES = ("Volatus Aerospace, Zipline, Wing, Skydio, BRINC, Auterion, Elroy Air, Matternet, "
+                   "Unusual Machines, Inspired Flight, Ondas, Pyka, Zeitview, Flyability, Pix4D, Wingcopter, "
+                   "Delair, Aviant, Anduril, Shield AI, Airbound, TechEagle, Drone Acharya")
+_EMPLOYER_ATS = ("Greenhouse, Ashby, Lever, Workable, Personio, Teamtailor, BambooHR, Zoho Recruit, "
+                 "Pinpoint, Breezy")
+
+# `label` et `licence` : le français est le repli et la référence. Les textes
+# qui contiennent un mot à traduire (pays, « emplois fédéraux », nature de la
+# licence) sont traduits sous les clés src.<code>.label et src.<code>.licence
+# (translations/), rendues par localized_sources() ; un nom propre seul
+# (« CanadaBuys », « Open Government Licence v3.0 ») n'a pas de clé.
 SOURCES = {
     "canadabuys": {"label": "CanadaBuys", "licence": "Licence du gouvernement ouvert – Canada",
                    "url": "https://canadabuys.canada.ca/en/support/open-data"},
@@ -76,8 +89,8 @@ SOURCES = {
                        "url": "https://www.arbeitsagentur.de/jobsuche/", "kind": "job"},
     "jobtech": {"label": "Arbetsförmedlingen (Suède)", "licence": "API JobSearch de JobTech, données ouvertes CC0",
                 "url": "https://arbetsformedlingen.se/platsbanken/", "kind": "job"},
-    "employers": {"label": "Pages carrières d'employeurs du drone (Volatus Aerospace, Zipline, Wing, Skydio, BRINC, Auterion, Elroy Air, Matternet, Unusual Machines, Inspired Flight, Ondas, Pyka, Zeitview, Flyability, Pix4D, Wingcopter, Delair, Aviant, Anduril, Shield AI, Airbound, TechEagle, Drone Acharya)",
-                  "licence": "flux publics de leurs systèmes de recrutement (Greenhouse, Ashby, Lever, Workable, Personio, Teamtailor, BambooHR, Zoho Recruit, Pinpoint, Breezy), lien vers l'offre chez l'employeur",
+    "employers": {"label": f"Pages carrières d'employeurs du drone ({_EMPLOYER_NAMES})",
+                  "licence": f"flux publics de leurs systèmes de recrutement ({_EMPLOYER_ATS}), lien vers l'offre chez l'employeur",
                   "url": "https://pilot.aubeetoilee.com/emplois", "kind": "job"},
     # Offres déposées directement par les entreprises et les écoles (job_posts.py),
     # vérifiées par l'équipe avant la mise en ligne ; jamais touchées par la collecte.
@@ -87,6 +100,25 @@ SOURCES = {
 }
 for _s in SOURCES.values():
     _s.setdefault("kind", "tender")
+_SOURCE_VARS = {"employers": {"names": _EMPLOYER_NAMES, "systems": _EMPLOYER_ATS}}
+
+
+def localized_sources(kind: str, lang: str = "fr") -> dict:
+    """Les sources d'un type (tender | job), libellé et licence dans la langue
+    de la page. Hors requête, sans langue ou sans clé de traduction : le
+    français de SOURCES."""
+    import i18n   # import tardif : la collecte nocturne n'a pas besoin de Flask
+    out = {}
+    for code, src in SOURCES.items():
+        if src["kind"] != kind:
+            continue
+        item = dict(src)
+        for field in ("label", "licence"):
+            key = f"src.{code}.{field}"
+            if i18n._T.get(key):
+                item[field] = i18n.t(key, lang, **_SOURCE_VARS.get(code, {}))
+        out[code] = item
+    return out
 AUSTENDER_RSS = "https://www.tenders.gov.au/public_data/rss/rss.xml"
 # L'adresse liée depuis l'accueil de GETS (/ExternalRSSFeed.htm) répond 403 à
 # tout le monde depuis 2026-12 (erreur CloudFront) ; le même flux public est

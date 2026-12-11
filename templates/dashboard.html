@@ -10,7 +10,7 @@
     <div class="meta">
       {{ current_user.email }}
       · <strong>{% if current_user.role == 'both' %}{{ t('tpl.client_et_pilote') }}{% elif current_user.role == 'pilot' %}{{ t('tpl.pilote') }}{% else %}{{ t('tpl.client') }}{% endif %}</strong>
-      {% if current_user.country %} · {{ current_user.country }}{% if current_user.city %}, {{ current_user.city }}{% endif %}{% endif %}
+      {% if current_user.country %} · {{ country_name(current_user.country) }}{% if current_user.city %}, {{ current_user.city }}{% endif %}{% endif %}
       {% if unread %} · <a href="{{ url_for('messages_inbox') }}"><strong>{{ unread }}</strong> {{ t('tpl.unread_many') if unread > 1 else t('tpl.unread_one') }} →</a>{% endif %}
     </div>
   </div>
@@ -106,7 +106,7 @@
         <span class="tag tag-{{ m.status }}">{{ status_label(m.status) }}</span>
       </div>
       <h3>{{ m.title }}</h3>
-      <div class="coords">{{ m.country }}{% if m.city %} · {{ m.city }}{% endif %}</div>
+      <div class="coords">{{ country_name(m.country) }}{% if m.city %} · {{ m.city }}{% endif %}</div>
       <div class="footer">
         <span>{{ t('tpl.n_offres', n=m.bid_count) }}</span>
         <span>{{ m.created_at[:10] }}</span>
@@ -129,7 +129,7 @@
         <span class="tag tag-open">{{ t('tpl.a_repondre') }}</span>
       </div>
       <h3>{{ m.title }}</h3>
-      <div class="coords">{{ m.country }}{% if m.city %} · {{ m.city }}{% endif %}</div>
+      <div class="coords">{{ country_name(m.country) }}{% if m.city %} · {{ m.city }}{% endif %}</div>
       <div class="footer">
         <span class="price">{% if m.budget_min or m.budget_max %}{{ (m.budget_max or m.budget_min)|int }} {{ m.currency }}{% else %}{{ t('tpl.sur_devis') }}{% endif %}</span>
         <span>{{ m.created_at[:10] }}</span>
@@ -297,7 +297,7 @@
         <span class="tag tag-{{ m.my_bid_status }}">{{ t('tpl.offre') }} {{ status_label(m.my_bid_status) }}</span>
       </div>
       <h3>{{ m.title }}</h3>
-      <div class="coords">{{ m.country }}{% if m.city %} · {{ m.city }}{% endif %}</div>
+      <div class="coords">{{ country_name(m.country) }}{% if m.city %} · {{ m.city }}{% endif %}</div>
       <div class="footer">
         <span class="price">{{ m.my_bid_price|int }} {{ m.currency }}</span>
         <span>{{ m.created_at[:10] }}</span>

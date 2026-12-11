@@ -1,43 +1,41 @@
 {% extends "base.html" %}
-{% block title %}Demander un changement de nom · AubePilot{% endblock %}
+{% block title %}{{ t('pg.name_title') }} · AubePilot{% endblock %}
 {% block content %}
 
 <div style="margin-bottom: 24px;">
-  <span class="eyebrow">Identite · Changement de nom</span>
-  <h1>Demande de changement de nom.</h1>
+  <span class="eyebrow">{{ t('pg.name_eyebrow') }}</span>
+  <h1>{{ t('pg.name_h1') }}</h1>
   <p class="lead muted">
-    Votre nom est verrouille car au moins un brevet a ete uploade sous ce nom.
-    Pour le modifier, fournissez un justificatif officiel (carte d'identite, passeport,
-    acte de mariage, jugement). L'admin valide sous 48h.
+    {{ t('pg.name_lead') }}
   </p>
 </div>
 
 <form method="post" enctype="multipart/form-data" class="card">
   {{ csrf_input() }}
 
-  <label>Nom actuel
+  <label>{{ t('pg.name_current') }}
     <input value="{{ current_name }}" disabled>
   </label>
 
-  <label>Nouveau nom complet
+  <label>{{ t('pg.name_new') }}
     <input name="requested_name" required minlength="3" maxlength="120" autofocus>
   </label>
 
-  <label>Motif (optionnel)
+  <label>{{ t('pg.name_reason') }}
     <textarea name="reason" rows="3" maxlength="500"
-              placeholder="Ex. mariage, changement d'etat civil, correction d'orthographe."></textarea>
+              placeholder="{{ t('pg.name_reason_ph') }}"></textarea>
   </label>
 
-  <label>Justificatif officiel
+  <label>{{ t('pg.name_proof') }}
     <input name="justif" type="file" required accept=".pdf,.png,.jpg,.jpeg,.webp">
     <small class="muted" style="display:block; margin-top:4px;">
-      PDF, JPG, PNG ou WebP. Visible uniquement par l'admin.
+      {{ t('pg.name_proof_hint') }}
     </small>
   </label>
 
   <div class="row-between" style="margin-top: 18px;">
-    <a href="{{ url_for('pilot_edit') if current_user.role in ('pilot','both') else url_for('dashboard') }}" class="ghost">Annuler</a>
-    <button class="cta" type="submit">Envoyer la demande</button>
+    <a href="{{ url_for('pilot_edit') if current_user.role in ('pilot','both') else url_for('dashboard') }}" class="ghost">{{ t('common.cancel') }}</a>
+    <button class="cta" type="submit">{{ t('pg.name_submit') }}</button>
   </div>
 </form>
 

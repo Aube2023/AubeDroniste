@@ -163,7 +163,7 @@ DEVICE_TOKEN={{ reveal.token }}</pre>
   <form method="post" action="{{ url_for('beacon_views.device_create') }}">
     {{ csrf_input() }}
     <div class="grid-3">
-      <label>{{ t('beacon.label') }}<input name="label" maxlength="80" placeholder="Mavic 3 · balise 1"></label>
+      <label>{{ t('beacon.label') }}<input name="label" maxlength="80" placeholder="{{ t('pg.beacon_label_ph') }}"></label>
       <label>{{ t('beacon.uid') }}<input name="device_uid" maxlength="21" pattern="(AUBE-BCN-)?[A-Za-z0-9]{3,12}" placeholder="AUBE-BCN-000001"><span class="field-hint">{{ t('beacon.uid_hint') }}</span></label>
       <label>{{ t('beacon.drone') }}
         <select name="drone_id">

@@ -111,7 +111,7 @@
   {% endfor %}
 </div>
 {% if pages > 1 %}
-<nav class="pager" aria-label="pages">
+<nav class="pager" aria-label="{{ t('pg.pager_label') }}">
   {% if page > 1 %}<a class="ghost" href="{{ page_url(page - 1) }}" rel="prev">‹ {{ t('plus.prev') }}</a>{% endif %}
   <span class="muted">{{ page }} / {{ pages }}</span>
   {% if page < pages %}<a class="ghost" href="{{ page_url(page + 1) }}" rel="next">{{ t('plus.next') }} ›</a>{% endif %}

@@ -443,18 +443,21 @@ def _inject_globals():
         "feed_unread": (feed.unread_count(g.user["id"]) if getattr(g, "user", None) else 0),
         "site_visits": _visits_display(),
         "mission_types": MISSION_TYPES,
-        "drone_categories": DRONE_CATEGORIES,
+        "drone_categories": [(c, _drone_label(c)) for c, _ in DRONE_CATEGORIES],
         "drone_capabilities": DRONE_CAPABILITIES,
-        "drone_capability_groups": DRONE_CAPABILITY_GROUPS,
-        "cap_label": lambda c: DRONE_CAPABILITY_LABELS.get(c, c),
+        "drone_capability_groups": _group_titles(
+            DRONE_CAPABILITY_GROUPS, config.DRONE_CAPABILITY_GROUP_KEYS, "cap.group"),
+        "cap_label": _cap_label,
         "drone_brands": DRONE_BRANDS,
         "drone_models_by_brand": DRONE_MODELS_BY_BRAND,
         "licence_authorities": LICENCE_AUTHORITIES,
-        "licence_authority_groups": LICENCE_AUTHORITY_GROUPS,
+        "licence_authority_groups": _group_titles(
+            LICENCE_AUTHORITY_GROUPS, config.LICENCE_AUTHORITY_GROUP_KEYS, "autho.group"),
         "licence_titles_by_authority": LICENCE_TITLES_BY_AUTHORITY,
-        "deliverable_groups": config.DELIVERABLE_GROUPS,
+        "deliverable_groups": _group_titles(
+            config.DELIVERABLE_GROUPS, config.DELIVERABLE_GROUP_KEYS, "delgroup"),
         "deliverable_label": lambda c: i18n.t(f"deliverable.{c}", getattr(g, "lang", i18n.DEFAULT)),
-        "pilot_link_kinds": config.PILOT_LINK_KINDS,
+        "pilot_link_kinds": [(k, _link_label(k)) for k, _ in config.PILOT_LINK_KINDS],
         "featured_countries": FEATURED_COUNTRIES,
         "countries": COUNTRIES,
         "currencies": CURRENCIES,
@@ -627,6 +630,62 @@ def _label(pairs, code, fallback=""):
     return fallback or code
 
 
+def _cap_label(code: str, lang=None) -> str:
+    """Libelle d'un equipement de drone, traduit (cle cap.<code>). Sans cle
+    (LiDAR, RTK / PPK : des sigles), le libelle de config.py tel quel."""
+    key = f"cap.{code}"
+    if code in DRONE_CAPABILITY_LABELS and i18n._T.get(key):
+        return i18n.t(key, lang or getattr(g, "lang", i18n.DEFAULT))
+    return DRONE_CAPABILITY_LABELS.get(code, code)
+
+
+_AUTHORITY_LABELS = dict(LICENCE_AUTHORITIES)
+
+
+def _auth_label(code: str, lang=None) -> str:
+    """Libelle d'une autorite de brevet, traduit (cle autho.<code>, le code en
+    minuscules et tirets bas : « Transport Canada » -> autho.transport_canada).
+    Code inconnu (autorite saisie librement) : rendu tel quel."""
+    key = "autho." + (code or "").lower().replace(" ", "_")
+    if code in _AUTHORITY_LABELS and i18n._T.get(key):
+        return i18n.t(key, lang or getattr(g, "lang", i18n.DEFAULT))
+    return _AUTHORITY_LABELS.get(code, code)
+
+
+_DRONE_CATEGORY_LABELS = dict(DRONE_CATEGORIES)
+_LINK_KIND_LABELS = dict(config.PILOT_LINK_KINDS)
+
+
+def _drone_label(code: str, lang=None) -> str:
+    """Libelle d'une categorie de drone, traduit (cle dronecat.<code>). Les
+    gabarits coupent au premier « ( » pour retirer les exemples de modeles."""
+    key = f"dronecat.{code}"
+    if code in _DRONE_CATEGORY_LABELS and i18n._T.get(key):
+        return i18n.t(key, lang or getattr(g, "lang", i18n.DEFAULT))
+    return _DRONE_CATEGORY_LABELS.get(code, code)
+
+
+def _link_label(kind: str, lang=None) -> str:
+    """Libelle d'un type de lien professionnel, traduit (cle linkkind.<code> :
+    site web, avis Google, autre). Un nom de reseau (LinkedIn, YouTube…) n'a
+    pas de cle : rendu tel quel."""
+    key = f"linkkind.{kind}"
+    if kind in _LINK_KIND_LABELS and i18n._T.get(key):
+        return i18n.t(key, lang or getattr(g, "lang", i18n.DEFAULT))
+    return _LINK_KIND_LABELS.get(kind, kind)
+
+
+def _group_titles(groups, keys: dict, prefix: str) -> list:
+    """[(titre, codes)] avec le titre du groupe dans la langue de la page
+    (cle <prefix>.<code>) : les gabarits affichent le titre tel quel."""
+    lang = getattr(g, "lang", i18n.DEFAULT)
+    out = []
+    for name, codes in groups:
+        key = f"{prefix}.{keys.get(name, '')}"
+        out.append((i18n.t(key, lang) if i18n._T.get(key) else name, codes))
+    return out
+
+
 def _mission_label(code: str) -> str:
     """Libelle d'un type de mission, traduit via i18n si dispo (cle mission.<code>)."""
     lang = getattr(g, "lang", i18n.DEFAULT)
@@ -677,11 +736,16 @@ def _inject_helpers():
         # Miniature WebP d'une image de /media (voir thumbs.py) : thumb(p.avatar_path, 160)
         "thumb": thumbs.url,
         "activity_bucket": services.activity_bucket,
-        "drone_label": lambda c: _label(DRONE_CATEGORIES, c, c),
-        "auth_label": lambda c: _label(LICENCE_AUTHORITIES, c, c),
+        "drone_label": _drone_label,
+        "auth_label": _auth_label,
         "mission_groups": __import__("config").MISSION_TYPE_GROUPS,
         "mission_group_label": _mission_group_label,
-        "status_label": status_label,
+        # Ponctuation collee a un texte traduit (voir i18n.colon / i18n.question)
+        "colon": i18n.colon(getattr(g, "lang", i18n.DEFAULT)),
+        "question": lambda text: i18n.question(text, getattr(g, "lang", i18n.DEFAULT)),
+        # Dans la langue de la page : sans elle, « ouverte », « en attente »,
+        # « refusée » s'affichaient en français partout (constat du 2026-12-11).
+        "status_label": lambda code: status_label(code, getattr(g, "lang", i18n.DEFAULT)),
         # Anti-bypass : nom anonymise dans toutes les listes / cartes
         # (la fiche detail decide cas par cas via has_funded_relation).
         "mask_name": services.mask_full_name,
@@ -1241,7 +1305,7 @@ def _opportunities_page(kind: str):
         countries=services.opportunity_countries(kind),
         counts={"tender": services.count_opportunities("tender"), "job": services.count_opportunities("job")},
         country=country, region=region, specialty=specialty, q=text,
-        sources={k: v for k, v in __import__("opportunities").SOURCES.items() if v["kind"] == kind},
+        sources=__import__("opportunities").localized_sources(kind, lang),
         seo=seo.jobs_page(lang) if kind == "job" else seo.opportunities_page(lang),
     )
 
@@ -1513,20 +1577,12 @@ def part107():
                            country=content.PART107_COUNTRY, seo=seo.part107_page(lang))
 
 
-CONTACT_TOPICS = [
-    ("client",      {"fr": "Je cherche un pilote / une mission en cours",
-                     "en": "I'm looking for a pilot / an ongoing mission"}),
-    ("pilot",       {"fr": "Je suis pilote (profil, brevets, paiements)",
-                     "en": "I'm a pilot (profile, licences, payouts)"}),
-    ("partnership", {"fr": "Partenariat, école, boutique, location",
-                     "en": "Partnership, school, shop, rental"}),
-    ("press",       {"fr": "Presse / média", "en": "Press / media"}),
-    ("other",       {"fr": "Autre question", "en": "Other question"}),
-]
+# Sujets du formulaire de contact : libellés sous les clés ct.<code>.
+CONTACT_TOPICS = ("client", "pilot", "partnership", "press", "other")
 
 
 def _contact_topics(lang: str) -> list:
-    return [(code, labels["en" if lang == "en" else "fr"]) for code, labels in CONTACT_TOPICS]
+    return [(code, i18n.t(f"ct.{code}", lang)) for code in CONTACT_TOPICS]
 
 
 def _contact_context(form: dict) -> dict:
@@ -1553,29 +1609,28 @@ def contact_form():
 @security.rate_limit(per_minute=5, per_hour=20)
 def contact_submit():
     lang = getattr(g, "lang", i18n.DEFAULT)
-    fr = lang != "en"
     form = {k: (request.form.get(k) or "").strip() for k in
             ("name", "email", "topic", "message", "website")}
     # Pot de miel : un humain ne voit pas le champ `website` (masque en CSS) ;
     # un bot le remplit -> on fait semblant d'accepter, sans rien envoyer.
     if form["website"]:
-        flash("Merci, votre message est bien enregistré." if fr
-              else "Thank you, your message has been recorded.", "success")
+        flash(i18n.t("fl.contact_recorded", lang), "success")
         return redirect(url_for("contact_form"))
-    topics = dict(_contact_topics(lang))
+    # Le sujet est rangé dans la boîte de l'équipe et cité dans les courriels
+    # (bilingues) : en français, ou en anglais pour un visiteur anglophone,
+    # comme avant. La liste déroulante, elle, suit la langue de la page.
+    topics = dict(_contact_topics("en" if lang == "en" else i18n.DEFAULT))
     errors = []
     if len(form["name"]) < 2:
-        errors.append("Indiquez votre nom." if fr else "Please enter your name.")
+        errors.append(i18n.t("fl.contact_err_name", lang))
     if not re.match(r"^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$", form["email"]):
-        errors.append("Adresse courriel invalide." if fr else "Invalid email address.")
+        errors.append(i18n.t("fl.contact_err_email", lang))
     if form["topic"] not in topics:
-        errors.append("Choisissez un sujet." if fr else "Please pick a topic.")
+        errors.append(i18n.t("fl.contact_err_topic", lang))
     if len(form["message"]) < 10:
-        errors.append("Votre message est trop court (10 caractères minimum)." if fr
-                      else "Your message is too short (10 characters minimum).")
+        errors.append(i18n.t("fl.contact_err_short", lang))
     if len(form["message"]) > 5000:
-        errors.append("Votre message est trop long (5 000 caractères maximum)." if fr
-                      else "Your message is too long (5,000 characters maximum).")
+        errors.append(i18n.t("fl.contact_err_long", lang))
     if errors:
         for e in errors:
             flash(e, "error")
@@ -1610,11 +1665,7 @@ def contact_submit():
     security.audit(user["id"] if user else None, "contact_message",
                    target=form["email"],
                    payload={"topic": form["topic"], "id": msg_id, "notified": notified})
-    flash((f"Merci, votre message est bien enregistré. On vous répond par courriel "
-           f"sous {CONTACT_REPLY_HOURS} h ouvrables.") if fr
-          else (f"Thank you, your message has been recorded. We reply by email "
-                f"within {CONTACT_REPLY_HOURS} business hours."),
-          "success")
+    flash(i18n.t("fl.contact_sent", lang, hours=CONTACT_REPLY_HOURS), "success")
     return redirect(url_for("contact_form"))
 
 
@@ -1879,6 +1930,9 @@ def pilot_detail(user_id):
     profile = services.get_pilot_profile(user_id)
     if not profile or profile.get("role") not in ("pilot", "both"):
         abort(404)
+    # Liens professionnels : « Site web », « Avis Google » dans la langue de la page.
+    for _link in profile.get("links") or []:
+        _link["label"] = _link_label(_link["kind"])
     viewer_id = (g.user["id"] if getattr(g, "user", None) else 0)
     reveal = services.has_funded_relation(viewer_id, user_id)
     can_view_credentials = services.client_can_view_pilot_credentials(viewer_id, user_id)
@@ -2043,8 +2097,8 @@ def pilot_cv_pdf(user_id):
         profile, services.insurance_state(profile), lang=lang, base_url=seo.CANONICAL_BASE,
         mission_label=lambda c: (i18n.t(f"mission.{c}", lang=lang) if i18n._T.get(f"mission.{c}")
                                  else _label(MISSION_TYPES, c, c)),
-        drone_label=lambda c: _label(DRONE_CATEGORIES, c, c),
-        auth_label=lambda c: _label(LICENCE_AUTHORITIES, c, c),
+        drone_label=lambda c: _drone_label(c, lang),
+        auth_label=lambda c: _auth_label(c, lang),
         portfolio_titles=titles, upload_dir=config.UPLOAD_DIR,
     )
     slug = re.sub(r"[^a-z0-9]+", "-", (profile.get("full_name") or "pilote").lower()).strip("-") or "pilote"
@@ -2103,7 +2157,7 @@ def pilot_review(user_id):
         abort(404)
     booking = services.reviewable_booking_for(g.user["id"], user_id)
     if not booking:
-        flash("Vous ne pouvez laisser un avis qu'après une mission réalisée avec ce pilote.", "error")
+        flash(i18n.t("fl.review_needs_mission", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(url_for("pilot_detail", user_id=user_id))
     services.add_review(
         booking_id=booking["id"],
@@ -2112,7 +2166,7 @@ def pilot_review(user_id):
         rating=_to_int(request.form.get("rating"), 5) or 5,
         comment=(request.form.get("comment") or "").strip(),
     )
-    flash("Merci pour votre avis.", "success")
+    flash(i18n.t("fl.review_thanks", getattr(g, "lang", i18n.DEFAULT)), "success")
     return redirect(url_for("pilot_detail", user_id=user_id) + "#avis")
 
 
@@ -2288,7 +2342,7 @@ def register():
             role = "client"
         kind = _profile_kind(request.form.get("kind")) or "pro"
         if not username or not password or not full_name:
-            flash("Identifiant, mot de passe et nom complet sont requis.", "error")
+            flash(i18n.t("fl.register_required", getattr(g, "lang", i18n.DEFAULT)), "error")
             return _register_page(2)
         # CGU art. 3 : majorite + acceptation des CGU et de la politique de
         # confidentialite, AVANT de creer quoi que ce soit (compte AubeMail compris).
@@ -2301,35 +2355,19 @@ def register():
         # clair, plutot que de laisser echouer le provisionnement plus loin (un
         # « sophie.tremblay » aurait ete accepte par le formulaire puis rejete).
         if not re.fullmatch(r"[a-z0-9_]{3,32}", username):
-            _fr_u = getattr(g, "lang", i18n.DEFAULT) == "fr"
-            flash(
-                "L'identifiant doit faire 3 à 32 caractères et ne contenir que des "
-                "lettres minuscules, des chiffres et le tiret bas « _ » — ni point, "
-                "ni tiret, ni espace (c'est aussi votre adresse AubeMail)."
-                if _fr_u else
-                "The username must be 3 to 32 characters and use only lowercase "
-                "letters, digits and the underscore « _ » — no dot, hyphen or space "
-                "(it is also your AubeMail address).",
-                "error",
-            )
+            flash(i18n.t("fl.username_rules_aubemail", getattr(g, "lang", i18n.DEFAULT)), "error")
             return _register_page(2)
         if password != confirm:
-            flash("Les mots de passe ne correspondent pas.", "error")
+            flash(i18n.t("fl.passwords_mismatch", getattr(g, "lang", i18n.DEFAULT)), "error")
             return _register_page(2)
         if db.fetchone("SELECT 1 FROM users WHERE username=?", (username,)):
-            flash("Cet identifiant est deja pris.", "error")
+            flash(i18n.t("fl.username_taken", getattr(g, "lang", i18n.DEFAULT)), "error")
             return _register_page(2)
 
         # Inscriptions refusees depuis certains pays (cf. config).
         if country and country.strip().lower() in config.BLOCKED_REGISTRATION_COUNTRIES:
-            _fr = getattr(g, "lang", i18n.DEFAULT) == "fr"
             log.warning("inscription refusee (pays bloque=%r) ip=%s", country, request.remote_addr)
-            flash(
-                "Les inscriptions depuis ce pays ne sont pas acceptées pour le moment."
-                if _fr else
-                "Registrations from this country are not accepted at this time.",
-                "error",
-            )
+            flash(i18n.t("fl.country_blocked", getattr(g, "lang", i18n.DEFAULT)), "error")
             return _register_page(2)
 
         # Anti-robot 1 : piege « honeypot ». Champ cache aux humains (hors
@@ -2362,11 +2400,7 @@ def register():
         # passe AubeMail fourni soit valide. (No-op en dev/macOS : pas de PAM.)
         existing_aubemail = auth.password_managed_by_aubemail(username)
         if existing_aubemail and not auth.authenticate(username, password):
-            flash(
-                "Ce compte AubeMail existe déjà. Connectez-vous avec son mot "
-                "de passe AubeMail pour compléter votre profil AubePilot.",
-                "error",
-            )
+            flash(i18n.t("fl.aubemail_account_exists", getattr(g, "lang", i18n.DEFAULT)), "error")
             return _register_page(2)
 
         # Une nouvelle identite cree d'abord un VRAI compte AubeMail : c'est
@@ -2382,7 +2416,6 @@ def register():
         prov = None  # rempli si AubeMail provisionne le compte (codes de recuperation)
         if not config.ALLOW_LOCAL_ACCOUNTS and not existing_aubemail:
             import aubemail_client
-            _fr = getattr(g, "lang", i18n.DEFAULT) == "fr"
             prov = aubemail_client.provision_account(
                 username=username, password=password, display_name=full_name,
                 source="aubepilot", lang=getattr(g, "lang", None),
@@ -2402,17 +2435,7 @@ def register():
             if not prov["ok"]:
                 log.error("inscription REFUSEE : provision AubeMail KO (%s) pour %r",
                           prov.get("reason"), username)
-                flash(
-                    "La création de votre compte AubeMail a échoué : mot de passe "
-                    "d'au moins 8 caractères requis, pas trop simple et différent "
-                    "de votre identifiant (ou service momentanément indisponible). "
-                    "Réessayez." if _fr else
-                    "Creating your AubeMail account failed: a password of at least "
-                    "8 characters is required, not too simple and different from "
-                    "your username (or the service is temporarily unavailable). "
-                    "Please try again.",
-                    "error",
-                )
+                flash(i18n.t("fl.aubemail_provision_failed", getattr(g, "lang", i18n.DEFAULT)), "error")
                 return _register_page(2)
 
         try:
@@ -2449,25 +2472,12 @@ def register():
             if role in ("pilot", "both"):
                 _ping_index([f"/pilotes/{user_id}", "/pilotes"])
         except auth.AubeMailRequiredError:
-            flash(
-                "Ce compte n'existe pas dans AubeMail. Créez-le d'abord sur "
-                "<a href='https://aubemail.com'>aubemail.com</a>, "
-                "puis revenez ici pour compléter votre profil pilote.",
-                "error",
-            )
+            flash(i18n.t("fl.aubemail_account_missing", getattr(g, "lang", i18n.DEFAULT)), "error")
             return _register_page(2)
         except auth.InvalidUsernameError:
             # Filet : la route valide deja en amont, mais le garde-fou central
             # de create_user protege tous les autres chemins d'appel.
-            _fr_i = getattr(g, "lang", i18n.DEFAULT) == "fr"
-            flash(
-                "L'identifiant doit faire 3 à 32 caractères et ne contenir que des "
-                "lettres minuscules, des chiffres et le tiret bas « _ »."
-                if _fr_i else
-                "The username must be 3 to 32 characters and use only lowercase "
-                "letters, digits and the underscore « _ ».",
-                "error",
-            )
+            flash(i18n.t("fl.username_rules", getattr(g, "lang", i18n.DEFAULT)), "error")
             return _register_page(2)
         token = auth.create_session(user_id, request.user_agent.string, request.remote_addr or "")
         # Codes de recuperation AubeMail rendus par la creation du compte : a
@@ -2486,7 +2496,7 @@ def register():
         resp.set_cookie(SESSION_COOKIE_NAME, token, httponly=True, samesite="Lax",
                         secure=app.config.get("SESSION_COOKIE_SECURE", False),
                         max_age=auth.session_cookie_max_age(True))
-        flash("Bienvenue sur AubePilot.", "success")
+        flash(i18n.t("fl.welcome", getattr(g, "lang", i18n.DEFAULT)), "success")
         return resp
     # Arrivee depuis un courriel ou une invitation : ?pays=BR preselectionne
     # le pays (la personne peut le changer). Code ISO2 inconnu : rien.
@@ -2544,7 +2554,7 @@ def login():
         # puis vient ici pour la 1ere fois.
         row = db.fetchone("SELECT id, deleted_at FROM users WHERE username=?", (username,))
         if row and row["deleted_at"]:
-            flash("Ce compte a été supprimé.", "error")
+            flash(i18n.t("fl.account_deleted", getattr(g, "lang", i18n.DEFAULT)), "error")
             return render_template("login.html", next_url=next_url, seo=_login_seo())
         if not row:
             email = auth.normalize_email(username, None)
@@ -2660,9 +2670,11 @@ def settings_account():
         lang=lang,
         accent=(request.form.get("accent") or "").strip(),
     )
-    msg = "Paramètres enregistrés."
+    # Le message s'affiche sur la page suivante, déjà dans la langue choisie ici.
+    flash_lang = lang if lang in i18n.SUPPORTED else getattr(g, "lang", i18n.DEFAULT)
+    msg = i18n.t("fl.settings_saved", flash_lang)
     if res.get("certs_reset"):
-        msg += f" Votre nom a changé : {res['certs_reset']} brevet(s) vérifié(s) repassent en vérification, l'équipe les revoit sous 48 h."
+        msg += " " + i18n.t("fl.settings_name_changed", flash_lang, n=res["certs_reset"])
     flash(msg, "success")
     resp = make_response(redirect(url_for("settings")))
     if lang in i18n.SUPPORTED:
@@ -2676,7 +2688,7 @@ def settings_notifications():
     services.update_notification_prefs(
         g.user["id"], {k: _to_bool(request.form.get(k, "0")) for k in services.NOTIFY_KEYS},
     )
-    flash("Préférences de notification enregistrées.", "success")
+    flash(i18n.t("fl.notifications_saved", getattr(g, "lang", i18n.DEFAULT)), "success")
     return redirect(url_for("settings"))
 
 
@@ -2686,19 +2698,19 @@ def settings_notifications():
 def settings_password():
     new = request.form.get("new") or ""
     if new != (request.form.get("confirm") or ""):
-        flash("Les deux nouveaux mots de passe ne correspondent pas.", "error")
+        flash(i18n.t("fl.new_passwords_mismatch", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(url_for("settings"))
     ok, reason = auth.change_password(g.user["username"], request.form.get("current") or "", new)
     if ok:
         # Les autres appareils sont deconnectes ; celui-ci reste connecte.
         auth.revoke_all_sessions(g.user["id"], keep_sid=auth.current_sid())
         security.audit(g.user["id"], "password_changed")
-        flash("Mot de passe modifié. Les autres appareils ont été déconnectés.", "success")
+        flash(i18n.t("fl.password_changed", getattr(g, "lang", i18n.DEFAULT)), "success")
     else:
-        flash({"aubemail": "Ce mot de passe se change sur AubeMail.",
-               "wrong": "Mot de passe actuel incorrect.",
-               "weak": "Le nouveau mot de passe doit faire au moins 8 caractères."}.get(reason, "Échec."),
-              "error")
+        flash(i18n.t({"aubemail": "fl.password_on_aubemail",
+                      "wrong": "fl.password_current_wrong",
+                      "weak": "fl.password_too_short"}.get(reason, "fl.failed"),
+                     getattr(g, "lang", i18n.DEFAULT)), "error")
     return redirect(url_for("settings"))
 
 
@@ -2706,7 +2718,7 @@ def settings_password():
 @auth.login_required
 def settings_sessions_revoke():
     n = auth.revoke_all_sessions(g.user["id"], keep_sid=auth.current_sid())
-    flash(f"{n} autre(s) appareil(s) déconnecté(s).", "success")
+    flash(i18n.t("fl.sessions_revoked", getattr(g, "lang", i18n.DEFAULT), n=n), "success")
     return redirect(url_for("settings"))
 
 
@@ -2727,19 +2739,19 @@ def settings_export():
 @security.rate_limit(per_minute=3, per_hour=10)
 def settings_delete():
     if (request.form.get("confirm_word") or "").strip() != "SUPPRIMER":
-        flash("Tapez SUPPRIMER pour confirmer.", "error")
+        flash(i18n.t("fl.delete_confirm_word", getattr(g, "lang", i18n.DEFAULT), word="SUPPRIMER"), "error")
         return redirect(url_for("settings"))
     if not auth.password_managed_by_aubemail(g.user["username"]) and \
             not auth.authenticate(g.user["username"], request.form.get("password") or ""):
-        flash("Mot de passe incorrect.", "error")
+        flash(i18n.t("fl.password_wrong", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(url_for("settings"))
     res = services.delete_account(g.user["id"])
     if not res["ok"]:
-        flash("Suppression impossible : " + " ; ".join(res["blockers"]) + ".", "error")
+        flash(i18n.t("fl.delete_blocked", getattr(g, "lang", i18n.DEFAULT), reasons=" ; ".join(res["blockers"])), "error")
         return redirect(url_for("settings"))
     resp = make_response(redirect(url_for("index")))
     resp.delete_cookie(SESSION_COOKIE_NAME)
-    flash("Votre compte a été supprimé. Merci d'avoir volé avec nous.", "info")
+    flash(i18n.t("fl.account_deleted_bye", getattr(g, "lang", i18n.DEFAULT)), "info")
     return resp
 
 
@@ -2829,7 +2841,7 @@ def pilot_edit():
             services.set_pilot_deliverables(user["id"], request.form.getlist("deliverables"))
             services.set_pilot_links(user["id"], zip(request.form.getlist("link_kind"),
                                                      request.form.getlist("link_url")))
-        flash("Profil pilote mis a jour.", "success")
+        flash(i18n.t("fl.pilot_profile_saved", getattr(g, "lang", i18n.DEFAULT)), "success")
         _ping_index([f"/pilotes/{user['id']}", "/pilotes"])
         return redirect(url_for("pilot_edit"))
 
@@ -2905,7 +2917,7 @@ def pilot_add_certification():
         expires_at=(request.form.get("expires_at") or "").strip(),
         document_path=doc_path,
     )
-    flash("Certification ajoutee.", "success")
+    flash(i18n.t("fl.certification_added", getattr(g, "lang", i18n.DEFAULT)), "success")
     return redirect(url_for("pilot_edit"))
 
 
@@ -2922,14 +2934,14 @@ def pilot_insurance():
     if f and f.filename:
         ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
         if ext not in ALLOWED_DOC_EXT:
-            flash("Format d'attestation refusé (PDF, PNG ou JPG).", "error")
+            flash(i18n.t("fl.insurance_bad_format", getattr(g, "lang", i18n.DEFAULT)), "error")
             return redirect(url_for("pilot_edit") + "#assurance")
         safe = f"u{user['id']}_rc_{int(time.time())}.{ext}"
         f.save(os.path.join(UPLOAD_DIR, safe))
         doc_path = f"uploads/{safe}"
     profile = services.get_pilot_profile(user["id"]) or {}
     if not doc_path and not profile.get("insurance_document_path"):
-        flash("Joignez l'attestation d'assurance : sans elle, rien à vérifier.", "error")
+        flash(i18n.t("fl.insurance_missing", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(url_for("pilot_edit") + "#assurance")
     services.submit_insurance(
         user["id"],
@@ -2938,8 +2950,7 @@ def pilot_insurance():
         expires_at=request.form.get("insurance_expires_at") or "",
         document_path=doc_path,
     )
-    flash("Attestation reçue. Elle passe en vérification ; le badge « RC pro » "
-          "s'affichera une fois contrôlée.", "success")
+    flash(i18n.t("fl.insurance_received", getattr(g, "lang", i18n.DEFAULT)), "success")
     _ping_index([f"/pilotes/{user['id']}"])
     return redirect(url_for("pilot_edit") + "#assurance")
 
@@ -2991,10 +3002,7 @@ def pilot_packages():
         # se fixe dans le devis. Vide ou negatif : refuse.
         price = _to_float(request.form.get("price"))
         if not title or len(description) < 20 or price is None or price < 0:
-            flash(
-                "Titre, description (>=20c) et prix (0 = sur devis) sont requis.",
-                "error",
-            )
+            flash(i18n.t("fl.package_required", getattr(g, "lang", i18n.DEFAULT)), "error")
             return redirect(url_for("pilot_packages"))
         services.create_pilot_package(
             user["id"],
@@ -3008,7 +3016,7 @@ def pilot_packages():
             capabilities=",".join(request.form.getlist("capabilities")),
             is_active=True,
         )
-        flash("Forfait ajoute au catalogue.", "success")
+        flash(i18n.t("fl.package_added", getattr(g, "lang", i18n.DEFAULT)), "success")
         return redirect(url_for("pilot_packages"))
     _prof = services.get_pilot_profile(user["id"])
     return render_template(
@@ -3034,7 +3042,7 @@ def pilot_package_update(package_id):
     }
     fields = {k: v for k, v in fields.items() if v is not None}
     services.update_pilot_package(package_id, user["id"], **fields)
-    flash("Forfait mis a jour.", "success")
+    flash(i18n.t("fl.package_updated", getattr(g, "lang", i18n.DEFAULT)), "success")
     return redirect(url_for("pilot_packages"))
 
 
@@ -3049,7 +3057,7 @@ def pilot_package_toggle(package_id):
 @auth.login_required
 def pilot_package_delete(package_id):
     services.delete_pilot_package(package_id, g.user["id"])
-    flash("Forfait supprime.", "info")
+    flash(i18n.t("fl.package_deleted", getattr(g, "lang", i18n.DEFAULT)), "info")
     return redirect(url_for("pilot_packages"))
 
 
@@ -3062,27 +3070,28 @@ def pilot_package_delete(package_id):
 def request_name_change():
     user = g.user
     if services.has_pending_name_change(user["id"]):
-        flash("Une demande est deja en cours. L'admin la traitera bientot.", "info")
+        flash(i18n.t("fl.name_change_pending", getattr(g, "lang", i18n.DEFAULT)), "info")
         return redirect(url_for("pilot_edit") if user["role"] in ("pilot", "both") else url_for("dashboard"))
 
     if request.method == "POST":
         requested = (request.form.get("requested_name") or "").strip()
         reason = (request.form.get("reason") or "").strip()
         if not requested or len(requested) < 3:
-            flash("Le nouveau nom complet doit faire au moins 3 caracteres.", "error")
+            flash(i18n.t("fl.name_too_short", getattr(g, "lang", i18n.DEFAULT)), "error")
             return render_template("name_change_request.html", current_name=user["full_name"])
         if requested == user["full_name"]:
-            flash("Le nom demande est identique au nom actuel.", "error")
+            flash(i18n.t("fl.name_same", getattr(g, "lang", i18n.DEFAULT)), "error")
             return render_template("name_change_request.html", current_name=user["full_name"])
 
         justif_path = ""
         f = request.files.get("justif")
         if not f or not f.filename:
-            flash("Un justificatif officiel (carte d'identite, passeport, etc.) est obligatoire.", "error")
+            flash(i18n.t("fl.name_proof_required", getattr(g, "lang", i18n.DEFAULT)), "error")
             return render_template("name_change_request.html", current_name=user["full_name"])
         ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
         if ext not in ALLOWED_DOC_EXT:
-            flash(f"Format non accepte. Utiliser : {', '.join(sorted(ALLOWED_DOC_EXT))}.", "error")
+            flash(i18n.t("fl.format_refused", getattr(g, "lang", i18n.DEFAULT),
+                         formats=", ".join(sorted(ALLOWED_DOC_EXT))), "error")
             return render_template("name_change_request.html", current_name=user["full_name"])
         safe = f"u{user['id']}_namechange_{int(time.time())}.{ext}"
         f.save(os.path.join(UPLOAD_DIR, safe))
@@ -3095,7 +3104,7 @@ def request_name_change():
             reason=reason,
             justif_path=justif_path,
         )
-        flash("Demande envoyee. Un admin la traitera sous 48h.", "success")
+        flash(i18n.t("fl.name_change_sent", getattr(g, "lang", i18n.DEFAULT)), "success")
         return redirect(url_for("pilot_edit") if user["role"] in ("pilot", "both") else url_for("dashboard"))
 
     return render_template("name_change_request.html", current_name=user["full_name"])
@@ -3503,7 +3512,7 @@ def pilot_add_drone():
         notes=(request.form.get("notes") or "").strip(),
         photo_path=photo_path,
     )
-    flash("Drone ajoute.", "success")
+    flash(i18n.t("fl.drone_added", getattr(g, "lang", i18n.DEFAULT)), "success")
     return redirect(url_for("pilot_edit"))
 
 
@@ -3513,9 +3522,9 @@ def pilot_drone_photo(drone_id):
     """Ajoute ou remplace la photo d'un appareil deja declare."""
     photo_path = _save_drone_photo(g.user["id"])
     if not photo_path:
-        flash("Choisissez une image (png, jpg ou webp).", "error")
+        flash(i18n.t("fl.drone_photo_pick", getattr(g, "lang", i18n.DEFAULT)), "error")
     elif services.set_drone_photo(drone_id, g.user["id"], photo_path):
-        flash("Photo de l'appareil mise à jour.", "success")
+        flash(i18n.t("fl.drone_photo_updated", getattr(g, "lang", i18n.DEFAULT)), "success")
     else:
         abort(403)
     return redirect(url_for("pilot_edit") + "#flotte")
@@ -3539,21 +3548,18 @@ def pilot_upload_avatar():
     user = g.user
     f = request.files.get("avatar")
     if not f or not f.filename:
-        flash("Aucun fichier selectionne.", "error")
+        flash(i18n.t("fl.avatar_no_file", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(url_for("pilot_edit"))
     ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
     if ext not in ALLOWED_AVATAR_EXT:
-        flash(
-            f"Format non accepte. Utiliser : "
-            f"{', '.join(sorted(ALLOWED_AVATAR_EXT))}.",
-            "error",
-        )
+        flash(i18n.t("fl.format_refused", getattr(g, "lang", i18n.DEFAULT),
+                     formats=", ".join(sorted(ALLOWED_AVATAR_EXT))), "error")
         return redirect(url_for("pilot_edit"))
     f.stream.seek(0, os.SEEK_END)
     size = f.stream.tell()
     f.stream.seek(0)
     if size > MAX_AVATAR_MB * 1024 * 1024:
-        flash(f"Avatar trop lourd (max {MAX_AVATAR_MB} Mo).", "error")
+        flash(i18n.t("fl.avatar_too_big", getattr(g, "lang", i18n.DEFAULT), mb=MAX_AVATAR_MB), "error")
         return redirect(url_for("pilot_edit"))
 
     # Remplacement : supprime l'ancien fichier sur disque s'il existait.
@@ -3562,7 +3568,7 @@ def pilot_upload_avatar():
     safe = f"avatar_u{user['id']}_{int(time.time())}.{ext}"
     f.save(os.path.join(UPLOAD_DIR, safe))
     services.set_user_avatar(user["id"], f"uploads/{safe}")
-    flash("Photo de profil mise a jour.", "success")
+    flash(i18n.t("fl.avatar_updated", getattr(g, "lang", i18n.DEFAULT)), "success")
     return redirect(url_for("pilot_edit"))
 
 
@@ -3570,7 +3576,7 @@ def pilot_upload_avatar():
 @auth.login_required
 def pilot_delete_avatar():
     _remove_upload(services.clear_user_avatar(g.user["id"]))
-    flash("Photo de profil retiree.", "info")
+    flash(i18n.t("fl.avatar_removed", getattr(g, "lang", i18n.DEFAULT)), "info")
     return redirect(url_for("pilot_edit"))
 
 
@@ -3803,20 +3809,20 @@ def _ensure_web_video(stored_rel, fallback_mime="application/octet-stream"):
 # ---------------------------------------------------------------------------
 
 def _save_portfolio_file(user, f, *, title="", description="", default_title=False):
-    """Enregistre une piece du portfolio. Retourne None, ou le motif du refus."""
+    """Enregistre une piece du portfolio. Retourne None, ou le motif du refus :
+    (cle fl.portfolio_*, variables du texte), a completer du nom du fichier."""
     ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
     if ext not in ALLOWED_PORTFOLIO_EXT:
-        return "Format non accepté (" + ", ".join(sorted(ALLOWED_PORTFOLIO_EXT)) + ")"
+        return "fl.portfolio_bad_format", {"formats": ", ".join(sorted(ALLOWED_PORTFOLIO_EXT))}
     kind = services.portfolio_kind_from_ext(ext)
     if (kind == "video" and MAX_PORTFOLIO_VIDEOS
             and services.count_portfolio_items(user["id"], "video") >= MAX_PORTFOLIO_VIDEOS):
-        return (f"Maximum {MAX_PORTFOLIO_VIDEOS} vidéos (les photos restent illimitées) ; "
-                f"supprimez-en une pour en ajouter une autre")
+        return "fl.portfolio_video_cap", {"max": MAX_PORTFOLIO_VIDEOS}
     f.stream.seek(0, os.SEEK_END)
     size = f.stream.tell()
     f.stream.seek(0)
     if size > MAX_PORTFOLIO_MB * 1024 * 1024:
-        return f"Fichier trop lourd (max {MAX_PORTFOLIO_MB} Mo)"
+        return "fl.portfolio_too_big", {"mb": MAX_PORTFOLIO_MB}
     safe_base = "".join(c for c in f.filename if c.isalnum() or c in "._-")[:80] or "file"
     folder = f"portfolio_u{user['id']}"
     os.makedirs(os.path.join(UPLOAD_DIR, folder), exist_ok=True)
@@ -3853,7 +3859,7 @@ def pilot_portfolio():
         # comme titre, modifiable ensuite.
         files = [f for f in request.files.getlist("file") if f and f.filename]
         if not files:
-            flash("Aucun fichier sélectionné.", "error")
+            flash(i18n.t("fl.no_file_selected", getattr(g, "lang", i18n.DEFAULT)), "error")
             return redirect(url_for("pilot_portfolio"))
         added, refused = 0, []
         for idx, f in enumerate(files[:20]):
@@ -3862,11 +3868,11 @@ def pilot_portfolio():
                                        description=(request.form.get("description") or "").strip() if idx == 0 else "",
                                        default_title=len(files) > 1)
             if err:
-                refused.append(f"{err} : {f.filename}")
+                refused.append(i18n.t(err[0], getattr(g, "lang", i18n.DEFAULT), name=f.filename, **err[1]))
             else:
                 added += 1
         if added:
-            flash(f"{added} réalisation(s) ajoutée(s) au portfolio.", "success")
+            flash(i18n.t("fl.portfolio_added", getattr(g, "lang", i18n.DEFAULT), n=added), "success")
         for msg in refused[:5]:
             flash(msg, "error")
         return redirect(url_for("pilot_portfolio"))
@@ -3888,7 +3894,7 @@ def pilot_portfolio_update(item_id):
         title=(request.form.get("title") or "").strip(),
         description=(request.form.get("description") or "").strip(),
     )
-    flash("Realisation mise a jour.", "success")
+    flash(i18n.t("fl.portfolio_updated", getattr(g, "lang", i18n.DEFAULT)), "success")
     return redirect(url_for("pilot_portfolio"))
 
 
@@ -3937,7 +3943,7 @@ def pilot_portfolio_delete(item_id):
                 os.remove(os.path.join(UPLOAD_DIR, item["thumb_filename"]))
             except OSError:
                 pass
-        flash("Realisation retiree.", "info")
+        flash(i18n.t("fl.portfolio_removed", getattr(g, "lang", i18n.DEFAULT)), "info")
     return redirect(url_for("pilot_portfolio"))
 
 
@@ -3999,7 +4005,7 @@ def mission_create():
                      1 if is_private else 0, mission_id),
                 )
         except Exception as exc:  # garde large : on remonte un message clair a l'UI
-            flash(f"Mission invalide: {exc}", "error")
+            flash(i18n.t("fl.mission_invalid", getattr(g, "lang", i18n.DEFAULT), error=exc), "error")
             return render_template("mission_create.html", form=request.form)
         # Pilote vise : courriel de demande directe, comme promis sur le
         # formulaire. Diffusion aux pilotes du rayon seulement si la mission
@@ -4023,9 +4029,9 @@ def mission_create():
         except Exception as exc:
             log.warning("alertes mission %s echouees: %s", mission_id, exc)
         if is_private:
-            flash("Demande envoyée au pilote.", "success")
+            flash(i18n.t("fl.request_sent_to_pilot", getattr(g, "lang", i18n.DEFAULT)), "success")
         else:
-            flash("Mission publiee.", "success")
+            flash(i18n.t("fl.mission_published", getattr(g, "lang", i18n.DEFAULT)), "success")
             _ping_index([f"/missions/{mission_id}", "/missions"])
         return redirect(url_for("mission_detail", mission_id=mission_id))
     target_pilot = None
@@ -4073,10 +4079,10 @@ def mission_close(mission_id):
     if not m or m["client_user_id"] != g.user["id"]:
         abort(403)
     if m["status"] != "open":
-        flash("Seule une mission encore ouverte peut être annulée.", "error")
+        flash(i18n.t("fl.mission_close_only_open", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(url_for("mission_detail", mission_id=mission_id))
     services.update_mission_status(mission_id, "cancelled")
-    flash("Mission annulee.", "info")
+    flash(i18n.t("fl.mission_cancelled", getattr(g, "lang", i18n.DEFAULT)), "info")
     return redirect(url_for("mission_detail", mission_id=mission_id))
 
 
@@ -4089,7 +4095,7 @@ def mission_close(mission_id):
 @security.rate_limit(per_minute=20, per_hour=100)
 def bid_place(mission_id):
     if g.user["role"] not in ("pilot", "both"):
-        flash("Seuls les pilotes peuvent soumissionner.", "error")
+        flash(i18n.t("fl.bid_pilots_only", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(url_for("mission_detail", mission_id=mission_id))
     _m = db.fetchone("SELECT client_user_id, is_private, targeted_pilot_id FROM missions WHERE id=?",
                      (mission_id,))
@@ -4100,17 +4106,13 @@ def bid_place(mission_id):
         return redirect(url_for("mission_detail", mission_id=mission_id))
     price = _to_float(request.form.get("price"))
     if not price or price <= 0:
-        flash("Tarif invalide.", "error")
+        flash(i18n.t("fl.bid_price_invalid", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(url_for("mission_detail", mission_id=mission_id))
     description = (request.form.get("description") or "").strip()[:5000]
     # Devis minimal obligatoire : description >= 30 caracteres. Le pilote
     # ne peut pas lacher un prix sec, le client doit pouvoir comparer.
     if len(description) < 30:
-        flash(
-            "Decrivez votre devis en au moins 30 caracteres "
-            "(approche, materiel, deroule).",
-            "error",
-        )
+        flash(i18n.t("fl.bid_description_short", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(url_for("mission_detail", mission_id=mission_id))
     try:
         services.place_bid(
@@ -4127,7 +4129,7 @@ def bid_place(mission_id):
     except (LookupError, ValueError) as exc:
         flash(str(exc), "error")
         return redirect(url_for("mission_detail", mission_id=mission_id))
-    flash("Devis envoye au client.", "success")
+    flash(i18n.t("fl.bid_sent", getattr(g, "lang", i18n.DEFAULT)), "success")
     return redirect(url_for("mission_detail", mission_id=mission_id))
 
 
@@ -4147,7 +4149,7 @@ def bid_accept(mission_id, bid_id):
     except (LookupError, ValueError) as exc:
         flash(str(exc), "error")
         return redirect(url_for("mission_detail", mission_id=mission_id))
-    flash("Devis valide, reservation creee.", "success")
+    flash(i18n.t("fl.bid_accepted", getattr(g, "lang", i18n.DEFAULT)), "success")
     return redirect(url_for("booking_detail", booking_id=booking_id))
 
 
@@ -4159,9 +4161,9 @@ def bid_reject(mission_id, bid_id):
     peut alors reviser et resoumettre un nouveau devis."""
     reason = (request.form.get("reason") or "").strip()
     if services.reject_bid(mission_id, bid_id, g.user["id"], reason=reason):
-        flash("Devis refuse. Le pilote pourra proposer une revision.", "info")
+        flash(i18n.t("fl.bid_rejected", getattr(g, "lang", i18n.DEFAULT)), "info")
     else:
-        flash("Impossible de refuser ce devis.", "error")
+        flash(i18n.t("fl.bid_reject_failed", getattr(g, "lang", i18n.DEFAULT)), "error")
     return redirect(url_for("mission_detail", mission_id=mission_id))
 
 
@@ -4246,21 +4248,20 @@ def booking_cancel_client(booking_id):
         booking_id, g.user["id"], reason=reason,
     )
     if not result.get("ok"):
-        flash(result.get("reason") or "Annulation refusee.", "error")
+        flash(result.get("reason") or i18n.t("fl.cancel_refused", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(url_for("booking_detail", booking_id=booking_id))
     if not result.get("paid"):
-        flash("Réservation annulée (aucun paiement n'avait été effectué).", "success")
+        flash(i18n.t("fl.booking_cancelled_unpaid", getattr(g, "lang", i18n.DEFAULT)), "success")
         return redirect(url_for("booking_detail", booking_id=booking_id))
-    parts = []
+    refund = f"{result['refund_amount']:.2f}"
     if result["fee_amount"] > 0:
-        quand = "annulation à moins de 24 h" if result["is_late"] else "dédommagement"
-        parts.append(f"{quand} : {result['fee_amount']:.2f} versés au pilote")
-    if parts:
-        flash(f"Réservation annulée — {' ; '.join(parts)} ; "
-              f"{result['refund_amount']:.2f} remboursés.", "info")
+        # Une phrase entière par cas : part du pilote (annulation tardive ou
+        # dédommagement), puis ce qui revient au client.
+        flash(i18n.t("fl.booking_cancelled_late" if result["is_late"] else "fl.booking_cancelled_fee",
+                     getattr(g, "lang", i18n.DEFAULT),
+                     amount=f"{result['fee_amount']:.2f}", refund=refund), "info")
     else:
-        flash(f"Réservation annulée. Remboursement intégral : "
-              f"{result['refund_amount']:.2f}.", "success")
+        flash(i18n.t("fl.booking_cancelled_refund", getattr(g, "lang", i18n.DEFAULT), refund=refund), "success")
     return redirect(url_for("booking_detail", booking_id=booking_id))
 
 
@@ -4272,13 +4273,13 @@ def booking_cancel_pilot(booking_id):
     reason = (request.form.get("reason") or "").strip()
     result = services.cancel_booking_by_pilot(booking_id, g.user["id"], reason=reason)
     if not result.get("ok"):
-        flash(result.get("reason") or "Désistement refusé.", "error")
+        flash(result.get("reason") or i18n.t("fl.withdraw_refused", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(url_for("booking_detail", booking_id=booking_id))
     if result.get("paid"):
-        flash(f"Vous vous êtes désisté. Le client est remboursé intégralement "
-              f"({result['refund_amount']:.2f}) et la mission est remise en ligne.", "info")
+        flash(i18n.t("fl.withdrawn_refunded", getattr(g, "lang", i18n.DEFAULT),
+                     refund=f"{result['refund_amount']:.2f}"), "info")
     else:
-        flash("Vous vous êtes désisté. La mission est remise en ligne.", "info")
+        flash(i18n.t("fl.withdrawn", getattr(g, "lang", i18n.DEFAULT)), "info")
     return redirect(url_for("booking_detail", booking_id=booking_id))
 
 
@@ -4291,7 +4292,7 @@ def booking_review(booking_id):
     if g.user["id"] not in (booking["client_user_id"], booking["pilot_user_id"]):
         abort(403)
     if booking["status"] != "completed":
-        flash("Un avis ne peut être publié qu'après la mission terminée.", "error")
+        flash(i18n.t("fl.review_after_completion", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(url_for("booking_detail", booking_id=booking_id))
     target = booking["pilot_user_id"] if g.user["id"] == booking["client_user_id"] else booking["client_user_id"]
     try:
@@ -4305,7 +4306,7 @@ def booking_review(booking_id):
     except ValueError as exc:
         flash(str(exc), "error")
         return redirect(url_for("booking_detail", booking_id=booking_id))
-    flash("Merci pour votre avis.", "success")
+    flash(i18n.t("fl.review_thanks", getattr(g, "lang", i18n.DEFAULT)), "success")
     return redirect(url_for("booking_detail", booking_id=booking_id))
 
 
@@ -4331,20 +4332,20 @@ def booking_deliverable_upload(booking_id):
     if g.user["id"] != booking["pilot_user_id"]:
         abort(403)
     if booking["status"] not in ("funded", "in_progress", "completed"):
-        flash("Livrables acceptes uniquement apres financement de la mission.", "error")
+        flash(i18n.t("fl.deliverables_after_funding", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(url_for("booking_detail", booking_id=booking_id))
 
     files = [f for f in request.files.getlist("file") if f and f.filename][:50]
     back = url_for("booking_detail", booking_id=booking_id) + "#livrables"
     if not files:
-        flash("Aucun fichier sélectionné.", "error")
+        flash(i18n.t("fl.no_file_selected", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(back)
     label = (request.form.get("label") or "").strip()
     added, refused = 0, []
     for f in files:
         ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
         if ext not in ALLOWED_DELIVERABLE_EXT:
-            refused.append(f"{f.filename} : format non accepté")
+            refused.append(i18n.t("fl.deliverable_bad_format", getattr(g, "lang", i18n.DEFAULT), name=f.filename))
             continue
         # Taille : Flask MAX_CONTENT_LENGTH garde un filet global, on veut un
         # message metier propre ici.
@@ -4352,7 +4353,8 @@ def booking_deliverable_upload(booking_id):
         size = f.stream.tell()
         f.stream.seek(0)
         if size > MAX_DELIVERABLE_MB * 1024 * 1024:
-            refused.append(f"{f.filename} : trop lourd (max {MAX_DELIVERABLE_MB} Mo)")
+            refused.append(i18n.t("fl.deliverable_too_big", getattr(g, "lang", i18n.DEFAULT),
+                                  name=f.filename, mb=MAX_DELIVERABLE_MB))
             continue
         safe_base = "".join(c for c in f.filename if c.isalnum() or c in "._-")[:80] or "file"
         stored = f"booking_{booking_id}/{int(time.time())}_{secrets.token_hex(3)}_{safe_base}"
@@ -4372,7 +4374,7 @@ def booking_deliverable_upload(booking_id):
             videos.ensure_poster(stored)
         added += 1
     if added:
-        flash(f"{added} livrable(s) téléversé(s).", "success")
+        flash(i18n.t("fl.deliverables_uploaded", getattr(g, "lang", i18n.DEFAULT), n=added), "success")
     for msg in refused[:5]:
         flash(msg, "error")
     return redirect(back)
@@ -4468,7 +4470,7 @@ def booking_deliverable_delete(booking_id, deliv_id):
     if booking["status"] in DELIVERABLES_LOCKED:
         # Mission soldee (ou en litige) : les livrables sont la preuve de la
         # livraison et ce que le client a paye. Plus de suppression.
-        flash("Mission soldée : les livrables sont verrouillés et ne peuvent plus être supprimés.", "error")
+        flash(i18n.t("fl.deliverables_locked", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(url_for("booking_detail", booking_id=booking_id) + "#livrables")
     d = services.delete_deliverable(deliv_id, g.user["id"])
     if d:
@@ -4476,9 +4478,9 @@ def booking_deliverable_delete(booking_id, deliv_id):
             os.remove(os.path.join(UPLOAD_DIR, d["stored_filename"]))
         except OSError:
             pass
-        flash("Livrable supprime.", "info")
+        flash(i18n.t("fl.deliverable_deleted", getattr(g, "lang", i18n.DEFAULT)), "info")
     else:
-        flash("Livrable introuvable.", "error")
+        flash(i18n.t("fl.deliverable_not_found", getattr(g, "lang", i18n.DEFAULT)), "error")
     return redirect(url_for("booking_detail", booking_id=booking_id))
 
 
@@ -4697,12 +4699,13 @@ def _save_message_attachment(user_id, f, funded):
     ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
     allowed = _MSG_ATT_EXT if funded else _MSG_ATT_EXT_PREPAY
     if ext not in allowed:
-        return None, "Pièce jointe refusée : formats acceptés " + ", ".join(sorted(allowed)) + "."
+        return None, i18n.t("fl.attachment_bad_format", getattr(g, "lang", i18n.DEFAULT),
+                            formats=", ".join(sorted(allowed)))
     f.stream.seek(0, os.SEEK_END)
     size = f.stream.tell()
     f.stream.seek(0)
     if size > _MSG_ATT_MAX_MB * 1024 * 1024:
-        return None, f"Pièce jointe trop lourde (max {_MSG_ATT_MAX_MB} Mo). Pour les livrables, utilisez la page de la réservation."
+        return None, i18n.t("fl.attachment_too_big", getattr(g, "lang", i18n.DEFAULT), mb=_MSG_ATT_MAX_MB)
     safe_base = "".join(c for c in f.filename if c.isalnum() or c in "._-")[:80] or "fichier"
     folder = f"msg_u{user_id}"
     os.makedirs(os.path.join(UPLOAD_DIR, folder), exist_ok=True)
@@ -4797,7 +4800,7 @@ def mission_message(mission_id):
         )
         ok, reason = services.message_passes_filter(body, bool(funded)) if body else (True, None)
         if not ok:
-            flash(reason or "Message bloqué.", "error")
+            flash(reason or i18n.t("fl.message_blocked", getattr(g, "lang", i18n.DEFAULT)), "error")
             return redirect(request.referrer or url_for("dashboard"))
         att, err = _save_message_attachment(g.user["id"], upload, bool(funded))
         if err:
@@ -4891,7 +4894,7 @@ def contact_message(client_id, pilot_id):
     # qu'aucune reservation payee ne lie les deux personnes.
     ok, reason = services.message_passes_filter(body, conv["funded"]) if body else (True, None)
     if not ok:
-        flash(reason or "Message bloqué.", "error")
+        flash(reason or i18n.t("fl.message_blocked", lang), "error")
         return back
     att, err = _save_message_attachment(g.user["id"], upload, conv["funded"])
     if err:
@@ -5012,15 +5015,7 @@ def stripe_onboard():
     if not config.STRIPE_CONNECT_ENABLED:
         # Connect pas encore actif cote plateforme : on n'envoie personne vers un
         # onboarding qui echouerait. Message clair, paiement en direct pour l'instant.
-        _fr = getattr(g, "lang", i18n.DEFAULT) == "fr"
-        flash(
-            "Pour l'instant, le paiement se règle directement avec le client. Les "
-            "versements automatiques (avec la commission AubePilot) arrivent bientôt — "
-            "rien à configurer de votre côté." if _fr else
-            "For now, payment is arranged directly with the client. Automatic payouts "
-            "(with the AubePilot commission) are coming soon — nothing to set up on your side.",
-            "info",
-        )
+        flash(i18n.t("fl.stripe_direct_for_now", getattr(g, "lang", i18n.DEFAULT)), "info")
         return redirect(url_for("pilot_edit"))
     profile = services.get_pilot_profile(user["id"])
     account_id = profile.get("stripe_account_id") if profile else None
@@ -5035,22 +5030,13 @@ def stripe_onboard():
         # casse. Le pilote peut proposer des devis, mais aucun outil de
         # versement manuel n'existe : ni devis ni paiement, messagerie seulement.
         # Cf. payments.country_is_payable / bandeau base.html.
-        flash(
-            "Les paiements Stripe ne sont pas encore disponibles dans votre "
-            "pays. Votre fiche reste visible et vous pouvez proposer des devis, "
-            "mais un client ne peut pas encore vous payer par AubePilot. Si "
-            "votre pays est incorrect, corrigez-le dans votre profil.",
-            "info",
-        )
+        flash(i18n.t("fl.stripe_country_unsupported", getattr(g, "lang", i18n.DEFAULT)), "info")
         return redirect(url_for("pilot_edit"))
     except Exception as exc:
         # Ex. Connect pas encore active sur le compte Stripe -> message clair
         # au lieu d'un 500. Cf. dashboard.stripe.com/connect.
         log.error("stripe onboarding failed for user=%s : %s", user["id"], exc)
-        flash("L'activation Stripe est momentanément indisponible "
-              "(la plateforme finalise sa configuration de paiement). "
-              "Réessayez d'ici peu — vous serez prévenu dès que c'est prêt.",
-              "error")
+        flash(i18n.t("fl.stripe_onboarding_unavailable", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(url_for("pilot_edit"))
     return redirect(url)
 
@@ -5093,9 +5079,9 @@ def stripe_return():
             user["id"], st["charges_enabled"], st["payouts_enabled"]
         )
         if st["charges_enabled"]:
-            flash("Compte Stripe activé. Vous pouvez accepter des missions payées.", "success")
+            flash(i18n.t("fl.stripe_activated", getattr(g, "lang", i18n.DEFAULT)), "success")
         else:
-            flash("Compte Stripe en attente de validation. Revenez plus tard.", "info")
+            flash(i18n.t("fl.stripe_pending", getattr(g, "lang", i18n.DEFAULT)), "info")
     return redirect(url_for("pilot_edit"))
 
 
@@ -5120,29 +5106,21 @@ def booking_pay(booking_id):
     if not booking or booking["client_user_id"] != g.user["id"]:
         abort(403)
     if booking["status"] != "pending_payment":
-        flash(f"Cette réservation n'est plus à payer (statut : {booking['status']}).", "info")
+        flash(i18n.t("fl.booking_not_payable_status", getattr(g, "lang", i18n.DEFAULT),
+                     status=booking["status"]), "info")
         return redirect(url_for("booking_detail", booking_id=booking_id))
     if config.PAYMENTS_PAUSED:
         flash(i18n.t("pay.paused_p", getattr(g, "lang", i18n.DEFAULT)), "info")
         return redirect(url_for("booking_detail", booking_id=booking_id))
     if not payments.is_available():
-        flash(
-            "Le paiement en ligne est temporairement indisponible. "
-            "Aucun débit n'a été effectué.",
-            "error",
-        )
+        flash(i18n.t("fl.payment_temporarily_unavailable", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(url_for("booking_detail", booking_id=booking_id))
 
     if not config.STRIPE_CONNECT_ENABLED:
         # Connect ferme cote plateforme : ce n'est pas au pilote qu'il faut le
         # reprocher, et lui envoyer un courriel « finalisez Stripe » serait lui
         # demander l'impossible.
-        flash(
-            "Le paiement en ligne n'est pas encore ouvert sur AubePilot. "
-            "Convenez du règlement directement avec le pilote : la réservation "
-            "reste enregistrée ici, avec le devis et la messagerie.",
-            "info",
-        )
+        flash(i18n.t("fl.payment_not_open", getattr(g, "lang", i18n.DEFAULT)), "info")
         return redirect(url_for("booking_detail", booking_id=booking_id))
 
     # Pilote dans un pays ou Stripe ne verse pas depuis le Canada : aucun
@@ -5162,7 +5140,7 @@ def booking_pay(booking_id):
     # attente) : on n'encaisse pas un argent qu'on ne pourrait pas verser.
     if not pilot_acc or services.pilot_payment_state(
             services.get_pilot_profile(booking["pilot_user_id"])) == "pending":
-        flash("Le pilote n'a pas finalisé son inscription Stripe, il a été notifié.", "error")
+        flash(i18n.t("fl.pilot_stripe_incomplete", getattr(g, "lang", i18n.DEFAULT)), "error")
         try:
             import mailer
             pilot = db.fetchone(
@@ -5203,7 +5181,7 @@ def booking_pay(booking_id):
             tax_lines=tax_lines,
         )
     except payments.PaymentUnavailableError:
-        flash("Le paiement en ligne est indisponible. Aucun débit n'a été effectué.", "error")
+        flash(i18n.t("fl.payment_unavailable", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(url_for("booking_detail", booking_id=booking_id))
     services.attach_payment_session(booking_id, session_id)
     return redirect(url)
@@ -5221,11 +5199,9 @@ def booking_settle_offline(booking_id):
     if not booking or booking["client_user_id"] != g.user["id"]:
         abort(403)
     if services.mark_booking_settled_offline(booking_id, g.user["id"]):
-        flash("Règlement noté. La mission peut avancer ; vous pourrez la "
-              "valider et laisser un avis une fois les fichiers reçus. "
-              "AubePilot ne prélève aucune commission sur ce règlement.", "success")
+        flash(i18n.t("fl.settled_offline", getattr(g, "lang", i18n.DEFAULT)), "success")
     else:
-        flash("Cette réservation n'est plus en attente de paiement.", "info")
+        flash(i18n.t("fl.booking_not_pending_payment", getattr(g, "lang", i18n.DEFAULT)), "info")
     return redirect(url_for("booking_detail", booking_id=booking_id))
 
 
@@ -5262,25 +5238,29 @@ def pilot_campaign():
         action = request.form.get("action") or "save"
         if action == "close" and campaign:
             services.close_campaign(campaign["id"], user["id"])
-            flash("Collecte clôturée. Les contributions déjà versées vous restent acquises.", "info")
+            flash(i18n.t("fl.campaign_closed", getattr(g, "lang", i18n.DEFAULT)), "info")
             return redirect(url_for("pilot_campaign"))
         if not can_open and not campaign:
-            flash("Une collecte demande un brevet vérifié.", "error")
+            flash(i18n.t("fl.campaign_needs_licence", getattr(g, "lang", i18n.DEFAULT)), "error")
             return redirect(url_for("pilot_campaign"))
         champs = dict(title=request.form.get("title") or "", equipment=request.form.get("equipment") or "",
                       reason=request.form.get("reason") or "", goal_amount=request.form.get("goal_amount"))
         erreurs = services.validate_campaign(**champs)
         if erreurs:
-            libelles = {"title": "un titre (8 caractères ou plus)", "equipment": "le matériel à financer",
-                        "reason": "une explication d'au moins 80 caractères", "goal": f"un objectif entre {int(config.CAMPAIGN_GOAL_MIN)} et {int(config.CAMPAIGN_GOAL_MAX)}"}
-            flash("Il manque : " + ", ".join(libelles[e] for e in erreurs) + ".", "error")
+            _lang = getattr(g, "lang", i18n.DEFAULT)
+            libelles = {"title": i18n.t("fl.campaign_need_title", _lang),
+                        "equipment": i18n.t("fl.campaign_need_equipment", _lang),
+                        "reason": i18n.t("fl.campaign_need_reason", _lang),
+                        "goal": i18n.t("fl.campaign_need_goal", _lang, min=int(config.CAMPAIGN_GOAL_MIN),
+                                       max=int(config.CAMPAIGN_GOAL_MAX))}
+            flash(i18n.t("fl.campaign_missing", _lang, items=", ".join(libelles[e] for e in erreurs)), "error")
             return redirect(url_for("pilot_campaign"))
         if campaign:
             services.update_campaign(campaign["id"], user["id"], **champs)
-            flash("Collecte mise à jour.", "success")
+            flash(i18n.t("fl.campaign_updated", getattr(g, "lang", i18n.DEFAULT)), "success")
         else:
             services.create_campaign(user["id"], currency=(profile or {}).get("p_currency") or "CAD", **champs)
-            flash("Collecte ouverte. Elle apparaît sur votre fiche publique ; partagez-la.", "success")
+            flash(i18n.t("fl.campaign_opened", getattr(g, "lang", i18n.DEFAULT)), "success")
             _ping_index([f"/pilotes/{user['id']}"])
         return redirect(url_for("pilot_campaign"))
     return render_template(
@@ -5302,12 +5282,14 @@ def campaign_contribute(user_id):
     if not campaign:
         abort(404)
     if not _contributions_open_for(services.get_pilot_profile(user_id)):
-        flash("Les contributions en ligne ne sont pas encore ouvertes pour cette collecte. Aucun débit n'a été effectué.", "error")
+        flash(i18n.t("fl.contributions_closed", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(url_for("pilot_detail", user_id=user_id) + "#soutenir")
     # Un montant libre saisi l'emporte sur le bouton coche
     amount = _to_float(request.form.get("amount_other")) or _to_float(request.form.get("amount"))
     if amount is None or not (config.CONTRIBUTION_MIN <= amount <= config.CONTRIBUTION_MAX):
-        flash(f"Montant entre {int(config.CONTRIBUTION_MIN)} et {int(config.CONTRIBUTION_MAX)} {campaign['currency']}.", "error")
+        flash(i18n.t("fl.contribution_amount_range", getattr(g, "lang", i18n.DEFAULT),
+                     min=int(config.CONTRIBUTION_MIN), max=int(config.CONTRIBUTION_MAX),
+                     currency=campaign["currency"]), "error")
         return redirect(url_for("pilot_detail", user_id=user_id) + "#soutenir")
     u = getattr(g, "user", None)
     cid = services.create_contribution(
@@ -5319,7 +5301,7 @@ def campaign_contribute(user_id):
         is_public=not _to_bool(request.form.get("anonymous")),
     )
     if not cid:
-        flash("Contribution impossible pour le moment.", "error")
+        flash(i18n.t("fl.contribution_failed", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(url_for("pilot_detail", user_id=user_id) + "#soutenir")
     try:
         session_id, url = payments.create_contribution_session(
@@ -5330,7 +5312,7 @@ def campaign_contribute(user_id):
             supporter_email=(u["email"] if u else (request.form.get("supporter_email") or None)),
         )
     except payments.PaymentUnavailableError:
-        flash("Le paiement en ligne est indisponible. Aucun débit n'a été effectué.", "error")
+        flash(i18n.t("fl.payment_unavailable", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(url_for("pilot_detail", user_id=user_id) + "#soutenir")
     services.attach_contribution_session(cid, session_id)
     return redirect(url)
@@ -5501,7 +5483,7 @@ def _stripe_webhook(secret):
 @auth.login_required
 def booking_confirm(booking_id):
     if services.confirm_completion(booking_id, g.user["id"]):
-        flash("Mission validée. Le pilote a été payé.", "success")
+        flash(i18n.t("fl.mission_validated", getattr(g, "lang", i18n.DEFAULT)), "success")
         return redirect(url_for("booking_detail", booking_id=booking_id))
     booking = services.get_booking(booking_id)
     if (booking and booking["client_user_id"] == g.user["id"]
@@ -5510,11 +5492,9 @@ def booking_confirm(booking_id):
         # echoue (Stripe indisponible, compte pilote incomplet). Rien n'est
         # perdu, les fonds restent sous sequestre ; l'auto-liberation rejouera.
         log.error("validation booking=%s : virement au pilote non effectue", booking_id)
-        flash("La mission n'a pas pu être clôturée : le virement au pilote a été refusé "
-              "par Stripe. Vos fonds restent sous séquestre, rien n'est perdu. "
-              "Réessayez dans quelques minutes ; nous avons été prévenus.", "error")
+        flash(i18n.t("fl.transfer_refused", getattr(g, "lang", i18n.DEFAULT)), "error")
     else:
-        flash("Impossible de valider la mission (statut ou droits).", "error")
+        flash(i18n.t("fl.validate_failed", getattr(g, "lang", i18n.DEFAULT)), "error")
     return redirect(url_for("booking_detail", booking_id=booking_id))
 
 
@@ -5523,9 +5503,9 @@ def booking_confirm(booking_id):
 def booking_dispute_open(booking_id):
     reason = (request.form.get("reason") or "").strip()
     if services.open_dispute(booking_id, g.user["id"], reason):
-        flash("Litige ouvert. L'équipe AubePilot prend contact sous 48 h.", "info")
+        flash(i18n.t("fl.dispute_opened", getattr(g, "lang", i18n.DEFAULT)), "info")
     else:
-        flash("Impossible d'ouvrir un litige sur cette réservation.", "error")
+        flash(i18n.t("fl.dispute_failed", getattr(g, "lang", i18n.DEFAULT)), "error")
     return redirect(url_for("booking_detail", booking_id=booking_id))
 
 
@@ -5663,12 +5643,14 @@ _NOINDEX = {"robots": "noindex, nofollow"}
 
 @app.errorhandler(404)
 def _404(_e):
-    return render_template("error.html", seo=_NOINDEX, code=404, message="Page introuvable."), 404
+    return render_template("error.html", seo=_NOINDEX, code=404,
+                           message=i18n.t("fl.err_not_found", getattr(g, "lang", i18n.DEFAULT))), 404
 
 
 @app.errorhandler(403)
 def _403(_e):
-    return render_template("error.html", seo=_NOINDEX, code=403, message="Acces refuse."), 403
+    return render_template("error.html", seo=_NOINDEX, code=403,
+                           message=i18n.t("fl.err_forbidden", getattr(g, "lang", i18n.DEFAULT))), 403
 
 
 @app.errorhandler(413)
@@ -5676,7 +5658,9 @@ def _413(_e):
     # MAX_CONTENT_LENGTH = max(MAX_UPLOAD_MB, MAX_DELIVERABLE_MB) : on affiche
     # le vrai plafond global, pas l'ancien 10 Mo trompeur. Les routes (portfolio
     # 200 Mo, livrables 1 Go) renvoient deja leur propre message plus precis.
-    return render_template("error.html", seo=_NOINDEX, code=413, message=f"Fichier trop volumineux (max {MAX_DELIVERABLE_MB} Mo)."), 413
+    return render_template("error.html", seo=_NOINDEX, code=413,
+                           message=i18n.t("fl.err_too_large", getattr(g, "lang", i18n.DEFAULT),
+                                          mb=MAX_DELIVERABLE_MB)), 413
 
 
 @app.context_processor

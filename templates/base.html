@@ -80,7 +80,7 @@
   </script>
   {# Polices servies par le site (scripts/self_host_fonts.py) : rien chez Google. #}
   <link rel="stylesheet" href="{{ static_v('css/fonts.css') }}">
-  {% set _script_font = {'ur': 'ur', 'ar': 'arab', 'fa': 'arab', 'bn': 'bn', 'am': 'am', 'ta': 'ta', 'th': 'th'}.get(lang) %}
+  {% set _script_font = {'ur': 'ur', 'ar': 'arab', 'fa': 'arab', 'ps': 'arab', 'bn': 'bn', 'am': 'am', 'ta': 'ta', 'th': 'th'}.get(lang) %}
   {% if _script_font %}<link rel="stylesheet" href="{{ static_v('css/fonts-' ~ _script_font ~ '.css') }}">{% endif %}
   <link rel="stylesheet" href="{{ static_v('css/style.css') }}">
 </head>
@@ -234,7 +234,7 @@
     </nav>
     {% endif %}
   </div>
-  <nav class="footer-legal" aria-label="Mentions légales">
+  <nav class="footer-legal" aria-label="{{ t('footer.legal') }}">
     <a href="{{ url_for('page_privacy') }}" class="muted">{{ t('footer.privacy') }}</a>
     <a href="{{ url_for('page_legal') }}" class="muted">{{ t('footer.legal') }}</a>
     <a href="{{ url_for('page_terms') }}" class="muted">{{ t('footer.terms') }}</a>
@@ -255,7 +255,7 @@
 {# Barre d'onglets mobile (≤760px) : navigation principale style app native.
    Pas dans l'application Flutter : elle a la sienne (voir _in_app). #}
 {% if not in_app %}
-<nav class="mobile-tabs" aria-label="Navigation">
+<nav class="mobile-tabs" aria-label="{{ t('pg.nav_label') }}">
   <a href="{{ url_for('index') }}" class="{{ 'on' if request.endpoint == 'index' else '' }}">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v11h5v-6h4v6h5V10"/></svg>
     <span>{{ t('nav.home') }}</span>
@@ -362,7 +362,7 @@ document.addEventListener('click', function (e) {
   input.type = visible ? 'password' : 'text';
   var maintenantVisible = !visible;
   b.setAttribute('aria-pressed', maintenantVisible ? 'true' : 'false');
-  b.setAttribute('aria-label', maintenantVisible ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+  b.setAttribute('aria-label', maintenantVisible ? {{ t('pg.hide_password')|tojson }} : {{ t('register.show_password')|tojson }});
   // Sur un <svg> (SVGElement) la propriété .hidden ne reflète pas l'attribut :
   // on bascule donc l'attribut « hidden » explicitement.
   var on = champ.querySelector('[data-eye="on"]');

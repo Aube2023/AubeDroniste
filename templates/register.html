@@ -10,7 +10,7 @@
 {% set sel_kind = f.get('kind') or request.args.get('kind', 'pro') %}
 {% set eye_on %}<svg data-eye="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 12S5 5 12 5s10.5 7 10.5 7-3.5 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg><svg data-eye="off" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 6.1A10.7 10.7 0 0 1 12 6c7 0 10.5 6 10.5 6a17.4 17.4 0 0 1-3.4 4.3M6.2 6.2A17.3 17.3 0 0 0 1.5 12S5 18 12 18a10.4 10.4 0 0 0 4-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>{% endset %}
 
-<section class="wizard-page">
+<section class="wizard-page fond-aube">
   <header class="wizard-head">
     <span class="eyebrow">{{ t('register.eyebrow') }}</span>
     <h1>{{ t('register.h1_simple') }}</h1>
@@ -67,7 +67,7 @@
             <input name="website" type="url" value="{{ f.get('website', '') }}" placeholder="https://">
           </label>
           <label class="wl" id="reg-programs"><span class="lbl"><span data-kl="school">{{ t('register.school_courses') }}</span><span data-kl="shop" hidden>{{ t('register.shop_products') }}</span> <em>({{ t('register.one_per_line_optional') }})</em></span>
-            <textarea name="school_programs" rows="3" maxlength="2000" placeholder="Opérations de base (Transports Canada)&#10;Opérations avancées (Transports Canada)&#10;A2 / STS (EASA)">{{ f.get('school_programs', '') }}</textarea>
+            <textarea name="school_programs" rows="3" maxlength="2000" placeholder="{{ t('pg.programs_ph') }}">{{ f.get('school_programs', '') }}</textarea>
           </label>
         </div>
       </div>
@@ -82,7 +82,7 @@
         </label>
         <label class="wl"><span class="lbl">{{ t('register.username') }} <abbr class="req" title="{{ t('register.required') }}">*</abbr> <em>({{ t('register.aubemail_address')|lower }})</em></span>
           <span class="input-suffix">
-            <input name="username" id="reg-username" required minlength="3" maxlength="32" pattern="[a-z0-9_]{3,32}" value="{{ f.get('username', '') }}" placeholder="sophie_tremblay" title="3 à 32 caractères : lettres minuscules, chiffres et « _ » uniquement" autocomplete="username">
+            <input name="username" id="reg-username" required minlength="3" maxlength="32" pattern="[a-z0-9_]{3,32}" value="{{ f.get('username', '') }}" placeholder="sophie_tremblay" title="{{ t('pg.username_rule') }}" autocomplete="username">
             <span>@aubemail.com</span>
           </span>
         </label>

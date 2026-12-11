@@ -24,7 +24,7 @@
                 hint=t('tpl.file_field', mb=max_mb)) }}
     <p class="muted small" style="margin: 6px 0 12px;">
       {{ t('tpl.photos_illimitees') }}
-      {% if max_videos %}{{ t('tpl.videos') }}&nbsp;: {{ video_count }}/{{ max_videos }}
+      {% if max_videos %}{{ t('tpl.videos') }}{{ colon }} {{ video_count }}/{{ max_videos }}
         {% if video_count >= max_videos %}({{ t('tpl.limite_atteinte_supprime_en_une_pour') }}){% endif %}
         <br>{{ t('plus.video_limit_why', n=max_videos) }}
       {% else %}{{ t('tpl.videos_illimitees') }}{% endif %}

@@ -31,7 +31,9 @@ SUPPORTED = ("fr", "en", "es", "ru", "hi", "uk", "tr", "ur", "bn", "ar", "pt", "
              "zh", "ja", "it", "sw", "tl", "fa", "ko", "pl",
              "am", "ne", "th", "ta", "he", "ha", "nl", "el", "ro",
              "sv", "cs", "hu", "da", "fi", "nb",
-             "sk", "bg", "hr", "sl", "lt", "lv", "et")
+             "sk", "bg", "hr", "sl", "lt", "lv", "et",
+             "sr", "ms", "ca", "sq", "mk", "is", "af", "kk", "mr", "ka", "pa", "te", "mn",
+             "tg", "ky", "tk", "ps", "az", "uz", "hy")
 DEFAULT = "fr"
 COOKIE = "aube_lang"
 COOKIE_MAX_AGE = 60 * 60 * 24 * 365  # 1 an
@@ -87,6 +89,28 @@ LANGUAGE_META = {
     "lt": ("Lietuvių",   "🇱🇹"),
     "lv": ("Latviešu",   "🇱🇻"),
     "et": ("Eesti",      "🇪🇪"),
+    # Vingt langues du 2026-12-11 : Balkans et Europe (serbe en alphabet latin),
+    # Asie du Sud-Est, Inde, Caucase, Asie centrale et Afghanistan.
+    "sr": ("Srpski",        "🇷🇸"),
+    "ms": ("Bahasa Melayu", "🇲🇾"),
+    "ca": ("Català",        "🇦🇩"),
+    "sq": ("Shqip",         "🇦🇱"),
+    "mk": ("Македонски",    "🇲🇰"),
+    "is": ("Íslenska",      "🇮🇸"),
+    "af": ("Afrikaans",     "🇿🇦"),
+    "ka": ("ქართული",       "🇬🇪"),
+    "kk": ("Қазақша",       "🇰🇿"),
+    "te": ("తెలుగు",         "🇮🇳"),
+    "mr": ("मराठी",          "🇮🇳"),
+    "pa": ("ਪੰਜਾਬੀ",         "🇮🇳"),
+    "tg": ("Тоҷикӣ",        "🇹🇯"),
+    "uz": ("Oʻzbekcha",     "🇺🇿"),
+    "ky": ("Кыргызча",      "🇰🇬"),
+    "tk": ("Türkmençe",     "🇹🇲"),
+    "ps": ("پښتو",          "🇦🇫"),
+    "az": ("Azərbaycanca",  "🇦🇿"),
+    "mn": ("Монгол",        "🇲🇳"),
+    "hy": ("Հայերեն",       "🇦🇲"),
 }
 
 # Palettes d'accent de l'interface : le nom est celui d'un ciel, la couleur
@@ -122,7 +146,7 @@ def month_year(date_str, lang: str = DEFAULT) -> str:
 
 
 # Langues ecrites de droite a gauche : <html dir="rtl"> + surcharges CSS.
-RTL = ("ur", "ar", "fa", "he")
+RTL = ("ur", "ar", "fa", "he", "ps")
 
 # Locale Open Graph (og:locale) par langue.
 LOCALES = {
@@ -131,6 +155,9 @@ LOCALES = {
     "uk": "uk_UA", "tr": "tr_TR", "ur": "ur_PK", "bn": "bn_BD", "vi": "vi_VN", "id": "id_ID",
     "sv": "sv_SE", "cs": "cs_CZ", "hu": "hu_HU", "da": "da_DK", "fi": "fi_FI", "nb": "nb_NO",
     "sk": "sk_SK", "bg": "bg_BG", "hr": "hr_HR", "sl": "sl_SI", "lt": "lt_LT", "lv": "lv_LV", "et": "et_EE",
+    "sr": "sr_RS", "ms": "ms_MY", "ca": "ca_ES", "sq": "sq_AL", "mk": "mk_MK", "is": "is_IS", "af": "af_ZA",
+    "ka": "ka_GE", "kk": "kk_KZ", "te": "te_IN", "mr": "mr_IN", "pa": "pa_IN", "tg": "tg_TJ", "uz": "uz_UZ",
+    "ky": "ky_KG", "tk": "tk_TM", "ps": "ps_AF", "az": "az_AZ", "mn": "mn_MN", "hy": "hy_AM",
 }
 
 
@@ -2194,7 +2221,7 @@ except (OSError, ValueError) as _exc:
     import logging as _logging
     _logging.getLogger("aubepilot.i18n").error("translations/_croissance.json illisible : %s", _exc)
 
-# Badge, QR code et CV du pilote (reference.py), 44 langues.
+# Badge, QR code et CV du pilote (reference.py), dans toutes les langues du site.
 _REFERENCE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "translations", "_reference.json")
 try:
     with open(_REFERENCE_FILE, encoding="utf-8") as _f:
@@ -2204,10 +2231,38 @@ except (OSError, ValueError) as _exc:
     import logging as _logging
     _logging.getLogger("aubepilot.i18n").error("translations/_reference.json illisible : %s", _exc)
 
+# Textes sortis des gabarits et du code le 2026-12-11 (page d'une mission et
+# devis, reservation, messages d'erreur, FAQ, listes) : ils etaient ecrits en
+# dur en francais, donc en francais dans toutes les langues.
+# translations/_interface.json = {cle: {code: texte}}, meme forme que _jobs.json.
+# Une langue pas encore traduite pour une de ces cles affiche l'ANGLAIS (plus lu
+# que le francais hors francophonie) : liste dans _INTERFACE_EN_ATTENTE, remplie
+# plus bas une fois SUPPORTED connu. Completer avec tools/langue_completer.py.
+_INTERFACE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "translations", "_interface.json")
+_INTERFACE_KEYS = []
+try:
+    with open(_INTERFACE_FILE, encoding="utf-8") as _f:
+        for _key, _entry in json.load(_f).items():
+            if isinstance(_entry, dict):
+                _T.setdefault(_key, {}).update(_entry)
+                _INTERFACE_KEYS.append(_key)
+except (OSError, ValueError) as _exc:
+    import logging as _logging
+    _logging.getLogger("aubepilot.i18n").error("_interface.json illisible : %s", _exc)
+
 EXTRA_LANGS = ("ar", "pt", "de", "vi", "id", "zh", "ja", "it", "sw", "tl", "fa", "ko", "pl",
                "am", "ne", "th", "ta", "he", "ha", "nl", "el", "ro",
                "sv", "cs", "hu", "da", "fi", "nb",
-               "sk", "bg", "hr", "sl", "lt", "lv", "et")
+               "sk", "bg", "hr", "sl", "lt", "lv", "et",
+               "sr", "ms", "ca", "sq", "mk", "is", "af", "kk", "mr", "ka", "pa", "te", "mn",
+               "tg", "ky", "tk", "ps", "az", "uz", "hy")
+# Repli en anglais des cles d'interface pas encore traduites (voir plus haut).
+_INTERFACE_EN_ATTENTE = sorted({_lang for _key in _INTERFACE_KEYS for _lang in SUPPORTED
+                                if not (_T[_key].get(_lang) or "").strip()})
+for _key in _INTERFACE_KEYS:
+    for _lang in _INTERFACE_EN_ATTENTE:
+        if not (_T[_key].get(_lang) or "").strip():
+            _T[_key][_lang] = _T[_key]["en"]
 _TRANSLATIONS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "translations")
 
 
@@ -2229,6 +2284,26 @@ for _code in EXTRA_LANGS:
         MONTHS[_code] = tuple(_data["months"])
     if _data.get("countries"):
         _COUNTRY_NAMES[_code] = dict(_data["countries"])
+
+
+# Ponctuation que les gabarits collent derriere un texte traduit. Elle etait
+# ecrite a la francaise (espace insecable avant « : » et « ? ») dans toutes
+# les langues : « Forgot password ? ».
+_QUESTION_MARKS = {"ar": "؟", "fa": "؟", "ur": "؟", "ps": "؟", "zh": "？", "ja": "？", "el": ";"}
+
+
+def colon(lang: Optional[str] = None) -> str:
+    """Les deux-points a coller derriere un libelle : espace insecable en francais seulement."""
+    return "\u00a0:" if (lang or DEFAULT) == "fr" else ":"
+
+
+def question(text: str, lang: Optional[str] = None) -> str:
+    """Le texte suivi du point d'interrogation de la langue, sauf s'il en porte deja un."""
+    text = (text or "").rstrip()
+    if text.endswith(("?", "؟", "？", ";", "՞")):
+        return text
+    lang = lang or DEFAULT
+    return text + ("\u00a0?" if lang == "fr" else _QUESTION_MARKS.get(lang, "?"))
 
 
 def status_label(code: str, lang: Optional[str] = None) -> str:

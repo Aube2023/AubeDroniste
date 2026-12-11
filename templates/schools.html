@@ -65,7 +65,7 @@
         {% endif %}
         <div>
           <div class="name"><span class="name-text">{{ public_name(p) }}</span> {% if p.is_verified %}<span class="card-badges"><span class="badge verified">{{ t('common.verified') }}</span></span>{% endif %}</div>
-          <div class="loc">{% set _fl = country_flag(p.country) %}{% if _fl %}<span class="cflag" aria-hidden="true">{{ _fl }}</span> {% endif %}{{ p.country }}{% if p.city %} · {{ p.city }}{% endif %}</div>
+          <div class="loc">{% set _fl = country_flag(p.country) %}{% if _fl %}<span class="cflag" aria-hidden="true">{{ _fl }}</span> {% endif %}{{ country_name(p.country) }}{% if p.city %} · {{ p.city }}{% endif %}</div>
           {% if p.school_programs %}
           <div class="headline">{{ p.school_programs.replace('\r', '').split('\n')|reject('equalto', '')|join(' · ') }}</div>
           {% elif p.headline %}

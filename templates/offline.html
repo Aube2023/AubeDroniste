@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Hors ligne — AubePilot</title>
+  <title>{{ t('pg.offline_title') }} — AubePilot</title>
   <meta name="robots" content="noindex">
   <style>
     /* Page autonome : aucun asset requis pour s'afficher (servie par le SW). */
@@ -32,10 +32,10 @@
 <body>
   <div class="wrap">
     <img src="/static/brand/logo-mark-white.svg" alt="" data-hide-on-error>
-    <h1>Vous êtes hors ligne</h1>
-    <p>Impossible de joindre AubePilot pour l'instant. Vérifiez votre connexion, puis réessayez.</p>
-    <p class="en">You're offline — check your connection and try again.</p>
-    <button id="retry">Réessayer</button>
+    <h1>{{ t('pg.offline_h1') }}</h1>
+    <p>{{ t('pg.offline_p') }}</p>
+    {% if lang != 'en' %}<p class="en">You're offline — check your connection and try again.</p>{% endif %}
+    <button id="retry">{{ t('pg.offline_retry') }}</button>
   </div>
   <script nonce="{{ csp_nonce }}">
     // Page autonome (servie hors ligne par le SW), sans app.js : cablage local.

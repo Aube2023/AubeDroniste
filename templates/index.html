@@ -90,7 +90,7 @@
       <div class="body">
         {% if p.avatar_path %}
         <img class="avatar" src="{{ thumb(p.avatar_path, 160) }}"
-             alt="Photo pilote" width="56" height="56" loading="lazy" decoding="async">
+             alt="{{ t('tpl.photo_pilote') }}" width="56" height="56" loading="lazy" decoding="async">
         {% else %}
         <div class="avatar">{{ masked[:1] }}</div>
         {% endif %}
@@ -129,7 +129,7 @@
   <div class="country-grid">
     {% for c in country_breakdown %}
     <a class="country-tile" href="{{ url_for('pilots_search', country=c.country) }}">
-      <div class="country-name">{{ c.country }}</div>
+      <div class="country-name">{{ country_name(c.country) }}</div>
       <div class="country-stats">
         {{ t('tpl.n_pilotes', n=c.pilots) }} ·
         {{ t('tpl.n_missions', n=c.missions) }}
@@ -153,7 +153,7 @@
   <div class="ticker-track">
     {% for i in range(2) %}
       {% for m in latest_missions %}
-        <span class="item"><strong>{{ mission_label(m.mission_type) }}</strong> · {{ m.city or m.country }} · {% if m.budget_max %}≈{{ m.budget_max|int }}{% endif %} {{ m.currency }}{% if m.is_urgent %} · ⚠ {{ t('common.urgent') }}{% endif %}</span>
+        <span class="item"><strong>{{ mission_label(m.mission_type) }}</strong> · {{ m.city or country_name(m.country) }} · {% if m.budget_max %}≈{{ m.budget_max|int }}{% endif %} {{ m.currency }}{% if m.is_urgent %} · ⚠ {{ t('common.urgent') }}{% endif %}</span>
       {% endfor %}
     {% endfor %}
   </div>
@@ -303,7 +303,7 @@
         {% if m.is_urgent %}<span class="tag tag-urgent">⚡ {{ t('common.urgent') }}</span>{% endif %}
       </div>
       <h3>{{ m.title }}</h3>
-      <div class="coords">{{ m.country }}{% if m.city %} · {{ m.city }}{% endif %}</div>
+      <div class="coords">{{ country_name(m.country) }}{% if m.city %} · {{ m.city }}{% endif %}</div>
       <div class="footer">
         <span class="budget">
           {% if m.budget_min and m.budget_max %}{{ m.budget_min|int }}–{{ m.budget_max|int }}{% elif m.budget_max or m.budget_min %}{{ (m.budget_max or m.budget_min)|int }}{% else %}{{ t('common.no_quote') }}{% endif %}

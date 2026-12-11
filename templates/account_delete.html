@@ -1,48 +1,41 @@
 {% extends "base.html" %}
 {# Page publique, sans connexion, exigee par Google Play (« URL de suppression
    du compte ») : comment supprimer son compte dans l'app ou par courriel, ce
-   qui est efface, ce qui est conserve et pourquoi. Bilingue FR / EN sur une
-   seule page, comme les courriels ; les pages legales sont hors i18n. #}
-{% block title %}Supprimer mon compte · AubePilot{% endblock %}
+   qui est efface, ce qui est conserve et pourquoi. Le texte suit la langue du
+   visiteur (cles pg.del_*) ; l'anglais reste ecrit dessous, sauf quand la page
+   est deja en anglais (il y serait en double). #}
+{% block title %}{{ t('tpl.supprimer_mon_compte') }} · AubePilot{% endblock %}
 {% block content %}
 
 <article class="legal-page" style="max-width: 760px; margin: 40px auto; line-height: 1.7;">
 
-<h1>Supprimer mon compte AubePilot</h1>
-<p class="muted small">Delete my AubePilot account · English below</p>
+<h1>{{ t('pg.del_h1') }}</h1>
+{% if lang != 'en' %}<p class="muted small">Delete my AubePilot account · English below</p>{% endif %}
 
-<h2>Depuis l'application ou le site</h2>
+<h2>{{ t('pg.del_app_h2') }}</h2>
 <ol>
-  <li>Connectez-vous, ouvrez <strong>Espace → Paramètres</strong> (<a href="{{ url_for('settings') }}">/espace/parametres</a>).</li>
-  <li>Dans le bloc <strong>« Vos données »</strong>, tapez <code>SUPPRIMER</code> puis appuyez sur <strong>Supprimer mon compte</strong>.</li>
-  <li>La suppression est immédiate. Si une mission ou un paiement est en cours, l'écran l'indique : elle redevient possible dès que c'est terminé.</li>
+  <li>{{ t('pg.del_step_open', url=url_for('settings'))|safe }}</li>
+  <li>{{ t('pg.del_step_type')|safe }}</li>
+  <li>{{ t('pg.del_step_now') }}</li>
 </ol>
 
-<h2>Par courriel</h2>
+<h2>{{ t('pg.del_mail_h2') }}</h2>
 <p>
-Écrivez à <a href="mailto:support@aubemail.com?subject=Suppression%20de%20mon%20compte%20AubePilot">support@aubemail.com</a>
-depuis l'adresse liée à votre compte, en indiquant votre identifiant. Nous confirmons
-la suppression sous 30 jours au plus.
+{{ t('pg.del_mail_p', mailto='mailto:support@aubemail.com?subject=' ~ (t('pg.del_mail_subject')|urlencode))|safe }}
 </p>
 
-<h2>Ce qui est effacé</h2>
+<h2>{{ t('pg.del_erased_h2') }}</h2>
 <p>
-Nom, courriel, téléphone, photo de profil et de couverture, position, présentation,
-offres d'emploi déposées, et tous les documents téléversés : brevets, justificatifs
-d'identité, attestation d'assurance, photos de drones, portfolio, logo d'entreprise.
-Le compte ne peut plus se connecter ni apparaître nulle part (annuaire, carte,
-moteurs de recherche).
+{{ t('pg.del_erased_p') }}
 </p>
 
-<h2>Ce qui est conservé, et pourquoi</h2>
+<h2>{{ t('pg.del_kept_h2') }}</h2>
 <p>
-Les missions, devis, réservations, messages et avis restent, <strong>anonymisés</strong>
-(« Compte supprimé »), pour l'autre partie à la transaction et pour les obligations
-légales (factures, comptabilité). Aucune donnée n'est conservée à des fins de
-marketing. Votre compte AubeMail, lui, se gère sur <a href="https://aubemail.com">aubemail.com</a>.
+{{ t('pg.del_kept_p')|safe }}
 </p>
-<p class="muted small">Détails dans la <a href="{{ url_for('page_privacy') }}#suppression">politique de confidentialité</a>, section 7.</p>
+<p class="muted small">{{ t('pg.del_details', url=url_for('page_privacy') ~ '#suppression')|safe }}</p>
 
+{% if lang != 'en' %}
 <hr style="margin: 40px 0;">
 
 <h2>From the app or the website</h2>
@@ -74,6 +67,7 @@ Missions, quotes, bookings, messages and reviews remain, <strong>anonymised</str
 obligations (invoices, accounting). Nothing is kept for marketing. Your AubeMail
 account itself is managed on <a href="https://aubemail.com">aubemail.com</a>.
 </p>
+{% endif %}
 
 </article>
 {% endblock %}

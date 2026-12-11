@@ -15,8 +15,11 @@ Le SDK officiel `stripe` est importe paresseusement : si la cle n'est
 pas configuree, on n'essaie meme pas de l'importer (utile pour les tests
 qui n'ont pas le pkg installe).
 """
+import json
 import logging
+import os
 import time
+import unicodedata
 from typing import Any, Optional, Tuple
 
 from config import (
@@ -645,6 +648,10 @@ _COUNTRY_CODES = {
     "finland": "FI", "pologne": "PL", "poland": "PL", "grece": "GR",
     "greece": "GR", "tchequie": "CZ", "czechia": "CZ", "roumanie": "RO",
     "romania": "RO", "hongrie": "HU", "hungary": "HU",
+    "republique tcheque": "CZ", "czech republic": "CZ", "bulgaria": "BG",
+    "croatia": "HR", "cyprus": "CY", "estonia": "EE", "latvia": "LV",
+    "lithuania": "LT", "malta": "MT", "slovakia": "SK", "slovenia": "SI",
+    "liechtenstein": "LI", "gibraltar": "GI",
     # Ameriques
     "canada": "CA", "quebec": "CA", "québec": "CA", "etats-unis": "US",
     "états-unis": "US", "usa": "US", "united states": "US", "mexique": "MX",
@@ -660,6 +667,40 @@ _COUNTRY_CODES = {
 }
 
 
+def _country_key(name: str) -> str:
+    """Cle de comparaison d'un nom de pays : minuscules, sans accents, tirets
+    et apostrophes ramenes a une espace ('République tchèque' ~ 'republique tcheque')."""
+    txt = unicodedata.normalize("NFKD", name or "")
+    txt = "".join(ch for ch in txt if not unicodedata.combining(ch)).lower()
+    for ch in "-'’._":
+        txt = txt.replace(ch, " ")
+    return " ".join(txt.split())
+
+
+# Nom de pays -> ISO2, toutes ecritures confondues : les alias ci-dessus, puis
+# les noms que le site ENREGISTRE (geodata/country_iso2.json, la liste du
+# formulaire d'inscription). Sans cette seconde source, 15 pays payables
+# (« République tchèque », « Suède », « Grèce », « Lettonie »...) etaient pris
+# pour non payables : signale par un pilote tcheque le 2026-12-11.
+_COUNTRY_KEYS: dict = {}
+
+
+def _country_keys() -> dict:
+    if not _COUNTRY_KEYS:
+        table = {_country_key(name): code for name, code in _COUNTRY_CODES.items()}
+        try:
+            chemin = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                  "geodata", "country_iso2.json")
+            with open(chemin, encoding="utf-8") as fichier:
+                for code, nom in json.load(fichier).items():
+                    if len(code) == 2 and code.isalpha() and nom:
+                        table.setdefault(_country_key(nom), code.upper())
+        except (OSError, ValueError):
+            pass
+        _COUNTRY_KEYS.update(table)
+    return _COUNTRY_KEYS
+
+
 def _country_for_stripe(country: str) -> Optional[str]:
     """Resout un pays libre en code Stripe Connect (ISO2), ou None si non
     supporte. Ne RABAT PLUS sur 'FR' : un code errone creerait un compte
@@ -669,7 +710,7 @@ def _country_for_stripe(country: str) -> Optional[str]:
         return None
     if len(raw) == 2 and raw.upper() in _STRIPE_CONNECT_COUNTRIES:
         return raw.upper()
-    code = _COUNTRY_CODES.get(raw.lower())
+    code = _COUNTRY_CODES.get(raw.lower()) or _country_keys().get(_country_key(raw))
     if code and code in _STRIPE_CONNECT_COUNTRIES:
         return code
     return None

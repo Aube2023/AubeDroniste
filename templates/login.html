@@ -2,7 +2,7 @@
 {% block title %}{{ t('login.title') }} · AubePilot{% endblock %}
 {% block content %}
 
-<section class="auth-split">
+<section class="auth-split fond-aube">
   <aside class="auth-aside">
     <span class="eyebrow">{{ t('login.eyebrow') }}</span>
     <h1>{{ t('login.h1_pre') }}<em>{{ t('login.h1_em') }}</em>{{ t('login.h1_post') }}</h1>
@@ -36,7 +36,7 @@
         </span>
       </label>
       <div class="form-aside">
-        <a href="{{ aubemail_url }}" target="_blank" rel="noopener">{{ t('login.forgot') }}&nbsp;?</a>
+        <a href="{{ aubemail_url }}" target="_blank" rel="noopener">{{ question(t('login.forgot')) }}</a>
       </div>
       <label class="check remember-me">
         <input type="checkbox" name="remember" value="1" checked>

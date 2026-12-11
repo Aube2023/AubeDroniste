@@ -32,7 +32,17 @@ _FONT_DIRS = (os.path.join(HERE, "pdf_fonts"), "/usr/share/fonts/truetype/dejavu
 # (arabe, hindi, chinois...) reçoivent le CV en anglais.
 PDF_LANGS = ("fr", "en", "es", "ru", "uk", "tr", "pt", "de", "vi", "id", "it", "sw", "tl",
              "pl", "nl", "el", "ro", "sv", "cs", "hu", "da", "fi", "nb", "sk", "bg", "hr",
-             "sl", "lt", "lv", "et", "ha")
+             "sl", "lt", "lv", "et", "ha",
+             # 2026-12-11 : latin, cyrillique, géorgien (tools/audit_polices_pdf.py le contrôle)
+             "sr", "ms", "ca", "sq", "mk", "is", "af", "kk", "ka",
+             "mn", "tg", "ky", "tk", "az", "uz", "hy")
+
+
+def _upper(text: str, lang: str) -> str:
+    """Titre en capitales, sauf là où cela trahit la langue : l'allemand garde
+    ses majuscules de noms, et le géorgien n'a pas de capitales d'usage
+    (str.upper() donne du mtavruli, que les polices n'ont pas : des carrés)."""
+    return text if lang in ("de", "ka") else text.upper()
 
 REMINDER_DAYS = (30, 7)
 Q = {"\"": "&quot;"}
@@ -124,7 +134,7 @@ def badge_svg(profile: dict, insurance: dict, lang: str) -> str:
         f'<svg x="{logo_x}" y="10" width="52" height="52" viewBox="0 0 256 256">{_logo_inner()}</svg>'
         f'<g font-family="{font}" text-anchor="{anchor}"{direction}>'
         f'<text x="{x}" y="23" font-size="11" font-weight="700" fill="{accent}" letter-spacing="0.06em">'
-        f'{escape(title.upper() if lang not in ("de",) else title)}</text>'
+        f'{escape(_upper(title, lang))}</text>'
         f'<text x="{x}" y="43" font-size="15" font-weight="700" fill="#15181f">{escape(name)}</text>'
         f'<text x="{x}" y="61" font-size="11" fill="#3b414e" xml:space="preserve">{escape(line3)}</text>'
         f'</g></svg>'
@@ -140,7 +150,7 @@ def badge_png(profile: dict, insurance: dict, lang: str, scale: int = 2) -> byte
     tr = trust(profile, insurance)
     name = (profile.get("full_name") or "").strip()[:40]
     title = _t("ref.badge_verified" if tr["verified"] else "ref.badge_member", lang)
-    title = title.upper() if lang != "de" else title
+    title = _upper(title, lang)
     checks = [("✓ " + _t(k, lang)) for k, ok in (("ref.badge_licence", tr["licence"]),
                                                   ("ref.badge_insured", tr["insured"])) if ok]
     line3 = "  ·  ".join(checks) or "pilot.aubeetoilee.com"
@@ -341,7 +351,7 @@ def cv_pdf(profile: dict, insurance: dict, *, lang: str, base_url: str,
     story = []
     # En-tête : photo · nom et accroche · QR
     head = [
-        Paragraph(e(_t("ref.cv_title", lang)).upper(), st["eyebrow"]),
+        Paragraph(e(_upper(_t("ref.cv_title", lang), lang)), st["eyebrow"]),
         Spacer(1, 3),
         Paragraph(e(profile.get("full_name")), st["name"]),
     ]
