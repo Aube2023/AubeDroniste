@@ -64,7 +64,7 @@
     <div class="row-between">
       <span class="muted">Nom du compte (à comparer au document)</span>
       <span><strong style="font-size: 1.05rem;">{{ c.pilot_full_name }}</strong>
-        {% if c.pilot_name_change_pending %}<span class="tag tag-urgent">changement de nom demandé</span>{% else %}<span class="tag tag-ok" title="Verrouillé depuis le 1er justificatif ; toute modification passe par une demande validée par l'admin">nom verrouillé</span>{% endif %}
+        {% if c.pilot_name_change_pending %}<span class="tag tag-urgent">changement de nom demandé</span>{% else %}<span class="tag" title="Le pilote peut changer son nom ; un changement remet ses brevets vérifiés en attente">modifiable, revérifié si changé</span>{% endif %}
       </span>
     </div>
     <div class="row-between">
