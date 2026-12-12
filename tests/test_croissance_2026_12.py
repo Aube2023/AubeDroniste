@@ -151,7 +151,7 @@ def test_admin_inscriptions_par_source(auth_client, make_user, client, app_ctx):
 
 def test_politique_mentionne_le_code_de_campagne(client):
     html = unescape(client.get("/confidentialite").data.decode())
-    assert "Version 1.11" in html and "7 décembre 2026" in html
+    assert "Version 1.12" in html and "11 décembre 2026" in html
     assert "code de campagne" in html
 
 
@@ -264,7 +264,7 @@ def test_page_pays_couverts(make_user, app_ctx, client):
     assert "Groenland" not in html            # pilote masque : pays absent
     assert "Mongolie" not in html             # aucun pilote
     assert a["full_name"] not in html and "paysa" not in html   # jamais de nom
-    assert "tiles.openfreemap.org" in html and "maplibre-gl@4.7.1" in html
+    assert "tiles.openfreemap.org" in html and "vendor/maplibre-gl-4.7.1/maplibre-gl.js" in html
 
     html = unescape(client.get("/en/pays").data.decode())
     assert "Countries covered by AubePilot" in html and "Iceland" in html

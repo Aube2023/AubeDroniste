@@ -5,7 +5,7 @@
 <article class="legal-page" style="max-width: 760px; margin: 40px auto; line-height: 1.7;">
 
 <h1>Politique de confidentialité</h1>
-<p class="muted small">Dernière mise à jour : 7 décembre 2026 · Version 1.11 (première version : 9 mai 2026)</p>
+<p class="muted small">Dernière mise à jour : 11 décembre 2026 · Version 1.12 (première version : 9 mai 2026)</p>
 
 <p class="lead">
 La présente politique décrit comment <strong>Aube Pilot</strong>, marque
@@ -148,11 +148,10 @@ l'autre. Ces compteurs ne sont ni vendus ni transmis à un tiers.
 
 <h2>11. Carte interactive, géocodage et traduction</h2>
 <p>
-La carte charge sa bibliothèque d'affichage (MapLibre) depuis unpkg.com, son fond
-depuis OpenFreeMap et, en vue satellite, les images d'Esri.
-Comme pour toute image chargée depuis un autre site, ces services voient
-l'adresse IP de votre navigateur au moment du chargement, sans cookie ni
-identifiant de notre part. Le trafic aérien en direct (adsb.lol, données
+La carte charge sa bibliothèque d'affichage (MapLibre) depuis notre propre serveur.
+Son fond (OpenFreeMap) et, en vue satellite, les images d'Esri sont relayés par
+notre serveur, qui les garde en cache : votre navigateur ne les demande qu'à nous,
+et ces services ne voient que l'adresse de notre serveur, jamais la vôtre. Le trafic aérien en direct (adsb.lol, données
 publiques CC0) est relayé par notre serveur : votre navigateur ne le demande
 qu'à nous, et rien n'est chargé tant que vous n'appuyez pas sur le bouton
 « Aéronefs ». Lorsque vous saisissez

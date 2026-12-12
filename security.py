@@ -165,10 +165,10 @@ def apply_security_headers(resp):
         "geolocation=(self), camera=(), microphone=(), payment=(self)",
     )
     # CSP — autorise Google Fonts (typo), Stripe (frames + js) et MapLibre GL
-    # (carte interactive : JS/CSS via unpkg, style + tuiles vectorielles OpenFreeMap,
-    # web workers via blob:). unpkg heberge n'importe quel paquet npm : on ne
-    # l'autorise que sur le chemin exact de MapLibre (servi sans redirection,
-    # sinon la restriction de chemin tomberait), doublé d'un hash SRI dans _map.html.
+    # (carte interactive : MapLibre servi par nous dans static/vendor ; style, tuiles
+    # OpenFreeMap et images satellite relayes par nginx sous /tuiles/ et /satellite/,
+    # donc 'self' ; web workers via blob:). Depuis le 2026-12-11 la page ne contacte
+    # plus aucun CDN : la carte reste visible la ou ils sont bloques (Chine).
     # script-src : plus de 'unsafe-inline' — les <script> inline legitimes portent
     # nonce="{{ csp_nonce }}" (genere par requete dans app._attach). Un nonce present
     # fait ignorer 'unsafe-inline' par le navigateur : tous les gestionnaires inline
@@ -176,15 +176,14 @@ def apply_security_headers(resp):
     nonce = getattr(g, "csp_nonce", "") or secrets.token_urlsafe(16)
     resp.headers.setdefault("Content-Security-Policy", (
         "default-src 'self'; "
-        "script-src 'self' 'nonce-" + nonce + "' https://js.stripe.com https://unpkg.com/maplibre-gl@4.7.1/dist/ https://aubemail.com https://captcha.aubeetoilee.com; "
-        "style-src 'self' 'unsafe-inline' https://unpkg.com/maplibre-gl@4.7.1/dist/; "
+        "script-src 'self' 'nonce-" + nonce + "' https://js.stripe.com https://aubemail.com https://captcha.aubeetoilee.com; "
+        "style-src 'self' 'unsafe-inline'; "
         "font-src 'self' data:; "
         "img-src 'self' data: blob: https:; "
         "worker-src 'self' blob:; "
         "child-src 'self' blob:; "
         "frame-src 'self' https://js.stripe.com https://hooks.stripe.com; "
-        "connect-src 'self' https://api.stripe.com https://tiles.openfreemap.org "
-        "https://server.arcgisonline.com "
+        "connect-src 'self' https://api.stripe.com "
         + ("https://tilecache.rainviewer.com " if _meteo_enabled() else "")
         + _beacon_ws_src() +
         "https://aubemail.com https://captcha.aubeetoilee.com; "

@@ -21,9 +21,7 @@
 {% set _center = map_center|default({}) %}
 {% set _height = map_height|default('440px') %}
 {% set _markers = map_markers|default(true) %}
-<link rel="preconnect" href="https://unpkg.com">
-<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre-gl-4.7.1/maplibre-gl.css') }}"
       integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous">
 <style>
 /* Popups restyles (jour / nuit). Le contenu peint lui-meme son fond. */
@@ -124,8 +122,8 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
     <button type="button" class="ghost" id="map-fit" style="margin-left:auto;padding:6px 10px;font-size:.8rem;">{{ t('tpl.tout_afficher') }}</button>
   </div>{% endif %}
 </div>
-{# SRI : le CDN ne peut pas nous servir autre chose que cette version exacte. #}
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"
+{# MapLibre servi par notre serveur (fichiers identiques à unpkg, même empreinte SRI). #}
+<script src="{{ url_for('static', filename='vendor/maplibre-gl-4.7.1/maplibre-gl.js') }}"
         integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
 <script nonce="{{ csp_nonce }}">
 (function () {
@@ -183,6 +181,13 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
   var STYLE = STYLES[styleKey];
   var map = new maplibregl.Map({
     container: 'aube-map',
+    transformRequest: function (url) {
+      // Tuiles, styles et images satellite passent par notre propre domaine
+      // (relais nginx avec cache) : un visiteur ne contacte que pilot.aubeetoilee.com,
+      // ce qui garde la carte visible là où ces services sont bloqués (Chine).
+      var R = [['https://tiles.openfreemap.org/', '/tuiles/'], ['https://server.arcgisonline.com/', '/satellite/']];
+      for (var i = 0; i < R.length; i++) if (url.indexOf(R[i][0]) === 0) return {url: location.origin + R[i][1] + url.slice(R[i][0].length)};
+    },
     style: STYLE,
     center: CENTER && CENTER.lng != null ? [CENTER.lng, CENTER.lat] : [-20, 40],
     zoom: CENTER && CENTER.lng != null ? 8 : 1.6,

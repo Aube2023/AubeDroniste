@@ -19,8 +19,7 @@
     <div><span class="v">{{ total }}</span><span class="k">{{ t('countries.col_pilots') }}</span></div>
   </div>
 
-  <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
-  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre-gl-4.7.1/maplibre-gl.css') }}"
         integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous">
   <style>
     #countries-map{height:clamp(320px,52vh,560px);border-radius:14px;overflow:hidden;border:1px solid var(--rule)}
@@ -48,7 +47,7 @@
     </tbody>
   </table>
 
-  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"
+  <script src="{{ url_for('static', filename='vendor/maplibre-gl-4.7.1/maplibre-gl.js') }}"
           integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
   <script nonce="{{ csp_nonce }}">
   (function () {
@@ -58,6 +57,13 @@
     var dark = document.documentElement.getAttribute('data-theme') === 'dark';
     var map = new maplibregl.Map({
       container: el,
+      transformRequest: function (url) {
+        // Tuiles, styles et images satellite passent par notre propre domaine
+        // (relais nginx avec cache) : un visiteur ne contacte que pilot.aubeetoilee.com,
+        // ce qui garde la carte visible là où ces services sont bloqués (Chine).
+        var R = [['https://tiles.openfreemap.org/', '/tuiles/'], ['https://server.arcgisonline.com/', '/satellite/']];
+        for (var i = 0; i < R.length; i++) if (url.indexOf(R[i][0]) === 0) return {url: location.origin + R[i][1] + url.slice(R[i][0].length)};
+      },
       style: dark ? 'https://tiles.openfreemap.org/styles/dark' : 'https://tiles.openfreemap.org/styles/positron',
       center: [-20, 30], zoom: 1.2, attributionControl: true
     });

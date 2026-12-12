@@ -105,15 +105,12 @@ def test_api_map_coords_are_fuzzed(client):
 
 def test_csp_allows_maplibre(client):
     csp = client.get("/").headers.get("Content-Security-Policy", "")
-    # unpkg sert n'importe quel paquet npm : seul le chemin exact de MapLibre
-    # est admis (script-src ET style-src), jamais l'hote entier.
-    assert "https://unpkg.com/maplibre-gl@4.7.1/dist/" in csp
-    assert "https://unpkg.com " not in csp and "https://unpkg.com;" not in csp
+    # Depuis 2026-12-11 la carte ne contacte plus aucun CDN (visible en Chine) :
+    # MapLibre est servi par nous, tuiles et satellite relayes sous /tuiles/ et
+    # /satellite/ (meme origine, donc 'self').
+    assert "unpkg.com" not in csp
+    assert "tiles.openfreemap.org" not in csp and "arcgisonline" not in csp
     assert "'unsafe-inline'" not in csp.split("script-src", 1)[1].split(";", 1)[0]
-    # Fond de carte OpenFreeMap (style JSON + tuiles vectorielles + glyphes +
-    # sprites, tous charges en fetch) -> doit etre en connect-src. CARTO
-    # (ancien fond) exige une cle d'API depuis 2026 : filigrane sur les tuiles.
-    assert "tiles.openfreemap.org" in csp
     assert "cartocdn" not in csp
     assert "worker-src 'self' blob:" in csp
 
@@ -222,3 +219,23 @@ def test_selecteur_de_fond_de_carte(client):
         assert "tiles.openfreemap.org/" + s in home
     assert "aube_map_style" in home and "transformStyle" in home and "aube-style-ctrl" in home
     assert '"styles": {"gris": "Gris", "noir": "Noir"' in home.replace("&#34;", '"') or '"gris": "Gris"' in home
+
+
+def test_carte_sans_cdn_externe(client):
+    """La carte ne charge rien depuis un CDN : MapLibre est chez nous (meme
+    empreinte SRI que la version 4.7.1 d'unpkg) et les tuiles passent par
+    /tuiles/ (relais nginx ; en local, redirection vers OpenFreeMap)."""
+    import hashlib, base64, os
+    home = client.get("/").data.decode()
+    assert "unpkg.com" not in home
+    assert "/static/vendor/maplibre-gl-4.7.1/maplibre-gl.js" in home
+    assert "transformRequest" in home and "'/tuiles/'" in home and "'/satellite/'" in home
+    racine = os.path.join(os.path.dirname(os.path.dirname(__file__)), "static", "vendor", "maplibre-gl-4.7.1")
+    js = open(os.path.join(racine, "maplibre-gl.js"), "rb").read()
+    sri = "sha384-" + base64.b64encode(hashlib.sha384(js).digest()).decode()
+    assert sri == "sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj"
+    assert sri in home
+    r = client.get("/tuiles/styles/positron")
+    assert r.status_code == 302 and r.headers["Location"] == "https://tiles.openfreemap.org/styles/positron"
+    r = client.get("/satellite/ArcGIS/rest/services/World_Imagery/MapServer/tile/1/0/0")
+    assert r.status_code == 302 and r.headers["Location"].startswith("https://server.arcgisonline.com/ArcGIS/")

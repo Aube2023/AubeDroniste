@@ -904,6 +904,26 @@ def index():
     )
 
 
+# Relais de la carte (2026-12-11). En production, nginx sert /tuiles/ et
+# /satellite/ lui-meme (proxy avec cache vers OpenFreeMap et Esri) : le
+# navigateur ne contacte que notre domaine, ce qui garde la carte visible la
+# ou ces services sont bloques (Chine). Ces routes ne servent qu'en local ou
+# si le bloc nginx manque : simple redirection vers la source.
+_RELAIS_CARTE = {
+    "tuiles": "https://tiles.openfreemap.org/",
+    "satellite": "https://server.arcgisonline.com/",
+}
+
+
+@app.route("/tuiles/<path:chemin>")
+@app.route("/satellite/<path:chemin>")
+def relais_carte(chemin):
+    racine = request.path.split("/", 2)[1]
+    if ".." in chemin or chemin.startswith("/"):
+        abort(404)
+    return redirect(_RELAIS_CARTE[racine] + chemin, code=302)
+
+
 @app.route("/robots.txt")
 def robots_txt():
     lines = ["User-agent: *", "Allow: /$", "Allow: /"]
