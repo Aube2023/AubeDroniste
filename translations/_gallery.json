@@ -43,7 +43,8 @@
   "sl": "Galerija",
   "lt": "Galerija",
   "lv": "Galerija",
-  "et": "Galerii"
+  "et": "Galerii",
+  "zh-hant": "作品展示"
  },
  "gallery.title": {
   "fr": "Réalisations de pilotes de drone : photos et vidéos aériennes",
@@ -89,7 +90,8 @@
   "sl": "Dela pilotov dronov: fotografije in videi iz zraka",
   "lt": "Dronų pilotų darbai: nuotraukos ir vaizdo įrašai iš oro",
   "lv": "Dronu pilotu darbi: aerofoto un video",
-  "et": "Droonipilootide tööd: aerofotod ja -videod"
+  "et": "Droonipilootide tööd: aerofotod ja -videod",
+  "zh-hant": "無人機飛手作品：航拍照片與影片"
  },
  "gallery.description": {
   "fr": "Photos et vidéos aériennes publiées par les pilotes de drone inscrits sur AubePilot. Chaque réalisation mène à la fiche du pilote, à ses forfaits et à la demande de devis.",
@@ -135,7 +137,8 @@
   "sl": "Fotografije in videi iz zraka, ki so jih objavili piloti dronov, registrirani na AubePilot. Vsako delo vodi do pilotovega profila, paketov in zahteve za ponudbo.",
   "lt": "AubePilot užsiregistravusių dronų pilotų paskelbtos aerofotografijos ir vaizdo įrašai. Kiekvienas darbas veda į piloto profilį, paketus ir pasiūlymo užklausą.",
   "lv": "Aerofoto un video, ko publicējuši AubePilot reģistrētie dronu piloti. Katrs darbs ved uz pilota profilu, paketēm un piedāvājuma pieprasījumu.",
-  "et": "AubePilot'is registreeritud droonipilootide postitatud aerofotod ja -videod. Iga töö viitab piloodi profiilile, pakettidele ja pakkumise päringule."
+  "et": "AubePilot'is registreeritud droonipilootide postitatud aerofotod ja -videod. Iga töö viitab piloodi profiilile, pakettidele ja pakkumise päringule.",
+  "zh-hant": "在 AubePilot 註冊的無人機飛手釋出的航拍照片和影片。每件作品都連結到飛手的主頁、服務套餐和報價請求。"
  },
  "gallery.eyebrow": {
   "fr": "Galerie",
@@ -181,7 +184,8 @@
   "sl": "Galerija",
   "lt": "Galerija",
   "lv": "Galerija",
-  "et": "Galerii"
+  "et": "Galerii",
+  "zh-hant": "作品集"
  },
  "gallery.h1": {
   "fr": "Réalisations des pilotes",
@@ -227,7 +231,8 @@
   "sl": "Dela naših pilotov",
   "lt": "Mūsų pilotų darbai",
   "lv": "Mūsu pilotu darbi",
-  "et": "Meie pilootide tööd"
+  "et": "Meie pilootide tööd",
+  "zh-hant": "飛手作品"
  },
  "gallery.lead": {
   "fr": "Les photos et vidéos que les pilotes ont ajoutées à leur portfolio. Cliquez sur un nom pour voir la fiche, les forfaits et demander un devis.",
@@ -273,7 +278,8 @@
   "sl": "Fotografije in videi, ki so jih piloti dodali v svoj portfelj. Kliknite ime, da si ogledate profil in pakete ter zahtevate ponudbo.",
   "lt": "Nuotraukos ir vaizdo įrašai, kuriuos pilotai įkėlė į savo portfolio. Spustelėkite vardą, kad pamatytumėte profilį ir paketus bei paprašytumėte pasiūlymo.",
   "lv": "Fotoattēli un video, ko piloti pievienojuši savam portfolio. Noklikšķiniet uz vārda, lai redzētu profilu un paketes un pieprasītu piedāvājumu.",
-  "et": "Fotod ja videod, mille piloodid on oma portfooliosse lisanud. Klõpsake nimel, et näha profiili ja pakette ning küsida pakkumist."
+  "et": "Fotod ja videod, mille piloodid on oma portfooliosse lisanud. Klõpsake nimel, et näha profiili ja pakette ning küsida pakkumist.",
+  "zh-hant": "飛手新增到作品集中的照片和影片。點選姓名即可檢視主頁和服務套餐，並請求報價。"
  },
  "gallery.filter_label": {
   "fr": "Type de média",
@@ -319,7 +325,8 @@
   "sl": "Vrsta medija",
   "lt": "Medijos tipas",
   "lv": "Multivides veids",
-  "et": "Meedia tüüp"
+  "et": "Meedia tüüp",
+  "zh-hant": "媒體型別"
  },
  "gallery.all": {
   "fr": "Tout",
@@ -365,7 +372,8 @@
   "sl": "Vse",
   "lt": "Visi",
   "lv": "Visi",
-  "et": "Kõik"
+  "et": "Kõik",
+  "zh-hant": "全部"
  },
  "gallery.photos": {
   "fr": "Photos",
@@ -411,7 +419,8 @@
   "sl": "Fotografije",
   "lt": "Nuotraukos",
   "lv": "Fotoattēli",
-  "et": "Fotod"
+  "et": "Fotod",
+  "zh-hant": "照片"
  },
  "gallery.videos": {
   "fr": "Vidéos",
@@ -457,7 +466,8 @@
   "sl": "Videi",
   "lt": "Vaizdo įrašai",
   "lv": "Video",
-  "et": "Videod"
+  "et": "Videod",
+  "zh-hant": "影片"
  },
  "gallery.empty": {
   "fr": "Aucune réalisation pour l'instant.",
@@ -503,7 +513,8 @@
   "sl": "Objavljenih del še ni.",
   "lt": "Darbų dar nepaskelbta.",
   "lv": "Vēl nav publicēts neviens darbs.",
-  "et": "Töid pole veel postitatud."
+  "et": "Töid pole veel postitatud.",
+  "zh-hant": "暫無作品。"
  },
  "gallery.pilot_cta": {
   "fr": "Vous êtes pilote ? Les photos et vidéos de votre portfolio paraissent sur votre fiche et dans cette galerie.",
@@ -549,7 +560,8 @@
   "sl": "Ste pilot? Fotografije in videi iz vašega portfelja se prikažejo na vašem profilu in v tej galeriji.",
   "lt": "Esate pilotas? Jūsų portfolio nuotraukos ir vaizdo įrašai rodomi Jūsų profilyje ir šioje galerijoje.",
   "lv": "Esat pilots? Jūsu portfolio fotoattēli un video parādās Jūsu profilā un šajā galerijā.",
-  "et": "Olete piloot? Teie portfoolio fotod ja videod ilmuvad teie profiilile ja sellesse galeriisse."
+  "et": "Olete piloot? Teie portfoolio fotod ja videod ilmuvad teie profiilile ja sellesse galeriisse.",
+  "zh-hant": "您是飛手？您作品集中的照片和影片會顯示在您的主頁和此作品展示中。"
  },
  "gallery.pilot_cta_btn": {
   "fr": "Ajouter des réalisations",
@@ -595,7 +607,8 @@
   "sl": "Dodajte svoja dela",
   "lt": "Pridėkite savo darbus",
   "lv": "Pievienot savus darbus",
-  "et": "Lisage oma tööd"
+  "et": "Lisage oma tööd",
+  "zh-hant": "新增作品"
  },
  "gallery.client_cta": {
   "fr": "Un projet en tête ? Publiez une demande : les pilotes intéressés pourront vous faire une offre.",
@@ -641,7 +654,8 @@
   "sl": "Imate projekt v mislih? Objavite zahtevo: zainteresirani piloti vam lahko pošljejo ponudbo.",
   "lt": "Turite projekto idėją? Paskelbkite užklausą: susidomėję pilotai galės atsiųsti Jums pasiūlymą.",
   "lv": "Jums ir iecerēts projekts? Publicējiet pieprasījumu: ieinteresētie piloti var nosūtīt Jums piedāvājumu.",
-  "et": "Kas teil on projekt silmas? Postitage päring: huvitatud piloodid saavad teile pakkumise saata."
+  "et": "Kas teil on projekt silmas? Postitage päring: huvitatud piloodid saavad teile pakkumise saata.",
+  "zh-hant": "有專案想法？釋出需求：感興趣的飛手可以向您提交報價。"
  },
  "gallery.home_h": {
   "fr": "Réalisations récentes",
@@ -687,7 +701,8 @@
   "sl": "Nedavna dela",
   "lt": "Naujausi darbai",
   "lv": "Jaunākie darbi",
-  "et": "Hiljutised tööd"
+  "et": "Hiljutised tööd",
+  "zh-hant": "最新作品"
  },
  "gallery.home_all": {
   "fr": "Toutes les réalisations",
@@ -733,7 +748,8 @@
   "sl": "Vsa dela",
   "lt": "Visi darbai",
   "lv": "Skatīt visus darbus",
-  "et": "Vaata kõiki töid"
+  "et": "Vaata kõiki töid",
+  "zh-hant": "檢視全部作品"
  },
  "gallery.portfolio_note": {
   "fr": "Vos réalisations paraissent sur votre fiche publique et dans la galerie des réalisations, avec votre nom et un lien vers votre fiche.",
@@ -779,7 +795,8 @@
   "sl": "Vaša dela se prikažejo na vašem javnem profilu in v galeriji del, z vašim imenom in povezavo do profila.",
   "lt": "Jūsų darbai rodomi Jūsų viešame profilyje ir darbų galerijoje su Jūsų vardu ir nuoroda į profilį.",
   "lv": "Jūsu darbi parādās Jūsu publiskajā profilā un darbu galerijā ar Jūsu vārdu un saiti uz Jūsu profilu.",
-  "et": "Teie tööd ilmuvad teie avalikule profiilile ja tööde galeriisse koos teie nime ja lingiga teie profiilile."
+  "et": "Teie tööd ilmuvad teie avalikule profiilile ja tööde galeriisse koos teie nime ja lingiga teie profiilile.",
+  "zh-hant": "您的作品會顯示在您的公開主頁和作品展示頁中，並附上您的姓名和主頁連結。"
  },
  "gallery.auto_note": {
   "fr": "Titres traduits automatiquement depuis la langue du pilote.",
@@ -825,7 +842,8 @@
   "sl": "Naslovi so samodejno prevedeni iz pilotovega jezika.",
   "lt": "Pavadinimai automatiškai išversti iš piloto kalbos.",
   "lv": "Nosaukumi automātiski tulkoti no pilota valodas.",
-  "et": "Pealkirjad on automaatselt tõlgitud piloodi keelest."
+  "et": "Pealkirjad on automaatselt tõlgitud piloodi keelest.",
+  "zh-hant": "標題已從飛手的語言自動翻譯。"
  },
  "gallery.original": {
   "fr": "Titre d'origine : {text}",
@@ -871,6 +889,7 @@
   "sl": "Izvirni naslov: {text}",
   "lt": "Originalus pavadinimas: {text}",
   "lv": "Oriģinālais nosaukums: {text}",
-  "et": "Algne pealkiri: {text}"
+  "et": "Algne pealkiri: {text}",
+  "zh-hant": "原標題：{text}"
  }
 }

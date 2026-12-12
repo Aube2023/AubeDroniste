@@ -43,7 +43,8 @@
   "sl": "Preverjen pilot",
   "lt": "Patikrintas pilotas",
   "lv": "Pārbaudīts pilots",
-  "et": "Kontrollitud piloot"
+  "et": "Kontrollitud piloot",
+  "zh-hant": "已驗證飛手"
  },
  "ref.badge_member": {
   "fr": "Pilote AubePilot",
@@ -89,7 +90,8 @@
   "sl": "Pilot AubePilot",
   "lt": "AubePilot pilotas",
   "lv": "AubePilot pilots",
-  "et": "AubePiloti piloot"
+  "et": "AubePiloti piloot",
+  "zh-hant": "AubePilot 飛手"
  },
  "ref.badge_licence": {
   "fr": "Brevet vérifié",
@@ -135,7 +137,8 @@
   "sl": "Spričevalo preverjeno",
   "lt": "Pažymėjimas patikrintas",
   "lv": "Apliecība pārbaudīta",
-  "et": "Tunnistus kontrollitud"
+  "et": "Tunnistus kontrollitud",
+  "zh-hant": "執照已驗證"
  },
  "ref.badge_insured": {
   "fr": "Assurance vérifiée",
@@ -181,7 +184,8 @@
   "sl": "Zavarovanje preverjeno",
   "lt": "Draudimas patikrintas",
   "lv": "Apdrošināšana pārbaudīta",
-  "et": "Kindlustus kontrollitud"
+  "et": "Kindlustus kontrollitud",
+  "zh-hant": "保險已驗證"
  },
  "ref.nav": {
   "fr": "Badge et CV",
@@ -227,7 +231,8 @@
   "sl": "Značka in življenjepis",
   "lt": "Ženklelis ir CV",
   "lv": "Nozīmīte un CV",
-  "et": "Märk ja CV"
+  "et": "Märk ja CV",
+  "zh-hant": "徽章和簡歷"
  },
  "ref.h1": {
   "fr": "Votre badge, votre QR code et votre CV",
@@ -273,7 +278,8 @@
   "sl": "Vaša značka, koda QR in življenjepis",
   "lt": "Jūsų ženklelis, QR kodas ir CV",
   "lv": "Jūsu nozīmīte, QR kods un CV",
-  "et": "Teie märk, QR-kood ja CV"
+  "et": "Teie märk, QR-kood ja CV",
+  "zh-hant": "您的徽章、二維碼和簡歷"
  },
  "ref.lead": {
   "fr": "Montrez partout que votre brevet et votre assurance ont été contrôlés. Tout mène à votre fiche publique.",
@@ -319,7 +325,8 @@
   "sl": "Povsod pokažite, da sta vaše spričevalo in zavarovanje preverjena. Vse vodi na vaš javni profil.",
   "lt": "Visur parodykite, kad jūsų pažymėjimas ir draudimas patikrinti. Viskas veda į jūsų viešą profilį.",
   "lv": "Rādiet visur, ka jūsu apliecība un apdrošināšana ir pārbaudītas. Viss ved uz jūsu publisko profilu.",
-  "et": "Näidake kõikjal, et teie tunnistus ja kindlustus on kontrollitud. Kõik viib teie avalikule profiilile."
+  "et": "Näidake kõikjal, et teie tunnistus ja kindlustus on kontrollitud. Kõik viib teie avalikule profiilile.",
+  "zh-hant": "隨處展示您的執照和保險已通過稽核。所有內容都指向您的公開主頁。"
  },
  "ref.badge_h2": {
   "fr": "Badge pour votre site et votre signature",
@@ -365,7 +372,8 @@
   "sl": "Značka za spletno stran in e-poštni podpis",
   "lt": "Ženklelis svetainei ir el. pašto parašui",
   "lv": "Nozīmīte vietnei un e-pasta parakstam",
-  "et": "Märk veebilehele ja e-posti allkirja"
+  "et": "Märk veebilehele ja e-posti allkirja",
+  "zh-hant": "用於網站和郵件簽名的徽章"
  },
  "ref.badge_help": {
   "fr": "Copiez le badge puis collez-le dans votre signature de courriel (Gmail, Outlook) ou sur votre site. Il se met à jour tout seul.",
@@ -411,7 +419,8 @@
   "sl": "Kopirajte značko in jo prilepite v e-poštni podpis (Gmail, Outlook) ali na svojo spletno stran. Posodablja se sama.",
   "lt": "Nukopijuokite ženklelį ir įklijuokite jį į el. pašto parašą (Gmail, Outlook) arba svetainę. Jis atsinaujina pats.",
   "lv": "Nokopējiet nozīmīti un ielīmējiet to e-pasta parakstā (Gmail, Outlook) vai savā vietnē. Tā atjaunojas pati.",
-  "et": "Kopeerige märk ja kleepige see e-posti allkirja (Gmail, Outlook) või oma veebilehele. See uueneb ise."
+  "et": "Kopeerige märk ja kleepige see e-posti allkirja (Gmail, Outlook) või oma veebilehele. See uueneb ise.",
+  "zh-hant": "複製徽章，然後貼上到您的郵件簽名（Gmail、Outlook）或網站中。徽章會自動更新。"
  },
  "ref.link_h2": {
   "fr": "Lien de votre fiche",
@@ -457,7 +466,8 @@
   "sl": "Povezava do vašega profila",
   "lt": "Jūsų profilio nuoroda",
   "lv": "Jūsu profila saite",
-  "et": "Teie profiili link"
+  "et": "Teie profiili link",
+  "zh-hant": "您的主頁連結"
  },
  "ref.qr_h2": {
   "fr": "QR code",
@@ -503,7 +513,8 @@
   "sl": "Koda QR",
   "lt": "QR kodas",
   "lv": "QR kods",
-  "et": "QR-kood"
+  "et": "QR-kood",
+  "zh-hant": "二維碼"
  },
  "ref.qr_help": {
   "fr": "À imprimer sur vos cartes, votre véhicule, vos soumissions et vos rapports.",
@@ -549,7 +560,8 @@
   "sl": "Za tisk na vizitke, vozilo, ponudbe in poročila.",
   "lt": "Spausdinti ant vizitinių kortelių, automobilio, pasiūlymų ir ataskaitų.",
   "lv": "Drukāšanai uz vizītkartēm, transportlīdzekļa, piedāvājumiem un pārskatiem.",
-  "et": "Trükkimiseks visiitkaartidele, sõidukile, pakkumistele ja aruannetele."
+  "et": "Trükkimiseks visiitkaartidele, sõidukile, pakkumistele ja aruannetele.",
+  "zh-hant": "可印在名片、車輛、投標檔案和報告上。"
  },
  "ref.qr_png": {
   "fr": "Télécharger en PNG",
@@ -595,7 +607,8 @@
   "sl": "Prenesi PNG",
   "lt": "Atsisiųsti PNG",
   "lv": "Lejupielādēt PNG",
-  "et": "Laadi alla PNG"
+  "et": "Laadi alla PNG",
+  "zh-hant": "下載 PNG"
  },
  "ref.qr_svg": {
   "fr": "Télécharger en SVG (impression)",
@@ -641,7 +654,8 @@
   "sl": "Prenesi SVG (tisk)",
   "lt": "Atsisiųsti SVG (spaudai)",
   "lv": "Lejupielādēt SVG (drukai)",
-  "et": "Laadi alla SVG (trükk)"
+  "et": "Laadi alla SVG (trükk)",
+  "zh-hant": "下載 SVG（印刷用）"
  },
  "ref.cv_h2": {
   "fr": "CV de pilote en PDF",
@@ -687,7 +701,8 @@
   "sl": "Življenjepis pilota v PDF",
   "lt": "Piloto CV (PDF)",
   "lv": "Pilota CV (PDF)",
-  "et": "Piloodi CV (PDF)"
+  "et": "Piloodi CV (PDF)",
+  "zh-hant": "飛手簡歷（PDF）"
  },
  "ref.cv_help": {
   "fr": "À joindre à une candidature ou à une soumission : brevets, assurance, aéronefs, spécialités, avec un QR code vers votre fiche.",
@@ -733,7 +748,8 @@
   "sl": "Za prilogo k prijavi za delo ali ponudbi: spričevala, zavarovanje, zrakoplovi, specialnosti in koda QR do vašega profila.",
   "lt": "Pridėti prie darbo paraiškos ar pasiūlymo: pažymėjimai, draudimas, orlaiviai, specializacijos ir QR kodas į jūsų profilį.",
   "lv": "Pievienošanai darba pieteikumam vai piedāvājumam: apliecības, apdrošināšana, gaisa kuģi, specializācijas un QR kods uz jūsu profilu.",
-  "et": "Lisamiseks tööavaldusele või pakkumisele: tunnistused, kindlustus, õhusõidukid, erialad ning QR-kood teie profiilile."
+  "et": "Lisamiseks tööavaldusele või pakkumisele: tunnistused, kindlustus, õhusõidukid, erialad ning QR-kood teie profiilile.",
+  "zh-hant": "可附在求職申請或投標檔案中：執照、保險、機型、專長，並附通往您主頁的二維碼。"
  },
  "ref.cv_download": {
   "fr": "Télécharger mon CV",
@@ -779,7 +795,8 @@
   "sl": "Prenesi moj življenjepis",
   "lt": "Atsisiųsti mano CV",
   "lv": "Lejupielādēt manu CV",
-  "et": "Laadi alla minu CV"
+  "et": "Laadi alla minu CV",
+  "zh-hant": "下載我的簡歷"
  },
  "ref.tip_unverified": {
   "fr": "Le badge affiche « Pilote AubePilot » tant qu'aucun brevet n'est vérifié. Ajoutez le justificatif de votre brevet pour obtenir « Pilote vérifié ».",
@@ -825,7 +842,8 @@
   "sl": "Dokler nobeno spričevalo ni preverjeno, značka prikazuje »Pilot AubePilot«. Dodajte dokazilo o spričevalu, da dobite »Preverjen pilot«.",
   "lt": "Kol nė vienas pažymėjimas nepatikrintas, ženklelyje rodoma „AubePilot pilotas“. Pridėkite pažymėjimo dokumentą ir gaukite „Patikrintas pilotas“.",
   "lv": "Kamēr neviena apliecība nav pārbaudīta, nozīmītē redzams “AubePilot pilots”. Pievienojiet apliecības dokumentu, lai iegūtu “Pārbaudīts pilots”.",
-  "et": "Kuni ühtki tunnistust pole kontrollitud, on märgil kirjas „AubePiloti piloot“. Lisage oma tunnistuse dokument, et saada „Kontrollitud piloot“."
+  "et": "Kuni ühtki tunnistust pole kontrollitud, on märgil kirjas „AubePiloti piloot“. Lisage oma tunnistuse dokument, et saada „Kontrollitud piloot“.",
+  "zh-hant": "在執照通過驗證之前，徽章顯示「AubePilot 飛手」。上傳執照證明即可獲得「已驗證飛手」。"
  },
  "ref.reminders": {
   "fr": "Nous vous prévenons par courriel 30 jours et 7 jours avant l'échéance de votre brevet et de votre assurance.",
@@ -871,7 +889,8 @@
   "sl": "Pošljemo vam e-pošto 30 in 7 dni pred iztekom vašega spričevala in zavarovanja.",
   "lt": "Atsiųsime laišką likus 30 ir 7 dienoms iki pažymėjimo ir draudimo galiojimo pabaigos.",
   "lv": "Mēs nosūtīsim e-pastu 30 un 7 dienas pirms jūsu apliecības un apdrošināšanas termiņa beigām.",
-  "et": "Saadame teile e-kirja 30 ja 7 päeva enne teie tunnistuse ja kindlustuse aegumist."
+  "et": "Saadame teile e-kirja 30 ja 7 päeva enne teie tunnistuse ja kindlustuse aegumist.",
+  "zh-hant": "我們會在您的執照和保險到期前 30 天和 7 天發郵件提醒您。"
  },
  "ref.cv_title": {
   "fr": "CV de pilote de drone",
@@ -917,7 +936,8 @@
   "sl": "Življenjepis pilota drona",
   "lt": "Dronų piloto CV",
   "lv": "Dronu pilota CV",
-  "et": "Droonipiloodi CV"
+  "et": "Droonipiloodi CV",
+  "zh-hant": "無人機飛手簡歷"
  },
  "ref.cv_verifications": {
   "fr": "Vérifications AubePilot",
@@ -963,7 +983,8 @@
   "sl": "Preverjanja AubePilot",
   "lt": "AubePilot patikros",
   "lv": "AubePilot pārbaudes",
-  "et": "AubePiloti kontrollid"
+  "et": "AubePiloti kontrollid",
+  "zh-hant": "AubePilot 稽核"
  },
  "ref.cv_declared": {
   "fr": "déclaré, non vérifié",
@@ -1009,7 +1030,8 @@
   "sl": "prijavljeno, ni preverjeno",
   "lt": "deklaruota, nepatikrinta",
   "lv": "deklarēts, nav pārbaudīts",
-  "et": "deklareeritud, kontrollimata"
+  "et": "deklareeritud, kontrollimata",
+  "zh-hant": "已申報，未驗證"
  },
  "ref.cv_reviews": {
   "fr": "Avis clients : {avg} / 5 ({n})",
@@ -1055,7 +1077,8 @@
   "sl": "Ocene strank: {avg} / 5 ({n})",
   "lt": "Klientų atsiliepimai: {avg} / 5 ({n})",
   "lv": "Klientu atsauksmes: {avg} / 5 ({n})",
-  "et": "Klientide hinnangud: {avg} / 5 ({n})"
+  "et": "Klientide hinnangud: {avg} / 5 ({n})",
+  "zh-hant": "客戶評價：{avg} / 5（{n}）"
  },
  "ref.cv_footer": {
   "fr": "Généré le {date} par AubePilot. « Vérifié » signifie que l'équipe AubePilot a contrôlé le justificatif. Fiche à jour : {url}",
@@ -1101,7 +1124,8 @@
   "sl": "Ustvaril AubePilot {date}. »Preverjeno« pomeni, da je ekipa AubePilot pregledala dokazilo. Posodobljen profil: {url}",
   "lt": "Sugeneruota {date} AubePilot. „Patikrinta“ reiškia, kad AubePilot komanda patikrino dokumentą. Naujausias profilis: {url}",
   "lv": "Izveidots {date}, AubePilot. “Pārbaudīts” nozīmē, ka AubePilot komanda ir pārbaudījusi dokumentu. Aktuālais profils: {url}",
-  "et": "Loodud {date} AubePiloti poolt. „Kontrollitud“ tähendab, et AubePiloti meeskond on dokumendi üle vaadanud. Ajakohane profiil: {url}"
+  "et": "Loodud {date} AubePiloti poolt. „Kontrollitud“ tähendab, et AubePiloti meeskond on dokumendi üle vaadanud. Ajakohane profiil: {url}",
+  "zh-hant": "由 AubePilot 於 {date} 生成。「已驗證」表示 AubePilot 團隊已稽核證明檔案。最新主頁：{url}"
  },
  "ref.copy_badge": {
   "fr": "Copier le badge",
@@ -1147,7 +1171,8 @@
   "sl": "Kopiraj značko",
   "lt": "Kopijuoti ženklelį",
   "lv": "Kopēt nozīmīti",
-  "et": "Kopeeri märk"
+  "et": "Kopeeri märk",
+  "zh-hant": "複製徽章"
  },
  "ref.html_code": {
   "fr": "Code HTML pour votre site web",
@@ -1193,7 +1218,8 @@
   "sl": "Koda HTML za vašo spletno stran",
   "lt": "HTML kodas jūsų svetainei",
   "lv": "HTML kods jūsu vietnei",
-  "et": "HTML-kood teie veebilehele"
+  "et": "HTML-kood teie veebilehele",
+  "zh-hant": "用於網站的 HTML 程式碼"
  },
  "ref.copy_code": {
   "fr": "Copier le code",
@@ -1239,7 +1265,8 @@
   "sl": "Kopiraj kodo",
   "lt": "Kopijuoti kodą",
   "lv": "Kopēt kodu",
-  "et": "Kopeeri kood"
+  "et": "Kopeeri kood",
+  "zh-hant": "複製程式碼"
  },
  "ref.linkedin": {
   "fr": "Ajouter à mon profil LinkedIn",
@@ -1285,7 +1312,8 @@
   "sl": "Dodaj na moj profil LinkedIn",
   "lt": "Pridėti prie mano LinkedIn profilio",
   "lv": "Pievienot manam LinkedIn profilam",
-  "et": "Lisa minu LinkedIni profiilile"
+  "et": "Lisa minu LinkedIni profiilile",
+  "zh-hant": "新增到我的 LinkedIn 個人資料"
  },
  "ref.linkedin_help": {
   "fr": "Inscrit « Pilote vérifié · AubePilot » dans Licences et certifications, avec le lien vers votre fiche.",
@@ -1331,6 +1359,7 @@
   "sl": "Doda »Preverjen pilot · AubePilot« med Licence in potrdila, s povezavo do vašega profila.",
   "lt": "Prideda „Patikrintas pilotas · AubePilot“ prie Licencijų ir sertifikatų su nuoroda į jūsų profilį.",
   "lv": "Pievieno “Pārbaudīts pilots · AubePilot” sadaļai Licences un sertifikāti ar saiti uz jūsu profilu.",
-  "et": "Lisab „Kontrollitud piloot · AubePilot“ jaotisse Litsentsid ja sertifikaadid koos lingiga teie profiilile."
+  "et": "Lisab „Kontrollitud piloot · AubePilot“ jaotisse Litsentsid ja sertifikaadid koos lingiga teie profiilile.",
+  "zh-hant": "將「已驗證飛手 · AubePilot」新增到“執照和認證”中，並附上您的主頁連結。"
  }
 }

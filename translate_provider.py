@@ -38,7 +38,7 @@ log = logging.getLogger("aubepilot.translate")
 TIMEOUT_S = 8.0
 BACKOFF_S = 600               # panne réseau : on se tait 10 minutes
 MAX_LEN = 200                 # plancher de longueur d'une traduction (titres)
-_MYMEMORY_CODES = {"zh": "zh-CN"}   # codes MyMemory qui diffèrent des nôtres
+_MYMEMORY_CODES = {"zh": "zh-CN", "zh-hant": "zh-TW"}   # codes MyMemory qui diffèrent des nôtres
 
 
 class Unavailable(Exception):

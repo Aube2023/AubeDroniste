@@ -43,7 +43,8 @@
     "sl": "Pošlji sporočilo",
     "lt": "Siųsti žinutę",
     "lv": "Nosūtīt ziņu",
-    "et": "Saada sõnum"
+    "et": "Saada sõnum",
+    "zh-hant": "傳送訊息"
   },
   "contact.request_quote": {
     "fr": "Demander un devis",
@@ -89,7 +90,8 @@
     "sl": "Zahtevaj ponudbo",
     "lt": "Prašyti pasiūlymo",
     "lv": "Pieprasīt piedāvājumu",
-    "et": "Küsi pakkumist"
+    "et": "Küsi pakkumist",
+    "zh-hant": "索取報價"
   },
   "contact.thread_label": {
     "fr": "Premier contact",
@@ -135,7 +137,8 @@
     "sl": "Prvi stik",
     "lt": "Pirmasis kontaktas",
     "lv": "Pirmais kontakts",
-    "et": "Esimene kontakt"
+    "et": "Esimene kontakt",
+    "zh-hant": "初次聯絡"
   },
   "contact.intro_client": {
     "fr": "Décrivez votre besoin en quelques lignes : lieu, date, livrables attendus. {name} vous répond ici et vous propose un devis si le projet lui convient.",
@@ -181,7 +184,8 @@
     "sl": "V nekaj vrsticah opišite svojo potrebo: lokacija, datum, pričakovani izdelki. {name} odgovori tukaj in vam pošlje ponudbo, če mu projekt ustreza.",
     "lt": "Keliomis eilutėmis aprašykite savo poreikį: vieta, data, laukiami rezultatai. {name} atsakys čia ir atsiųs pasiūlymą, jei projektas tinka.",
     "lv": "Dažās rindās aprakstiet savu vajadzību: vieta, datums, gaidāmie nododamie materiāli. {name} atbild šeit un nosūta Jums piedāvājumu, ja projekts ir piemērots.",
-    "et": "Kirjeldage oma vajadust mõne reaga: asukoht, kuupäev, oodatavad tulemid. {name} vastab siin ja saadab teile pakkumise, kui projekt talle sobib."
+    "et": "Kirjeldage oma vajadust mõne reaga: asukoht, kuupäev, oodatavad tulemid. {name} vastab siin ja saadab teile pakkumise, kui projekt talle sobib.",
+    "zh-hant": "用幾句話描述您的需求：地點、日期、預期交付物。{name} 會在這裡回覆，若專案合適將向您傳送報價。"
   },
   "contact.intro_pilot": {
     "fr": "Ce client vous a écrit depuis votre fiche. Répondez-lui, puis proposez-lui un devis quand le besoin est clair : la demande et le devis seront créés d'un coup.",
@@ -227,7 +231,8 @@
     "sl": "Ta naročnik vam je pisal z vašega profila. Odgovorite in, ko je potreba jasna, predlagajte ponudbo: zahteva in ponudba se ustvarita hkrati.",
     "lt": "Šis klientas Jums parašė iš Jūsų profilio. Atsakykite, o kai poreikis taps aiškus, pateikite pasiūlymą: užklausa ir pasiūlymas sukuriami vienu metu.",
     "lv": "Šis klients Jums rakstīja no Jūsu profila. Atbildiet un, kad vajadzība ir skaidra, piedāvājiet cenu: pieprasījums un piedāvājums tiek izveidoti vienlaikus.",
-    "et": "See klient kirjutas teile teie profiililt. Vastake ja pakkuge siis pakkumist, kui vajadus on selge: päring ja pakkumine luuakse korraga."
+    "et": "See klient kirjutas teile teie profiililt. Vastake ja pakkuge siis pakkumist, kui vajadus on selge: päring ja pakkumine luuakse korraga.",
+    "zh-hant": "這位客戶通過您的主頁給您留言。請回復，需求明確後再提出報價：需求單和報價將一次建立。"
   },
   "contact.propose_quote": {
     "fr": "Proposer un devis",
@@ -273,7 +278,8 @@
     "sl": "Predlagaj ponudbo",
     "lt": "Pateikti pasiūlymą",
     "lv": "Piedāvāt cenu",
-    "et": "Esita pakkumine"
+    "et": "Esita pakkumine",
+    "zh-hant": "提出報價"
   },
   "contact.view_profile": {
     "fr": "Voir la fiche",
@@ -319,7 +325,8 @@
     "sl": "Ogled profila",
     "lt": "Peržiūrėti profilį",
     "lv": "Skatīt profilu",
-    "et": "Vaata profiili"
+    "et": "Vaata profiili",
+    "zh-hant": "檢視主頁"
   },
   "contact.request_quote_form": {
     "fr": "Décrire ma demande en détail",
@@ -365,7 +372,8 @@
     "sl": "Podrobno opiši mojo zahtevo",
     "lt": "Išsamiai aprašyti mano užklausą",
     "lv": "Detalizēti aprakstīt manu pieprasījumu",
-    "et": "Kirjelda minu päringut üksikasjalikult"
+    "et": "Kirjelda minu päringut üksikasjalikult",
+    "zh-hant": "詳細描述我的需求"
   },
   "contact.empty_hint": {
     "fr": "Vous pouvez aussi écrire à un pilote directement depuis sa fiche, avant tout devis.",
@@ -411,7 +419,8 @@
     "sl": "Pilotu lahko pišete tudi neposredno z njegovega profila, še pred kakršno koli ponudbo.",
     "lt": "Pilotui galite parašyti ir tiesiogiai iš jo profilio, dar prieš bet kokį pasiūlymą.",
     "lv": "Pilotam var rakstīt arī tieši no viņa profila, vēl pirms jebkāda piedāvājuma.",
-    "et": "Võite piloodile kirjutada ka otse tema profiililt, enne mis tahes pakkumist."
+    "et": "Võite piloodile kirjutada ka otse tema profiililt, enne mis tahes pakkumist.",
+    "zh-hant": "您也可以在報價之前，直接從飛手主頁給他留言。"
   },
   "contact.quote_title": {
     "fr": "Proposer un devis à {name}",
@@ -457,7 +466,8 @@
     "sl": "Predlagajte ponudbo za {name}",
     "lt": "Pasiūlymas klientui {name}",
     "lv": "Piedāvājums lietotājam {name}",
-    "et": "Pakkumine kasutajale {name}"
+    "et": "Pakkumine kasutajale {name}",
+    "zh-hant": "向 {name} 提出報價"
   },
   "contact.quote_lead": {
     "fr": "Vous créez la demande au nom du client et votre devis en même temps. Le client la reçoit par courriel et l'accepte ou non ; la conversation continue sous la mission.",
@@ -503,7 +513,8 @@
     "sl": "Hkrati ustvarite zahtevo v imenu naročnika in svojo ponudbo. Naročnik jo prejme po e-pošti in jo sprejme ali ne; pogovor se nadaljuje pri misiji.",
     "lt": "Kliento vardu sukuriate užklausą ir kartu savo pasiūlymą. Klientas jį gauna el. paštu ir priima arba ne; pokalbis tęsiamas užduoties puslapyje.",
     "lv": "Jūs vienlaikus izveidojat pieprasījumu klienta vārdā un savu piedāvājumu. Klients to saņem pa e-pastu un pieņem vai noraida; saruna turpinās zem misijas.",
-    "et": "Loote päringu kliendi nimel ja samal ajal oma pakkumise. Klient saab selle e-postiga ning võtab selle vastu või mitte; vestlus jätkub missiooni all."
+    "et": "Loote päringu kliendi nimel ja samal ajal oma pakkumise. Klient saab selle e-postiga ning võtab selle vastu või mitte; vestlus jätkub missiooni all.",
+    "zh-hant": "您將代客戶建立需求單，並同時提交報價。客戶通過電子郵件收到後決定是否接受；對話將在任務下繼續。"
   },
   "contact.quote_from_package": {
     "fr": "Partir d'un forfait",
@@ -549,7 +560,8 @@
     "sl": "Začni iz paketa",
     "lt": "Pradėti nuo paketo",
     "lv": "Sākt no paketes",
-    "et": "Alusta paketist"
+    "et": "Alusta paketist",
+    "zh-hant": "從套餐開始"
   },
   "contact.quote_no_package": {
     "fr": "Sans forfait",
@@ -595,7 +607,8 @@
     "sl": "Brez paketa",
     "lt": "Be paketo",
     "lv": "Bez paketes",
-    "et": "Paketti pole"
+    "et": "Paketti pole",
+    "zh-hant": "不使用套餐"
   },
   "contact.quote_mission": {
     "fr": "La mission",
@@ -641,7 +654,8 @@
     "sl": "Misija",
     "lt": "Užduotis",
     "lv": "Misija",
-    "et": "Missioon"
+    "et": "Missioon",
+    "zh-hant": "任務"
   },
   "contact.quote_offer": {
     "fr": "Votre devis",
@@ -687,7 +701,8 @@
     "sl": "Vaša ponudba",
     "lt": "Jūsų pasiūlymas",
     "lv": "Jūsu piedāvājums",
-    "et": "Teie pakkumine"
+    "et": "Teie pakkumine",
+    "zh-hant": "您的報價"
   },
   "contact.quote_context": {
     "fr": "Les derniers messages",
@@ -733,7 +748,8 @@
     "sl": "Zadnja sporočila",
     "lt": "Naujausios žinutės",
     "lv": "Jaunākās ziņas",
-    "et": "Viimased sõnumid"
+    "et": "Viimased sõnumid",
+    "zh-hant": "最近的訊息"
   },
   "contact.quote_need": {
     "fr": "Le besoin du client, en résumé",
@@ -779,7 +795,8 @@
     "sl": "Naročnikova potreba na kratko",
     "lt": "Trumpai apie kliento poreikį",
     "lv": "Klienta vajadzība īsumā",
-    "et": "Kliendi vajadus lühidalt"
+    "et": "Kliendi vajadus lühidalt",
+    "zh-hant": "客戶需求摘要"
   },
   "contact.quote_desc": {
     "fr": "Votre proposition : approche, matériel, déroulé (30 caractères minimum)",
@@ -825,7 +842,8 @@
     "sl": "Vaš predlog: pristop, oprema, terminski načrt (najmanj 30 znakov)",
     "lt": "Jūsų pasiūlymas: požiūris, įranga, grafikas (mažiausiai 30 simbolių)",
     "lv": "Jūsu priekšlikums: pieeja, aprīkojums, grafiks (vismaz 30 rakstzīmes)",
-    "et": "Teie ettepanek: lähenemine, varustus, ajakava (vähemalt 30 märki)"
+    "et": "Teie ettepanek: lähenemine, varustus, ajakava (vähemalt 30 märki)",
+    "zh-hant": "您的方案：方法、裝置、流程（至少 30 個字元）"
   },
   "contact.quote_eta": {
     "fr": "Délai de livraison (h)",
@@ -871,7 +889,8 @@
     "sl": "Rok izvedbe (h)",
     "lt": "Pristatymo terminas (val.)",
     "lv": "Izpildes laiks (h)",
-    "et": "Teostusaeg (h)"
+    "et": "Teostusaeg (h)",
+    "zh-hant": "交付時間（小時）"
   },
   "contact.quote_terms": {
     "fr": "Conditions",
@@ -917,7 +936,8 @@
     "sl": "Pogoji",
     "lt": "Sąlygos",
     "lv": "Nosacījumi",
-    "et": "Tingimused"
+    "et": "Tingimused",
+    "zh-hant": "條件"
   },
   "contact.quote_note": {
     "fr": "Mot d'accompagnement",
@@ -963,7 +983,8 @@
     "sl": "Spremno sporočilo",
     "lt": "Lydimoji žinutė",
     "lv": "Pavadvēstule",
-    "et": "Kaaskiri"
+    "et": "Kaaskiri",
+    "zh-hant": "附言"
   },
   "contact.quote_submit": {
     "fr": "Envoyer le devis",
@@ -1009,7 +1030,8 @@
     "sl": "Pošlji ponudbo",
     "lt": "Siųsti pasiūlymą",
     "lv": "Nosūtīt piedāvājumu",
-    "et": "Saada pakkumine"
+    "et": "Saada pakkumine",
+    "zh-hant": "傳送報價"
   },
   "contact.quote_sent": {
     "fr": "Devis envoyé. La demande a été créée au nom du client, qui la reçoit par courriel.",
@@ -1055,7 +1077,8 @@
     "sl": "Ponudba poslana. Zahteva je bila ustvarjena v imenu naročnika, ki jo prejme po e-pošti.",
     "lt": "Pasiūlymas išsiųstas. Užklausa sukurta kliento vardu, o klientas ją gauna el. paštu.",
     "lv": "Piedāvājums nosūtīts. Pieprasījums ir izveidots klienta vārdā, un viņš to saņem pa e-pastu.",
-    "et": "Pakkumine saadetud. Päring loodi kliendi nimel ja klient saab selle e-postiga."
+    "et": "Pakkumine saadetud. Päring loodi kliendi nimel ja klient saab selle e-postiga.",
+    "zh-hant": "報價已傳送。需求單已代客戶建立，客戶將通過電子郵件收到。"
   },
   "contact.quote_posted": {
     "fr": "Devis proposé : « {title} », {price} {currency}. Ouvrez la mission pour l'accepter.",
@@ -1101,7 +1124,8 @@
     "sl": "Predlagana ponudba: „{title}“, {price} {currency}. Odprite misijo, da jo sprejmete.",
     "lt": "Pateiktas pasiūlymas: „{title}“, {price} {currency}. Atidarykite užduotį, kad jį priimtumėte.",
     "lv": "Piedāvājums iesniegts: “{title}”, {price} {currency}. Atveriet misiju, lai to pieņemtu.",
-    "et": "Pakkumine esitatud: „{title}“, {price} {currency}. Avage missioon, et see vastu võtta."
+    "et": "Pakkumine esitatud: „{title}“, {price} {currency}. Avage missioon, et see vastu võtta.",
+    "zh-hant": "已提出報價：“{title}”，{price} {currency}。開啟任務即可接受。"
   },
   "contact.email_subject": {
     "fr": "{name} vous a écrit sur AubePilot",
@@ -1147,7 +1171,8 @@
     "sl": "{name} vam je poslal sporočilo na AubePilot",
     "lt": "{name} atsiuntė Jums žinutę per AubePilot",
     "lv": "{name} Jums nosūtīja ziņu AubePilot platformā",
-    "et": "{name} saatis teile AubePilot'is sõnumi"
+    "et": "{name} saatis teile AubePilot'is sõnumi",
+    "zh-hant": "{name} 在 AubePilot 上給您留言"
   },
   "contact.back_to_thread": {
     "fr": "Retour à la conversation",
@@ -1193,6 +1218,7 @@
     "sl": "Nazaj na pogovor",
     "lt": "Grįžti į pokalbį",
     "lv": "Atpakaļ uz sarunu",
-    "et": "Tagasi vestlusse"
+    "et": "Tagasi vestlusse",
+    "zh-hant": "返回對話"
   }
 }

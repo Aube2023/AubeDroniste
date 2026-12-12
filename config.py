@@ -24,6 +24,8 @@ SITE_URL = os.environ.get("SITE_URL", f"http://localhost:{PORT}")
 # Colle ici la valeur "content" donnee par Google -> la balise meta apparait
 # automatiquement dans le <head>, la verification devient instantanee.
 GOOGLE_SITE_VERIFICATION = os.environ.get("GOOGLE_SITE_VERIFICATION", "")
+# Baidu (站长平台 ziyuan.baidu.com) : jeton de la balise <meta name="baidu-site-verification">.
+BAIDU_SITE_VERIFICATION = os.environ.get("BAIDU_SITE_VERIFICATION", "")
 
 # App Android (App Links) : sert /.well-known/assetlinks.json pour que les
 # liens https://pilot.aubeetoilee.com s'ouvrent directement dans l'app mobile.

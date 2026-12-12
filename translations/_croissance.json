@@ -43,7 +43,8 @@
   "sl": "V viru imate že {max} videov. Izbrišite starejšo objavo z videom, da objavite novo (fotografije ostanejo neomejene).",
   "lt": "Sraute jau turite vaizdo įrašų: {max}. Ištrinkite senesnį įrašą su vaizdo įrašu, kad galėtumėte paskelbti naują (nuotraukų skaičius neribojamas).",
   "lv": "Plūsmā Jums jau ir {max} video. Izdzēsiet kādu vecāku video ierakstu, lai publicētu jaunu (fotoattēlu skaits nav ierobežots).",
-  "et": "Teil on voos juba {max} videot. Uue avaldamiseks kustutage mõni vanem videopostitus (fotod on endiselt piiramatud)."
+  "et": "Teil on voos juba {max} videot. Uue avaldamiseks kustutage mõni vanem videopostitus (fotod on endiselt piiramatud).",
+  "zh-hant": "您在動態中已有 {max} 個影片。請刪除一條舊的影片動態後再發布新的（照片數量不限）。"
  },
  "feed.video_quota": {
   "fr": "Vidéos dans le fil : {used} sur {max}",
@@ -89,7 +90,8 @@
   "sl": "Videi v viru: {used} od {max}",
   "lt": "Vaizdo įrašai sraute: {used} iš {max}",
   "lv": "Video plūsmā: {used} no {max}",
-  "et": "Videod voos: {used} / {max}"
+  "et": "Videod voos: {used} / {max}",
+  "zh-hant": "動態中的影片：{used} / {max}"
  },
  "autotr.machine": {
   "fr": "Traduit automatiquement",
@@ -135,7 +137,8 @@
   "sl": "Samodejno prevedeno",
   "lt": "Išversta automatiškai",
   "lv": "Tulkots automātiski",
-  "et": "Automaatselt tõlgitud"
+  "et": "Automaatselt tõlgitud",
+  "zh-hant": "自動翻譯"
  },
  "autotr.see_original": {
   "fr": "voir l'original",
@@ -181,7 +184,8 @@
   "sl": "prikaži izvirnik",
   "lt": "žiūrėti originalą",
   "lv": "skatīt oriģinālu",
-  "et": "vaata originaali"
+  "et": "vaata originaali",
+  "zh-hant": "檢視原文"
  },
  "countries.nav": {
   "fr": "Pays couverts",
@@ -227,7 +231,8 @@
   "sl": "Pokrite države",
   "lt": "Aptarnaujamos šalys",
   "lv": "Aptvertās valstis",
-  "et": "Kaetud riigid"
+  "et": "Kaetud riigid",
+  "zh-hant": "覆蓋國家"
  },
  "countries.h1": {
   "fr": "Pays couverts par AubePilot",
@@ -273,7 +278,8 @@
   "sl": "Države, ki jih pokriva AubePilot",
   "lt": "AubePilot aptarnaujamos šalys",
   "lv": "AubePilot aptvertās valstis",
-  "et": "AubePilot'iga kaetud riigid"
+  "et": "AubePilot'iga kaetud riigid",
+  "zh-hant": "AubePilot 覆蓋的國家"
  },
  "countries.col_country": {
   "fr": "Pays",
@@ -319,7 +325,8 @@
   "sl": "Država",
   "lt": "Šalis",
   "lv": "Valsts",
-  "et": "Riik"
+  "et": "Riik",
+  "zh-hant": "國家"
  },
  "countries.col_pilots": {
   "fr": "Pilotes",
@@ -365,7 +372,8 @@
   "sl": "Piloti",
   "lt": "Pilotai",
   "lv": "Piloti",
-  "et": "Piloodid"
+  "et": "Piloodid",
+  "zh-hant": "飛手"
  },
  "countries.see": {
   "fr": "Voir les pilotes",
@@ -411,7 +419,8 @@
   "sl": "Prikaži pilote",
   "lt": "Peržiūrėti pilotus",
   "lv": "Skatīt pilotus",
-  "et": "Vaata piloote"
+  "et": "Vaata piloote",
+  "zh-hant": "檢視飛手"
  },
  "countries.empty": {
   "fr": "Aucun pilote visible pour le moment.",
@@ -457,7 +466,8 @@
   "sl": "Vidnih pilotov še ni.",
   "lt": "Matomų pilotų dar nėra.",
   "lv": "Pagaidām nav redzamu pilotu.",
-  "et": "Nähtavaid piloote veel pole."
+  "et": "Nähtavaid piloote veel pole.",
+  "zh-hant": "暫時還沒有公開的飛手。"
  },
  "countries.map_label": {
   "fr": "Carte des pays où des pilotes sont inscrits",
@@ -503,7 +513,8 @@
   "sl": "Zemljevid držav, v katerih so registrirani piloti",
   "lt": "Šalių, kuriose užsiregistravę pilotai, žemėlapis",
   "lv": "Karte ar valstīm, kurās ir reģistrēti piloti",
-  "et": "Kaart riikidest, kus on registreeritud piloote"
+  "et": "Kaart riikidest, kus on registreeritud piloote",
+  "zh-hant": "已有飛手註冊的國家地圖"
  },
  "countries.lead": {
   "fr": "Les pays où des pilotes de drone sont inscrits et visibles sur AubePilot, avec leur nombre. Choisissez un pays pour voir ses pilotes.",
@@ -549,7 +560,8 @@
   "sl": "Države, v katerih so piloti dronov registrirani in vidni na AubePilot, s številom pilotov. Izberite državo, da vidite njene pilote.",
   "lt": "Šalys, kuriose dronų pilotai yra užsiregistravę ir matomi AubePilot platformoje, ir jų skaičius. Pasirinkite šalį, kad pamatytumėte jos pilotus.",
   "lv": "Valstis, kurās dronu piloti ir reģistrēti un redzami AubePilot, un to skaits. Izvēlieties valsti, lai redzētu tās pilotus.",
-  "et": "Riigid, kus droonipiloodid on AubePilot'is registreeritud ja nähtavad, koos nende arvuga. Valige riik, et näha selle piloote."
+  "et": "Riigid, kus droonipiloodid on AubePilot'is registreeritud ja nähtavad, koos nende arvuga. Valige riik, et näha selle piloote.",
+  "zh-hant": "在 AubePilot 上有已註冊且公開的無人機飛手的國家及其人數。選擇一個國家即可檢視當地飛手。"
  },
  "footer.address": {
   "fr": "Adresse postale : {address}",
@@ -595,7 +607,8 @@
   "sl": "Poštni naslov: {address}",
   "lt": "Pašto adresas: {address}",
   "lv": "Pasta adrese: {address}",
-  "et": "Postiaadress: {address}"
+  "et": "Postiaadress: {address}",
+  "zh-hant": "郵寄地址：{address}"
  },
  "register.pilot_promise": {
   "fr": "Gratuit pour les pilotes : aucun abonnement, aucun contact payant, et vous fixez vos prix. Quand le paiement passe par AubePilot, le client paie avant la mission et l'argent est retenu jusqu'à la livraison.",
@@ -641,6 +654,7 @@
   "sl": "Brezplačno za pilote: brez naročnine, brez plačljivih stikov, cene pa določite sami. Ko plačilo poteka prek AubePilota, stranka plača pred nalogo, denar pa je zadržan do predaje.",
   "lt": "Pilotams nemokamai: jokios prenumeratos, jokių mokamų kontaktų, o kainas nustatote patys. Kai mokama per AubePilot, klientas sumoka prieš užduotį, o pinigai sulaikomi iki darbo perdavimo.",
   "lv": "Pilotiem bez maksas: nav abonementa, nav maksas par kontaktiem, un cenas nosakāt jūs paši. Ja maksājums notiek caur AubePilot, klients samaksā pirms uzdevuma, un nauda tiek aizturēta līdz nodošanai.",
-  "et": "Piloodidele tasuta: tellimustasu pole, makstud kontakte pole ja hinnad määrate ise. Kui makse käib AubePiloti kaudu, maksab klient enne tööd ja raha hoitakse kinni kuni üleandmiseni."
+  "et": "Piloodidele tasuta: tellimustasu pole, makstud kontakte pole ja hinnad määrate ise. Kui makse käib AubePiloti kaudu, maksab klient enne tööd ja raha hoitakse kinni kuni üleandmiseni.",
+  "zh-hant": "對飛手免費：無訂閱費、無付費線索，價格由您自己定。通過 AubePilot 付款時，客戶在任務前付款，款項在交付前由平臺託管。"
  }
 }

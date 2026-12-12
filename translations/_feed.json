@@ -43,7 +43,8 @@
     "sl": "Vir",
     "lt": "Srautas",
     "lv": "Plūsma",
-    "et": "Voog"
+    "et": "Voog",
+    "zh-hant": "動態"
   },
   "feed.h1": {
     "fr": "Fil des pilotes",
@@ -89,7 +90,8 @@
     "sl": "Vir pilotov",
     "lt": "Pilotų srautas",
     "lv": "Pilotu plūsma",
-    "et": "Pilootide voog"
+    "et": "Pilootide voog",
+    "zh-hant": "飛手動態"
   },
   "feed.lead": {
     "fr": "Réalisations, vidéos, conseils et nouvelles des pilotes de drone du monde entier.",
@@ -135,7 +137,8 @@
     "sl": "Dela, videi, nasveti in novice pilotov dronov z vsega sveta.",
     "lt": "Dronų pilotų iš viso pasaulio darbai, vaizdo įrašai, patarimai ir naujienos.",
     "lv": "Darbi, video, padomi un jaunumi no dronu pilotiem visā pasaulē.",
-    "et": "Tööd, videod, nõuanded ja uudised droonipilootidelt üle kogu maailma."
+    "et": "Tööd, videod, nõuanded ja uudised droonipilootidelt üle kogu maailma.",
+    "zh-hant": "來自世界各地無人機飛手的作品、影片、技巧與動態。"
   },
   "feed.compose_ph": {
     "fr": "Partagez une réalisation, une vidéo, une question…",
@@ -181,7 +184,8 @@
     "sl": "Delite projekt, video, vprašanje …",
     "lt": "Pasidalykite projektu, vaizdo įrašu, klausimu…",
     "lv": "Dalieties ar projektu, video, jautājumu…",
-    "et": "Jagage projekti, videot, küsimust…"
+    "et": "Jagage projekti, videot, küsimust…",
+    "zh-hant": "分享作品、影片或問題……"
   },
   "feed.add_media": {
     "fr": "Photo ou vidéo",
@@ -227,7 +231,8 @@
     "sl": "Fotografija ali video",
     "lt": "Nuotrauka arba vaizdo įrašas",
     "lv": "Fotoattēls vai video",
-    "et": "Foto või video"
+    "et": "Foto või video",
+    "zh-hant": "照片或影片"
   },
   "feed.publish": {
     "fr": "Publier",
@@ -273,7 +278,8 @@
     "sl": "Objavi",
     "lt": "Skelbti",
     "lv": "Publicēt",
-    "et": "Postita"
+    "et": "Postita",
+    "zh-hant": "釋出"
   },
   "feed.login_cta": {
     "fr": "Connectez-vous pour publier, aimer et commenter.",
@@ -319,7 +325,8 @@
     "sl": "Prijavite se, da lahko objavljate, všečkate in komentirate.",
     "lt": "Prisijunkite, kad galėtumėte skelbti, pažymėti „patinka“ ir komentuoti.",
     "lv": "Piesakieties, lai publicētu, atzīmētu ar “patīk” un komentētu.",
-    "et": "Postitamiseks, meeldivaks märkimiseks ja kommenteerimiseks logige sisse."
+    "et": "Postitamiseks, meeldivaks märkimiseks ja kommenteerimiseks logige sisse.",
+    "zh-hant": "登入後即可釋出、點贊和評論。"
   },
   "feed.login_link": {
     "fr": "Se connecter",
@@ -365,7 +372,8 @@
     "sl": "Prijava",
     "lt": "Prisijungti",
     "lv": "Pieteikties",
-    "et": "Logi sisse"
+    "et": "Logi sisse",
+    "zh-hant": "登入"
   },
   "feed.pilots_only": {
     "fr": "Seuls les pilotes peuvent publier. Vous pouvez aimer et commenter.",
@@ -411,7 +419,8 @@
     "sl": "Objavljajo lahko samo piloti. Vi lahko všečkate in komentirate.",
     "lt": "Skelbti gali tik pilotai. Jūs galite pažymėti „patinka“ ir komentuoti.",
     "lv": "Publicēt var tikai piloti. Jūs varat atzīmēt ar “patīk” un komentēt.",
-    "et": "Postitada saavad ainult piloodid. Teie saate meeldivaks märkida ja kommenteerida."
+    "et": "Postitada saavad ainult piloodid. Teie saate meeldivaks märkida ja kommenteerida.",
+    "zh-hant": "只有飛手可以釋出。你可以點贊和評論。"
   },
   "feed.empty": {
     "fr": "Aucune publication pour l'instant. Soyez le premier à partager une réalisation.",
@@ -457,7 +466,8 @@
     "sl": "Objav še ni. Bodite prvi, ki deli svoje delo.",
     "lt": "Įrašų dar nėra. Būkite pirmasis, pasidalijęs savo darbu.",
     "lv": "Vēl nav neviena ieraksta. Esiet pirmais, kas dalās ar savu darbu.",
-    "et": "Postitusi veel pole. Olge esimene, kes oma tööd jagab."
+    "et": "Postitusi veel pole. Olge esimene, kes oma tööd jagab.",
+    "zh-hant": "還沒有動態。來第一個分享作品吧。"
   },
   "feed.like": {
     "fr": "J'aime",
@@ -503,7 +513,8 @@
     "sl": "Všeč mi je",
     "lt": "Patinka",
     "lv": "Patīk",
-    "et": "Meeldib"
+    "et": "Meeldib",
+    "zh-hant": "贊"
   },
   "feed.likes_n": {
     "fr": "{n} j'aime",
@@ -549,7 +560,8 @@
     "sl": "Všečki: {n}",
     "lt": "Patinka: {n}",
     "lv": "Patīk: {n}",
-    "et": "Meeldimisi: {n}"
+    "et": "Meeldimisi: {n}",
+    "zh-hant": "{n} 個贊"
   },
   "feed.comment": {
     "fr": "Commenter",
@@ -595,7 +607,8 @@
     "sl": "Komentiraj",
     "lt": "Komentuoti",
     "lv": "Komentēt",
-    "et": "Kommenteeri"
+    "et": "Kommenteeri",
+    "zh-hant": "評論"
   },
   "feed.comments_n": {
     "fr": "{n} commentaires",
@@ -641,7 +654,8 @@
     "sl": "Komentarji: {n}",
     "lt": "Komentarų: {n}",
     "lv": "Komentāri: {n}",
-    "et": "Kommentaare: {n}"
+    "et": "Kommentaare: {n}",
+    "zh-hant": "{n} 條評論"
   },
   "feed.comment_ph": {
     "fr": "Écrire un commentaire…",
@@ -687,7 +701,8 @@
     "sl": "Napišite komentar …",
     "lt": "Rašykite komentarą…",
     "lv": "Rakstiet komentāru…",
-    "et": "Kirjutage kommentaar…"
+    "et": "Kirjutage kommentaar…",
+    "zh-hant": "寫評論……"
   },
   "feed.comment_send": {
     "fr": "Envoyer",
@@ -733,7 +748,8 @@
     "sl": "Pošlji",
     "lt": "Siųsti",
     "lv": "Sūtīt",
-    "et": "Saada"
+    "et": "Saada",
+    "zh-hant": "傳送"
   },
   "feed.see_all": {
     "fr": "Voir les {n} commentaires",
@@ -779,7 +795,8 @@
     "sl": "Prikaži vse komentarje ({n})",
     "lt": "Žiūrėti visus komentarus ({n})",
     "lv": "Skatīt visus komentārus ({n})",
-    "et": "Vaata kõiki kommentaare ({n})"
+    "et": "Vaata kõiki kommentaare ({n})",
+    "zh-hant": "檢視全部 {n} 條評論"
   },
   "feed.delete": {
     "fr": "Supprimer",
@@ -825,7 +842,8 @@
     "sl": "Izbriši",
     "lt": "Ištrinti",
     "lv": "Dzēst",
-    "et": "Kustuta"
+    "et": "Kustuta",
+    "zh-hant": "刪除"
   },
   "feed.more": {
     "fr": "Voir plus",
@@ -871,7 +889,8 @@
     "sl": "Prikaži več",
     "lt": "Rodyti daugiau",
     "lv": "Rādīt vairāk",
-    "et": "Näita rohkem"
+    "et": "Näita rohkem",
+    "zh-hant": "檢視更多"
   },
   "feed.posted": {
     "fr": "Publication en ligne.",
@@ -917,7 +936,8 @@
     "sl": "Vaša objava je objavljena.",
     "lt": "Jūsų įrašas paskelbtas.",
     "lv": "Jūsu ieraksts ir publicēts.",
-    "et": "Teie postitus on avaldatud."
+    "et": "Teie postitus on avaldatud.",
+    "zh-hant": "動態已釋出。"
   },
   "feed.deleted": {
     "fr": "Publication supprimée.",
@@ -963,7 +983,8 @@
     "sl": "Objava izbrisana.",
     "lt": "Įrašas ištrintas.",
     "lv": "Ieraksts dzēsts.",
-    "et": "Postitus kustutatud."
+    "et": "Postitus kustutatud.",
+    "zh-hant": "動態已刪除。"
   },
   "feed.err_empty": {
     "fr": "Écrivez un texte ou ajoutez une photo ou une vidéo.",
@@ -1009,7 +1030,8 @@
     "sl": "Napišite nekaj ali dodajte fotografijo ali video.",
     "lt": "Parašykite ką nors arba pridėkite nuotrauką ar vaizdo įrašą.",
     "lv": "Uzrakstiet kaut ko vai pievienojiet fotoattēlu vai video.",
-    "et": "Kirjutage midagi või lisage foto või video."
+    "et": "Kirjutage midagi või lisage foto või video.",
+    "zh-hant": "請輸入文字或新增照片、影片。"
   },
   "feed.err_format": {
     "fr": "Format non accepté. Photos : JPG, PNG, WebP, HEIC. Vidéos : MP4, MOV, WebM.",
@@ -1055,7 +1077,8 @@
     "sl": "Oblika ni podprta. Fotografije: JPG, PNG, WebP, HEIC. Videi: MP4, MOV, WebM.",
     "lt": "Formatas nepriimamas. Nuotraukos: JPG, PNG, WebP, HEIC. Vaizdo įrašai: MP4, MOV, WebM.",
     "lv": "Formāts netiek pieņemts. Fotoattēli: JPG, PNG, WebP, HEIC. Video: MP4, MOV, WebM.",
-    "et": "Vormingut ei aktsepteerita. Fotod: JPG, PNG, WebP, HEIC. Videod: MP4, MOV, WebM."
+    "et": "Vormingut ei aktsepteerita. Fotod: JPG, PNG, WebP, HEIC. Videod: MP4, MOV, WebM.",
+    "zh-hant": "不支援此格式。照片：JPG、PNG、WebP、HEIC；影片：MP4、MOV、WebM。"
   },
   "feed.err_size": {
     "fr": "Fichier trop lourd (max {mb} Mo).",
@@ -1101,7 +1124,8 @@
     "sl": "Datoteka je prevelika (največ {mb} MB).",
     "lt": "Failas per didelis (daugiausia {mb} MB).",
     "lv": "Fails ir pārāk liels (maks. {mb} MB).",
-    "et": "Fail on liiga suur (kuni {mb} MB)."
+    "et": "Fail on liiga suur (kuni {mb} MB).",
+    "zh-hant": "檔案過大（最大 {mb} MB）。"
   },
   "feed.err_blocked": {
     "fr": "Vous ne pouvez pas réagir à cette publication.",
@@ -1147,7 +1171,8 @@
     "sl": "Na to objavo se ne morete odzvati.",
     "lt": "Negalite atsiliepti į šį įrašą.",
     "lv": "Jūs nevarat reaģēt uz šo ierakstu.",
-    "et": "Te ei saa sellele postitusele reageerida."
+    "et": "Te ei saa sellele postitusele reageerida.",
+    "zh-hant": "你無法回應這條動態。"
   },
   "feed.filter_all": {
     "fr": "Tout",
@@ -1193,7 +1218,8 @@
     "sl": "Vse",
     "lt": "Visi",
     "lv": "Visi",
-    "et": "Kõik"
+    "et": "Kõik",
+    "zh-hant": "全部"
   },
   "feed.filter_media": {
     "fr": "Photos et vidéos",
@@ -1239,7 +1265,8 @@
     "sl": "Fotografije in videi",
     "lt": "Nuotraukos ir vaizdo įrašai",
     "lv": "Fotoattēli un video",
-    "et": "Fotod ja videod"
+    "et": "Fotod ja videod",
+    "zh-hant": "照片和影片"
   },
   "feed.back": {
     "fr": "Retour au fil",
@@ -1285,7 +1312,8 @@
     "sl": "Nazaj na vir",
     "lt": "Grįžti į srautą",
     "lv": "Atpakaļ uz plūsmu",
-    "et": "Tagasi voogu"
+    "et": "Tagasi voogu",
+    "zh-hant": "返回動態"
   },
   "feed.media_hint": {
     "fr": "Une photo ou une vidéo, {mb} Mo max.",
@@ -1331,7 +1359,8 @@
     "sl": "Ena fotografija ali video, največ {mb} MB.",
     "lt": "Viena nuotrauka arba vaizdo įrašas, daugiausia {mb} MB.",
     "lv": "Viens fotoattēls vai video, maks. {mb} MB.",
-    "et": "Üks foto või video, kuni {mb} MB."
+    "et": "Üks foto või video, kuni {mb} MB.",
+    "zh-hant": "一張照片或一段影片，最大 {mb} MB。"
   },
   "feed.client": {
     "fr": "Client",
@@ -1377,7 +1406,8 @@
     "sl": "Naročnik",
     "lt": "Klientas",
     "lv": "Klients",
-    "et": "Klient"
+    "et": "Klient",
+    "zh-hant": "客戶"
   },
   "feed.copy_link": {
     "fr": "Copier le lien",
@@ -1423,7 +1453,8 @@
     "sl": "Kopiraj povezavo",
     "lt": "Kopijuoti nuorodą",
     "lv": "Kopēt saiti",
-    "et": "Kopeeri link"
+    "et": "Kopeeri link",
+    "zh-hant": "複製連結"
   },
   "feed.copied": {
     "fr": "Lien copié",
@@ -1469,6 +1500,7 @@
     "sl": "Povezava kopirana",
     "lt": "Nuoroda nukopijuota",
     "lv": "Saite nokopēta",
-    "et": "Link kopeeritud"
+    "et": "Link kopeeritud",
+    "zh-hant": "連結已複製"
   }
 }

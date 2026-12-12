@@ -28,7 +28,7 @@ _FMT_DEFAULTS = {"fee": int(PLATFORM_FEE_PCT), "pilot_share": int(PILOT_SHARE_PC
 # monde arabe, Bresil, Allemagne, Vietnam, Indonesie) sont dans
 # translations/<code>.json et fusionnees a l'import (voir _load_extra).
 SUPPORTED = ("fr", "en", "es", "ru", "hi", "uk", "tr", "ur", "bn", "ar", "pt", "de", "vi", "id",
-             "zh", "ja", "it", "sw", "tl", "fa", "ko", "pl",
+             "zh", "zh-hant", "ja", "it", "sw", "tl", "fa", "ko", "pl",
              "am", "ne", "th", "ta", "he", "ha", "nl", "el", "ro",
              "sv", "cs", "hu", "da", "fi", "nb",
              "sk", "bg", "hr", "sl", "lt", "lv", "et",
@@ -39,7 +39,10 @@ COOKIE = "aube_lang"
 COOKIE_MAX_AGE = 60 * 60 * 24 * 365  # 1 an
 # Codes annonces par les navigateurs qui different du notre.
 # Norvegien : « no » (generique) et « nn » (nynorsk) menent au bokmal.
-ACCEPT_ALIASES = {"fil": "tl", "no": "nb", "nn": "nb"}
+# Chinois : Taiwan, Hong Kong et Macao lisent le traditionnel (zh-hant, fabrique
+# depuis zh par tools/zh_hant.py) ; « zh » seul et zh-CN/zh-SG restent en simplifie.
+ACCEPT_ALIASES = {"fil": "tl", "no": "nb", "nn": "nb",
+                  "zh-tw": "zh-hant", "zh-hk": "zh-hant", "zh-mo": "zh-hant"}
 
 # Metadonnees d'affichage du selecteur : nom natif + drapeau. Seules les langues
 # de SUPPORTED apparaissent dans le menu ; les autres sont pretes pour le jour ou
@@ -54,6 +57,7 @@ LANGUAGE_META = {
     "ru": ("Русский",    "🇷🇺"),
     "ar": ("العربية",     "🇸🇦"),
     "zh": ("中文",        "🇨🇳"),
+    "zh-hant": ("繁體中文",  "🇭🇰"),
     "hi": ("हिन्दी",       "🇮🇳"),
     "uk": ("Українська", "🇺🇦"),
     "tr": ("Türkçe",     "🇹🇷"),
@@ -151,7 +155,7 @@ RTL = ("ur", "ar", "fa", "he", "ps")
 # Locale Open Graph (og:locale) par langue.
 LOCALES = {
     "fr": "fr_CA", "en": "en_US", "es": "es_ES", "pt": "pt_BR", "de": "de_DE",
-    "it": "it_IT", "ru": "ru_RU", "ar": "ar_AR", "zh": "zh_CN", "hi": "hi_IN",
+    "it": "it_IT", "ru": "ru_RU", "ar": "ar_AR", "zh": "zh_CN", "zh-hant": "zh_TW", "hi": "hi_IN",
     "uk": "uk_UA", "tr": "tr_TR", "ur": "ur_PK", "bn": "bn_BD", "vi": "vi_VN", "id": "id_ID",
     "sv": "sv_SE", "cs": "cs_CZ", "hu": "hu_HU", "da": "da_DK", "fi": "fi_FI", "nb": "nb_NO",
     "sk": "sk_SK", "bg": "bg_BG", "hr": "hr_HR", "sl": "sl_SI", "lt": "lt_LT", "lv": "lv_LV", "et": "et_EE",
@@ -2250,7 +2254,7 @@ except (OSError, ValueError) as _exc:
     import logging as _logging
     _logging.getLogger("aubepilot.i18n").error("_interface.json illisible : %s", _exc)
 
-EXTRA_LANGS = ("ar", "pt", "de", "vi", "id", "zh", "ja", "it", "sw", "tl", "fa", "ko", "pl",
+EXTRA_LANGS = ("ar", "pt", "de", "vi", "id", "zh", "zh-hant", "ja", "it", "sw", "tl", "fa", "ko", "pl",
                "am", "ne", "th", "ta", "he", "ha", "nl", "el", "ro",
                "sv", "cs", "hu", "da", "fi", "nb",
                "sk", "bg", "hr", "sl", "lt", "lv", "et",
@@ -2289,7 +2293,7 @@ for _code in EXTRA_LANGS:
 # Ponctuation que les gabarits collent derriere un texte traduit. Elle etait
 # ecrite a la francaise (espace insecable avant « : » et « ? ») dans toutes
 # les langues : « Forgot password ? ».
-_QUESTION_MARKS = {"ar": "؟", "fa": "؟", "ur": "؟", "ps": "؟", "zh": "？", "ja": "？", "el": ";"}
+_QUESTION_MARKS = {"ar": "؟", "fa": "؟", "ur": "؟", "ps": "؟", "zh": "？", "zh-hant": "？", "ja": "？", "el": ";"}
 
 
 def colon(lang: Optional[str] = None) -> str:

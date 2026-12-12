@@ -43,7 +43,8 @@
   "sl": "Ime podjetja",
   "lt": "Įmonės pavadinimas",
   "lv": "Uzņēmuma nosaukums",
-  "et": "Ettevõtte nimi"
+  "et": "Ettevõtte nimi",
+  "zh-hant": "公司名稱"
  },
  "org.name_school": {
   "fr": "Nom de l'école",
@@ -89,7 +90,8 @@
   "sl": "Ime šole",
   "lt": "Mokyklos pavadinimas",
   "lv": "Skolas nosaukums",
-  "et": "Kooli nimi"
+  "et": "Kooli nimi",
+  "zh-hant": "學校名稱"
  },
  "org.name_shop": {
   "fr": "Nom de la boutique",
@@ -135,7 +137,8 @@
   "sl": "Ime trgovine",
   "lt": "Parduotuvės pavadinimas",
   "lv": "Veikala nosaukums",
-  "et": "Poe nimi"
+  "et": "Poe nimi",
+  "zh-hant": "店鋪名稱"
  },
  "org.name_hint": {
   "fr": "Il s'affiche en tête de votre fiche, sur la carte et dans les recherches.",
@@ -181,7 +184,8 @@
   "sl": "Prikazano na vrhu vašega profila, na zemljevidu in v rezultatih iskanja.",
   "lt": "Rodomas Jūsų profilio viršuje, žemėlapyje ir paieškos rezultatuose.",
   "lv": "Redzams Jūsu profila augšdaļā, kartē un meklēšanas rezultātos.",
-  "et": "Kuvatakse teie profiili ülaosas, kaardil ja otsingutulemustes."
+  "et": "Kuvatakse teie profiili ülaosas, kaardil ja otsingutulemustes.",
+  "zh-hant": "顯示在您的主頁頂部、地圖上和搜尋結果中。"
  },
  "org.represented_by": {
   "fr": "Représentée par {name}",
@@ -227,7 +231,8 @@
   "sl": "Zastopnik: {name}",
   "lt": "Atstovas: {name}",
   "lv": "Pārstāvis: {name}",
-  "et": "Esindaja: {name}"
+  "et": "Esindaja: {name}",
+  "zh-hant": "代表：{name}"
  },
  "org.services": {
   "fr": "Services proposés",
@@ -273,7 +278,8 @@
   "sl": "Ponujene storitve",
   "lt": "Siūlomos paslaugos",
   "lv": "Piedāvātie pakalpojumi",
-  "et": "Pakutavad teenused"
+  "et": "Pakutavad teenused",
+  "zh-hant": "提供的服務"
  },
  "org.reviews_empty": {
   "fr": "Pas encore d'avis. Soyez le premier à recommander cette entreprise.",
@@ -319,7 +325,8 @@
   "sl": "Ocen še ni. Bodite prvi, ki priporoči to podjetje.",
   "lt": "Atsiliepimų dar nėra. Būkite pirmasis, rekomenduojantis šią įmonę.",
   "lv": "Vēl nav atsauksmju. Esiet pirmais, kas iesaka šo uzņēmumu.",
-  "et": "Arvustusi veel pole. Olge esimene, kes seda ettevõtet soovitab."
+  "et": "Arvustusi veel pole. Olge esimene, kes seda ettevõtet soovitab.",
+  "zh-hant": "暫無評價。成為第一個推薦這家公司的人吧。"
  },
  "org.reviews_empty_shop": {
   "fr": "Pas encore d'avis. Soyez le premier à recommander cette boutique.",
@@ -365,7 +372,8 @@
   "sl": "Ocen še ni. Bodite prvi, ki priporoči to trgovino.",
   "lt": "Atsiliepimų dar nėra. Būkite pirmasis, rekomenduojantis šią parduotuvę.",
   "lv": "Vēl nav atsauksmju. Esiet pirmais, kas iesaka šo veikalu.",
-  "et": "Arvustusi veel pole. Olge esimene, kes seda poodi soovitab."
+  "et": "Arvustusi veel pole. Olge esimene, kes seda poodi soovitab.",
+  "zh-hant": "暫無評價。成為第一個推薦這家店鋪的人吧。"
  },
  "org.nudge_title": {
   "fr": "Votre fiche affiche votre nom personnel",
@@ -411,7 +419,8 @@
   "sl": "Vaš profil prikazuje vaše osebno ime",
   "lt": "Jūsų profilyje rodomas Jūsų asmeninis vardas",
   "lv": "Jūsu profilā redzams Jūsu personīgais vārds",
-  "et": "Teie profiilil on teie isiklik nimi"
+  "et": "Teie profiilil on teie isiklik nimi",
+  "zh-hant": "您的主頁顯示的是您的個人姓名"
  },
  "org.nudge_body": {
   "fr": "Indiquez le nom de votre entreprise, école ou boutique dans votre profil : il remplacera votre nom en tête de la fiche, sur la carte et dans les recherches.",
@@ -457,7 +466,8 @@
   "sl": "V profil dodajte ime svojega podjetja, šole ali trgovine: nadomestilo bo vaše ime na vrhu strani, na zemljevidu in v rezultatih iskanja.",
   "lt": "Profilyje nurodykite savo įmonės, mokyklos ar parduotuvės pavadinimą: jis pakeis Jūsų vardą puslapio viršuje, žemėlapyje ir paieškos rezultatuose.",
   "lv": "Pievienojiet savā profilā sava uzņēmuma, skolas vai veikala nosaukumu: tas aizstās Jūsu vārdu lapas augšdaļā, kartē un meklēšanas rezultātos.",
-  "et": "Lisage oma profiilile ettevõtte, kooli või poe nimi: see asendab teie nime lehe ülaosas, kaardil ja otsingutulemustes."
+  "et": "Lisage oma profiilile ettevõtte, kooli või poe nimi: see asendab teie nime lehe ülaosas, kaardil ja otsingutulemustes.",
+  "zh-hant": "請在個人資料中填寫您的公司、學校或店鋪名稱：它將在主頁頂部、地圖上和搜尋結果中取代您的姓名。"
  },
  "org.nudge_cta": {
   "fr": "Compléter ma fiche",
@@ -503,7 +513,8 @@
   "sl": "Dopolni moj profil",
   "lt": "Užpildyti profilį",
   "lv": "Papildināt manu profilu",
-  "et": "Täida minu profiil"
+  "et": "Täida minu profiil",
+  "zh-hant": "完善我的主頁"
  },
  "org.label_company": {
   "fr": "Fiche entreprise",
@@ -549,7 +560,8 @@
   "sl": "Profil podjetja",
   "lt": "Įmonės profilis",
   "lv": "Uzņēmuma profils",
-  "et": "Ettevõtte profiil"
+  "et": "Ettevõtte profiil",
+  "zh-hant": "公司主頁"
  },
  "org.label_school": {
   "fr": "Fiche école",
@@ -595,7 +607,8 @@
   "sl": "Profil šole",
   "lt": "Mokyklos profilis",
   "lv": "Skolas profils",
-  "et": "Kooli profiil"
+  "et": "Kooli profiil",
+  "zh-hant": "學校主頁"
  },
  "org.label_shop": {
   "fr": "Fiche boutique",
@@ -641,6 +654,7 @@
   "sl": "Profil trgovine",
   "lt": "Parduotuvės profilis",
   "lv": "Veikala profils",
-  "et": "Poe profiil"
+  "et": "Poe profiil",
+  "zh-hant": "店鋪主頁"
  }
 }

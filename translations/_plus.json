@@ -43,7 +43,8 @@
   "sl": "Spustite datoteko sem ali kliknite, da jo izberete",
   "lt": "Nutempkite failą čia arba spustelėkite, kad pasirinktumėte",
   "lv": "Ievelciet failu šeit vai noklikšķiniet, lai to izvēlētos",
-  "et": "Lohistage fail siia või klõpsake selle valimiseks"
+  "et": "Lohistage fail siia või klõpsake selle valimiseks",
+  "zh-hant": "將檔案拖到這裡或點選選擇"
  },
  "plus.drop_many": {
   "fr": "Glissez vos fichiers ici ou cliquez pour les choisir",
@@ -89,7 +90,8 @@
   "sl": "Spustite datoteke sem ali kliknite, da jih izberete",
   "lt": "Nutempkite failus čia arba spustelėkite, kad pasirinktumėte",
   "lv": "Ievelciet failus šeit vai noklikšķiniet, lai tos izvēlētos",
-  "et": "Lohistage failid siia või klõpsake nende valimiseks"
+  "et": "Lohistage failid siia või klõpsake nende valimiseks",
+  "zh-hant": "將檔案拖到這裡或點選選擇"
  },
  "plus.sending": {
   "fr": "Envoi",
@@ -135,7 +137,8 @@
   "sl": "Nalaganje",
   "lt": "Įkeliama",
   "lv": "Augšupielādē",
-  "et": "Üleslaadimine"
+  "et": "Üleslaadimine",
+  "zh-hant": "正在上傳"
  },
  "plus.processing": {
   "fr": "Traitement en cours…",
@@ -181,7 +184,8 @@
   "sl": "Obdelava …",
   "lt": "Apdorojama…",
   "lv": "Apstrādā…",
-  "et": "Töötlemine…"
+  "et": "Töötlemine…",
+  "zh-hant": "正在處理…"
  },
  "plus.upload_error": {
   "fr": "Échec de l'envoi. Vérifiez votre connexion et réessayez.",
@@ -227,7 +231,8 @@
   "sl": "Nalaganje ni uspelo. Preverite povezavo in poskusite znova.",
   "lt": "Įkelti nepavyko. Patikrinkite ryšį ir bandykite dar kartą.",
   "lv": "Augšupielāde neizdevās. Pārbaudiet savienojumu un mēģiniet vēlreiz.",
-  "et": "Üleslaadimine ebaõnnestus. Kontrollige ühendust ja proovige uuesti."
+  "et": "Üleslaadimine ebaõnnestus. Kontrollige ühendust ja proovige uuesti.",
+  "zh-hant": "上傳失敗。請檢查網路連線後重試。"
  },
  "plus.remove": {
   "fr": "Retirer",
@@ -273,7 +278,8 @@
   "sl": "Odstrani",
   "lt": "Pašalinti",
   "lv": "Noņemt",
-  "et": "Eemalda"
+  "et": "Eemalda",
+  "zh-hant": "移除"
  },
  "plus.video_limit_why": {
   "fr": "Jusqu'à {n} vidéos : gardez vos meilleures. Chacune reçoit une image d'aperçu et une version allégée qui se lance vite chez le client.",
@@ -319,7 +325,8 @@
   "sl": "Največ {n} videov: obdržite najboljše. Vsak dobi predogledno sliko in lažjo različico, ki se naročnikom hitro zažene.",
   "lt": "Iki {n} vaizdo įrašų: palikite geriausius. Kiekvienas gauna peržiūros vaizdą ir lengvesnę versiją, kuri klientams greitai pasileidžia.",
   "lv": "Līdz {n} video: paturiet labākos. Katram tiek izveidots priekšskatījuma attēls un vieglāka versija, kas klientiem ātri ielādējas.",
-  "et": "Kuni {n} videot: hoidke alles parimad. Igaüks saab eelvaatepildi ja kergema versiooni, mis käivitub klientide jaoks kiiresti."
+  "et": "Kuni {n} videot: hoidke alles parimad. Igaüks saab eelvaatepildi ja kergema versiooni, mis käivitub klientide jaoks kiiresti.",
+  "zh-hant": "最多 {n} 個影片：保留最好的。每個影片都會生成預覽圖和一個輕量版本，客戶開啟很快。"
  },
  "plus.multi_title_hint": {
   "fr": "Plusieurs fichiers ? Le titre et la description vont au premier ; les autres prennent le nom du fichier, modifiable ensuite.",
@@ -365,7 +372,8 @@
   "sl": "Več datotek? Naslov in opis veljata za prvo; druge dobijo ime datoteke, ki ga lahko pozneje uredite.",
   "lt": "Keli failai? Pavadinimas ir aprašymas priskiriami pirmajam; kiti gauna savo failo pavadinimą, kurį vėliau galėsite redaguoti.",
   "lv": "Vairāki faili? Nosaukums un apraksts tiek piešķirts pirmajam; pārējie saņem sava faila nosaukumu, ko vēlāk varat rediģēt.",
-  "et": "Mitu faili? Pealkiri ja kirjeldus lähevad esimesele; teised saavad oma failinime, mida saate hiljem muuta."
+  "et": "Mitu faili? Pealkiri ja kirjeldus lähevad esimesele; teised saavad oma failinime, mida saate hiljem muuta.",
+  "zh-hant": "多個檔案？標題和描述用於第一個；其餘檔案使用檔名，之後可以修改。"
  },
  "plus.order_hint": {
   "fr": "La première réalisation sert d'aperçu sur votre fiche et dans l'annuaire. Changez l'ordre avec les flèches.",
@@ -411,7 +419,8 @@
   "sl": "Vaše prvo delo se uporabi kot predogled na profilu in v imeniku. Vrstni red spremenite s puščicami.",
   "lt": "Pirmasis elementas naudojamas kaip peržiūra Jūsų profilyje ir kataloge. Tvarką keiskite rodyklėmis.",
   "lv": "Jūsu pirmais elements tiek izmantots kā priekšskatījums Jūsu profilā un katalogā. Mainiet secību ar bultiņām.",
-  "et": "Teie esimest üksust kasutatakse eelvaatena teie profiilil ja kataloogis. Muutke järjekorda nooltega."
+  "et": "Teie esimest üksust kasutatakse eelvaatena teie profiilil ja kataloogis. Muutke järjekorda nooltega.",
+  "zh-hant": "你的第一個作品會作為個人主頁和名錄中的預覽。用箭頭調整順序。"
  },
  "plus.featured": {
   "fr": "À la une",
@@ -457,7 +466,8 @@
   "sl": "Izpostavljeno",
   "lt": "Išskirtas",
   "lv": "Izcelts",
-  "et": "Esile tõstetud"
+  "et": "Esile tõstetud",
+  "zh-hant": "精選"
  },
  "plus.move_up": {
   "fr": "Monter",
@@ -503,7 +513,8 @@
   "sl": "Premakni gor",
   "lt": "Perkelti aukštyn",
   "lv": "Pārvietot augšup",
-  "et": "Liiguta üles"
+  "et": "Liiguta üles",
+  "zh-hant": "上移"
  },
  "plus.move_down": {
   "fr": "Descendre",
@@ -549,7 +560,8 @@
   "sl": "Premakni dol",
   "lt": "Perkelti žemyn",
   "lv": "Pārvietot lejup",
-  "et": "Liiguta alla"
+  "et": "Liiguta alla",
+  "zh-hant": "下移"
  },
  "plus.make_featured": {
   "fr": "Mettre à la une",
@@ -595,7 +607,8 @@
   "sl": "Izpostavi",
   "lt": "Išskirti",
   "lv": "Izcelt",
-  "et": "Tõsta esile"
+  "et": "Tõsta esile",
+  "zh-hant": "設為精選"
  },
  "plus.share_feed": {
   "fr": "Partager dans le Fil",
@@ -641,7 +654,8 @@
   "sl": "Deli v viru",
   "lt": "Pasidalyti sraute",
   "lv": "Kopīgot plūsmā",
-  "et": "Jaga voos"
+  "et": "Jaga voos",
+  "zh-hant": "分享到動態"
  },
  "plus.shared_feed": {
   "fr": "Publié dans le Fil.",
@@ -687,7 +701,8 @@
   "sl": "Objavljeno v viru.",
   "lt": "Paskelbta sraute.",
   "lv": "Publicēts plūsmā.",
-  "et": "Postitatud voogu."
+  "et": "Postitatud voogu.",
+  "zh-hant": "已釋出到動態。"
  },
  "plus.posts_of": {
   "fr": "Publications de {name}",
@@ -733,7 +748,8 @@
   "sl": "Objave uporabnika {name}",
   "lt": "Įrašai, autorius: {name}",
   "lv": "Lietotāja {name} ieraksti",
-  "et": "Kasutaja {name} postitused"
+  "et": "Kasutaja {name} postitused",
+  "zh-hant": "{name} 的帖子"
  },
  "plus.notifications": {
   "fr": "Notifications",
@@ -779,7 +795,8 @@
   "sl": "Obvestila",
   "lt": "Pranešimai",
   "lv": "Paziņojumi",
-  "et": "Teavitused"
+  "et": "Teavitused",
+  "zh-hant": "通知"
  },
  "plus.media_hint_multi": {
   "fr": "Jusqu'à {n} photos ou vidéos, {mb} Mo max chacune. Glissez-les ici.",
@@ -825,7 +842,8 @@
   "sl": "Do {n} fotografij ali videov, vsak največ {mb} MB. Spustite jih sem.",
   "lt": "Iki {n} nuotraukų ar vaizdo įrašų, kiekvienas daugiausia {mb} MB. Nutempkite juos čia.",
   "lv": "Līdz {n} fotoattēliem vai video, katrs maks. {mb} MB. Ievelciet tos šeit.",
-  "et": "Kuni {n} fotot või videot, igaüks kuni {mb} MB. Lohistage need siia."
+  "et": "Kuni {n} fotot või videot, igaüks kuni {mb} MB. Lohistage need siia.",
+  "zh-hant": "最多 {n} 張照片或影片，每個最大 {mb} MB。拖到這裡即可。"
  },
  "plus.filter_following": {
   "fr": "Abonnements",
@@ -871,7 +889,8 @@
   "sl": "Sledim",
   "lt": "Stebimi",
   "lv": "Sekojamie",
-  "et": "Jälgitavad"
+  "et": "Jälgitavad",
+  "zh-hant": "關注"
  },
  "plus.following_empty": {
   "fr": "Vous ne suivez encore personne. Appuyez sur « Suivre » à côté du nom d'un pilote pour voir ses publications ici.",
@@ -917,7 +936,8 @@
   "sl": "Še nikomur ne sledite. Tapnite „Sledi“ ob imenu pilota, da tukaj vidite njegove objave.",
   "lt": "Dar nieko nestebite. Paspauskite „Stebėti“ šalia piloto vardo, kad čia matytumėte jo įrašus.",
   "lv": "Jūs vēl nevienam nesekojat. Pieskarieties “Sekot” blakus pilota vārdam, lai šeit redzētu viņa ierakstus.",
-  "et": "Te ei jälgi veel kedagi. Puudutage piloodi nime kõrval „Jälgi“, et näha siin tema postitusi."
+  "et": "Te ei jälgi veel kedagi. Puudutage piloodi nime kõrval „Jälgi“, et näha siin tema postitusi.",
+  "zh-hant": "你還沒有關注任何人。點選飛手名字旁的“關注”，即可在這裡看到其帖子。"
  },
  "plus.photo_by": {
   "fr": "Photo publiée par {name}",
@@ -963,7 +983,8 @@
   "sl": "Fotografijo objavil {name}",
   "lt": "Nuotrauką paskelbė {name}",
   "lv": "Fotoattēlu publicējis {name}",
-  "et": "Foto postitas {name}"
+  "et": "Foto postitas {name}",
+  "zh-hant": "{name} 釋出的照片"
  },
  "plus.prev": {
   "fr": "Précédente",
@@ -1009,7 +1030,8 @@
   "sl": "Prejšnja",
   "lt": "Ankstesnis",
   "lv": "Iepriekšējais",
-  "et": "Eelmine"
+  "et": "Eelmine",
+  "zh-hant": "上一張"
  },
  "plus.next": {
   "fr": "Suivante",
@@ -1055,7 +1077,8 @@
   "sl": "Naslednja",
   "lt": "Kitas",
   "lv": "Nākamais",
-  "et": "Järgmine"
+  "et": "Järgmine",
+  "zh-hant": "下一張"
  },
  "plus.post_menu": {
   "fr": "Options de la publication",
@@ -1101,7 +1124,8 @@
   "sl": "Možnosti objave",
   "lt": "Įrašo parinktys",
   "lv": "Ieraksta opcijas",
-  "et": "Postituse valikud"
+  "et": "Postituse valikud",
+  "zh-hant": "帖子選項"
  },
  "plus.follow": {
   "fr": "Suivre",
@@ -1147,7 +1171,8 @@
   "sl": "Sledi",
   "lt": "Stebėti",
   "lv": "Sekot",
-  "et": "Jälgi"
+  "et": "Jälgi",
+  "zh-hant": "關注"
  },
  "plus.following": {
   "fr": "Abonné",
@@ -1193,7 +1218,8 @@
   "sl": "Sledim",
   "lt": "Stebite",
   "lv": "Jūs sekojat",
-  "et": "Jälgite"
+  "et": "Jälgite",
+  "zh-hant": "已關注"
  },
  "plus.theme_toggle": {
   "fr": "Changer de thème clair ou sombre",
@@ -1239,7 +1265,8 @@
   "sl": "Preklopi med svetlo in temno temo",
   "lt": "Perjungti šviesią ir tamsią temą",
   "lv": "Pārslēgt starp gaišo un tumšo motīvu",
-  "et": "Lülita heleda ja tumeda teema vahel"
+  "et": "Lülita heleda ja tumeda teema vahel",
+  "zh-hant": "切換淺色或深色主題"
  },
  "plus.notif_like": {
   "fr": "a aimé votre publication.",
@@ -1285,7 +1312,8 @@
   "sl": "je všečkal vašo objavo.",
   "lt": "pažymėjo, kad Jūsų įrašas patinka.",
   "lv": "atzīmēja Jūsu ierakstu ar “patīk”.",
-  "et": "märkis teie postituse meeldivaks."
+  "et": "märkis teie postituse meeldivaks.",
+  "zh-hant": "讚了你的帖子。"
  },
  "plus.notif_comment": {
   "fr": "a commenté votre publication.",
@@ -1331,7 +1359,8 @@
   "sl": "je komentiral vašo objavo.",
   "lt": "pakomentavo Jūsų įrašą.",
   "lv": "komentēja Jūsu ierakstu.",
-  "et": "kommenteeris teie postitust."
+  "et": "kommenteeris teie postitust.",
+  "zh-hant": "評論了你的帖子。"
  },
  "plus.notif_follow": {
   "fr": "vous suit maintenant.",
@@ -1377,7 +1406,8 @@
   "sl": "vam zdaj sledi.",
   "lt": "dabar Jus stebi.",
   "lv": "tagad Jums seko.",
-  "et": "jälgib nüüd teid."
+  "et": "jälgib nüüd teid.",
+  "zh-hant": "關注了你。"
  },
  "plus.see_post": {
   "fr": "Voir la publication",
@@ -1423,7 +1453,8 @@
   "sl": "Ogled objave",
   "lt": "Žiūrėti įrašą",
   "lv": "Skatīt ierakstu",
-  "et": "Vaata postitust"
+  "et": "Vaata postitust",
+  "zh-hant": "檢視帖子"
  },
  "plus.notif_empty": {
   "fr": "Aucune notification pour l'instant. Les j'aime, les commentaires et les nouveaux abonnés apparaîtront ici.",
@@ -1469,7 +1500,8 @@
   "sl": "Obvestil še ni. Tukaj se bodo prikazali všečki, komentarji in novi sledilci.",
   "lt": "Pranešimų dar nėra. Čia bus rodomi „patinka“ paspaudimai, komentarai ir nauji sekėjai.",
   "lv": "Vēl nav paziņojumu. Šeit parādīsies “patīk” atzīmes, komentāri un jauni sekotāji.",
-  "et": "Teavitusi veel pole. Meeldimised, kommentaarid ja uued jälgijad ilmuvad siia."
+  "et": "Teavitusi veel pole. Meeldimised, kommentaarid ja uued jälgijad ilmuvad siia.",
+  "zh-hant": "暫無通知。點贊、評論和新粉絲會顯示在這裡。"
  },
  "plus.from": {
   "fr": "dès",
@@ -1515,7 +1547,8 @@
   "sl": "od",
   "lt": "nuo",
   "lv": "no",
-  "et": "alates"
+  "et": "alates",
+  "zh-hant": "低至"
  },
  "plus.see_packages": {
   "fr": "Voir les forfaits",
@@ -1561,7 +1594,8 @@
   "sl": "Ogled paketov",
   "lt": "Peržiūrėti paketus",
   "lv": "Skatīt paketes",
-  "et": "Vaata pakette"
+  "et": "Vaata pakette",
+  "zh-hant": "檢視套餐"
  },
  "plus.per_day": {
   "fr": "jour",
@@ -1607,7 +1641,8 @@
   "sl": "dan",
   "lt": "d.",
   "lv": "diena",
-  "et": "päev"
+  "et": "päev",
+  "zh-hant": "天"
  },
  "plus.recent_posts": {
   "fr": "Dernières publications",
@@ -1653,7 +1688,8 @@
   "sl": "Zadnje objave",
   "lt": "Naujausi įrašai",
   "lv": "Jaunākie ieraksti",
-  "et": "Viimased postitused"
+  "et": "Viimased postitused",
+  "zh-hant": "最新帖子"
  },
  "plus.all_posts": {
   "fr": "Toutes ses publications",
@@ -1699,7 +1735,8 @@
   "sl": "Vse objave",
   "lt": "Visi įrašai",
   "lv": "Visi ieraksti",
-  "et": "Kõik postitused"
+  "et": "Kõik postitused",
+  "zh-hant": "全部帖子"
  },
  "plus.followers": {
   "fr": "abonné(s) sur le Fil",
@@ -1745,7 +1782,8 @@
   "sl": "sledilcev v viru",
   "lt": "sekėjai sraute",
   "lv": "sekotāji plūsmā",
-  "et": "jälgijat voos"
+  "et": "jälgijat voos",
+  "zh-hant": "位動態粉絲"
  },
  "plus.see_public": {
   "fr": "Voir ma fiche publique",
@@ -1791,7 +1829,8 @@
   "sl": "Ogled mojega javnega profila",
   "lt": "Peržiūrėti mano viešą profilį",
   "lv": "Skatīt manu publisko profilu",
-  "et": "Vaata minu avalikku profiili"
+  "et": "Vaata minu avalikku profiili",
+  "zh-hant": "檢視我的公開主頁"
  },
  "plus.tab_profile": {
   "fr": "Profil",
@@ -1837,7 +1876,8 @@
   "sl": "Profil",
   "lt": "Profilis",
   "lv": "Profils",
-  "et": "Profiil"
+  "et": "Profiil",
+  "zh-hant": "個人資料"
  },
  "plus.tab_media": {
   "fr": "Photos et vidéos",
@@ -1883,7 +1923,8 @@
   "sl": "Fotografije in videi",
   "lt": "Nuotraukos ir vaizdo įrašai",
   "lv": "Fotoattēli un video",
-  "et": "Fotod ja videod"
+  "et": "Fotod ja videod",
+  "zh-hant": "照片和影片"
  },
  "plus.tab_payment": {
   "fr": "Paiement",
@@ -1929,7 +1970,8 @@
   "sl": "Plačilo",
   "lt": "Mokėjimai",
   "lv": "Maksājumi",
-  "et": "Makse"
+  "et": "Makse",
+  "zh-hant": "付款"
  },
  "plus.tab_licences": {
   "fr": "Brevets et assurance",
@@ -1975,7 +2017,8 @@
   "sl": "Licence in zavarovanje",
   "lt": "Licencijos ir draudimas",
   "lv": "Apliecības un apdrošināšana",
-  "et": "Load ja kindlustus"
+  "et": "Load ja kindlustus",
+  "zh-hant": "執照和保險"
  },
  "plus.tab_fleet": {
   "fr": "Flotte",
@@ -2021,7 +2064,8 @@
   "sl": "Flota",
   "lt": "Technika",
   "lv": "Dronu parks",
-  "et": "Droonipark"
+  "et": "Droonipark",
+  "zh-hant": "機隊"
  },
  "plus.attach": {
   "fr": "Joindre une photo, un plan ou un PDF",
@@ -2067,7 +2111,8 @@
   "sl": "Priložite fotografijo, načrt ali PDF",
   "lt": "Pridėti nuotrauką, planą arba PDF",
   "lv": "Pievienot fotoattēlu, plānu vai PDF",
-  "et": "Lisa foto, plaan või PDF"
+  "et": "Lisa foto, plaan või PDF",
+  "zh-hant": "附加照片、平面圖或 PDF"
  },
  "plus.views_rule": {
   "fr": "Depuis le 6 décembre 2026, une visite n'est comptée que si la fiche a réellement été affichée dans un navigateur pendant quelques secondes : les chiffres d'avant cette date comprennent des robots.",
@@ -2113,6 +2158,7 @@
   "sl": "Od 6. decembra 2026 se obisk šteje samo, če je bil profil res prikazan v brskalniku nekaj sekund: številke pred tem datumom vključujejo robote.",
   "lt": "Nuo 2026 m. gruodžio 6 d. apsilankymas skaičiuojamas tik tada, kai profilis kelias sekundes iš tikrųjų rodomas naršyklėje: ankstesniuose skaičiuose yra ir robotų apsilankymų.",
   "lv": "Kopš 2026. gada 6. decembra apmeklējums tiek skaitīts tikai tad, ja profils pārlūkā patiešām tika rādīts dažas sekundes: skaitļos pirms šī datuma ir iekļauti roboti.",
-  "et": "Alates 6. detsembrist 2026 loetakse külastust ainult siis, kui profiili kuvati brauseris tegelikult mõne sekundi jooksul: varasemad arvud sisaldavad roboteid."
+  "et": "Alates 6. detsembrist 2026 loetakse külastust ainult siis, kui profiili kuvati brauseris tegelikult mõne sekundi jooksul: varasemad arvud sisaldavad roboteid.",
+  "zh-hant": "自 2026 年 12 月 6 日起，只有主頁在瀏覽器中實際顯示數秒，訪問才會被計入：此日期之前的資料包含機器人。"
  }
 }

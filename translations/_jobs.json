@@ -43,7 +43,8 @@
   "sl": "Brezplačno objavite zaposlitev",
   "lt": "Paskelbti darbo skelbimą nemokamai",
   "lv": "Publicēt vakanci bez maksas",
-  "et": "Postita tööpakkumine tasuta"
+  "et": "Postita tööpakkumine tasuta",
+  "zh-hant": "免費釋出職位"
  },
  "job.cta_lead": {
   "fr": "Entreprises et écoles : publiez vos postes avec votre logo. C'est gratuit, et chaque offre est vérifiée avant sa mise en ligne.",
@@ -89,7 +90,8 @@
   "sl": "Podjetja in šole: objavite prosta delovna mesta s svojim logotipom. Brezplačno, vsak oglas pa preverimo pred objavo.",
   "lt": "Įmonės ir mokyklos: skelbkite laisvas darbo vietas su savo logotipu. Tai nemokama, o kiekvienas skelbimas patikrinamas prieš jį paskelbiant.",
   "lv": "Uzņēmumi un skolas: publicējiet savas vakances ar savu logotipu. Tas ir bez maksas, un katrs sludinājums tiek pārbaudīts pirms publicēšanas.",
-  "et": "Ettevõtted ja koolid: postitage oma vabad ametikohad koos logoga. See on tasuta ja iga kuulutus kontrollitakse enne avaldamist."
+  "et": "Ettevõtted ja koolid: postitage oma vabad ametikohad koos logoga. See on tasuta ja iga kuulutus kontrollitakse enne avaldamist.",
+  "zh-hant": "企業和學校：帶上您的標誌釋出職位。完全免費，每條職位在上線前都會經過稽核。"
  },
  "job.direct_source": {
   "fr": "Offre déposée sur AubePilot par l'employeur",
@@ -135,7 +137,8 @@
   "sl": "Na AubePilot objavil delodajalec",
   "lt": "Darbdavio paskelbta AubePilot platformoje",
   "lv": "Darba devējs publicējis AubePilot platformā",
-  "et": "Postitatud AubePilot'is tööandja poolt"
+  "et": "Postitatud AubePilot'is tööandja poolt",
+  "zh-hant": "由僱主在 AubePilot 釋出"
  },
  "job.form_h1": {
   "fr": "Publier une offre d'emploi",
@@ -181,7 +184,8 @@
   "sl": "Objavite zaposlitev",
   "lt": "Paskelbti darbo skelbimą",
   "lv": "Publicēt vakanci",
-  "et": "Postita tööpakkumine"
+  "et": "Postita tööpakkumine",
+  "zh-hant": "釋出職位"
  },
  "job.edit_h1": {
   "fr": "Modifier l'offre",
@@ -227,7 +231,8 @@
   "sl": "Uredite oglas za zaposlitev",
   "lt": "Redaguoti darbo skelbimą",
   "lv": "Rediģēt darba sludinājumu",
-  "et": "Muuda tööpakkumist"
+  "et": "Muuda tööpakkumist",
+  "zh-hant": "修改職位"
  },
  "job.form_lead": {
   "fr": "Gratuit. Chaque offre, et chaque modification, est vérifiée par l'équipe AubePilot avant sa mise en ligne, en général sous 24 h.",
@@ -273,7 +278,8 @@
   "sl": "Brezplačno. Vsak oglas za zaposlitev in vsako njegovo spremembo pred objavo preveri ekipa AubePilot, običajno v 24 urah.",
   "lt": "Nemokamai. Kiekvieną darbo skelbimą ir kiekvieną jo pakeitimą prieš paskelbiant patikrina AubePilot komanda, paprastai per 24 val.",
   "lv": "Bez maksas. Katru darba sludinājumu un katras tā izmaiņas pirms publicēšanas pārbauda AubePilot komanda, parasti 24 h laikā.",
-  "et": "Tasuta. AubePilot'i meeskond kontrollib iga tööpakkumist ja iga selle muudatust enne avaldamist, tavaliselt 24 tunni jooksul."
+  "et": "Tasuta. AubePilot'i meeskond kontrollib iga tööpakkumist ja iga selle muudatust enne avaldamist, tavaliselt 24 tunni jooksul.",
+  "zh-hant": "免費。每條職位及其每次修改，都會在上線前由 AubePilot 團隊稽核，通常在 24 小時內完成。"
  },
  "job.aside_logo": {
   "fr": "Votre logo s'affiche sur l'offre et dans la liste des emplois.",
@@ -319,7 +325,8 @@
   "sl": "Vaš logotip se prikaže na oglasu in na seznamu zaposlitev.",
   "lt": "Jūsų logotipas rodomas skelbime ir darbo pasiūlymų sąraše.",
   "lv": "Jūsu logotips parādās sludinājumā un vakanču sarakstā.",
-  "et": "Teie logo kuvatakse kuulutusel ja tööpakkumiste loendis."
+  "et": "Teie logo kuvatakse kuulutusel ja tööpakkumiste loendis.",
+  "zh-hant": "您的標誌會顯示在職位頁面和職位列表中。"
  },
  "job.aside_alerts": {
   "fr": "Les pilotes de votre pays la reçoivent dans le courriel du lundi.",
@@ -365,7 +372,8 @@
   "sl": "Piloti v vaši državi ga prejmejo v ponedeljkovem e-poštnem sporočilu.",
   "lt": "Jūsų šalies pilotai jį gauna pirmadienio el. laiške.",
   "lv": "Piloti Jūsu valstī to saņem pirmdienas e-pastā.",
-  "et": "Teie riigi piloodid saavad selle esmaspäevases e-kirjas."
+  "et": "Teie riigi piloodid saavad selle esmaspäevases e-kirjas.",
+  "zh-hant": "您所在國家的飛手會在週一郵件中收到它。"
  },
  "job.aside_google": {
   "fr": "La fiche est balisée pour les résultats emploi de Google.",
@@ -411,7 +419,8 @@
   "sl": "Oglas je označen za Googlove rezultate iskanja zaposlitev.",
   "lt": "Skelbimas pažymėtas Google darbo paieškos rezultatams.",
   "lv": "Sludinājums ir marķēts Google darba meklēšanas rezultātiem.",
-  "et": "Kuulutus on märgistatud Google'i tööotsingu tulemuste jaoks."
+  "et": "Kuulutus on märgistatud Google'i tööotsingu tulemuste jaoks.",
+  "zh-hant": "職位頁面已針對 Google 招聘搜尋結果進行標記。"
  },
  "job.f_title": {
   "fr": "Intitulé du poste",
@@ -457,7 +466,8 @@
   "sl": "Naziv delovnega mesta",
   "lt": "Pareigų pavadinimas",
   "lv": "Amata nosaukums",
-  "et": "Ametinimetus"
+  "et": "Ametinimetus",
+  "zh-hant": "職位名稱"
  },
  "job.f_title_ph": {
   "fr": "Pilote de drone, opérations avancées",
@@ -503,7 +513,8 @@
   "sl": "Pilot drona, napredne operacije",
   "lt": "Dronų pilotas, sudėtingesnės operacijos",
   "lv": "Dronu pilots, padziļinātās darbības",
-  "et": "Droonipiloot, keerukamad operatsioonid"
+  "et": "Droonipiloot, keerukamad operatsioonid",
+  "zh-hant": "無人機飛手，高階操作"
  },
  "job.f_org": {
   "fr": "Entreprise ou organisme",
@@ -549,7 +560,8 @@
   "sl": "Podjetje ali organizacija",
   "lt": "Įmonė arba organizacija",
   "lv": "Uzņēmums vai organizācija",
-  "et": "Ettevõte või organisatsioon"
+  "et": "Ettevõte või organisatsioon",
+  "zh-hant": "公司或機構"
  },
  "job.f_region": {
   "fr": "Province, État ou région",
@@ -595,7 +607,8 @@
   "sl": "Pokrajina, zvezna država ali regija",
   "lt": "Provincija, valstija arba regionas",
   "lv": "Province, štats vai reģions",
-  "et": "Provints, osariik või piirkond"
+  "et": "Provints, osariik või piirkond",
+  "zh-hant": "省、州或地區"
  },
  "job.f_city": {
   "fr": "Ville",
@@ -641,7 +654,8 @@
   "sl": "Kraj",
   "lt": "Miestas",
   "lv": "Pilsēta",
-  "et": "Linn"
+  "et": "Linn",
+  "zh-hant": "城市"
  },
  "job.f_choose": {
   "fr": "Choisir…",
@@ -687,7 +701,8 @@
   "sl": "Izberite …",
   "lt": "Pasirinkite…",
   "lv": "Izvēlieties…",
-  "et": "Valige…"
+  "et": "Valige…",
+  "zh-hant": "請選擇…"
  },
  "job.f_type": {
   "fr": "Type de poste",
@@ -733,7 +748,8 @@
   "sl": "Vrsta zaposlitve",
   "lt": "Darbo tipas",
   "lv": "Nodarbinātības veids",
-  "et": "Töö tüüp"
+  "et": "Töö tüüp",
+  "zh-hant": "工作型別"
  },
  "job.type.full_time": {
   "fr": "Temps plein",
@@ -779,7 +795,8 @@
   "sl": "Polni delovni čas",
   "lt": "Visu etatu",
   "lv": "Pilna slodze",
-  "et": "Täistööaeg"
+  "et": "Täistööaeg",
+  "zh-hant": "全職"
  },
  "job.type.part_time": {
   "fr": "Temps partiel",
@@ -825,7 +842,8 @@
   "sl": "Krajši delovni čas",
   "lt": "Ne visu etatu",
   "lv": "Nepilna slodze",
-  "et": "Osaline tööaeg"
+  "et": "Osaline tööaeg",
+  "zh-hant": "兼職"
  },
  "job.type.contract": {
   "fr": "Contrat",
@@ -871,7 +889,8 @@
   "sl": "Pogodbeno delo",
   "lt": "Pagal sutartį",
   "lv": "Līgums",
-  "et": "Leping"
+  "et": "Leping",
+  "zh-hant": "合同工"
  },
  "job.type.internship": {
   "fr": "Stage",
@@ -917,7 +936,8 @@
   "sl": "Pripravništvo",
   "lt": "Praktika",
   "lv": "Prakse",
-  "et": "Praktika"
+  "et": "Praktika",
+  "zh-hant": "實習"
  },
  "job.type.seasonal": {
   "fr": "Saisonnier",
@@ -963,7 +983,8 @@
   "sl": "Sezonsko delo",
   "lt": "Sezoninis",
   "lv": "Sezonāls darbs",
-  "et": "Hooajatöö"
+  "et": "Hooajatöö",
+  "zh-hant": "季節性"
  },
  "job.type.freelance": {
   "fr": "Travailleur autonome",
@@ -1009,7 +1030,8 @@
   "sl": "Samostojno delo",
   "lt": "Laisvai samdomas",
   "lv": "Ārštata darbs",
-  "et": "Vabakutseline"
+  "et": "Vabakutseline",
+  "zh-hant": "自由職業"
  },
  "job.f_salary": {
   "fr": "Salaire (facultatif)",
@@ -1055,7 +1077,8 @@
   "sl": "Plača (neobvezno)",
   "lt": "Atlyginimas (neprivaloma)",
   "lv": "Alga (nav obligāti)",
-  "et": "Palk (valikuline)"
+  "et": "Palk (valikuline)",
+  "zh-hant": "薪資（選填）"
  },
  "job.f_salary_ph": {
   "fr": "Ex. 28 à 35 $ de l'heure",
@@ -1101,7 +1124,8 @@
   "sl": "Npr. 18 do 25 € na uro",
   "lt": "Pvz., 18–25 € per valandą",
   "lv": "Piem., 28 līdz 35 USD stundā",
-  "et": "Nt 28–35 $ tunnis"
+  "et": "Nt 28–35 $ tunnis",
+  "zh-hant": "例如：每小時 28 至 35 $"
  },
  "job.f_description": {
   "fr": "Description du poste",
@@ -1147,7 +1171,8 @@
   "sl": "Opis delovnega mesta",
   "lt": "Darbo aprašymas",
   "lv": "Amata apraksts",
-  "et": "Töö kirjeldus"
+  "et": "Töö kirjeldus",
+  "zh-hant": "職位描述"
  },
  "job.f_description_hint": {
   "fr": "Missions, brevet exigé, matériel, lieu, horaires, avantages. 80 caractères au moins.",
@@ -1193,7 +1218,8 @@
   "sl": "Naloge, zahtevani certifikat, oprema, kraj, delovni čas, ugodnosti. Najmanj 80 znakov.",
   "lt": "Pareigos, reikalaujamas pažymėjimas, įranga, vieta, darbo laikas, naudos. Mažiausiai 80 simbolių.",
   "lv": "Pienākumi, nepieciešamais sertifikāts, aprīkojums, atrašanās vieta, darba laiks, priekšrocības. Vismaz 80 rakstzīmes.",
-  "et": "Ülesanded, nõutav sertifikaat, varustus, asukoht, tööaeg, hüved. Vähemalt 80 märki."
+  "et": "Ülesanded, nõutav sertifikaat, varustus, asukoht, tööaeg, hüved. Vähemalt 80 märki.",
+  "zh-hant": "工作內容、所需證書、裝置、地點、工作時間、福利。至少 80 個字元。"
  },
  "job.f_apply_url": {
   "fr": "Lien pour postuler",
@@ -1239,7 +1265,8 @@
   "sl": "Povezava za prijavo",
   "lt": "Nuoroda paraiškai pateikti",
   "lv": "Pieteikšanās saite",
-  "et": "Kandideerimise link"
+  "et": "Kandideerimise link",
+  "zh-hant": "申請連結"
  },
  "job.f_apply_email": {
   "fr": "Courriel pour postuler",
@@ -1285,7 +1312,8 @@
   "sl": "E-pošta za prijavo",
   "lt": "El. paštas paraiškoms",
   "lv": "Pieteikšanās e-pasts",
-  "et": "Kandideerimise e-post"
+  "et": "Kandideerimise e-post",
+  "zh-hant": "申請郵箱"
  },
  "job.f_apply_hint": {
   "fr": "Remplissez au moins l'un des deux. Le courriel sera affiché sur l'offre.",
@@ -1331,7 +1359,8 @@
   "sl": "Izpolnite vsaj eno od obeh polj. E-poštni naslov bo prikazan na oglasu.",
   "lt": "Užpildykite bent vieną iš dviejų. El. pašto adresas bus rodomas skelbime.",
   "lv": "Aizpildiet vismaz vienu no abiem. E-pasta adrese būs redzama sludinājumā.",
-  "et": "Täitke vähemalt üks neist kahest. E-posti aadress kuvatakse kuulutusel."
+  "et": "Täitke vähemalt üks neist kahest. E-posti aadress kuvatakse kuulutusel.",
+  "zh-hant": "兩項至少填寫一項。郵箱將顯示在職位頁面上。"
  },
  "job.f_closes": {
   "fr": "Fin de publication (facultatif)",
@@ -1377,7 +1406,8 @@
   "sl": "Konec objave (neobvezno)",
   "lt": "Skelbimo pabaiga (neprivaloma)",
   "lv": "Publicēšanas beigas (nav obligāti)",
-  "et": "Avaldamise lõpp (valikuline)"
+  "et": "Avaldamise lõpp (valikuline)",
+  "zh-hant": "下線日期（選填）"
  },
  "job.f_closes_hint": {
   "fr": "Sans date, l'offre reste en ligne {days} jours. Au plus {max} jours.",
@@ -1423,7 +1453,8 @@
   "sl": "Brez datuma ostane oglas objavljen {days} dni. Največ {max} dni.",
   "lt": "Nenurodžius datos, skelbimas lieka internete {days} d. Daugiausia {max} d.",
   "lv": "Bez datuma sludinājums paliek tiešsaistē {days} dienas. Ne vairāk kā {max} dienas.",
-  "et": "Kuupäevata jääb kuulutus võrku {days} päevaks. Kõige rohkem {max} päeva."
+  "et": "Kuupäevata jääb kuulutus võrku {days} päevaks. Kõige rohkem {max} päeva.",
+  "zh-hant": "不填日期時，職位線上 {days} 天。最長 {max} 天。"
  },
  "job.f_logo": {
   "fr": "Logo de l'entreprise (facultatif)",
@@ -1469,7 +1500,8 @@
   "sl": "Logotip podjetja (neobvezno)",
   "lt": "Įmonės logotipas (neprivaloma)",
   "lv": "Uzņēmuma logotips (nav obligāti)",
-  "et": "Ettevõtte logo (valikuline)"
+  "et": "Ettevõtte logo (valikuline)",
+  "zh-hant": "公司標誌（選填）"
  },
  "job.f_logo_hint": {
   "fr": "PNG, JPG ou WebP, {mb} Mo au plus. Il s'affiche sur toutes vos offres.",
@@ -1515,7 +1547,8 @@
   "sl": "PNG, JPG ali WebP, največ {mb} MB. Prikaže se na vseh vaših oglasih.",
   "lt": "PNG, JPG arba WebP, daugiausia {mb} MB. Jis rodomas visuose Jūsų skelbimuose.",
   "lv": "PNG, JPG vai WebP, ne vairāk kā {mb} MB. Tas parādās visos Jūsu sludinājumos.",
-  "et": "PNG, JPG või WebP, kuni {mb} MB. See kuvatakse kõigil teie kuulutustel."
+  "et": "PNG, JPG või WebP, kuni {mb} MB. See kuvatakse kõigil teie kuulutustel.",
+  "zh-hant": "PNG、JPG 或 WebP，不超過 {mb} MB。會顯示在您的所有職位上。"
  },
  "job.f_submit": {
   "fr": "Envoyer pour vérification",
@@ -1561,7 +1594,8 @@
   "sl": "Pošlji v pregled",
   "lt": "Pateikti patikrinti",
   "lv": "Iesniegt pārbaudei",
-  "et": "Saada ülevaatamiseks"
+  "et": "Saada ülevaatamiseks",
+  "zh-hant": "提交稽核"
  },
  "job.err_title": {
   "fr": "Indiquez l'intitulé du poste.",
@@ -1607,7 +1641,8 @@
   "sl": "Vnesite naziv delovnega mesta.",
   "lt": "Įveskite pareigų pavadinimą.",
   "lv": "Ievadiet amata nosaukumu.",
-  "et": "Sisestage ametinimetus."
+  "et": "Sisestage ametinimetus.",
+  "zh-hant": "請填寫職位名稱。"
  },
  "job.err_org": {
   "fr": "Indiquez le nom de l'entreprise.",
@@ -1653,7 +1688,8 @@
   "sl": "Vnesite ime podjetja.",
   "lt": "Įveskite įmonės pavadinimą.",
   "lv": "Ievadiet uzņēmuma nosaukumu.",
-  "et": "Sisestage ettevõtte nimi."
+  "et": "Sisestage ettevõtte nimi.",
+  "zh-hant": "請填寫公司名稱。"
  },
  "job.err_country": {
   "fr": "Choisissez le pays du poste.",
@@ -1699,7 +1735,8 @@
   "sl": "Izberite državo delovnega mesta.",
   "lt": "Pasirinkite darbo šalį.",
   "lv": "Izvēlieties darba vietas valsti.",
-  "et": "Valige töökoha riik."
+  "et": "Valige töökoha riik.",
+  "zh-hant": "請選擇工作所在國家。"
  },
  "job.err_description": {
   "fr": "La description doit compter 80 caractères au moins.",
@@ -1745,7 +1782,8 @@
   "sl": "Opis mora imeti vsaj 80 znakov.",
   "lt": "Aprašymas turi būti bent 80 simbolių ilgio.",
   "lv": "Aprakstā jābūt vismaz 80 rakstzīmēm.",
-  "et": "Kirjeldus peab olema vähemalt 80 märki pikk."
+  "et": "Kirjeldus peab olema vähemalt 80 märki pikk.",
+  "zh-hant": "描述至少需要 80 個字元。"
  },
  "job.err_apply": {
   "fr": "Indiquez un lien valide ou un courriel pour postuler.",
@@ -1791,7 +1829,8 @@
   "sl": "Vnesite veljavno povezavo ali e-poštni naslov za prijave.",
   "lt": "Įveskite galiojančią nuorodą arba el. pašto adresą paraiškoms.",
   "lv": "Ievadiet derīgu saiti vai e-pasta adresi pieteikumiem.",
-  "et": "Sisestage kandideerimiseks kehtiv link või e-posti aadress."
+  "et": "Sisestage kandideerimiseks kehtiv link või e-posti aadress.",
+  "zh-hant": "請填寫有效的申請連結或郵箱。"
  },
  "job.err_closes": {
   "fr": "La date de fin doit tomber dans les {max} prochains jours.",
@@ -1837,7 +1876,8 @@
   "sl": "Končni datum mora biti v naslednjih {max} dneh.",
   "lt": "Pabaigos data turi būti per artimiausias {max} d.",
   "lv": "Beigu datumam jābūt nākamo {max} dienu laikā.",
-  "et": "Lõppkuupäev peab jääma järgmise {max} päeva sisse."
+  "et": "Lõppkuupäev peab jääma järgmise {max} päeva sisse.",
+  "zh-hant": "結束日期必須在未來 {max} 天之內。"
  },
  "job.err_logo": {
   "fr": "Logo refusé : image PNG, JPG ou WebP de {mb} Mo au plus.",
@@ -1883,7 +1923,8 @@
   "sl": "Logotip zavrnjen: slika PNG, JPG ali WebP, največ {mb} MB.",
   "lt": "Logotipas atmestas: reikia PNG, JPG arba WebP vaizdo iki {mb} MB.",
   "lv": "Logotips noraidīts: PNG, JPG vai WebP attēls, ne vairāk kā {mb} MB.",
-  "et": "Logo tagasi lükatud: PNG-, JPG- või WebP-pilt, kuni {mb} MB."
+  "et": "Logo tagasi lükatud: PNG-, JPG- või WebP-pilt, kuni {mb} MB.",
+  "zh-hant": "標誌未通過：需為不超過 {mb} MB 的 PNG、JPG 或 WebP 圖片。"
  },
  "job.err_limit": {
   "fr": "Vous avez déjà {n} offres en cours : fermez-en une avant d'en publier une autre.",
@@ -1929,7 +1970,8 @@
   "sl": "Aktivnih oglasov imate že {n}: zaprite enega, preden objavite novega.",
   "lt": "Jau turite aktyvių skelbimų: {n}. Uždarykite vieną, kad galėtumėte paskelbti kitą.",
   "lv": "Jums jau ir aktīvi sludinājumi ({n}): slēdziet kādu, pirms publicējat nākamo.",
-  "et": "Teil on juba {n} aktiivset kuulutust: sulgege üks, enne kui uue postitate."
+  "et": "Teil on juba {n} aktiivset kuulutust: sulgege üks, enne kui uue postitate.",
+  "zh-hant": "您已有 {n} 條進行中的職位：請先關閉一條再發布新的。"
  },
  "job.sent": {
   "fr": "Offre reçue. Elle sera publiée après vérification, en général sous 24 h, et un courriel vous le confirmera.",
@@ -1975,7 +2017,8 @@
   "sl": "Oglas prejet. Objavljen bo po pregledu, običajno v 24 urah, potrdili pa vam ga bomo po e-pošti.",
   "lt": "Skelbimas gautas. Jis bus paskelbtas po patikrinimo, paprastai per 24 val., ir tai patvirtins el. laiškas.",
   "lv": "Sludinājums saņemts. Tas tiks publicēts pēc pārbaudes, parasti 24 h laikā, un to apstiprinās e-pasts.",
-  "et": "Kuulutus vastu võetud. See avaldatakse pärast ülevaatust, tavaliselt 24 tunni jooksul, ja e-kiri kinnitab seda."
+  "et": "Kuulutus vastu võetud. See avaldatakse pärast ülevaatust, tavaliselt 24 tunni jooksul, ja e-kiri kinnitab seda.",
+  "zh-hant": "已收到職位。稽核後即會發布，通常在 24 小時內，屆時會有郵件通知您。"
  },
  "job.updated": {
   "fr": "Modification reçue. L'offre repasse en vérification avant d'être publiée.",
@@ -2021,7 +2064,8 @@
   "sl": "Sprememba prejeta. Oglas gre pred objavo znova v pregled.",
   "lt": "Pakeitimas gautas. Prieš paskelbiant skelbimas vėl tikrinamas.",
   "lv": "Izmaiņas saņemtas. Pirms publicēšanas sludinājums tiek atkārtoti pārbaudīts.",
-  "et": "Muudatus vastu võetud. Kuulutus läheb enne avaldamist uuesti ülevaatusele."
+  "et": "Muudatus vastu võetud. Kuulutus läheb enne avaldamist uuesti ülevaatusele.",
+  "zh-hant": "已收到修改。職位將重新稽核後再發布。"
  },
  "job.closed_msg": {
   "fr": "Offre fermée : elle n'apparaît plus sur le site.",
@@ -2067,7 +2111,8 @@
   "sl": "Oglas zaprt: na spletni strani se ne prikazuje več.",
   "lt": "Skelbimas uždarytas: jis nebėra rodomas svetainėje.",
   "lv": "Sludinājums slēgts: tas vairs netiek rādīts vietnē.",
-  "et": "Kuulutus suletud: seda saidil enam ei kuvata."
+  "et": "Kuulutus suletud: seda saidil enam ei kuvata.",
+  "zh-hant": "職位已關閉：網站上不再顯示。"
  },
  "job.deleted_msg": {
   "fr": "Offre supprimée.",
@@ -2113,7 +2158,8 @@
   "sl": "Oglas izbrisan.",
   "lt": "Skelbimas ištrintas.",
   "lv": "Sludinājums dzēsts.",
-  "et": "Kuulutus kustutatud."
+  "et": "Kuulutus kustutatud.",
+  "zh-hant": "職位已刪除。"
  },
  "job.logo_removed": {
   "fr": "Logo retiré.",
@@ -2159,7 +2205,8 @@
   "sl": "Logotip odstranjen.",
   "lt": "Logotipas pašalintas.",
   "lv": "Logotips noņemts.",
-  "et": "Logo eemaldatud."
+  "et": "Logo eemaldatud.",
+  "zh-hant": "標誌已移除。"
  },
  "job.mine_h1": {
   "fr": "Mes offres d'emploi",
@@ -2205,7 +2252,8 @@
   "sl": "Moji oglasi za zaposlitev",
   "lt": "Mano darbo skelbimai",
   "lv": "Mani darba sludinājumi",
-  "et": "Minu tööpakkumised"
+  "et": "Minu tööpakkumised",
+  "zh-hant": "我的職位"
  },
  "job.mine_empty": {
   "fr": "Aucune offre pour l'instant.",
@@ -2251,7 +2299,8 @@
   "sl": "Oglasov še ni.",
   "lt": "Skelbimų dar nėra.",
   "lv": "Vēl nav neviena sludinājuma.",
-  "et": "Kuulutusi veel pole."
+  "et": "Kuulutusi veel pole.",
+  "zh-hant": "暫無職位。"
  },
  "job.status.pending": {
   "fr": "En vérification",
@@ -2297,7 +2346,8 @@
   "sl": "V pregledu",
   "lt": "Tikrinama",
   "lv": "Tiek pārbaudīts",
-  "et": "Ülevaatusel"
+  "et": "Ülevaatusel",
+  "zh-hant": "稽核中"
  },
  "job.status.published": {
   "fr": "En ligne",
@@ -2343,7 +2393,8 @@
   "sl": "Objavljeno",
   "lt": "Paskelbta",
   "lv": "Publicēts",
-  "et": "Avaldatud"
+  "et": "Avaldatud",
+  "zh-hant": "已上線"
  },
  "job.status.rejected": {
   "fr": "Refusée",
@@ -2389,7 +2440,8 @@
   "sl": "Zavrnjeno",
   "lt": "Atmesta",
   "lv": "Noraidīts",
-  "et": "Tagasi lükatud"
+  "et": "Tagasi lükatud",
+  "zh-hant": "未通過"
  },
  "job.status.closed": {
   "fr": "Fermée",
@@ -2435,7 +2487,8 @@
   "sl": "Zaprto",
   "lt": "Uždaryta",
   "lv": "Slēgts",
-  "et": "Suletud"
+  "et": "Suletud",
+  "zh-hant": "已關閉"
  },
  "job.status.hidden": {
   "fr": "Retirée par l'équipe",
@@ -2481,7 +2534,8 @@
   "sl": "Odstranila ekipa",
   "lt": "Pašalino komanda",
   "lv": "Noņēmusi komanda",
-  "et": "Meeskonna poolt eemaldatud"
+  "et": "Meeskonna poolt eemaldatud",
+  "zh-hant": "已被團隊下架"
  },
  "job.edit": {
   "fr": "Modifier",
@@ -2527,7 +2581,8 @@
   "sl": "Uredi",
   "lt": "Redaguoti",
   "lv": "Rediģēt",
-  "et": "Muuda"
+  "et": "Muuda",
+  "zh-hant": "修改"
  },
  "job.close": {
   "fr": "Fermer",
@@ -2573,7 +2628,8 @@
   "sl": "Zapri",
   "lt": "Uždaryti",
   "lv": "Slēgt",
-  "et": "Sulge"
+  "et": "Sulge",
+  "zh-hant": "關閉"
  },
  "job.delete": {
   "fr": "Supprimer",
@@ -2619,7 +2675,8 @@
   "sl": "Izbriši",
   "lt": "Ištrinti",
   "lv": "Dzēst",
-  "et": "Kustuta"
+  "et": "Kustuta",
+  "zh-hant": "刪除"
  },
  "job.reject_reason": {
   "fr": "Motif du refus :",
@@ -2665,7 +2722,8 @@
   "sl": "Razlog zavrnitve:",
   "lt": "Atmetimo priežastis:",
   "lv": "Noraidīšanas iemesls:",
-  "et": "Tagasilükkamise põhjus:"
+  "et": "Tagasilükkamise põhjus:",
+  "zh-hant": "未通過原因："
  },
  "job.logo_current": {
   "fr": "Votre logo",
@@ -2711,7 +2769,8 @@
   "sl": "Vaš logotip",
   "lt": "Jūsų logotipas",
   "lv": "Jūsu logotips",
-  "et": "Teie logo"
+  "et": "Teie logo",
+  "zh-hant": "您的標誌"
  },
  "job.logo_remove": {
   "fr": "Retirer le logo",
@@ -2757,7 +2816,8 @@
   "sl": "Odstrani logotip",
   "lt": "Pašalinti logotipą",
   "lv": "Noņemt logotipu",
-  "et": "Eemalda logo"
+  "et": "Eemalda logo",
+  "zh-hant": "移除標誌"
  },
  "job.apply": {
   "fr": "Postuler",
@@ -2803,7 +2863,8 @@
   "sl": "Prijavi se",
   "lt": "Pateikti paraišką",
   "lv": "Pieteikties",
-  "et": "Kandideeri"
+  "et": "Kandideeri",
+  "zh-hant": "申請"
  },
  "job.apply_by_email": {
   "fr": "Postuler par courriel",
@@ -2849,7 +2910,8 @@
   "sl": "Prijavi se po e-pošti",
   "lt": "Pateikti paraišką el. paštu",
   "lv": "Pieteikties pa e-pastu",
-  "et": "Kandideeri e-postiga"
+  "et": "Kandideeri e-postiga",
+  "zh-hant": "通過郵件申請"
  },
  "job.salary": {
   "fr": "Salaire",
@@ -2895,7 +2957,8 @@
   "sl": "Plača",
   "lt": "Atlyginimas",
   "lv": "Alga",
-  "et": "Palk"
+  "et": "Palk",
+  "zh-hant": "薪資"
  },
  "job.location": {
   "fr": "Lieu",
@@ -2941,7 +3004,8 @@
   "sl": "Kraj",
   "lt": "Vieta",
   "lv": "Atrašanās vieta",
-  "et": "Asukoht"
+  "et": "Asukoht",
+  "zh-hant": "地點"
  },
  "job.pending_banner": {
   "fr": "Cette offre n'est pas en ligne ({status}) : seuls vous et l'équipe AubePilot la voyez.",
@@ -2987,7 +3051,8 @@
   "sl": "Ta oglas ni objavljen ({status}): vidite ga samo vi in ekipa AubePilot.",
   "lt": "Šis skelbimas nepaskelbtas (būsena: {status}): jį matote tik Jūs ir AubePilot komanda.",
   "lv": "Šis sludinājums nav publicēts ({status}): to redzat tikai Jūs un AubePilot komanda.",
-  "et": "See kuulutus pole avaldatud ({status}): seda näete ainult teie ja AubePilot'i meeskond."
+  "et": "See kuulutus pole avaldatud ({status}): seda näete ainult teie ja AubePilot'i meeskond.",
+  "zh-hant": "該職位尚未上線（{status}）：只有您和 AubePilot 團隊可以看到。"
  },
  "job.disclaimer": {
   "fr": "Offre publiée par l'employeur et vérifiée par l'équipe AubePilot, qui n'est pas l'employeur. Ne payez jamais pour postuler : signalez toute offre douteuse.",
@@ -3033,6 +3098,7 @@
   "sl": "Objavil delodajalec, preverila ekipa AubePilot, ki ni delodajalec. Za prijavo nikoli ne plačajte: prijavite vsak sumljiv oglas.",
   "lt": "Paskelbė darbdavys, patikrino AubePilot komanda, kuri nėra darbdavys. Niekada nemokėkite už paraiškos pateikimą: praneškite apie bet kokį įtartiną skelbimą.",
   "lv": "Publicējis darba devējs un pārbaudījusi AubePilot komanda, kas nav darba devējs. Nekad nemaksājiet par pieteikšanos: ziņojiet par jebkuru aizdomīgu sludinājumu.",
-  "et": "Postitanud tööandja ja kontrollinud AubePilot'i meeskond, kes ei ole tööandja. Ärge kunagi makske kandideerimise eest: teatage igast kahtlasest kuulutusest."
+  "et": "Postitanud tööandja ja kontrollinud AubePilot'i meeskond, kes ei ole tööandja. Ärge kunagi makske kandideerimise eest: teatage igast kahtlasest kuulutusest.",
+  "zh-hant": "由僱主釋出，並經 AubePilot 團隊稽核；AubePilot 不是僱主。申請職位絕不應付費：如發現可疑職位，請舉報。"
  }
 }

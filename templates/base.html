@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   {% if google_site_verification %}<meta name="google-site-verification" content="{{ google_site_verification }}">{% endif %}
+  {% if baidu_site_verification %}<meta name="baidu-site-verification" content="{{ baidu_site_verification }}">{% endif %}
   {% set _seo = seo or {} %}
   {% set _title = _seo.title or seo_default.title %}
   {% set _desc = _seo.description or seo_default.description %}

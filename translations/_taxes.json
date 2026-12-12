@@ -43,7 +43,8 @@
     "sl": "GST",
     "lt": "GST",
     "lv": "GST",
-    "et": "GST"
+    "et": "GST",
+    "zh-hant": "GST"
   },
   "tax.HST": {
     "fr": "TVH",
@@ -89,7 +90,8 @@
     "sl": "HST",
     "lt": "HST",
     "lv": "HST",
-    "et": "HST"
+    "et": "HST",
+    "zh-hant": "HST"
   },
   "tax.QST": {
     "fr": "TVQ",
@@ -135,7 +137,8 @@
     "sl": "QST",
     "lt": "QST",
     "lv": "QST",
-    "et": "QST"
+    "et": "QST",
+    "zh-hant": "QST"
   },
   "tax.section_title": {
     "fr": "Taxes de vente (TPS/TVQ)",
@@ -181,7 +184,8 @@
     "sl": "Prometni davek (GST/HST, QST)",
     "lt": "Pardavimo mokesčiai (GST/HST, QST)",
     "lv": "Tirdzniecības nodokļi (GST/HST, QST)",
-    "et": "Käibemaks (GST/HST, QST)"
+    "et": "Käibemaks (GST/HST, QST)",
+    "zh-hant": "加拿大銷售稅（GST/HST、QST）"
   },
   "tax.section_p": {
     "fr": "Vous êtes inscrit aux fichiers de la TPS/TVH (et de la TVQ au Québec) ? Indiquez vos numéros : vos taxes s'ajoutent alors à vos devis, le client les paie avec le prix et elles vous sont versées en entier ; vous les déclarez et les remettez vous-même. Petit fournisseur non inscrit (au plus 30 000 $ de ventes taxables sur quatre trimestres) : laissez vide, aucune taxe n'est ajoutée.",
@@ -227,7 +231,8 @@
     "sl": "Ste registrirani za GST/HST (in QST v Québecu)? Vnesite svoje številke: davki se nato dodajo vašim ponudbam, naročnik jih plača skupaj s ceno in v celoti prejmete vi; sami jih prijavite in plačate. Mali dobavitelj, ki ni registriran (največ 30.000 $ obdavčljive prodaje v štirih četrtletjih): pustite prazno, davek se ne doda.",
     "lt": "Esate įregistruoti GST/HST (o Kvebeke – ir QST) mokėtoju? Įveskite savo numerius: tada mokesčiai pridedami prie Jūsų pasiūlymų, klientas juos sumoka kartu su kaina, o jie visi pervedami Jums; deklaruojate ir sumokate juos patys. Smulkus tiekėjas, neįregistruotas (ne daugiau kaip 30 000 $ apmokestinamų pardavimų per keturis ketvirčius): palikite tuščią, mokesčiai nepridedami.",
     "lv": "Esat reģistrēts GST/HST (un Kvebekā QST) maksātājs? Ievadiet savus numurus: Jūsu nodokļi tad tiek pievienoti Jūsu piedāvājumiem, klients tos samaksā kopā ar cenu, un tie Jums tiek izmaksāti pilnā apmērā; Jūs paši tos deklarējat un iemaksājat. Mazs piegādātājs, nereģistrēts (ne vairāk kā 30 000 $ ar nodokli apliekamo pārdošanas apjomu četros ceturkšņos): atstājiet tukšu, nodoklis netiek pievienots.",
-    "et": "Olete registreeritud GST/HST (ja Québecis QST) maksjaks? Sisestage oma numbrid: teie maksud lisatakse siis teie pakkumistele, klient maksab need koos hinnaga ja need makstakse teile täies ulatuses; deklareerite ja tasute need ise. Väike tarnija, registreerimata (mitte üle 30 000 $ maksustatavat müüki nelja kvartali jooksul): jätke tühjaks, maksu ei lisata."
+    "et": "Olete registreeritud GST/HST (ja Québecis QST) maksjaks? Sisestage oma numbrid: teie maksud lisatakse siis teie pakkumistele, klient maksab need koos hinnaga ja need makstakse teile täies ulatuses; deklareerite ja tasute need ise. Väike tarnija, registreerimata (mitte üle 30 000 $ maksustatavat müüki nelja kvartali jooksul): jätke tühjaks, maksu ei lisata.",
+    "zh-hant": "您已登記 GST/HST（在魁北克還登記了 QST）嗎？請填寫您的稅號：您的稅款將加到報價上，由客戶隨價格一併支付，並全額轉給您；申報和繳納由您自己負責。未登記的小型供應商（四個季度內應稅銷售額不超過 30,000 $）：請留空，不會加稅。"
   },
   "tax.gst_label": {
     "fr": "Numéro de TPS/TVH",
@@ -273,7 +278,8 @@
     "sl": "Številka GST/HST",
     "lt": "GST/HST numeris",
     "lv": "GST/HST numurs",
-    "et": "GST/HST number"
+    "et": "GST/HST number",
+    "zh-hant": "GST/HST 稅號"
   },
   "tax.qst_label": {
     "fr": "Numéro de TVQ (Québec)",
@@ -319,7 +325,8 @@
     "sl": "Številka QST (Québec)",
     "lt": "QST numeris (Kvebekas)",
     "lv": "QST numurs (Kvebeka)",
-    "et": "QST number (Québec)"
+    "et": "QST number (Québec)",
+    "zh-hant": "QST 稅號（魁北克）"
   },
   "tax.save": {
     "fr": "Enregistrer mes numéros",
@@ -365,7 +372,8 @@
     "sl": "Shrani moje številke",
     "lt": "Išsaugoti mano numerius",
     "lv": "Saglabāt manus numurus",
-    "et": "Salvesta minu numbrid"
+    "et": "Salvesta minu numbrid",
+    "zh-hant": "儲存我的稅號"
   },
   "tax.saved": {
     "fr": "Numéros enregistrés : ils s'appliquent à vos prochains devis.",
@@ -411,7 +419,8 @@
     "sl": "Številke shranjene: veljajo za vaše naslednje ponudbe.",
     "lt": "Numeriai išsaugoti: jie bus taikomi Jūsų kitiems pasiūlymams.",
     "lv": "Numuri saglabāti: tie attiecas uz Jūsu nākamajiem piedāvājumiem.",
-    "et": "Numbrid salvestatud: need kehtivad teie järgmistele pakkumistele."
+    "et": "Numbrid salvestatud: need kehtivad teie järgmistele pakkumistele.",
+    "zh-hant": "稅號已儲存：將用於您之後的報價。"
   },
   "tax.err_gst": {
     "fr": "Numéro de TPS/TVH invalide : 9 chiffres, puis RT0001 (ex. 123456789 RT0001).",
@@ -457,7 +466,8 @@
     "sl": "Neveljavna številka GST/HST: 9 števk, nato RT0001 (npr. 123456789 RT0001).",
     "lt": "Netinkamas GST/HST numeris: 9 skaitmenys, tada RT0001 (pvz., 123456789 RT0001).",
     "lv": "Nederīgs GST/HST numurs: 9 cipari, pēc tam RT0001 (piem., 123456789 RT0001).",
-    "et": "Vigane GST/HST number: 9 numbrit, seejärel RT0001 (nt 123456789 RT0001)."
+    "et": "Vigane GST/HST number: 9 numbrit, seejärel RT0001 (nt 123456789 RT0001).",
+    "zh-hant": "GST/HST 稅號無效：9 位數字，後接 RT0001（例如 123456789 RT0001）。"
   },
   "tax.err_qst": {
     "fr": "Numéro de TVQ invalide : 10 chiffres, puis TQ0001 (ex. 1234567890 TQ0001).",
@@ -503,7 +513,8 @@
     "sl": "Neveljavna številka QST: 10 števk, nato TQ0001 (npr. 1234567890 TQ0001).",
     "lt": "Netinkamas QST numeris: 10 skaitmenų, tada TQ0001 (pvz., 1234567890 TQ0001).",
     "lv": "Nederīgs QST numurs: 10 cipari, pēc tam TQ0001 (piem., 1234567890 TQ0001).",
-    "et": "Vigane QST number: 10 numbrit, seejärel TQ0001 (nt 1234567890 TQ0001)."
+    "et": "Vigane QST number: 10 numbrit, seejärel TQ0001 (nt 1234567890 TQ0001).",
+    "zh-hant": "QST 稅號無效：10 位數字，後接 TQ0001（例如 1234567890 TQ0001）。"
   },
   "tax.bid_none": {
     "fr": "Aucune taxe ajoutée à votre prix : vous n'avez pas indiqué de numéro de TPS/TVQ.",
@@ -549,7 +560,8 @@
     "sl": "Vaši ceni se ne doda noben davek: niste vnesli številke GST/QST.",
     "lt": "Prie Jūsų kainos mokesčiai nepridedami: neįvedėte GST/QST numerio.",
     "lv": "Jūsu cenai netiek pievienots nodoklis: Jūs neesat ievadījis GST/QST numuru.",
-    "et": "Teie hinnale ei lisata maksu: te pole sisestanud GST/QST numbrit."
+    "et": "Teie hinnale ei lisata maksu: te pole sisestanud GST/QST numbrit.",
+    "zh-hant": "您的價格未加稅：您尚未填寫 GST/QST 稅號。"
   },
   "tax.bid_added": {
     "fr": "Prix avant taxes. Le client paiera en plus {taxes}, qui vous seront versées en entier.",
@@ -595,7 +607,8 @@
     "sl": "Cena brez davka. Naročnik bo plačal še {taxes}, ki jih v celoti prejmete vi.",
     "lt": "Kaina be mokesčių. Klientas papildomai sumokės {taxes}, kurie visi pervedami Jums.",
     "lv": "Cena bez nodokļiem. Klients papildus samaksās {taxes}, kas Jums tiks izmaksāti pilnā apmērā.",
-    "et": "Hind maksudeta. Klient maksab lisaks {taxes}, mis makstakse teile täies ulatuses."
+    "et": "Hind maksudeta. Klient maksab lisaks {taxes}, mis makstakse teile täies ulatuses.",
+    "zh-hant": "稅前價格。客戶還將另付 {taxes}，全額轉給您。"
   },
   "tax.before_tax": {
     "fr": "Prix avant taxes",
@@ -641,7 +654,8 @@
     "sl": "Cena brez davka",
     "lt": "Kaina be mokesčių",
     "lv": "Cena bez nodokļiem",
-    "et": "Hind maksudeta"
+    "et": "Hind maksudeta",
+    "zh-hant": "稅前價格"
   },
   "tax.total_incl": {
     "fr": "Total taxes comprises",
@@ -687,7 +701,8 @@
     "sl": "Skupaj z davkom",
     "lt": "Iš viso su mokesčiais",
     "lv": "Kopā ar nodokļiem",
-    "et": "Kokku koos maksudega"
+    "et": "Kokku koos maksudega",
+    "zh-hant": "含稅總額"
   },
   "tax.fee_included": {
     "fr": "taxes comprises",
@@ -733,7 +748,8 @@
     "sl": "davek vključen",
     "lt": "su mokesčiais",
     "lv": "ieskaitot nodokļus",
-    "et": "maksud sisalduvad"
+    "et": "maksud sisalduvad",
+    "zh-hant": "含稅"
   },
   "tax.billed_by": {
     "fr": "facturée par {name}",
@@ -779,7 +795,8 @@
     "sl": "zaračuna {name}",
     "lt": "sąskaitą išrašo {name}",
     "lv": "rēķinu izraksta {name}",
-    "et": "arve esitaja: {name}"
+    "et": "arve esitaja: {name}",
+    "zh-hant": "由 {name} 開具"
   },
   "tax.pilot_taxes_short": {
     "fr": "ses taxes",
@@ -825,7 +842,8 @@
     "sl": "njegov prometni davek",
     "lt": "jo pardavimo mokesčiai",
     "lv": "viņa tirdzniecības nodokļi",
-    "et": "tema käibemaks"
+    "et": "tema käibemaks",
+    "zh-hant": "其稅款"
   },
   "tax.PST": {
     "fr": "TVP",
@@ -871,7 +889,8 @@
     "sl": "PST",
     "lt": "PST",
     "lv": "PST",
-    "et": "PST"
+    "et": "PST",
+    "zh-hant": "PST"
   },
   "tax.RST": {
     "fr": "TVD",
@@ -917,7 +936,8 @@
     "sl": "RST",
     "lt": "RST",
     "lv": "RST",
-    "et": "RST"
+    "et": "RST",
+    "zh-hant": "RST"
   },
   "tax.collected_by": {
     "fr": "perçue et remise par {name}",
@@ -963,7 +983,8 @@
     "sl": "pobere in plača {name}",
     "lt": "surenka ir sumoka {name}",
     "lv": "iekasē un iemaksā {name}",
-    "et": "kogub ja tasub: {name}"
+    "et": "kogub ja tasub: {name}",
+    "zh-hant": "由 {name} 代收並繳納"
   },
   "tax.bid_pst": {
     "fr": "Le client paiera aussi {taxes}, que la plateforme perçoit et remet elle-même : ce montant ne vous est pas versé.",
@@ -1009,6 +1030,7 @@
     "sl": "Naročnik bo plačal še {taxes}, ki jih platforma sama pobere in plača: ta znesek vam ne pripada.",
     "lt": "Klientas papildomai sumokės {taxes}, kuriuos platforma surenka ir sumoka pati: ši suma Jums nepervedama.",
     "lv": "Klients papildus samaksās {taxes}, ko platforma pati iekasē un iemaksā: šī summa Jums netiek izmaksāta.",
-    "et": "Klient maksab lisaks {taxes}, mille platvorm ise kogub ja tasub: seda summat teile ei maksta."
+    "et": "Klient maksab lisaks {taxes}, mille platvorm ise kogub ja tasub: seda summat teile ei maksta.",
+    "zh-hant": "客戶還將支付 {taxes}，由平臺自行代收並繳納：這筆款項不會支付給您。"
   }
 }

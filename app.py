@@ -66,6 +66,7 @@ from config import (
     COUNTRIES,
     FEATURED_COUNTRIES,
     GOOGLE_SITE_VERIFICATION,
+    BAIDU_SITE_VERIFICATION,
     HOST,
     LICENCE_AUTHORITIES,
     LICENCE_AUTHORITY_GROUPS,
@@ -524,6 +525,7 @@ def _inject_globals():
         # SEO : base canonique + JSON-LD globaux (Organization + WebSite)
         "canonical_base": seo.CANONICAL_BASE,
         "google_site_verification": GOOGLE_SITE_VERIFICATION,
+        "baidu_site_verification": BAIDU_SITE_VERIFICATION,
         "seo_global": seo.global_ld(getattr(g, "lang", i18n.DEFAULT)),
         "seo": {},   # defaut ; surcharge par page via render_template(seo=...)
         # Titre/description par defaut dans la langue de la page (pages sans seo=)
@@ -6013,7 +6015,8 @@ def _register_lang_routes():
     for rule in list(app.url_map.iter_rules()):
         if rule.endpoint not in LANG_ENDPOINTS or "lang" in rule.arguments:
             continue
-        codes = ",".join(c for c in endpoint_langs(rule.endpoint) if c != i18n.DEFAULT)
+        # Codes entre guillemets : « zh-hant » n'est pas un argument nu valide pour any().
+        codes = ",".join(repr(c) for c in endpoint_langs(rule.endpoint) if c != i18n.DEFAULT)
         prefix = f"/<any({codes}):lang>"
         app.add_url_rule(
             prefix + rule.rule, endpoint=rule.endpoint,

@@ -43,7 +43,8 @@
   "sl": "„{name}“ je zdaj v vašem {service}.",
   "lt": "„{name}“ dabar yra Jūsų {service}.",
   "lv": "“{name}” tagad ir Jūsu {service}.",
-  "et": "„{name}“ on nüüd teenuses {service}."
+  "et": "„{name}“ on nüüd teenuses {service}.",
+  "zh-hant": "“{name}”已儲存到您的 {service}。"
  },
  "push.open": {
   "fr": "Ouvrir dans {service}",
@@ -89,7 +90,8 @@
   "sl": "Odpri v {service}",
   "lt": "Atidaryti {service}",
   "lv": "Atvērt {service}",
-  "et": "Ava teenuses {service}"
+  "et": "Ava teenuses {service}",
+  "zh-hant": "在 {service} 中開啟"
  },
  "push.sent_label": {
   "fr": "Envoyé dans {service}",
@@ -135,7 +137,8 @@
   "sl": "Poslano v {service}",
   "lt": "Išsiųsta į {service}",
   "lv": "Nosūtīts uz {service}",
-  "et": "Saadetud teenusesse {service}"
+  "et": "Saadetud teenusesse {service}",
+  "zh-hant": "已傳送到 {service}"
  },
  "push.err_no_account": {
   "fr": "{service} ne trouve aucun compte à l'adresse {email}. Il faut un compte AubeMail pour l'utiliser.",
@@ -181,7 +184,8 @@
   "sl": "{service} ni našel računa za {email}. Za uporabo potrebujete račun AubeMail.",
   "lt": "{service} nerado paskyros adresu {email}. Norint ja naudotis, reikia AubeMail paskyros.",
   "lv": "{service} neatrada kontu adresei {email}. Lai to izmantotu, nepieciešams AubeMail konts.",
-  "et": "Teenus {service} ei leidnud aadressile {email} kontot. Selle kasutamiseks on teil vaja AubeMaili kontot."
+  "et": "Teenus {service} ei leidnud aadressile {email} kontot. Selle kasutamiseks on teil vaja AubeMaili kontot.",
+  "zh-hant": "{service} 找不到地址為 {email} 的賬戶。使用它需要 AubeMail 賬戶。"
  },
  "push.err_quota": {
   "fr": "Votre espace {service} est plein. Libérez de la place, puis réessayez.",
@@ -227,7 +231,8 @@
   "sl": "Vaš prostor v {service} je poln. Sprostite nekaj prostora in poskusite znova.",
   "lt": "Jūsų {service} saugykla pilna. Atlaisvinkite vietos ir bandykite dar kartą.",
   "lv": "Jūsu {service} krātuve ir pilna. Atbrīvojiet vietu un mēģiniet vēlreiz.",
-  "et": "Teie salvestusruum teenuses {service} on täis. Vabastage ruumi ja proovige uuesti."
+  "et": "Teie salvestusruum teenuses {service} on täis. Vabastage ruumi ja proovige uuesti.",
+  "zh-hant": "您的 {service} 空間已滿。請釋放一些空間後重試。"
  },
  "push.err_locked": {
   "fr": "Votre compte {service} est verrouillé ou son forfait a expiré.",
@@ -273,7 +278,8 @@
   "sl": "Vaš račun {service} je zaklenjen ali pa je njegov paket potekel.",
   "lt": "Jūsų {service} paskyra užrakinta arba baigėsi jos planas.",
   "lv": "Jūsu {service} konts ir bloķēts vai tā plāns ir beidzies.",
-  "et": "Teie konto teenuses {service} on lukustatud või selle pakett on aegunud."
+  "et": "Teie konto teenuses {service} on lukustatud või selle pakett on aegunud.",
+  "zh-hant": "您的 {service} 賬戶已鎖定或套餐已過期。"
  },
  "push.err_type": {
   "fr": "{service} n'accepte pas ce type de fichier. Téléchargez-le plutôt.",
@@ -319,7 +325,8 @@
   "sl": "{service} ne sprejema te vrste datotek. Raje jo prenesite.",
   "lt": "{service} nepriima šio tipo failų. Verčiau jį atsisiųskite.",
   "lv": "{service} nepieņem šo faila veidu. Tā vietā lejupielādējiet to.",
-  "et": "Teenus {service} ei aktsepteeri seda failitüüpi. Laadige see hoopis alla."
+  "et": "Teenus {service} ei aktsepteeri seda failitüüpi. Laadige see hoopis alla.",
+  "zh-hant": "{service} 不接受此類檔案。請改為下載該檔案。"
  },
  "push.err_down": {
   "fr": "{service} ne répond pas pour le moment. Réessayez plus tard ou téléchargez le fichier.",
@@ -365,7 +372,8 @@
   "sl": "{service} se trenutno ne odziva. Poskusite znova pozneje ali prenesite datoteko.",
   "lt": "{service} šiuo metu neatsako. Bandykite vėliau arba atsisiųskite failą.",
   "lv": "{service} pašlaik neatbild. Mēģiniet vēlāk vai lejupielādējiet failu.",
-  "et": "Teenus {service} ei vasta praegu. Proovige hiljem uuesti või laadige fail alla."
+  "et": "Teenus {service} ei vasta praegu. Proovige hiljem uuesti või laadige fail alla.",
+  "zh-hant": "{service} 暫時沒有響應。請稍後重試或下載檔案。"
  },
  "push.err_file": {
   "fr": "Ce fichier est introuvable sur AubePilot. Demandez au pilote de le téléverser de nouveau.",
@@ -411,6 +419,7 @@
   "sl": "Te datoteke na AubePilot ni več mogoče najti. Prosite pilota, naj jo znova naloži.",
   "lt": "Šio failo AubePilot platformoje nebėra. Paprašykite piloto įkelti jį dar kartą.",
   "lv": "Šis fails AubePilot vairs nav atrodams. Lūdziet pilotam to augšupielādēt vēlreiz.",
-  "et": "Seda faili ei leidu AubePilot'is enam. Paluge piloodil see uuesti üles laadida."
+  "et": "Seda faili ei leidu AubePilot'is enam. Paluge piloodil see uuesti üles laadida.",
+  "zh-hant": "AubePilot 上已找不到此檔案。請讓飛手重新上傳。"
  }
 }

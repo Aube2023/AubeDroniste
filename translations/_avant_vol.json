@@ -43,7 +43,8 @@
   "sl": "Pred letom",
   "lt": "Prieš skrydį",
   "lv": "Pirms lidojuma",
-  "et": "Enne lendu"
+  "et": "Enne lendu",
+  "zh-hant": "飛行之前"
  },
  "fly.title": {
   "fr": "Avant de faire voler un drone : réglementation locale et pilote",
@@ -89,7 +90,8 @@
   "sl": "Pred letom z dronom: lokalna pravila in pilot",
   "lt": "Prieš skrydį dronu: vietos taisyklės ir pilotas",
   "lv": "Pirms drona lidojuma: vietējie noteikumi un pilots",
-  "et": "Enne droonilendu: kohalikud reeglid ja piloot"
+  "et": "Enne droonilendu: kohalikud reeglid ja piloot",
+  "zh-hant": "無人機飛行之前：當地法規與飛手"
  },
  "fly.description": {
   "fr": "Avant une mission de drone, vérifiez la réglementation du pays et de la ville où aura lieu le vol, ainsi que le brevet et l'assurance du pilote.",
@@ -135,7 +137,8 @@
   "sl": "Pred naročilom z dronom preverite pravila države in kraja, kjer bo potekal let, ter licenco in zavarovanje pilota.",
   "lt": "Prieš užduotį dronu patikrinkite šalies ir miesto, kuriame vyks skrydis, taisykles, taip pat piloto licenciją ir draudimą.",
   "lv": "Pirms drona darba pārbaudiet tās valsts un pilsētas noteikumus, kurā notiks lidojums, kā arī pilota apliecību un apdrošināšanu.",
-  "et": "Enne droonitööd kontrollige selle riigi ja linna reegleid, kus lend toimub, ning kontrollige piloodi luba ja kindlustust."
+  "et": "Enne droonitööd kontrollige selle riigi ja linna reegleid, kus lend toimub, ning kontrollige piloodi luba ja kindlustust.",
+  "zh-hant": "委託無人機任務之前，請核實飛行所在國家和城市的規定，並核實飛手的執照和保險。"
  },
  "fly.eyebrow": {
   "fr": "Bon à savoir",
@@ -181,7 +184,8 @@
   "sl": "Dobro je vedeti",
   "lt": "Verta žinoti",
   "lv": "Noderīgi zināt",
-  "et": "Hea teada"
+  "et": "Hea teada",
+  "zh-hant": "須知"
  },
  "fly.h1": {
   "fr": "Avant de faire voler",
@@ -227,7 +231,8 @@
   "sl": "Pred letom",
   "lt": "Prieš skrydį",
   "lv": "Pirms lidojuma",
-  "et": "Enne lendu"
+  "et": "Enne lendu",
+  "zh-hant": "飛行之前"
  },
  "fly.lead": {
   "fr": "Les règles sur les drones changent d'un pays à l'autre, et parfois d'une ville à l'autre. Avant une mission, prenez deux minutes pour vérifier deux choses.",
@@ -273,7 +278,8 @@
   "sl": "Pravila za drone se razlikujejo od države do države, včasih celo od kraja do kraja. Pred naročilom si vzemite dve minuti in preverite dve stvari.",
   "lt": "Dronų taisyklės skiriasi įvairiose šalyse, o kartais ir miestuose. Prieš užduotį skirkite dvi minutes dviem dalykams patikrinti.",
   "lv": "Dronu noteikumi atšķiras no valsts uz valsti un dažkārt pat no pilsētas uz pilsētu. Pirms darba veltiet divas minūtes, lai pārbaudītu divas lietas.",
-  "et": "Droonireeglid erinevad riigiti ja mõnikord ka linniti. Enne tööd võtke kaks minutit, et kontrollida kahte asja."
+  "et": "Droonireeglid erinevad riigiti ja mõnikord ka linniti. Enne tööd võtke kaks minutit, et kontrollida kahte asja.",
+  "zh-hant": "無人機規定因國家而異，有時也因城市而異。委託任務之前，請花兩分鐘核實兩件事。"
  },
  "fly.rules_h": {
   "fr": "1. La réglementation locale",
@@ -319,7 +325,8 @@
   "sl": "1. Lokalni predpisi",
   "lt": "1. Vietos reglamentavimas",
   "lv": "1. Vietējie noteikumi",
-  "et": "1. Kohalikud eeskirjad"
+  "et": "1. Kohalikud eeskirjad",
+  "zh-hant": "1. 當地法規"
  },
  "fly.rules_p": {
   "fr": "Renseignez-vous auprès de l'autorité de l'aviation civile du pays où aura lieu le vol, et auprès de la ville au besoin : zones interdites, proximité des aéroports, autorisations à demander, respect de la vie privée.",
@@ -365,7 +372,8 @@
   "sl": "Pozanimajte se pri organu za civilno letalstvo države, kjer bo let potekal, in po potrebi pri občini: prepovedana območja, oddaljenost od letališč, potrebna dovoljenja, spoštovanje zasebnosti.",
   "lt": "Pasitikrinkite šalies, kurioje vyks skrydis, civilinės aviacijos institucijoje ir, jei reikia, savivaldybėje: draudžiamos skraidyti zonos, atstumas nuo oro uostų, reikalingi leidimai, privatumo apsauga.",
   "lv": "Sazinieties ar tās valsts civilās aviācijas iestādi, kurā notiks lidojums, un, ja nepieciešams, ar pašvaldību: lidojumu aizlieguma zonas, attālums no lidostām, nepieciešamās atļaujas, privātuma ievērošana.",
-  "et": "Uurige selle riigi tsiviillennundusametilt, kus lend toimub, ja vajadusel linnalt: lennukeelualad, kaugus lennujaamadest, vajalikud load, privaatsuse austamine."
+  "et": "Uurige selle riigi tsiviillennundusametilt, kus lend toimub, ja vajadusel linnalt: lennukeelualad, kaugus lennujaamadest, vajalikud load, privaatsuse austamine.",
+  "zh-hant": "請向飛行所在國家的民航主管部門諮詢，必要時也向所在城市諮詢：禁飛區、與機場的距離、需申請的許可、對隱私的尊重。"
  },
  "fly.pilot_h": {
   "fr": "2. Le pilote",
@@ -411,7 +419,8 @@
   "sl": "2. Pilot",
   "lt": "2. Pilotas",
   "lv": "2. Pilots",
-  "et": "2. Piloot"
+  "et": "2. Piloot",
+  "zh-hant": "2. 飛手"
  },
  "fly.pilot_p": {
   "fr": "Demandez au pilote un brevet ou une licence valable dans ce pays et son assurance responsabilité civile, et s'il faut une autorisation pour ce lieu. Sur AubePilot, une pastille ✓ signale un document contrôlé par notre équipe.",
@@ -457,7 +466,8 @@
   "sl": "Od pilota zahtevajte licenco, veljavno v tej državi, in zavarovanje odgovornosti ter vprašajte, ali je za to lokacijo potrebno dovoljenje. Na AubePilot značka ✓ označuje dokument, ki ga je preverila naša ekipa.",
   "lt": "Paprašykite piloto toje šalyje galiojančios licencijos ir civilinės atsakomybės draudimo, taip pat pasiteiraukite, ar šiai vietai reikia leidimo. AubePilot platformoje ženklelis ✓ žymi mūsų komandos patikrintą dokumentą.",
   "lv": "Pieprasiet pilotam šajā valstī derīgu apliecību un civiltiesiskās atbildības apdrošināšanu, kā arī noskaidrojiet, vai šai vietai nepieciešama atļauja. AubePilot platformā nozīmīte ✓ apzīmē mūsu komandas pārbaudītu dokumentu.",
-  "et": "Küsige piloodilt selles riigis kehtivat luba ja vastutuskindlustust ning seda, kas selles kohas on vaja luba. AubePilot'is tähistab märk ✓ meie meeskonna kontrollitud dokumenti."
+  "et": "Küsige piloodilt selles riigis kehtivat luba ja vastutuskindlustust ning seda, kas selles kohas on vaja luba. AubePilot'is tähistab märk ✓ meie meeskonna kontrollitud dokumenti.",
+  "zh-hant": "請飛手出示在該國有效的執照和責任保險，並詢問該地點是否需要許可。在 AubePilot 上，✓ 標記表示該檔案已經過我們團隊稽核。"
  },
  "fly.note": {
   "fr": "Cette page donne des repères généraux, pas un avis juridique. En cas de doute, c'est l'autorité de votre pays qui fait foi.",
@@ -503,7 +513,8 @@
   "sl": "Ta stran ponuja splošne smernice, ne pravnega nasveta. V primeru dvoma ima zadnjo besedo organ vaše države.",
   "lt": "Šiame puslapyje pateikiamos bendrosios gairės, o ne teisinė konsultacija. Kilus abejonių, galutinį žodį taria Jūsų šalies institucija.",
   "lv": "Šajā lapā sniegti vispārīgi norādījumi, nevis juridiska konsultācija. Šaubu gadījumā noteicošais vārds ir Jūsu valsts iestādei.",
-  "et": "See leht annab üldisi juhiseid, mitte õigusnõu. Kahtluse korral on viimane sõna teie riigi ametiasutusel."
+  "et": "See leht annab üldisi juhiseid, mitte õigusnõu. Kahtluse korral on viimane sõna teie riigi ametiasutusel.",
+  "zh-hant": "本頁提供一般性指引，不構成法律意見。如有疑問，以您所在國家主管部門的規定為準。"
  },
  "fly.cta": {
   "fr": "Voir les pilotes vérifiés",
@@ -549,6 +560,7 @@
   "sl": "Oglejte si preverjene pilote",
   "lt": "Peržiūrėti patikrintus pilotus",
   "lv": "Skatīt pārbaudītus pilotus",
-  "et": "Vaata kontrollitud piloote"
+  "et": "Vaata kontrollitud piloote",
+  "zh-hant": "檢視已認證的飛手"
  }
 }
