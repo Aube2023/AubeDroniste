@@ -150,6 +150,10 @@ def test_images_toutes_faites(make_user, auth_client, app_ctx, client):
 
     c.post("/espace/pilote/avatar/modele", data={"preset": "drone"})
     assert db.fetchone("SELECT avatar_path FROM users WHERE id=?", (u["id"],))["avatar_path"] == presets.avatar_path("drone")
+    # Photo choisie ici : marquée pour ne pas être remplacée par celle d'AubeMail ;
+    # le téléversement est visible tout de suite (zone de dépôt, pas caché).
+    edit = c.get("/espace/pilote").data.decode()
+    assert 'data-own-photo="1"' in edit and 'name="avatar"' in edit and "<details" not in edit.split('name="avatar"')[0][-600:]
     html = client.get(f"/pilotes/{u['id']}").data.decode()
     assert "/static/img/preset/couvertures/lac.svg" in html and "/static/img/preset/avatars/drone.svg" in html
     # Pas de og:image en SVG (les réseaux ne l'affichent pas).

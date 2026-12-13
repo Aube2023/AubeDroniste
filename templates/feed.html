@@ -18,7 +18,7 @@
   <form class="fcompose" method="post" action="{{ url_for('feed_index') }}" enctype="multipart/form-data" data-drop-form {{ upload_attrs() }}>
     {{ csrf_input() }}
     <div class="fcompose-top">
-      {% if current_user.avatar_path %}<img class="fcompose-av js-self-avatar" data-username="{{ current_user.username }}" src="{{ thumb(current_user.avatar_path, 160) }}" alt="" width="46" height="46">
+      {% if current_user.avatar_path %}<img class="fcompose-av js-self-avatar" data-username="{{ current_user.username }}" data-own-photo="1" src="{{ thumb(current_user.avatar_path, 160) }}" alt="" width="46" height="46">
       {% else %}<span class="fcompose-av fpost-initial js-self-avatar" data-username="{{ current_user.username }}">{{ (current_user.full_name or '?')[:1]|upper }}</span>{% endif %}
       <textarea name="body" rows="3" maxlength="3000" placeholder="{{ t('feed.compose_ph') }}" dir="auto"></textarea>
     </div>

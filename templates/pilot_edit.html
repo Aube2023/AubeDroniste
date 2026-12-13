@@ -33,8 +33,10 @@
 <section class="card">
   <span class="eyebrow">{{ t('tpl.photo_de_profil') }}</span>
   <div class="avatar-uploader">
+    {# Photo choisie ici (televersee ou avatar) : prioritaire sur celle d'AubeMail
+       (data-own-photo, voir base.html). Sans photo ici, AubeMail sert de repli. #}
     {% if profile.avatar_path %}
-      <img class="js-self-avatar avatar-frame" data-username="{{ current_user.username }}"
+      <img class="js-self-avatar avatar-frame" data-username="{{ current_user.username }}" data-own-photo="1"
            src="{{ thumb(profile.avatar_path, 320) }}"
            alt="{{ t('tpl.avatar_de') }} {{ current_user.full_name }}">
     {% else %}
@@ -43,26 +45,18 @@
       </div>
     {% endif %}
     <div class="uploader-body">
-      <p style="margin: 0 0 8px;">
-        {{ t('tpl.ta_photo_est') }} <strong>{{ t('tpl.unifiee_avec_ton_compte_aube') }}</strong>{{ t('tpl.la_meme_sur_aubemail_aubepilot_et') }}
-      </p>
-      <a class="cta" href="{{ aubemail_url }}" target="_blank" rel="noopener">{{ t('tpl.gerer_ma_photo_sur_aubemail') }}</a>
-      <details style="margin-top: 12px;">
-        <summary class="muted" style="cursor: pointer;">{{ t('tpl.pas_de_compte_aubemail_utiliser_une') }}</summary>
-        <form method="post" action="{{ url_for('pilot_upload_avatar') }}" enctype="multipart/form-data" class="inline-form">
-              {{ csrf_input() }}
-          <label>{{ t('tpl.photo_locale_jpg_png_webp_max') }}
-            <input name="avatar" type="file" accept="image/jpeg,image/png,image/webp" required>
-          </label>
-          <button class="ghost" type="submit">{{ t('tpl.televerser') }}</button>
-        </form>
-        {% if profile.avatar_path %}
-        <form method="post" action="{{ url_for('pilot_delete_avatar') }}" style="margin-top: 8px;" data-confirm="{{ t('tpl.retirer_la_photo_locale') }}">
-              {{ csrf_input() }}
-          <button class="ghost danger" type="submit">{{ t('tpl.retirer_la_photo_locale_2') }}</button>
-        </form>
-        {% endif %}
-      </details>
+      <p class="muted" style="margin: 0 0 10px;">{{ t('preset.avatar_intro') }}</p>
+      <form method="post" action="{{ url_for('pilot_upload_avatar') }}" enctype="multipart/form-data" {{ upload_attrs() }}>
+        {{ csrf_input() }}
+        {{ dropzone('avatar', accept='image/jpeg,image/png,image/webp', hint=t('tpl.photo_locale_jpg_png_webp_max')) }}
+        <button class="ghost" type="submit">{{ t('tpl.televerser') }}</button>
+      </form>
+      {% if profile.avatar_path %}
+      <form method="post" action="{{ url_for('pilot_delete_avatar') }}" style="margin-top: 8px;" data-confirm="{{ t('tpl.retirer_la_photo_locale') }}">
+        {{ csrf_input() }}
+        <button class="ghost danger" type="submit">{{ t('tpl.retirer_la_photo_locale_2') }}</button>
+      </form>
+      {% endif %}
       {# Avatars tout faits (presets.py) : metier pour une personne, batiments pour une organisation. #}
       <form method="post" action="{{ url_for('pilot_choose_avatar') }}" class="preset-picker" style="margin-top: 14px;">
         {{ csrf_input() }}
@@ -76,6 +70,7 @@
           {% endfor %}
         </div>
       </form>
+      <p style="margin: 12px 0 0; font-size: 13px;"><a href="{{ aubemail_url }}" target="_blank" rel="noopener">{{ t('tpl.gerer_ma_photo_sur_aubemail') }}</a></p>
     </div>
   </div>
 </section>
