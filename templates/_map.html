@@ -185,8 +185,19 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
   })();
   var DARK = (styleKey === 'noir' || styleKey === 'nuit');
   var STYLE = STYLES[styleKey];
+  // Telephone (2026-12-12) : la memoire graphique d'un iPhone ne tient pas le
+  // globe satellite + relief + immeubles a 3x (carte noire ou page rechargee par
+  // Safari, qui ne donne pas navigator.deviceMemory). Sur telephone : rendu a
+  // 2x au plus, relief coupe par defaut, pas de rotation automatique, et si la
+  // carte perd quand meme son contexte WebGL, on la recharge a plat (une fois).
+  var PHONE = window.matchMedia('(max-width: 760px)').matches &&
+              window.matchMedia('(pointer: coarse)').matches;
+  var LOST_KEY = 'aube_map_lost';
+  var LOST = false;
+  try { LOST = sessionStorage.getItem(LOST_KEY) === '1'; } catch (e) {}
   var map = new maplibregl.Map({
     container: 'aube-map',
+    pixelRatio: PHONE ? Math.min(window.devicePixelRatio || 1, 2) : undefined,
     transformRequest: function (url) {
       // Tuiles, styles et images satellite passent par notre propre domaine
       // (relais nginx avec cache) : un visiteur ne contacte que pilot.aubeetoilee.com,
@@ -198,7 +209,7 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
     style: STYLE,
     center: CENTER && CENTER.lng != null ? [CENTER.lng, CENTER.lat] : [-20, 40],
     zoom: CENTER && CENTER.lng != null ? 8 : 1.6,
-    attributionControl: true,
+    attributionControl: PHONE ? {compact: true} : true,
     cooperativeGestures: false
   });
   // Telephone : les calques (satellite, fond, meteo, aeronefs) passent en une
@@ -230,12 +241,18 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
   var KEY = SHOWCASE ? '_vitrine' : '';
   var WEAK = (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
              (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
-  var FLAT = !SHOWCASE || !!WEAK, GLOBE = SHOWCASE;
+  var FLAT = !SHOWCASE || !!WEAK || PHONE, GLOBE = SHOWCASE;
   try {
     var _p3 = localStorage.getItem('aube_map_3d' + KEY), _pg = localStorage.getItem('aube_map_globe' + KEY);
     if (_p3 !== null) FLAT = _p3 === '0';
     if (_pg !== null) GLOBE = _pg === '1';
   } catch (e) {}
+  if (LOST) { FLAT = true; GLOBE = false; }   // contexte WebGL perdu dans cette session : version la plus legere
+  map.on('webglcontextlost', function () {
+    var first = false;
+    try { first = sessionStorage.getItem(LOST_KEY) !== '1'; sessionStorage.setItem(LOST_KEY, '1'); } catch (e) {}
+    if (first) location.reload();
+  });
   // Noms de lieux dans la langue de la page (2026-12-12) : le fond OpenFreeMap
   // ecrit « nom latin + nom local » (Беларусь, ⵍⵎⵖⵔⵉⴱ...) ; on montre le nom
   // dans la langue du visiteur, sinon en anglais, sinon le nom local.
@@ -299,7 +316,7 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
   });
   // Vue du monde (accueil, page Pilotes) : la Terre tourne doucement jusqu'au
   // premier geste du visiteur.
-  if (SHOWCASE && !(CENTER && CENTER.lng != null) && !REDUCED) {
+  if (SHOWCASE && !(CENTER && CENTER.lng != null) && !REDUCED && !PHONE) {
     spinning = true;
     var stopSpin = function () { spinning = false; };
     ['mousedown', 'touchstart', 'wheel', 'dragstart'].forEach(function (ev) { map.on(ev, stopSpin); });
@@ -1052,7 +1069,7 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
       });
       var _pref = null;
       try { _pref = localStorage.getItem('aube_map_earth' + KEY); } catch (e) {}
-      if (_pref === '1' || (_pref === null && SHOWCASE)) setEarth(true);
+      if (!LOST && (_pref === '1' || (_pref === null && SHOWCASE))) setEarth(true);
     } catch (e) { /* fond satellite indisponible : la carte reste utilisable */ }
 
     var bounds = new maplibregl.LngLatBounds();
