@@ -33,14 +33,14 @@
 <section class="card">
   <span class="eyebrow">{{ t('tpl.photo_de_profil') }}</span>
   <div class="avatar-uploader">
-    {# Photo choisie ici (televersee ou avatar) : prioritaire sur celle d'AubeMail
-       (data-own-photo, voir base.html). Sans photo ici, AubeMail sert de repli. #}
+    {# La photo de la fiche est celle choisie ici, rien d'autre (plus de photo
+       AubeMail appliquee d'office depuis le 2026-12-12 : bouton plus bas). #}
     {% if profile.avatar_path %}
-      <img class="js-self-avatar avatar-frame" data-username="{{ current_user.username }}" data-own-photo="1"
+      <img class="avatar-frame"
            src="{{ thumb(profile.avatar_path, 320) }}"
            alt="{{ t('tpl.avatar_de') }} {{ current_user.full_name }}">
     {% else %}
-      <div class="js-self-avatar avatar-frame placeholder" data-username="{{ current_user.username }}">
+      <div class="avatar-frame placeholder">
         {{ current_user.full_name[:1] }}
       </div>
     {% endif %}
@@ -70,7 +70,11 @@
           {% endfor %}
         </div>
       </form>
-      <p style="margin: 12px 0 0; font-size: 13px;"><a href="{{ aubemail_url }}" target="_blank" rel="noopener">{{ t('tpl.gerer_ma_photo_sur_aubemail') }}</a></p>
+      {# Photo AubeMail : seulement si la personne la demande (copiee une fois, puis locale). #}
+      <form method="post" action="{{ url_for('pilot_avatar_from_aubemail') }}" style="margin-top: 12px;">
+        {{ csrf_input() }}
+        <button class="ghost" type="submit">{{ t('preset.aubemail_use') }}</button>
+      </form>
     </div>
   </div>
 </section>

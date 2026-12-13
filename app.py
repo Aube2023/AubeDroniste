@@ -3681,6 +3681,29 @@ def pilot_upload_avatar():
     return redirect(url_for("pilot_edit"))
 
 
+@app.route("/espace/pilote/avatar/aubemail", methods=["POST"])
+@auth.login_required
+@security.rate_limit(per_minute=5, per_hour=20)
+def pilot_avatar_from_aubemail():
+    """Copie la photo du compte AubeMail comme photo de fiche, seulement quand
+    la personne le demande : elle devient une photo locale comme une autre et
+    ne change plus si la photo AubeMail change ensuite."""
+    import aubemail_client
+    lang = getattr(g, "lang", i18n.DEFAULT)
+    got = aubemail_client.fetch_avatar(g.user["username"], MAX_AVATAR_MB * 1024 * 1024)
+    if not got:
+        flash(i18n.t("preset.aubemail_none", lang), "error")
+        return redirect(url_for("pilot_edit"))
+    data, ext = got
+    _remove_upload(services.clear_user_avatar(g.user["id"]))
+    safe = f"avatar_u{g.user['id']}_{int(time.time())}.{ext}"
+    with open(os.path.join(UPLOAD_DIR, safe), "wb") as fh:
+        fh.write(data)
+    services.set_user_avatar(g.user["id"], f"uploads/{safe}")
+    flash(i18n.t("fl.avatar_updated", lang), "success")
+    return redirect(url_for("pilot_edit"))
+
+
 @app.route("/espace/pilote/avatar/supprimer", methods=["POST"])
 @auth.login_required
 def pilot_delete_avatar():

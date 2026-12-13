@@ -153,7 +153,8 @@ def test_images_toutes_faites(make_user, auth_client, app_ctx, client):
     # Photo choisie ici : marquée pour ne pas être remplacée par celle d'AubeMail ;
     # le téléversement est visible tout de suite (zone de dépôt, pas caché).
     edit = c.get("/espace/pilote").data.decode()
-    assert 'data-own-photo="1"' in edit and 'name="avatar"' in edit and "<details" not in edit.split('name="avatar"')[0][-600:]
+    assert 'name="avatar"' in edit and "<details" not in edit.split('name="avatar"')[0][-600:]
+    assert "aubemail/api/avatar" not in edit       # plus de photo AubeMail appliquée d'office
     html = client.get(f"/pilotes/{u['id']}").data.decode()
     assert "/static/img/preset/couvertures/lac.svg" in html and "/static/img/preset/avatars/drone.svg" in html
     # Pas de og:image en SVG (les réseaux ne l'affichent pas).
@@ -172,3 +173,32 @@ def test_images_toutes_faites(make_user, auth_client, app_ctx, client):
     assert db.fetchone("SELECT avatar_path FROM users WHERE id=?", (o["id"],))["avatar_path"] == presets.avatar_path("immeuble")
     edit = co.get("/espace/pilote").data.decode()
     assert "preset/avatars/usine.svg" in edit and "preset/avatars/drone.svg" not in edit
+
+
+def test_photo_aubemail_seulement_sur_demande(make_user, auth_client, app_ctx, monkeypatch):
+    """Le bouton copie la photo AubeMail en photo locale ; sans photo AubeMail,
+    message clair et rien ne change."""
+    import aubemail_client
+    import db
+    u = make_user("aubemail_photo", role="pilot")
+    c = auth_client(u["id"])
+    monkeypatch.setattr(aubemail_client, "fetch_avatar", lambda name, mx: None)
+    r = c.post("/espace/pilote/avatar/aubemail", follow_redirects=True)
+    assert "Aucune photo trouvée" in r.data.decode()
+    assert db.fetchone("SELECT avatar_path FROM users WHERE id=?", (u["id"],))["avatar_path"] is None
+    monkeypatch.setattr(aubemail_client, "fetch_avatar", lambda name, mx: (PNG, "png"))
+    c.post("/espace/pilote/avatar/aubemail")
+    rel = db.fetchone("SELECT avatar_path FROM users WHERE id=?", (u["id"],))["avatar_path"]
+    assert rel.startswith(f"uploads/avatar_u{u['id']}_") and os.path.exists(os.path.join(UPLOAD_DIR, rel[8:]))
+
+
+def test_fetch_avatar_refuse_un_autre_hote(monkeypatch):
+    import aubemail_client
+
+    class R:
+        ok = True
+        def json(self):
+            return {"avatar_url": "http://169.254.169.254/latest/meta-data"}
+    calls = []
+    monkeypatch.setattr(aubemail_client.requests, "get", lambda url, **kw: calls.append(url) or R())
+    assert aubemail_client.fetch_avatar("x", 1000) is None and len(calls) == 1

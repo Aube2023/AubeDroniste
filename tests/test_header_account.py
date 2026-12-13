@@ -24,9 +24,10 @@ def test_header_logged_in_shows_name_and_account_link(make_user, auth_client):
     assert "account-chip" in html
     assert "Bob Header" in html
     assert "/espace" in html
-    # avatar unifié : la pastille est câblée sur l'avatar AubeMail (source de vérité)
-    assert "js-self-avatar" in html
-    assert "/aubemail/api/avatar/" in html
+    # Depuis le 2026-12-12, plus de photo AubeMail appliquée d'office : la pastille
+    # montre la photo choisie sur AubePilot (bouton « Utiliser ma photo AubeMail »).
+    assert "js-self-avatar" not in html
+    assert "/aubemail/api/avatar/" not in html
 
 
 # ---------------------------------------------------------------------------

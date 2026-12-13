@@ -93,3 +93,35 @@ def provision_account(*, username: str, password: str,
     log.warning("provision AubeMail refuse (%s): %s", r.status_code, msg)
     return {"ok": False, "created": False, "reason": msg or f"refus AubeMail ({r.status_code})",
             "field": field, "recovery_codes": [], "recovery_verify_sent": False}
+
+
+def fetch_avatar(username: str, max_bytes: int) -> Optional[tuple]:
+    """Photo du compte AubeMail de `username`, pour la copier sur AubePilot
+    quand la personne le demande (bouton « Utiliser ma photo AubeMail »).
+    Retourne (octets, extension) ou None. Ne suit qu'une adresse du domaine
+    AubeMail (pas de requete vers un hote fourni par la reponse)."""
+    from urllib.parse import urlsplit
+    base = AUBEMAIL_URL.rstrip("/")
+    try:
+        r = requests.get(f"{base}/aubemail/api/avatar/{username}", timeout=8)
+        url = (r.json() or {}).get("avatar_url") if r.ok else None
+        if not url:
+            return None
+        if url.startswith("/"):
+            url = base + url
+        if urlsplit(url).hostname != urlsplit(base).hostname:
+            return None
+        img = requests.get(url, timeout=10, stream=True, allow_redirects=False)
+        if not img.ok:
+            return None
+        ext = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp"}.get(
+            (img.headers.get("Content-Type") or "").split(";")[0].strip().lower())
+        if not ext:
+            return None
+        data = img.raw.read(max_bytes + 1, decode_content=True)
+        if not data or len(data) > max_bytes:
+            return None
+        return data, ext
+    except (requests.RequestException, ValueError) as exc:
+        log.warning("photo AubeMail de %s : %s", username, exc)
+        return None
