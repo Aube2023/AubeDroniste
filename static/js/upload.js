@@ -4,7 +4,9 @@
    - barre de progression pendant l'envoi (XHR), puis on suit la redirection
      du serveur comme un envoi classique.
    Sans JavaScript, le formulaire reste un formulaire ordinaire.
-   Textes : attributs data-t-* du formulaire (traduits cote serveur). */
+   Textes : attributs data-t-* du formulaire (traduits cote serveur).
+   data-max-video-s (portfolio, fil) : une video plus longue est retiree avant
+   l'envoi, avec un message ; le serveur la couperait de toute facon (videos.py). */
 (function () {
   function fmtSize(b) {
     if (b >= 1073741824) return (b / 1073741824).toFixed(1) + " Go";
@@ -31,6 +33,21 @@
     (submit || list).insertAdjacentElement(submit ? "beforebegin" : "afterend", bar);
     var urls = [];
     var canSet = typeof DataTransfer !== "undefined";
+    var maxVideo = parseFloat(form.dataset.maxVideoS || "0");
+    var note = document.createElement("p");
+    note.className = "upl-note small";
+    note.setAttribute("role", "alert");
+    note.hidden = true;
+    list.insertAdjacentElement("afterend", note);
+
+    function tooLong(file) {
+      var dt = new DataTransfer();
+      Array.prototype.forEach.call(input.files, function (f) { if (f !== file) dt.items.add(f); });
+      input.files = dt.files;
+      note.textContent = file.name + " : " + (form.dataset.tVideoLong || "");
+      note.hidden = false;
+      render();
+    }
 
     function render() {
       urls.forEach(function (u) { URL.revokeObjectURL(u); });
@@ -48,6 +65,9 @@
         } else if (/^video\//.test(f.type)) {
           media = document.createElement("video");
           media.muted = true; media.preload = "metadata"; media.playsInline = true;
+          if (maxVideo && canSet) media.addEventListener("loadedmetadata", function () {
+            if (this.duration && this.duration > maxVideo + 0.5) { tooLong(f); }
+          });
         } else {
           media = document.createElement("span");
           media.className = "upl-ext mono";
@@ -99,7 +119,7 @@
       render();
     }
 
-    input.addEventListener("change", render);
+    input.addEventListener("change", function () { note.hidden = true; render(); });
     if (zone) {
       ["dragenter", "dragover"].forEach(function (ev) {
         zone.addEventListener(ev, function (e) { e.preventDefault(); zone.classList.add("drag"); });

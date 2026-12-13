@@ -18,7 +18,7 @@
 
 <section class="card">
   <span class="eyebrow">{{ t('tpl.ajouter_une_realisation') }}</span>
-  <form method="post" enctype="multipart/form-data" {{ upload_attrs() }}>
+  <form method="post" enctype="multipart/form-data" {{ upload_attrs(video_max_seconds) }}>
         {{ csrf_input() }}
     {{ dropzone('file', accept='image/jpeg,image/png,image/webp,image/heic,video/mp4,video/quicktime,video/webm', multiple=True,
                 hint=t('tpl.file_field', mb=max_mb)) }}

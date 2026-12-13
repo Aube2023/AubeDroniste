@@ -108,9 +108,10 @@ ALLOWED_AVATAR_EXT = {"jpg", "jpeg", "png", "webp"}
 MAX_COVER_MB = 8
 
 # Portfolio pilote (showreel public : photos + videos) :
-# 1 Go max par piece (peu de videos mais haute qualite : 4K/6K accepte),
+# 500 Mo max par piece depuis le 2026-12-12 (avant 1 Go) : les videos
+# publiques sont limitees a 60 s puis recompressees (videos.compact),
 # formats etendus aux videos. Surchargable via env.
-MAX_PORTFOLIO_MB = int(os.environ.get("AUBEPILOT_MAX_PORTFOLIO_MB", "1024"))
+MAX_PORTFOLIO_MB = int(os.environ.get("AUBEPILOT_MAX_PORTFOLIO_MB", "500"))
 ALLOWED_PORTFOLIO_EXT = {
     "jpg", "jpeg", "png", "webp", "heic",
     "mp4", "mov", "webm", "m4v",

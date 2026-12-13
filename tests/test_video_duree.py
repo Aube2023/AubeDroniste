@@ -42,3 +42,4 @@ def test_formulaires_annoncent_la_duree(make_user, auth_client, app_ctx):
     u = make_user("video_regle", role="pilot")
     html = auth_client(u["id"]).get("/espace/pilote/portfolio").data.decode()
     assert "secondes au plus" in html
+    assert 'data-max-video-s="60"' in html             # refus dans le navigateur avant l'envoi

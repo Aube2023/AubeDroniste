@@ -3548,3 +3548,4 @@ html[data-fx="off"] .pilot-card.tilt::after { display: none; }
   font: 600 15px/1 var(--sans); cursor: pointer; display: grid; place-items: center;
 }
 .photo-del:hover, .photo-del:focus-visible { color: var(--signal); border-color: var(--signal); }
+.upl-note { color: var(--signal); margin: 6px 0 0; }
