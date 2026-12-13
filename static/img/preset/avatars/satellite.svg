@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" preserveAspectRatio="xMidYMid slice">
+<!-- Avatar satellite : dessiné par tools/papiers_peints.py, ne pas modifier à la main. -->
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#555c78"/><stop offset="1" stop-color="#1c1f2e"/></linearGradient></defs>
+<rect width="256" height="256" fill="url(#g)"/><g color="#1c1f2e"><g fill="#fff"><rect x="108" y="108" width="40" height="40" rx="6" transform="rotate(45 128 128)"/><rect x="40" y="114" width="56" height="28" rx="4" transform="rotate(45 128 128)"/><rect x="160" y="114" width="56" height="28" rx="4" transform="rotate(45 128 128)"/></g><path d="M168,192 A40,40 0 0 0 192,168 M176,212 A64,64 0 0 0 212,176" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/></g>
+</svg>

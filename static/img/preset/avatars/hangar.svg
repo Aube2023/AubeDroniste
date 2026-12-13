@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" preserveAspectRatio="xMidYMid slice">
+<!-- Avatar hangar : dessiné par tools/papiers_peints.py, ne pas modifier à la main. -->
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e7a6a"/><stop offset="1" stop-color="#0b3a32"/></linearGradient></defs>
+<rect width="256" height="256" fill="url(#g)"/><g color="#0b3a32"><path d="M32,216 L32,140 C32,80 224,80 224,140 L224,216 Z" fill="#fff"/><rect x="80" y="140" width="96" height="76" fill="currentColor" opacity="0.5"/><line x1="80" y1="150" x2="176" y2="150" stroke="#fff" stroke-width="3" opacity="0.6"/><line x1="80" y1="164" x2="176" y2="164" stroke="#fff" stroke-width="3" opacity="0.6"/><line x1="80" y1="178" x2="176" y2="178" stroke="#fff" stroke-width="3" opacity="0.6"/><line x1="80" y1="192" x2="176" y2="192" stroke="#fff" stroke-width="3" opacity="0.6"/><line x1="80" y1="206" x2="176" y2="206" stroke="#fff" stroke-width="3" opacity="0.6"/></g>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" preserveAspectRatio="xMidYMid slice">
+<!-- Avatar aurore : dessiné par tools/papiers_peints.py, ne pas modifier à la main. -->
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2bb37a"/><stop offset="1" stop-color="#0f3d4f"/></linearGradient></defs>
+<rect width="256" height="256" fill="url(#g)"/><g color="#0f3d4f"><path d="M40,176 C80,96 120,160 152,96 C176,56 200,80 216,64" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.9"/><path d="M40,204 C88,140 128,196 168,132 C188,104 204,116 216,104" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.6"/><circle cx="80" cy="72" r="5" fill="#fff"/><circle cx="196" cy="168" r="4" fill="#fff"/><circle cx="120" cy="56" r="3" fill="#fff"/></g>
+</svg>

@@ -42,7 +42,7 @@ def test_fiche_entreprise(client, make_user):
                                       portfolio_url="https://www.aero.example/")
         full_name = services.get_pilot_profile(u["id"])["full_name"]
     html = client.get(f"/pilotes/{u['id']}").get_data(as_text=True)
-    assert "org-hero kind-company" in html and 'class="org-banner"' in html
+    assert "org-hero kind-company" in html and 'class="flightbook-cover"' in html   # paysage par defaut (presets.py)
     assert "<h1>Aéro Relevés" in html
     assert f"Représentée par {full_name}" in html
     assert 'class="org-contacts"' in html and "mailto:contact@aero.example" in html

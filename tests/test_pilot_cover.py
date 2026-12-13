@@ -20,11 +20,12 @@ def test_couverture_televersee_affichee_remplacee_retiree(make_user, auth_client
     u = make_user("cover_pilote", role="pilot")
     c = auth_client(u["id"])
 
-    # Sans couverture : ni bandeau ni classe has-cover, formulaire présent.
+    # Sans couverture : paysage tout fait par défaut (presets.py), formulaire présent.
+    import presets
     html = client.get(f"/pilotes/{u['id']}").data.decode()
-    assert "flightbook-cover" not in html and "has-cover" not in html
+    assert "/static/img/" + presets.default_cover(u["id"]) in html
     edit = c.get("/espace/pilote").data.decode()
-    assert 'action="/espace/pilote/couverture"' in edit and "cover-frame placeholder" in edit
+    assert 'action="/espace/pilote/couverture"' in edit and 'action="/espace/pilote/couverture/modele"' in edit
 
     r = _upload(c)
     assert r.status_code == 200 and "Image de couverture mise à jour." in r.data.decode()
@@ -55,7 +56,7 @@ def test_couverture_televersee_affichee_remplacee_retiree(make_user, auth_client
     assert "Image de couverture retirée." in r.data.decode()
     assert db.fetchone("SELECT cover_path FROM users WHERE id=?", (u["id"],))["cover_path"] is None
     assert not os.path.exists(os.path.join(UPLOAD_DIR, second[8:]))
-    assert "flightbook-cover" not in client.get(f"/pilotes/{u['id']}").data.decode()
+    assert "/static/img/preset/couvertures/" in client.get(f"/pilotes/{u['id']}").data.decode()
 
 
 def test_couverture_refuse_pdf_et_fichier_manquant(make_user, auth_client, app_ctx):
@@ -122,3 +123,48 @@ def test_couverture_sur_les_cartes_et_la_carte(make_user, auth_client, app_ctx, 
     markers = services.map_markers(country="Canada")
     mine = [p for p in markers["pilots"] if p["id"] == u["id"]]
     assert mine and mine[0]["cover"] == "/media/w640/" + rel[8:] + ".webp"
+
+
+def test_images_toutes_faites(make_user, auth_client, app_ctx, client):
+    """Couverture et avatar tout faits : enregistrés, affichés, jamais effacés
+    du disque ; bâtiments pour une entreprise, refus d'un nom inconnu."""
+    import db
+    import presets
+    import services
+    root = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static", "img")
+    for n in presets.COVERS:
+        assert os.path.exists(os.path.join(root, presets.cover_path(n)))
+    for n in presets.AVATARS + presets.ORG_AVATARS:
+        assert os.path.exists(os.path.join(root, presets.avatar_path(n)))
+
+    u = make_user("preset_pilote", role="pilot")
+    c = auth_client(u["id"])
+    _upload(c)
+    uploaded = db.fetchone("SELECT cover_path FROM users WHERE id=?", (u["id"],))["cover_path"]
+    r = c.post("/espace/pilote/couverture/modele", data={"preset": "lac"}, follow_redirects=True)
+    assert "Image enregistrée." in r.data.decode()
+    assert db.fetchone("SELECT cover_path FROM users WHERE id=?", (u["id"],))["cover_path"] == presets.cover_path("lac")
+    assert not os.path.exists(os.path.join(UPLOAD_DIR, uploaded[8:]))   # l'ancienne photo part
+    c.post("/espace/pilote/couverture/modele", data={"preset": "../../etc"})
+    assert db.fetchone("SELECT cover_path FROM users WHERE id=?", (u["id"],))["cover_path"] == presets.cover_path("lac")
+
+    c.post("/espace/pilote/avatar/modele", data={"preset": "drone"})
+    assert db.fetchone("SELECT avatar_path FROM users WHERE id=?", (u["id"],))["avatar_path"] == presets.avatar_path("drone")
+    html = client.get(f"/pilotes/{u['id']}").data.decode()
+    assert "/static/img/preset/couvertures/lac.svg" in html and "/static/img/preset/avatars/drone.svg" in html
+    # Pas de og:image en SVG (les réseaux ne l'affichent pas).
+    assert "preset/" not in html.split('property="og:image"')[1][:200]
+    # Retirer un modèle ne touche pas au fichier partagé.
+    c.post("/espace/pilote/couverture/supprimer")
+    assert os.path.exists(os.path.join(root, presets.cover_path("lac")))
+
+    # Entreprise : bâtiments seulement.
+    o = make_user("preset_org", role="pilot")
+    services.upsert_pilot_profile(o["id"], kind="company")
+    co = auth_client(o["id"])
+    co.post("/espace/pilote/avatar/modele", data={"preset": "drone"})
+    assert db.fetchone("SELECT avatar_path FROM users WHERE id=?", (o["id"],))["avatar_path"] is None
+    co.post("/espace/pilote/avatar/modele", data={"preset": "immeuble"})
+    assert db.fetchone("SELECT avatar_path FROM users WHERE id=?", (o["id"],))["avatar_path"] == presets.avatar_path("immeuble")
+    edit = co.get("/espace/pilote").data.decode()
+    assert "preset/avatars/usine.svg" in edit and "preset/avatars/drone.svg" not in edit

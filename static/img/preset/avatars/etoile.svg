@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" preserveAspectRatio="xMidYMid slice">
+<!-- Avatar etoile : dessiné par tools/papiers_peints.py, ne pas modifier à la main. -->
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a5fc4"/><stop offset="1" stop-color="#3b2a73"/></linearGradient></defs>
+<rect width="256" height="256" fill="url(#g)"/><g color="#3b2a73"><path d="M128,48 L148,106 L210,108 L160,144 L178,204 L128,168 L78,204 L96,144 L46,108 L108,106 Z" fill="#fff"/></g>
+</svg>

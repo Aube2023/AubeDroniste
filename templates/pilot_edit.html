@@ -63,6 +63,19 @@
         </form>
         {% endif %}
       </details>
+      {# Avatars tout faits (presets.py) : metier pour une personne, batiments pour une organisation. #}
+      <form method="post" action="{{ url_for('pilot_choose_avatar') }}" class="preset-picker" style="margin-top: 14px;">
+        {{ csrf_input() }}
+        <p class="muted" style="margin: 0 0 8px;">{{ t('preset.avatar_choose') }}</p>
+        <div class="preset-grid avatars">
+          {% for name, path in preset_avatars %}
+          <button type="submit" name="preset" value="{{ name }}" class="preset-btn{% if profile.avatar_path == path %} is-on{% endif %}"
+                  aria-label="{{ t('preset.choose') }} {{ loop.index }}" title="{{ t('preset.choose') }}"{% if profile.avatar_path == path %} aria-pressed="true"{% endif %}>
+            <img src="{{ thumb(path, 160) }}" alt="" width="56" height="56" loading="lazy">
+          </button>
+          {% endfor %}
+        </div>
+      </form>
     </div>
   </div>
 </section>
@@ -72,14 +85,10 @@
   <span class="eyebrow">{{ t('tpl.image_de_couverture') }}</span>
   <p class="muted" style="margin: 8px 0 12px;">{{ t('tpl.couverture_intro') }}</p>
   <div class="cover-uploader">
-    {% if profile.cover_path %}
-      <img class="cover-frame" src="{{ thumb(profile.cover_path, 1280) }}"
-           alt="{{ t('tpl.couverture_de') }} {{ current_user.full_name }}">
-    {% else %}
-      <div class="cover-frame placeholder" aria-hidden="true">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16.5" cy="9.5" r="1.5"/></svg>
-      </div>
-    {% endif %}
+    {% set _cover = profile.cover_path or default_cover(current_user.id) %}
+    <img class="cover-frame" src="{{ thumb(_cover, 1280) }}"
+         alt="{{ t('tpl.couverture_de') }} {{ current_user.full_name }}">
+    {% if not profile.cover_path %}<p class="muted" style="margin: 6px 0 0; font-size: 13px;">{{ t('preset.cover_default_note') }}</p>{% endif %}
     <form method="post" action="{{ url_for('pilot_upload_cover') }}" enctype="multipart/form-data" {{ upload_attrs() }} style="margin-top: 12px;">
       {{ csrf_input() }}
       {{ dropzone('cover', accept='image/jpeg,image/png,image/webp', hint=t('tpl.couverture_format', mb=max_cover_mb)) }}
@@ -91,6 +100,18 @@
       <button class="ghost danger" type="submit">{{ t('tpl.retirer_la_couverture_2') }}</button>
     </form>
     {% endif %}
+    <form method="post" action="{{ url_for('pilot_choose_cover') }}" class="preset-picker" style="margin-top: 16px;">
+      {{ csrf_input() }}
+      <p class="muted" style="margin: 0 0 8px;">{{ t('preset.cover_choose') }}</p>
+      <div class="preset-grid covers">
+        {% for name, path in preset_covers %}
+        <button type="submit" name="preset" value="{{ name }}" class="preset-btn{% if profile.cover_path == path %} is-on{% endif %}"
+                aria-label="{{ t('preset.choose') }} {{ loop.index }}" title="{{ t('preset.choose') }}"{% if profile.cover_path == path %} aria-pressed="true"{% endif %}>
+          <img src="{{ thumb(path, 640) }}" alt="" width="192" height="60" loading="lazy">
+        </button>
+        {% endfor %}
+      </div>
+    </form>
   </div>
 </section>
 

@@ -734,7 +734,7 @@ def pilot_visibility(user_id: int) -> dict:
         ("available", bool(p.get("is_available")), 3, True),
         ("headline", bool((p.get("headline") or "").strip()), 2, False),
         ("bio", len((p.get("bio") or "").strip()) >= 80, 2, False),
-        ("avatar", bool(p.get("avatar_path")), 1, False),
+        ("avatar", (p.get("avatar_path") or "").startswith("uploads/"), 1, False),   # avatar tout fait : pas une vraie photo
         ("certification", bool(certs), 2, False),
         # Un brevet sans justificatif reste declaratif : pas de badge.
         ("certification_document", any(c.get("document_path") for c in certs), 3, False),
@@ -4391,8 +4391,9 @@ def featured_pilots(limit: int = 6) -> list:
         # d'accroche), puis les plus recentes : les nouveaux inscrits remontent
         # au lieu de rester sous les 12 premiers numeros.
         "ORDER BY COALESCE(r.review_count, 0) DESC, u.is_verified DESC, "
-        "  (u.cover_path IS NOT NULL AND u.cover_path<>'') "
-        "  + (u.avatar_path IS NOT NULL AND u.avatar_path<>'') "
+        # Seules les vraies photos comptent (pas les images toutes faites de presets.py).
+        "  (u.cover_path LIKE 'uploads/%') "
+        "  + (u.avatar_path LIKE 'uploads/%') "
         "  + (p.headline IS NOT NULL AND p.headline<>'') DESC, "
         "  u.id DESC LIMIT ?",
         (limit,),
@@ -4519,10 +4520,10 @@ def map_markers(*, country: str = "", mission_type: str = "", kind: str = "",
                      if p.get("hourly_rate") else ""),
             # Photo publique, en miniature WebP (thumbs.py) : la bulle l'affiche en 46 px.
             "avatar": (thumbs.url(p["avatar_path"], 160)
-                       if (p.get("avatar_path") or "").startswith("uploads/") else None),
+                       if (p.get("avatar_path") or "").startswith(("uploads/", "preset/")) else None),
             # Image de couverture (bandeau paysage de 84 px de haut dans la bulle).
             "cover": (thumbs.url(p["cover_path"], 640)
-                      if (p.get("cover_path") or "").startswith("uploads/") else None),
+                      if (p.get("cover_path") or "").startswith(("uploads/", "preset/")) else None),
         })
     m_out = []
     for m in missions:

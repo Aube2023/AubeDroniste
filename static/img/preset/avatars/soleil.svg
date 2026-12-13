@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" preserveAspectRatio="xMidYMid slice">
+<!-- Avatar soleil : dessiné par tools/papiers_peints.py, ne pas modifier à la main. -->
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0a35a"/><stop offset="1" stop-color="#b8572a"/></linearGradient></defs>
+<rect width="256" height="256" fill="url(#g)"/><g color="#b8572a"><circle cx="128" cy="128" r="40" fill="#fff"/><g stroke="#fff" stroke-width="10" stroke-linecap="round"><line x1="128" y1="56" x2="128" y2="72" transform="rotate(0 128 128)"/><line x1="128" y1="56" x2="128" y2="72" transform="rotate(45 128 128)"/><line x1="128" y1="56" x2="128" y2="72" transform="rotate(90 128 128)"/><line x1="128" y1="56" x2="128" y2="72" transform="rotate(135 128 128)"/><line x1="128" y1="56" x2="128" y2="72" transform="rotate(180 128 128)"/><line x1="128" y1="56" x2="128" y2="72" transform="rotate(225 128 128)"/><line x1="128" y1="56" x2="128" y2="72" transform="rotate(270 128 128)"/><line x1="128" y1="56" x2="128" y2="72" transform="rotate(315 128 128)"/></g></g>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" preserveAspectRatio="xMidYMid slice">
+<!-- Avatar boutique : dessiné par tools/papiers_peints.py, ne pas modifier à la main. -->
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e08a3a"/><stop offset="1" stop-color="#7a3a0e"/></linearGradient></defs>
+<rect width="256" height="256" fill="url(#g)"/><g color="#7a3a0e"><rect x="48" y="112" width="160" height="104" fill="#fff"/><path d="M48,80 h32 v32 a16,16 0 0 1 -32,0 Z" fill="#fff" opacity="0.95"/><path d="M80,80 h32 v32 a16,16 0 0 1 -32,0 Z" fill="#fff" opacity="0.7"/><path d="M112,80 h32 v32 a16,16 0 0 1 -32,0 Z" fill="#fff" opacity="0.95"/><path d="M144,80 h32 v32 a16,16 0 0 1 -32,0 Z" fill="#fff" opacity="0.7"/><path d="M176,80 h32 v32 a16,16 0 0 1 -32,0 Z" fill="#fff" opacity="0.95"/><rect x="64" y="140" width="64" height="48" fill="currentColor" opacity="0.5"/><rect x="144" y="140" width="44" height="76" fill="currentColor" opacity="0.6"/></g>
+</svg>

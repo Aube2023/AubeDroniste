@@ -3515,3 +3515,18 @@ html[data-theme="dark"] .pilot-card.tilt::after {
 @media (prefers-reduced-motion: reduce) { .pilot-card.tilt { transform: none; } .pilot-card.tilt::after { display: none; } }
 html[data-fx="off"] .pilot-card.tilt { transform: none; }
 html[data-fx="off"] .pilot-card.tilt::after { display: none; }
+
+/* ---- espace pilote : images toutes faites (presets.py) ---- */
+.preset-grid { display: grid; gap: 8px; }
+.preset-grid.covers { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); max-width: 720px; }
+.preset-grid.avatars { grid-template-columns: repeat(auto-fill, 56px); }
+.preset-btn {
+  padding: 0; border: 2px solid transparent; border-radius: 10px; background: none;
+  cursor: pointer; overflow: hidden; line-height: 0; transition: border-color .15s, transform .15s;
+}
+.preset-grid.avatars .preset-btn { border-radius: 50%; width: 56px; height: 56px; }
+.preset-btn img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.preset-grid.covers .preset-btn img { aspect-ratio: 16 / 5; height: auto; }
+.preset-btn:hover { transform: translateY(-1px); border-color: var(--rule); }
+.preset-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.preset-btn.is-on { border-color: var(--amber); }

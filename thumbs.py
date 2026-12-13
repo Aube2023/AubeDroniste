@@ -53,6 +53,8 @@ def is_raster(name: str) -> bool:
 
 def url(rel: str, width: int) -> str:
     """Adresse de la miniature, ou de l'original si le format ne s'y prete pas."""
+    if (rel or "").startswith("preset/"):   # images toutes faites (presets.py), servies par /static
+        return "/static/img/" + rel
     name = _strip(rel)
     if not name:
         return ""

@@ -25,23 +25,21 @@
 </div>
 {% endif %}
 
-<section class="flightbook-hero{% if pilot.cover_path or is_org %} has-cover{% endif %}{% if is_org %} org-hero kind-{{ pilot.kind }}{% endif %}">
+{# Image de couverture : celle du pilote, sinon un paysage tout fait (presets.py). #}
+{% set _cover = pilot.cover_path or default_cover(pilot.id) %}
+<section class="flightbook-hero has-cover{% if is_org %} org-hero kind-{{ pilot.kind }}{% endif %}">
   {% if is_org %}<span class="org-label">{{ t('org.label_' ~ pilot.kind) }}</span>{% endif %}
-  {% if pilot.cover_path %}
-  {# Image de couverture : bandeau paysage, la photo de profil chevauche son bord bas. #}
+  {# Bandeau paysage, la photo de profil chevauche son bord bas. #}
   <div class="flightbook-cover">
-    <img src="{{ thumb(pilot.cover_path, 1920) }}" data-full="{{ url_for('media_file', filename=pilot.cover_path[8:]) }}"
+    <img src="{{ thumb(_cover, 1920) }}" data-full="{{ media_full(_cover) }}"
          width="1920" height="600" fetchpriority="high"
          alt="{{ t('tpl.couverture_de') }} {{ display_name }}" data-zoom tabindex="0" role="button">
   </div>
-  {% elif is_org %}
-  <div class="org-banner" aria-hidden="true"></div>
-  {% endif %}
   <div class="flightbook-band">
     {% set _logo = pilot.org_logo_path if (is_org and pilot.org_logo_path) else pilot.avatar_path %}
     {% if _logo %}
     <img class="avatar big avatar-zoom{% if is_org %} org-logo{% endif %}" src="{{ thumb(_logo, 320) }}"
-         data-full="{{ url_for('media_file', filename=_logo[8:]) }}" width="96" height="96"
+         data-full="{{ media_full(_logo) }}" width="96" height="96"
          alt="{{ t('tpl.photo_de') }} {{ display_name }}" data-zoom tabindex="0" role="button">
     {% else %}
     <div class="avatar big{% if is_org %} org-logo{% endif %}">{{ display_name[:1] }}</div>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" preserveAspectRatio="xMidYMid slice">
+<!-- Avatar avion : dessiné par tools/papiers_peints.py, ne pas modifier à la main. -->
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f5fbf"/><stop offset="1" stop-color="#142a6a"/></linearGradient></defs>
+<rect width="256" height="256" fill="url(#g)"/><g color="#142a6a"><path d="M128,40 C136,40 140,52 140,64 L140,108 L212,148 L212,166 L140,146 L140,186 L164,204 L164,218 L128,208 L92,218 L92,204 L116,186 L116,146 L44,166 L44,148 L116,108 L116,64 C116,52 120,40 128,40 Z" fill="#fff"/></g>
+</svg>

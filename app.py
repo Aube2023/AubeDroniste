@@ -39,6 +39,7 @@ import seo
 import services
 import taxes
 import thumbs
+import presets
 import videos
 from config import (
     ALLOWED_DOC_EXT,
@@ -737,6 +738,10 @@ def _inject_helpers():
         "public_name": services.public_name,
         # Miniature WebP d'une image de /media (voir thumbs.py) : thumb(p.avatar_path, 160)
         "thumb": thumbs.url,
+        # Image en grand (zoom) : original de /media, ou le SVG tout fait (presets.py).
+        "media_full": lambda rel: (thumbs.url(rel, 0) if presets.is_preset(rel)
+                                   else "/media/" + (rel or "")[8:]),
+        "default_cover": presets.default_cover,
         "activity_bucket": services.activity_bucket,
         "drone_label": _drone_label,
         "auth_label": _auth_label,
@@ -2948,6 +2953,8 @@ def pilot_edit():
         "pilot_edit.html",
         profile=profile,
         max_cover_mb=MAX_COVER_MB,
+        preset_covers=[(n, presets.cover_path(n)) for n in presets.COVERS],
+        preset_avatars=[(n, presets.avatar_path(n)) for n in presets.avatars_for(profile.get("kind") if profile else None)],
         insurance_state=services.insurance_state(profile),
         vis=services.pilot_visibility(user["id"]),
         profile_views=services.profile_view_counts(user["id"]),
@@ -3730,6 +3737,32 @@ def pilot_upload_cover():
 def pilot_delete_cover():
     _remove_upload(services.clear_user_cover(g.user["id"]))
     flash(i18n.t("cover.removed", getattr(g, "lang", i18n.DEFAULT)), "info")
+    return redirect(url_for("pilot_edit"))
+
+
+@app.route("/espace/pilote/couverture/modele", methods=["POST"])
+@auth.login_required
+def pilot_choose_cover():
+    """Couverture toute faite (presets.py) a la place d'une photo televersee."""
+    path = presets.valid_cover(request.form.get("preset") or "")
+    if path:
+        _remove_upload(services.clear_user_cover(g.user["id"]))
+        services.set_user_cover(g.user["id"], path)
+        flash(i18n.t("preset.saved", getattr(g, "lang", i18n.DEFAULT)), "success")
+    return redirect(url_for("pilot_edit") + "#couverture")
+
+
+@app.route("/espace/pilote/avatar/modele", methods=["POST"])
+@auth.login_required
+def pilot_choose_avatar():
+    """Avatar tout fait : icones du metier pour une personne, batiments pour
+    une entreprise, une ecole ou une boutique (presets.avatars_for)."""
+    prof = services.get_pilot_profile(g.user["id"]) or {}
+    path = presets.valid_avatar(request.form.get("preset") or "", prof.get("kind"))
+    if path:
+        _remove_upload(services.clear_user_avatar(g.user["id"]))
+        services.set_user_avatar(g.user["id"], path)
+        flash(i18n.t("preset.saved", getattr(g, "lang", i18n.DEFAULT)), "success")
     return redirect(url_for("pilot_edit"))
 
 
