@@ -742,6 +742,7 @@ def _inject_helpers():
         "media_full": lambda rel: (thumbs.url(rel, 0) if presets.is_preset(rel)
                                    else "/media/" + (rel or "")[8:]),
         "default_cover": presets.default_cover,
+        "video_max_seconds": videos.MAX_SECONDS,   # duree max d'une video publique (videos.compact)
         "activity_bucket": services.activity_bucket,
         "drone_label": _drone_label,
         "auth_label": _auth_label,
