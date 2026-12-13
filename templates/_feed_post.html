@@ -64,15 +64,27 @@
   {% endif %}
 
   <div class="fpost-stats">
-    <span class="js-likes" data-tpl="{{ t('feed.likes_n', n='__N__') }}"{% if not post.likes %} hidden{% endif %}>👍 {{ t('feed.likes_n', n=post.likes) }}</span>
+    <span class="js-likes" data-tpl="{{ t('feed.likes_n', n='__N__') }}"{% if not post.likes %} hidden{% endif %}><span class="js-top">{{ (post.top_reactions or ['👍'])|join('') }}</span> <span class="js-n">{{ t('feed.likes_n', n=post.likes) }}</span></span>
     {% if post.comment_count %}<a href="{{ url_for('feed_post', post_id=post.id) }}#comments">{{ t('feed.comments_n', n=post.comment_count) }}</a>{% endif %}
   </div>
 
   <div class="fpost-actions">
     {% if current_user %}
-    <form method="post" action="{{ url_for('feed_like', post_id=post.id) }}" class="js-like-form">
+    {# Reactions (feed.REACTIONS) : un clic = J'aime (ou retire sa reaction) ;
+       survol ou appui long = choisir Bravo, J'adore, Instructif, Soutien. #}
+    {% set _mine = post.my_reaction %}
+    <form method="post" action="{{ url_for('feed_like', post_id=post.id) }}" class="js-like-form freact">
       {{ csrf_input() }}<input type="hidden" name="next" value="{{ request.path }}#post-{{ post.id }}">
-      <button type="submit" class="fpost-act{% if post.liked %} on{% endif %}" aria-pressed="{{ 'true' if post.liked else 'false' }}">👍 {{ t('feed.like') }}</button>
+      <button type="submit" name="reaction" value="{{ _mine or 'like' }}" class="fpost-act js-react-main{% if _mine %} on{% endif %}"
+              aria-pressed="{{ 'true' if _mine else 'false' }}" data-like-label="{{ t('feed.like') }}">{{ feed_reactions[_mine or 'like'] }} {{ t('feed.like') if not _mine or _mine == 'like' else t('feed.react.' ~ _mine) }}</button>
+      <div class="freact-pick" role="group" aria-label="{{ t('feed.react_pick') }}">
+        {% for code, emo in feed_reactions.items() %}
+        <button type="submit" name="reaction" value="{{ code }}" class="freact-opt{% if _mine == code %} on{% endif %}"
+                data-emo="{{ emo }}" data-label="{{ t('feed.like') if code == 'like' else t('feed.react.' ~ code) }}"
+                title="{{ t('feed.like') if code == 'like' else t('feed.react.' ~ code) }}"
+                aria-label="{{ t('feed.like') if code == 'like' else t('feed.react.' ~ code) }}">{{ emo }}</button>
+        {% endfor %}
+      </div>
     </form>
     <button type="button" class="fpost-act" data-action="feed-comment" data-target="cbox-{{ post.id }}">💬 {{ t('feed.comment') }}</button>
     {% else %}

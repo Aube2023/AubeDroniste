@@ -130,6 +130,8 @@ def schema_ready(path: str = DB_PATH) -> bool:
 # Migrations additives idempotentes : ajoutent les colonnes manquantes sur une
 # base existante (CREATE TABLE IF NOT EXISTS ne modifie pas une table deja la).
 _ADD_COLUMNS = [
+    # Fil : reaction choisie (like, bravo, love, insight, support ; feed.REACTIONS), 2026-12-12.
+    ("feed_likes", "reaction", "TEXT NOT NULL DEFAULT 'like'"),
     ("pilot_profiles", "business_name", "TEXT"),
     # Demande privee creee par le pilote depuis un premier contact (messagerie
     # directe de la fiche, 2026-09-27).

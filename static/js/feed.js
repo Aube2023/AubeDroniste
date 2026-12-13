@@ -25,28 +25,66 @@
   relTimes();
   setInterval(relTimes, 60000);
 
-  // --- J'aime sans recharger la page ---------------------------------------
+  // --- Reactions sans recharger la page (2026-12-12) ------------------------
+  // Clic court sur « J'aime » : J'aime (ou retire sa reaction). Survol (souris)
+  // ou appui long (doigt) : la rangee Bravo, J'adore, Instructif, Soutien.
+  var EMO = { like: "👍", bravo: "👏", love: "❤️", insight: "💡", support: "🤝" };
   document.addEventListener("submit", function (e) {
     var form = e.target.closest && e.target.closest(".js-like-form");
     if (!form || !window.fetch) return;
     e.preventDefault();
-    var btn = form.querySelector("button");
-    btn.disabled = true;
-    fetch(form.action, { method: "POST", body: new FormData(form), credentials: "same-origin",
+    var sub = e.submitter || form.querySelector(".js-react-main");
+    var fd = new FormData(form);
+    if (sub && sub.name) fd.set(sub.name, sub.value);
+    var main = form.querySelector(".js-react-main");
+    form.classList.remove("open");
+    main.disabled = true;
+    fetch(form.action, { method: "POST", body: fd, credentials: "same-origin",
                          headers: { "X-Requested-With": "fetch" } })
       .then(function (r) { if (!r.ok) throw r; return r.json(); })
       .then(function (data) {
-        btn.classList.toggle("on", data.liked);
-        btn.setAttribute("aria-pressed", data.liked ? "true" : "false");
-        if (data.liked) { btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop"); }
+        var code = data.reaction;
+        main.classList.toggle("on", !!code);
+        main.setAttribute("aria-pressed", code ? "true" : "false");
+        main.value = code || "like";
+        var opt = code && form.querySelector('.freact-opt[value="' + code + '"]');
+        main.textContent = (code ? EMO[code] : "👍") + " " + (opt ? opt.dataset.label : main.dataset.likeLabel);
+        form.querySelectorAll(".freact-opt").forEach(function (o) { o.classList.toggle("on", o.value === code); });
+        if (code) { main.classList.remove("pop"); void main.offsetWidth; main.classList.add("pop"); }
         var post = form.closest(".fpost"), span = post && post.querySelector(".js-likes");
         if (span) {
           span.hidden = !data.likes;
-          span.textContent = "👍 " + span.dataset.tpl.replace("__N__", data.likes);
+          span.querySelector(".js-top").textContent = (data.top && data.top.length ? data.top : ["👍"]).join("");
+          span.querySelector(".js-n").textContent = span.dataset.tpl.replace("__N__", data.likes);
         }
       })
       .catch(function () { form.submit(); })
-      .finally(function () { btn.disabled = false; });
+      .finally(function () { main.disabled = false; });
+  });
+  // Appui long sur « J'aime » (telephone) : ouvre la rangee au lieu d'aimer.
+  var pressTimer = null, longPressed = false;
+  document.addEventListener("touchstart", function (e) {
+    var main = e.target.closest && e.target.closest(".js-react-main");
+    if (!main) return;
+    longPressed = false;
+    pressTimer = setTimeout(function () {
+      longPressed = true;
+      document.querySelectorAll(".freact.open").forEach(function (f) { f.classList.remove("open"); });
+      main.closest(".freact").classList.add("open");
+    }, 450);
+  }, { passive: true });
+  ["touchend", "touchmove", "touchcancel"].forEach(function (ev) {
+    document.addEventListener(ev, function () { clearTimeout(pressTimer); }, { passive: true });
+  });
+  document.addEventListener("click", function (e) {
+    var main = e.target.closest && e.target.closest(".js-react-main");
+    if (main && longPressed) { e.preventDefault(); longPressed = false; return; }
+    if (!(e.target.closest && e.target.closest(".freact"))) {
+      document.querySelectorAll(".freact.open").forEach(function (f) { f.classList.remove("open"); });
+    }
+  }, true);
+  document.addEventListener("contextmenu", function (e) {
+    if (e.target.closest && e.target.closest(".js-react-main")) e.preventDefault();
   });
 
   // --- Bouton « Commenter » : place le curseur dans le champ ----------------

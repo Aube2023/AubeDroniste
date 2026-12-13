@@ -3549,3 +3549,24 @@ html[data-fx="off"] .pilot-card.tilt::after { display: none; }
 }
 .photo-del:hover, .photo-del:focus-visible { color: var(--signal); border-color: var(--signal); }
 .upl-note { color: var(--signal); margin: 6px 0 0; }
+
+/* ---- Fil : reactions (feed.REACTIONS), rangee au survol ou a l'appui long ---- */
+.freact { position: relative; flex: 1; display: flex; }
+.freact > .fpost-act { width: 100%; -webkit-touch-callout: none; user-select: none; }
+.freact-pick {
+  position: absolute; bottom: calc(100% + 6px); left: 0; z-index: 5;
+  display: flex; gap: 2px; padding: 6px 8px; border-radius: 999px;
+  background: var(--paper); border: 1px solid var(--rule); box-shadow: 0 8px 24px rgba(0,0,0,.16);
+  opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .15s, transform .15s, visibility .15s;
+}
+@media (hover: hover) {
+  .freact:hover .freact-pick { opacity: 1; visibility: visible; transform: none; transition-delay: .35s; }
+}
+.freact:has(:focus-visible) .freact-pick, .freact.open .freact-pick { opacity: 1; visibility: visible; transform: none; }
+.freact-opt {
+  border: 0; background: none; cursor: pointer; font-size: 26px; line-height: 1; padding: 4px 6px;
+  border-radius: 50%; transition: transform .12s;
+}
+.freact-opt:hover, .freact-opt:focus-visible { transform: scale(1.3) translateY(-3px); }
+.freact-opt.on { background: rgba(var(--amber-rgb), .14); }
+.js-top { letter-spacing: -2px; margin-right: 2px; }

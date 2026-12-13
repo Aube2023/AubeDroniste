@@ -14,6 +14,9 @@ BODY_MAX = 3000
 COMMENT_MAX = 1500
 PAGE = 15
 MEDIA_MAX = 10          # photos/videos par publication (carrousel)
+# Reactions (2026-12-12, comme LinkedIn) : une seule par personne et par
+# publication, rangee dans feed_likes.reaction. Libelles : feed.react.<code>.
+REACTIONS = {"like": "👍", "bravo": "👏", "love": "❤️", "insight": "💡", "support": "🤝"}
 
 TABLES = [
     """CREATE TABLE IF NOT EXISTS feed_posts (
@@ -73,6 +76,7 @@ TABLES = [
     post_id     INTEGER NOT NULL REFERENCES feed_posts(id) ON DELETE CASCADE,
     user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+    reaction    TEXT NOT NULL DEFAULT 'like',   -- voir REACTIONS (2026-12-12)
     PRIMARY KEY (post_id, user_id)
 )""",
 ]
@@ -105,12 +109,16 @@ def _decorate(rows: list, viewer_id: Optional[int], comments_per_post: int) -> l
         return posts
     ids = [p["id"] for p in posts]
     marks = ",".join("?" * len(ids))
-    likes = {r["post_id"]: r["n"] for r in db.fetchall(
-        f"SELECT post_id, COUNT(*) AS n FROM feed_likes WHERE post_id IN ({marks}) GROUP BY post_id", ids)}
-    mine = set()
+    likes: dict = {}
+    by_kind: dict = {}
+    for r in db.fetchall(f"SELECT post_id, reaction, COUNT(*) AS n FROM feed_likes "
+                         f"WHERE post_id IN ({marks}) GROUP BY post_id, reaction", ids):
+        likes[r["post_id"]] = likes.get(r["post_id"], 0) + r["n"]
+        by_kind.setdefault(r["post_id"], {})[r["reaction"]] = r["n"]
+    mine: dict = {}
     if viewer_id:
-        mine = {r["post_id"] for r in db.fetchall(
-            f"SELECT post_id FROM feed_likes WHERE user_id=? AND post_id IN ({marks})", [viewer_id] + ids)}
+        mine = {r["post_id"]: r["reaction"] for r in db.fetchall(
+            f"SELECT post_id, reaction FROM feed_likes WHERE user_id=? AND post_id IN ({marks})", [viewer_id] + ids)}
     hid, hargs = _hidden_clause(viewer_id, "c.author_user_id")
     counts = {r["post_id"]: r["n"] for r in db.fetchall(
         f"SELECT c.post_id, COUNT(*) AS n FROM feed_comments c JOIN users u ON u.id = c.author_user_id "
@@ -130,6 +138,8 @@ def _decorate(rows: list, viewer_id: Optional[int], comments_per_post: int) -> l
         p["following"] = p["author_user_id"] in following
         p["likes"] = likes.get(p["id"], 0)
         p["liked"] = p["id"] in mine
+        p["my_reaction"] = mine.get(p["id"])
+        p["top_reactions"] = top_reactions(by_kind.get(p["id"], {}))
         p["comment_count"] = counts.get(p["id"], 0)
         p["comments"] = list_comments(p["id"], viewer_id, last=comments_per_post) if comments_per_post else []
     return posts
@@ -293,22 +303,46 @@ def delete_comment(comment_id: int, user: dict) -> Optional[dict]:
     return c
 
 
-def toggle_like(post_id: int, user_id: int) -> tuple:
-    """(aime_maintenant, total)."""
+def top_reactions(counts: dict, n: int = 3) -> list:
+    """Emojis des reactions les plus donnees (3 au plus), les plus nombreuses d'abord."""
+    order = list(REACTIONS)
+    ranked = sorted((k for k, v in counts.items() if v and k in REACTIONS),
+                    key=lambda k: (-counts[k], order.index(k)))
+    return [REACTIONS[k] for k in ranked[:n]]
+
+
+def react(post_id: int, user_id: int, reaction: str = "like") -> dict:
+    """Donne, change ou retire sa reaction. La meme reaction une 2e fois la
+    retire (comme le bouton J'aime) ; une autre la remplace.
+    Retourne {reaction (ou None), total, top}."""
+    if reaction not in REACTIONS:
+        reaction = "like"
     p = raw_post(post_id)
     if not p:
         raise LookupError("post")
-    if db.fetchone("SELECT 1 FROM feed_likes WHERE post_id=? AND user_id=?", (post_id, user_id)):
+    cur = db.fetchone("SELECT reaction FROM feed_likes WHERE post_id=? AND user_id=?", (post_id, user_id))
+    if cur and cur["reaction"] == reaction:
         db.execute("DELETE FROM feed_likes WHERE post_id=? AND user_id=?", (post_id, user_id))
-        liked = False
+        mine = None
     else:
         if services.is_blocked_between(user_id, p["author_user_id"]):
             raise PermissionError("blocked")
-        db.execute("INSERT OR IGNORE INTO feed_likes (post_id, user_id) VALUES (?, ?)", (post_id, user_id))
-        liked = True
-        notify(p["author_user_id"], user_id, "like", post_id)
-    row = db.fetchone("SELECT COUNT(*) AS n FROM feed_likes WHERE post_id=?", (post_id,))
-    return liked, (row["n"] if row else 0)
+        if cur:
+            db.execute("UPDATE feed_likes SET reaction=? WHERE post_id=? AND user_id=?", (reaction, post_id, user_id))
+        else:
+            db.execute("INSERT OR IGNORE INTO feed_likes (post_id, user_id, reaction) VALUES (?, ?, ?)",
+                       (post_id, user_id, reaction))
+            notify(p["author_user_id"], user_id, "like", post_id)
+        mine = reaction
+    counts = {r["reaction"]: r["n"] for r in db.fetchall(
+        "SELECT reaction, COUNT(*) AS n FROM feed_likes WHERE post_id=? GROUP BY reaction", (post_id,))}
+    return {"reaction": mine, "total": sum(counts.values()), "top": top_reactions(counts)}
+
+
+def toggle_like(post_id: int, user_id: int) -> tuple:
+    """(aime_maintenant, total) : ancien bouton J'aime, garde pour les appels existants."""
+    r = react(post_id, user_id, "like")
+    return r["reaction"] is not None, r["total"]
 
 
 # ---------------------------------------------------------------------------

@@ -742,6 +742,7 @@ def _inject_helpers():
         "media_full": lambda rel: (thumbs.url(rel, 0) if presets.is_preset(rel)
                                    else "/media/" + (rel or "")[8:]),
         "default_cover": presets.default_cover,
+        "feed_reactions": feed.REACTIONS,
         "video_max_seconds": videos.MAX_SECONDS,   # duree max d'une video publique (videos.compact)
         "activity_bucket": services.activity_bucket,
         "drone_label": _drone_label,
@@ -5998,14 +5999,16 @@ def feed_post(post_id):
 @auth.login_required
 @security.rate_limit(per_minute=40, per_hour=400)
 def feed_like(post_id):
+    """J'aime ou une autre reaction (champ reaction, feed.REACTIONS)."""
     try:
-        liked, n = feed.toggle_like(post_id, g.user["id"])
+        r = feed.react(post_id, g.user["id"], request.form.get("reaction") or "like")
     except LookupError:
         abort(404)
     except PermissionError:
         abort(403)
     if request.headers.get("X-Requested-With") == "fetch":
-        return jsonify({"liked": liked, "likes": n})
+        return jsonify({"liked": r["reaction"] is not None, "likes": r["total"],
+                        "reaction": r["reaction"], "top": r["top"]})
     return _back("feed_index")
 
 

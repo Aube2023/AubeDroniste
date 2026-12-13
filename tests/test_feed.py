@@ -59,9 +59,9 @@ def test_client_ne_publie_pas_mais_commente_et_aime(auth_client, make_user):
     html = unescape(c.get("/fil").data.decode())
     assert "Seuls les pilotes peuvent publier" in html
     r = c.post(f"/fil/{pid}/aimer", headers={"X-Requested-With": "fetch"})
-    assert r.get_json() == {"liked": True, "likes": 1}
+    assert r.get_json() == {"liked": True, "likes": 1, "reaction": "like", "top": ["👍"]}
     r = c.post(f"/fil/{pid}/aimer", headers={"X-Requested-With": "fetch"})
-    assert r.get_json() == {"liked": False, "likes": 0}
+    assert r.get_json() == {"liked": False, "likes": 0, "reaction": None, "top": []}
     c.post(f"/fil/{pid}/commenter", data={"body": "Superbe travail !"})
     post = feed.get_post(pid)
     assert [x["body"] for x in post["comments"]] == ["Superbe travail !"]
@@ -112,3 +112,28 @@ def test_lien_dans_le_menu_et_version_anglaise(client):
     assert 'href="/fil"' in client.get("/").data.decode()
     html = unescape(client.get("/en/fil").data.decode())
     assert "Pilot feed" in html
+
+
+def test_reactions_comme_linkedin(auth_client, make_user):
+    """Une réaction par personne : la changer la remplace, la même la retire ;
+    les plus données s'affichent en tête ; code inconnu = J'aime."""
+    import feed
+    p = _pilot(make_user)
+    pid = feed.create_post(p["id"], "Relevé thermique d'une toiture")
+    a = auth_client(make_user("ra", role="client")["id"])
+    j = a.post(f"/fil/{pid}/aimer", data={"reaction": "bravo"}, headers={"X-Requested-With": "fetch"}).get_json()
+    assert j["reaction"] == "bravo" and j["likes"] == 1 and j["top"] == ["👏"]
+    j = a.post(f"/fil/{pid}/aimer", data={"reaction": "insight"}, headers={"X-Requested-With": "fetch"}).get_json()
+    assert j["reaction"] == "insight" and j["likes"] == 1 and j["top"] == ["💡"]
+    b = make_user("rb", role="client")
+    feed.react(pid, b["id"], "love")
+    c3 = make_user("rc", role="client")
+    feed.react(pid, c3["id"], "love")
+    post = feed.get_post(pid, a_id := None)
+    assert post["likes"] == 3 and post["top_reactions"] == ["❤️", "💡"]
+    j = a.post(f"/fil/{pid}/aimer", data={"reaction": "insight"}, headers={"X-Requested-With": "fetch"}).get_json()
+    assert j["reaction"] is None and j["likes"] == 2
+    assert feed.react(pid, b["id"], "<script>")["reaction"] == "like"
+    html = a.get(f"/fil/{pid}").data.decode()
+    for label in ("Bravo", "J&#39;adore", "Instructif", "Soutien"):
+        assert label in html
