@@ -58,7 +58,7 @@
   {# Direct comme un annuaire : la carte pleine largeur tout de suite sous le
      bandeau, en grand ; titre et lien viennent dessous. #}
   <div class="map-bleed">
-    {% set map_height = 'clamp(460px, 64vh, 760px)' %}{% include "_map.html" with context %}
+    {% set map_height = 'clamp(460px, 64vh, 760px)' %}{% set map_showcase = true %}{% include "_map.html" with context %}
   </div>
 </section>
 
