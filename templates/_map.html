@@ -247,7 +247,14 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
     if (_p3 !== null) FLAT = _p3 === '0';
     if (_pg !== null) GLOBE = _pg === '1';
   } catch (e) {}
-  if (LOST) { FLAT = true; GLOBE = false; }   // contexte WebGL perdu dans cette session : version la plus legere
+  if (LOST) { FLAT = true; GLOBE = false; }
+  // MapLibre ouvre les credits compacts au depart : sur telephone ils couvraient
+  // le bas de la carte. On les replie (le bouton « i » les rouvre).
+  if (PHONE) map.once('load', function () {
+    el.querySelectorAll('.maplibregl-ctrl-attrib').forEach(function (a) {
+      a.classList.remove('maplibregl-compact-show'); a.removeAttribute('open');
+    });
+  });   // contexte WebGL perdu dans cette session : version la plus legere
   map.on('webglcontextlost', function () {
     var first = false;
     try { first = sessionStorage.getItem(LOST_KEY) !== '1'; sessionStorage.setItem(LOST_KEY, '1'); } catch (e) {}
