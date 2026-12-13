@@ -914,11 +914,14 @@ def index():
 _RELAIS_CARTE = {
     "tuiles": "https://tiles.openfreemap.org/",
     "satellite": "https://server.arcgisonline.com/",
+    # Relief 3D du mode « Terre » (2026-12-12) : altitudes libres AWS Terrain Tiles.
+    "relief": "https://s3.amazonaws.com/elevation-tiles-prod/",
 }
 
 
 @app.route("/tuiles/<path:chemin>")
 @app.route("/satellite/<path:chemin>")
+@app.route("/relief/<path:chemin>")
 def relais_carte(chemin):
     racine = request.path.split("/", 2)[1]
     if ".." in chemin or chemin.startswith("/"):

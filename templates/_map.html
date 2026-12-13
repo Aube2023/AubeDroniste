@@ -21,10 +21,11 @@
 {% set _center = map_center|default({}) %}
 {% set _height = map_height|default('440px') %}
 {% set _markers = map_markers|default(true) %}
-<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre-gl-4.7.1/maplibre-gl.css') }}"
-      integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous">
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre-gl-5.24.1/maplibre-gl.css') }}"
+      integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
 <style>
 /* Popups restyles (jour / nuit). Le contenu peint lui-meme son fond. */
+#aube-map.earth{background:radial-gradient(ellipse at 50% 45%,#1a2a5e 0%,#0a1130 45%,#03050d 100%) !important}
 #aube-map .maplibregl-popup-content{padding:0;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.28);font:13.5px/1.5 system-ui;background:#fff}
 #aube-map .maplibregl-popup-close-button{color:#fff;font-size:17px;line-height:1;padding:3px 7px;right:0;top:0}
 #aube-map .aube-pop-head{display:flex;align-items:center;gap:7px;color:#fff;padding:8px 30px 8px 12px;font-weight:700;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase}
@@ -123,8 +124,8 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
   </div>{% endif %}
 </div>
 {# MapLibre servi par notre serveur (fichiers identiques à unpkg, même empreinte SRI). #}
-<script src="{{ url_for('static', filename='vendor/maplibre-gl-4.7.1/maplibre-gl.js') }}"
-        integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
+<script src="{{ url_for('static', filename='vendor/maplibre-gl-5.24.1/maplibre-gl.js') }}"
+        integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous"></script>
 <script nonce="{{ csp_nonce }}">
 (function () {
   var el = document.getElementById('aube-map');
@@ -185,7 +186,8 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
       // Tuiles, styles et images satellite passent par notre propre domaine
       // (relais nginx avec cache) : un visiteur ne contacte que pilot.aubeetoilee.com,
       // ce qui garde la carte visible là où ces services sont bloqués (Chine).
-      var R = [['https://tiles.openfreemap.org/', '/tuiles/'], ['https://server.arcgisonline.com/', '/satellite/']];
+      var R = [['https://tiles.openfreemap.org/', '/tuiles/'], ['https://server.arcgisonline.com/', '/satellite/'],
+               ['https://s3.amazonaws.com/elevation-tiles-prod/', '/relief/']];
       for (var i = 0; i < R.length; i++) if (url.indexOf(R[i][0]) === 0) return {url: location.origin + R[i][1] + url.slice(R[i][0].length)};
     },
     style: STYLE,
@@ -198,10 +200,106 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
   // rangee en haut a gauche ; empiles a droite, ils couvraient la carte et
   // les infobulles. Les boutons de navigation restent a droite.
   var LAYER_POS = window.matchMedia('(max-width: 640px)').matches ? 'top-left' : 'top-right';
-  map.addControl(new maplibregl.NavigationControl({showCompass: false}), 'top-right');
+  // Boussole visible : elle montre l'inclinaison 3D et la remet a plat d'un clic.
+  map.addControl(new maplibregl.NavigationControl({showCompass: true, visualizePitch: true}), 'top-right');
   map.addControl(new maplibregl.FullscreenControl(), 'top-right');
   map.addControl(new maplibregl.GeolocateControl({positionOptions: {enableHighAccuracy: false}, trackUserLocation: false}), 'top-right');
   map.addControl(new maplibregl.ScaleControl({maxWidth: 120, unit: 'metric'}), 'bottom-left');
+  // Carte tres inclinee sur le relief : l'echelle n'a plus de sens (« NaN m ») : on la cache.
+  map.on('moveend', function () {
+    var sc = el.querySelector('.maplibregl-ctrl-scale');
+    if (sc) sc.style.visibility = /NaN/.test(sc.textContent) ? 'hidden' : '';
+  });
+
+  // Relief et volume (2026-12-12) : la Terre en globe quand on la regarde de
+  // loin (elle s'aplatit toute seule en zoomant), un halo d'atmosphere, et les
+  // batiments en 3D de pres (hauteurs « render_height » des tuiles OpenFreeMap).
+  // A refaire a chaque changement de fond : setStyle remplace tout le style.
+  var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+                document.documentElement.getAttribute('data-fx') === 'off';
+  // Bouton « 3D » : le visiteur peut tout couper (carte plate, sans relief, sans
+  // immeubles, sans rotation). Choix garde sur l'appareil (localStorage).
+  // Bouton « Globe » : globe ou carte plate, independant de la 3D.
+  var FLAT = false, GLOBE = true;
+  try {
+    FLAT = localStorage.getItem('aube_map_3d') === '0';
+    GLOBE = localStorage.getItem('aube_map_globe') !== '0';
+  } catch (e) {}
+  function setup3D() {
+    try { map.setProjection({type: GLOBE ? 'globe' : 'mercator'}); } catch (e) {}
+    if (FLAT) {
+      try { map.setSky(null); } catch (e) {}
+      if (map.getLayer('aube-3d')) map.removeLayer('aube-3d');
+      if (map.getLayer('building-3d')) map.setLayoutProperty('building-3d', 'visibility', 'none');
+      return;
+    }
+    if (map.getLayer('building-3d')) map.setLayoutProperty('building-3d', 'visibility', 'visible');
+    try {
+      map.setSky((DARK || earthOn) ? {
+        'sky-color': '#0b1026', 'horizon-color': '#3d6fd8', 'fog-color': '#0b1026',
+        'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0]
+      } : {
+        'sky-color': '#9ec9ff', 'horizon-color': '#e8f2ff', 'fog-color': '#ffffff',
+        'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 0.9, 5, 0.9, 7, 0]
+      });
+    } catch (e) {}
+    if (map.getSource('openmaptiles') && !map.getLayer('building-3d') && !map.getLayer('aube-3d')) {
+      var layers = map.getStyle().layers || [], before;
+      for (var i = 0; i < layers.length; i++) { if (layers[i].type === 'symbol') { before = layers[i].id; break; } }
+      map.addLayer({
+        id: 'aube-3d', type: 'fill-extrusion', source: 'openmaptiles', 'source-layer': 'building', minzoom: 14,
+        filter: ['!=', ['get', 'hide_3d'], true],
+        paint: {
+          'fill-extrusion-color': DARK ? '#3b4252' : '#d6dae3',
+          'fill-extrusion-height': ['interpolate', ['linear'], ['zoom'], 14, 0, 15.5, ['coalesce', ['get', 'render_height'], 6]],
+          'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
+          'fill-extrusion-opacity': 0.88
+        }
+      }, before);
+    }
+  }
+  map.on('style.load', function () { setup3D(); applyTerrain(); });
+  // De pres, la carte s'incline une fois pour montrer le volume ; la boussole
+  // la remet a plat. Rien de tout ca si le visiteur a coupe les animations.
+  var tilted = false, spinning = false;
+  map.on('zoomend', function () {
+    if (FLAT || REDUCED || tilted || map.getZoom() < 15.5 || map.getPitch() > 5) return;
+    tilted = true;
+    map.easeTo({pitch: 52, bearing: map.getBearing() - 12, duration: 1400});
+  });
+  // Vue du monde (accueil, page Pilotes) : la Terre tourne doucement jusqu'au
+  // premier geste du visiteur.
+  if (!(CENTER && CENTER.lng != null) && !REDUCED) {
+    spinning = true;
+    var stopSpin = function () { spinning = false; };
+    ['mousedown', 'touchstart', 'wheel', 'dragstart'].forEach(function (ev) { map.on(ev, stopSpin); });
+    var spin = function () {
+      if (!GLOBE || !spinning || map.getZoom() > 3 || document.hidden) return;
+      var c = map.getCenter(); c.lng -= 8;
+      map.easeTo({center: c, duration: 2500, easing: function (t) { return t; }});
+    };
+    map.on('moveend', spin);
+    map.once('idle', spin);
+  }
+
+  // Mode « Terre » (2026-12-12) : imagerie satellite + relief en 3D (altitudes
+  // libres AWS Terrain Tiles, format terrarium, relayees par /relief/ comme les
+  // tuiles). Allume par defaut sur la vue du monde, puis le choix du visiteur
+  // est garde sur l'appareil (localStorage, jamais envoye au serveur).
+  var earthOn = false, earthBtn = function () {};
+  function applyTerrain() {
+    try { map.setTerrain(earthOn && !FLAT && map.getSource('aube-dem') ? {source: 'aube-dem', exaggeration: 1.5} : null); } catch (e) {}
+  }
+  function setEarth(on, remember) {
+    if (!map.getLayer('aube-sat')) return;
+    earthOn = !!on;
+    map.setLayoutProperty('aube-sat', 'visibility', earthOn ? 'visible' : 'none');
+    applyTerrain();
+    setup3D();
+    el.classList.toggle('earth', earthOn);
+    earthBtn(earthOn);
+    if (remember) { try { localStorage.setItem('aube_map_earth', earthOn ? '1' : '0'); } catch (e) {} }
+  }
 
   // Bascule plan <-> satellite : agit sur la visibilite de la couche raster,
   // sans recharger le style (les marqueurs et la zone de recherche restent).
@@ -215,15 +313,13 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
     b.title = L.toSat;
     b.setAttribute('aria-pressed', 'false');
     b.textContent = L.sat;
-    b.addEventListener('click', function () {
-      if (!map.getLayer('aube-sat')) return;
-      var on = map.getLayoutProperty('aube-sat', 'visibility') === 'visible';
-      map.setLayoutProperty('aube-sat', 'visibility', on ? 'none' : 'visible');
-      b.setAttribute('aria-pressed', String(!on));
-      b.classList.toggle('on', !on);
-      b.textContent = on ? L.sat : L.plan;
-      b.title = on ? L.toSat : L.toPlan;
-    });
+    earthBtn = function (on) {
+      b.setAttribute('aria-pressed', String(on));
+      b.classList.toggle('on', on);
+      b.textContent = on ? L.plan : L.sat;
+      b.title = on ? L.toPlan : L.toSat;
+    };
+    b.addEventListener('click', function () { setEarth(!earthOn, true); });
     wrap.appendChild(b);
     this._c = wrap;
     return wrap;
@@ -233,10 +329,46 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
   };
   map.addControl(new SatToggle(), LAYER_POS);
 
+  // Petits interrupteurs « Globe » et « 3D » (meme habillage que Satellite).
+  function MiniToggle(label, isOn, flip) { this.label = label; this.isOn = isOn; this.flip = flip; }
+  MiniToggle.prototype.onAdd = function () {
+    var self = this;
+    var wrap = document.createElement('div');
+    wrap.className = 'maplibregl-ctrl maplibregl-ctrl-group aube-sat-ctrl';
+    var b = document.createElement('button');
+    b.type = 'button';
+    if (this.label === 'Globe') {
+      // Icone plutot qu'un mot : comprise dans les 65 langues.
+      b.setAttribute('aria-label', 'Globe');
+      b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-3px"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>';
+    } else b.textContent = this.label;
+    var paint = function () { var on = self.isOn(); b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on); };
+    paint();
+    b.addEventListener('click', function () { self.flip(); paint(); });
+    wrap.appendChild(b);
+    this._c = wrap;
+    return wrap;
+  };
+  MiniToggle.prototype.onRemove = function () {
+    if (this._c && this._c.parentNode) this._c.parentNode.removeChild(this._c);
+  };
+  map.addControl(new MiniToggle('Globe', function () { return GLOBE; }, function () {
+    GLOBE = !GLOBE;
+    try { localStorage.setItem('aube_map_globe', GLOBE ? '1' : '0'); } catch (e) {}
+    setup3D();
+  }), LAYER_POS);
+  map.addControl(new MiniToggle('3D', function () { return !FLAT; }, function () {
+    FLAT = !FLAT;
+    try { localStorage.setItem('aube_map_3d', FLAT ? '0' : '1'); } catch (e) {}
+    setup3D();
+    applyTerrain();
+    if (FLAT) map.easeTo({pitch: 0, bearing: 0, duration: 600});
+  }), LAYER_POS);
+
   // Changement de fond sans perdre nos couches : transformStyle (MapLibre >= 3)
   // recopie sources et calques maison (satellite, zone, radar, aeronefs) dans
   // le nouveau style ; les rasters restent sous les libelles, le reste au-dessus.
-  var OURS = ['aube-sat', 'aube-radar', 'aube-adsb', 'search-area', 'aube-beacon-trace', 'aube-beacon-ends'];
+  var OURS = ['aube-sat', 'aube-dem', 'aube-radar', 'aube-adsb', 'search-area', 'aube-beacon-trace', 'aube-beacon-ends'];
   function applyStyle(key) {
     if (!STYLES[key] || key === styleKey) return;
     styleKey = key;
@@ -728,7 +860,7 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
     // Pas de météo sur un pilote (elle décrit son domicile, pas un chantier) ;
     // elle reste sur les missions, où elle donne les conditions de vol sur place.
     var pop = new maplibregl.Popup({offset: 46, maxWidth: '270px'}).setHTML(popupPilot(pt.p));
-    var mk = new maplibregl.Marker({element: d, anchor: 'bottom'}).setLngLat(pt.lngLat).setPopup(pop).addTo(map);
+    var mk = new maplibregl.Marker({element: d, anchor: 'bottom', opacityWhenCovered: '1'}).setLngLat(pt.lngLat).setPopup(pop).addTo(map);
     markers[pt.p.id] = {type: 'single', marker: mk, el: d, lngLat: pt.lngLat};
     liveMarkers.push(mk);
     d.addEventListener('mouseenter', function () { setScale(d, true); });
@@ -743,7 +875,7 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
     arr.forEach(function (pt) { lng += pt.lngLat[0]; lat += pt.lngLat[1]; });
     var center = [lng / arr.length, lat / arr.length];
     var d = clusterEl(arr.length);
-    var mk = new maplibregl.Marker({element: d, anchor: 'center'}).setLngLat(center).addTo(map);
+    var mk = new maplibregl.Marker({element: d, anchor: 'center', opacityWhenCovered: '1'}).setLngLat(center).addTo(map);
     liveMarkers.push(mk);
     arr.forEach(function (pt) { markers[pt.p.id] = {type: 'cluster', marker: mk, el: d, lngLat: center}; });
     d.addEventListener('mouseenter', function () { setScale(d, true); });
@@ -854,6 +986,14 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
       }
       map.addLayer({ id: 'aube-sat', type: 'raster', source: 'aube-sat',
                      layout: { visibility: 'none' } }, _firstLabel);
+      map.addSource('aube-dem', {
+        type: 'raster-dem', encoding: 'terrarium', tileSize: 256, maxzoom: 15,
+        tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+        attribution: 'Relief &copy; Mapzen, AWS Terrain Tiles'
+      });
+      var _pref = null;
+      try { _pref = localStorage.getItem('aube_map_earth'); } catch (e) {}
+      if (_pref === '1' || (_pref === null && !(CENTER && CENTER.lng != null))) setEarth(true);
     } catch (e) { /* fond satellite indisponible : la carte reste utilisable */ }
 
     var bounds = new maplibregl.LngLatBounds();
@@ -868,7 +1008,7 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
       map.addLayer({ id: 'search-area-line', type: 'line', source: 'search-area',
                      paint: { 'line-color': '#7a5fc4', 'line-width': 1.5, 'line-dasharray': [2, 2] } });
       var c = dotEl('area', 22);
-      var mk = new maplibregl.Marker({element: c}).setLngLat([CENTER.lng, CENTER.lat]).addTo(map);
+      var mk = new maplibregl.Marker({element: c, opacityWhenCovered: '1'}).setLngLat([CENTER.lng, CENTER.lat]).addTo(map);
       if (CENTER.label) mk.setPopup(new maplibregl.Popup({offset: 14}).setHTML(
         '<div class="aube-pop"><div class="aube-pop-head" style="background:#7a5fc4">' +
         iconSvg('area', 'width:14px;height:14px;flex:none') + '<span>' + esc(CENTER.label) + '</span></div>' +
@@ -895,7 +1035,7 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
           var d = pinEl('mission', {size: 26});
           var mpop = new maplibregl.Popup({offset: 42, maxWidth: '270px'}).setHTML(popupMission(m));
           attachPopupMeteo(mpop, m.lat, m.lng);
-          new maplibregl.Marker({element: d, anchor: 'bottom'}).setLngLat([m.lng, m.lat]).setPopup(mpop).addTo(map);
+          new maplibregl.Marker({element: d, anchor: 'bottom', opacityWhenCovered: '1'}).setLngLat([m.lng, m.lat]).setPopup(mpop).addTo(map);
           d.addEventListener('mouseenter', function () { setScale(d, true); });
           d.addEventListener('mouseleave', function () { setScale(d, false); });
           allBounds.extend([m.lng, m.lat]);
@@ -908,7 +1048,11 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
         }
         var lbl = document.getElementById('map-count');
         if (lbl) lbl.textContent = L10N.points.replace('{n}', n);
-        if (!bounds.isEmpty()) map.fitBounds(bounds, {padding: 56, maxZoom: hasArea ? 11 : 9, duration: 0});
+        // Vue du monde sans filtre de pays : la Terre entiere, centree sur les
+        // points (effet « Earth ») ; sinon on cadre les points comme avant.
+        if (!hasArea && !params.get('country') && !bounds.isEmpty()) {
+          map.jumpTo({center: [bounds.getCenter().lng, 25], zoom: window.innerWidth < 640 ? 0.7 : 1.45});
+        } else if (!bounds.isEmpty()) map.fitBounds(bounds, {padding: 56, maxZoom: hasArea ? 11 : 9, duration: 0});
         renderPilots();
         map.on('moveend', renderPilots);
 

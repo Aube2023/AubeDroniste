@@ -367,3 +367,27 @@ document.addEventListener('change', function (e) {
   if (country && el.form.elements.country) el.form.elements.country.value = country;
   el.form.submit();
 });
+
+// Cartes de pilotes en relief (2026-12-12) : la carte suit la souris de
+// quelques degres, avec un reflet. Souris seulement (pas au toucher), et rien
+// si le visiteur a coupe les animations (style.css s'en charge aussi).
+(function () {
+  if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var MAX = 5;
+  document.addEventListener('pointermove', function (e) {
+    var card = e.target.closest && e.target.closest('.pilot-card');
+    if (!card) return;
+    var r = card.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    card.classList.add('tilt');
+    card.style.setProperty('--ry', ((x - 0.5) * 2 * MAX).toFixed(2) + 'deg');
+    card.style.setProperty('--rx', ((0.5 - y) * 2 * MAX).toFixed(2) + 'deg');
+    card.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+    card.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+  }, {passive: true});
+  document.addEventListener('pointerout', function (e) {
+    var card = e.target.closest && e.target.closest('.pilot-card');
+    if (!card || (e.relatedTarget && card.contains(e.relatedTarget))) return;
+    card.classList.remove('tilt');
+  }, {passive: true});
+})();

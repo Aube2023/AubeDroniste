@@ -223,19 +223,21 @@ def test_selecteur_de_fond_de_carte(client):
 
 def test_carte_sans_cdn_externe(client):
     """La carte ne charge rien depuis un CDN : MapLibre est chez nous (meme
-    empreinte SRI que la version 4.7.1 d'unpkg) et les tuiles passent par
+    empreinte SRI que la version 5.24.1 du paquet npm) et les tuiles passent par
     /tuiles/ (relais nginx ; en local, redirection vers OpenFreeMap)."""
     import hashlib, base64, os
     home = client.get("/").data.decode()
     assert "unpkg.com" not in home
-    assert "/static/vendor/maplibre-gl-4.7.1/maplibre-gl.js" in home
-    assert "transformRequest" in home and "'/tuiles/'" in home and "'/satellite/'" in home
-    racine = os.path.join(os.path.dirname(os.path.dirname(__file__)), "static", "vendor", "maplibre-gl-4.7.1")
+    assert "/static/vendor/maplibre-gl-5.24.1/maplibre-gl.js" in home
+    assert "transformRequest" in home and "'/tuiles/'" in home and "'/satellite/'" in home and "'/relief/'" in home
+    racine = os.path.join(os.path.dirname(os.path.dirname(__file__)), "static", "vendor", "maplibre-gl-5.24.1")
     js = open(os.path.join(racine, "maplibre-gl.js"), "rb").read()
     sri = "sha384-" + base64.b64encode(hashlib.sha384(js).digest()).decode()
-    assert sri == "sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj"
+    assert sri == "sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL"
     assert sri in home
     r = client.get("/tuiles/styles/positron")
     assert r.status_code == 302 and r.headers["Location"] == "https://tiles.openfreemap.org/styles/positron"
+    r = client.get("/relief/terrarium/8/75/91.png")
+    assert r.status_code == 302 and r.headers["Location"] == "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/8/75/91.png"
     r = client.get("/satellite/ArcGIS/rest/services/World_Imagery/MapServer/tile/1/0/0")
     assert r.status_code == 302 and r.headers["Location"].startswith("https://server.arcgisonline.com/ArcGIS/")

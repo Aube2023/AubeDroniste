@@ -19,8 +19,8 @@
     <div><span class="v">{{ total }}</span><span class="k">{{ t('countries.col_pilots') }}</span></div>
   </div>
 
-  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre-gl-4.7.1/maplibre-gl.css') }}"
-        integrity="sha384-MinO0mNliZ3vwppuPOUnGa+iq619pfMhLVUXfC4LHwSCvF9H+6P/KO4Q7qBOYV5V" crossorigin="anonymous">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre-gl-5.24.1/maplibre-gl.css') }}"
+        integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
   <style>
     #countries-map{height:clamp(320px,52vh,560px);border-radius:14px;overflow:hidden;border:1px solid var(--rule)}
     #countries-map .cmark{display:grid;place-items:center;border-radius:50%;background:rgba(59,130,246,.88);color:#fff;font:700 12px/1 system-ui;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);text-decoration:none;cursor:pointer}
@@ -47,8 +47,8 @@
     </tbody>
   </table>
 
-  <script src="{{ url_for('static', filename='vendor/maplibre-gl-4.7.1/maplibre-gl.js') }}"
-          integrity="sha384-SYKAG6cglRMN0RVvhNeBY0r3FYKNOJtznwA0v7B5Vp9tr31xAHsZC0DqkQ/pZDmj" crossorigin="anonymous"></script>
+  <script src="{{ url_for('static', filename='vendor/maplibre-gl-5.24.1/maplibre-gl.js') }}"
+          integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous"></script>
   <script nonce="{{ csp_nonce }}">
   (function () {
     var el = document.getElementById('countries-map');
@@ -68,6 +68,8 @@
       center: [-20, 30], zoom: 1.2, attributionControl: true
     });
     map.addControl(new maplibregl.NavigationControl({showCompass: false}), 'top-right');
+    // La carte des pays en globe (2026-12-12), comme celle des pilotes.
+    map.on('style.load', function () { try { map.setProjection({type: 'globe'}); } catch (e) {} });
     var max = 1;
     POINTS.forEach(function (p) { if (p.n > max) max = p.n; });
     var bounds = new maplibregl.LngLatBounds();

@@ -264,7 +264,7 @@ def test_page_pays_couverts(make_user, app_ctx, client):
     assert "Groenland" not in html            # pilote masque : pays absent
     assert "Mongolie" not in html             # aucun pilote
     assert a["full_name"] not in html and "paysa" not in html   # jamais de nom
-    assert "tiles.openfreemap.org" in html and "vendor/maplibre-gl-4.7.1/maplibre-gl.js" in html
+    assert "tiles.openfreemap.org" in html and "vendor/maplibre-gl-5.24.1/maplibre-gl.js" in html
 
     html = unescape(client.get("/en/pays").data.decode())
     assert "Countries covered by AubePilot" in html and "Iceland" in html
