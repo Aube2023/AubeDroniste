@@ -266,7 +266,7 @@ LANG_ENDPOINTS = {
     "countries_page": None,
     "faq": seo.FAQ_LANGS,
     "updates": content.UPDATES_LANGS,
-    "part107": content.PART107_LANGS,
+    "part107": None,   # redirection seulement (voir part107)
 }
 
 
@@ -1599,13 +1599,10 @@ def updates():
 
 @app.route("/part-107")
 def part107():
-    """Les Etats-Unis dans leurs mots (ZIP code, Part 107, registre FAA) :
-    la meme promesse que l'annuaire, avec les pilotes americains inscrits."""
-    lang = getattr(g, "lang", i18n.DEFAULT)
-    country = services.resolve_country_slug(seo.slugify(content.PART107_COUNTRY))
-    pilots = services.pilots_in_place(country_names=country["names"]) if country else []
-    return render_template("part107.html", page=content.part107(lang), pilots=pilots,
-                           country=content.PART107_COUNTRY, seo=seo.part107_page(lang))
+    """Ancienne page à part pour les pilotes Part 107 (retirée le 2026-12-12,
+    décision de Nicolas : les pilotes américains s'inscrivent et apparaissent
+    comme tout le monde). L'adresse renvoie vers l'annuaire des États-Unis."""
+    return redirect(url_for("pilots_by_country", slug="etats-unis"), code=301)
 
 
 # Sujets du formulaire de contact : libellés sous les clés ct.<code>.

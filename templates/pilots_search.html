@@ -9,7 +9,6 @@
   <p class="lead muted">{{ t('search.pilots_intro') }}</p>
   <p class="search-count">
     {% if n == 0 %}{{ t('search.pilots_none') }}{% elif n == 1 %}{{ t('search.pilots_one') }}{% else %}{{ t('search.pilots_many', n=n) }}{% endif %}{% if params.near_label and n %}, {{ t('search.nearest_around', place=params.near_label) }}{% endif %}{% if n %}.{% endif %}
-    {% if params.country == 'États-Unis' %}<a href="{{ url_for('part107') }}">{{ t('tpl.pilotes_part_107') }}</a>{% endif %}
   </p>
 </div>
 

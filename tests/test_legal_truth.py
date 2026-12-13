@@ -54,11 +54,11 @@ def test_credit_adsb_dans_toutes_les_langues():
         assert "ODbL" in credit and "CC0" not in credit, code
 
 
-def test_page_part107_ne_prete_pas_la_verification_a_la_faa(client):
-    html = client.get("/en/part-107").get_data(as_text=True)
-    assert "FAA-verified" not in html
-    assert "the day your certificate is checked" not in html
-    assert "checked against the FAA registry" in html
+def test_ancienne_page_part107_renvoie_vers_l_annuaire_des_etats_unis(client):
+    """Plus de section à part pour les pilotes Part 107 (2026-12-12) : ils
+    s'inscrivent et apparaissent comme tout le monde."""
+    r = client.get("/part-107")
+    assert r.status_code == 301 and r.headers["Location"].endswith("/pilotes/pays/etats-unis")
 
 
 def test_fenetre_de_grace_remboursement_integral_meme_a_moins_de_24_h():

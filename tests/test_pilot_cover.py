@@ -118,10 +118,11 @@ def test_couverture_sur_les_cartes_et_la_carte(make_user, auth_client, app_ctx, 
     import services
     u = make_user("cover_cartes", role="pilot", country="Canada", city="Montréal", lat=45.5, lng=-73.6)
     db.execute("UPDATE pilot_profiles SET is_available=1 WHERE user_id=?", (u["id"],))
-    # Sans couverture : carte de l'annuaire sans bandeau, bulle sans image.
+    # Sans couverture : la carte de l'annuaire montre le paysage par défaut.
+    import presets
     html = client.get("/pilotes").data.decode()
     card = html.split(f'data-pilot-id="{u["id"]}"')[1].split("</a>")[0]
-    assert '<div class="cover">' not in card
+    assert '<div class="cover"><img src="/static/img/' + presets.default_cover(u["id"]) in card
     _upload(auth_client(u["id"]))
     rel = db.fetchone("SELECT cover_path FROM users WHERE id=?", (u["id"],))["cover_path"]
     html = client.get("/pilotes").data.decode()

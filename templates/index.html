@@ -79,14 +79,13 @@
   <div class="grid-cards">
     {% for p in featured_pilots %}
     {% set masked = public_name(p) %}
-    <a class="pilot-card kind-{{ p.kind or 'pro' }}{% if p.cover_path %} has-cover{% endif %}" href="{{ url_for('pilot_detail', user_id=p.id) }}">
+    <a class="pilot-card kind-{{ p.kind or 'pro' }} has-cover" href="{{ url_for('pilot_detail', user_id=p.id) }}">
       <div class="strip">
         <span class="callsign">nº {{ p.pilot_no or p.id }}</span>
         <span class="fh">{% if p.rating.count %}{{ t('common.reviews', n=p.rating.count) }}{% else %}{{ t('common.new_pilot') }}{% endif %}</span>
       </div>
-      {% if p.cover_path %}
-      <div class="cover"><img src="{{ thumb(p.cover_path, 640) }}" alt="" width="640" height="240" loading="lazy" decoding="async"></div>
-      {% endif %}
+      {# paysage choisi, sinon celui par defaut (presets.py) #}
+      <div class="cover"><img src="{{ thumb(p.cover_path or default_cover(p.id), 640) }}" alt="" width="640" height="240" loading="lazy" decoding="async"></div>
       <div class="body">
         {% if p.avatar_path %}
         <img class="avatar" src="{{ thumb(p.avatar_path, 160) }}"
