@@ -2954,6 +2954,8 @@ def pilot_edit():
         profile=profile,
         max_cover_mb=MAX_COVER_MB,
         preset_covers=[(n, presets.cover_path(n)) for n in presets.COVERS],
+        my_avatars=services.photo_history(user["id"], "avatar"),
+        my_covers=services.photo_history(user["id"], "cover"),
         preset_avatars=[(n, presets.avatar_path(n)) for n in presets.avatars_for(profile.get("kind") if profile else None)],
         insurance_state=services.insurance_state(profile),
         vis=services.pilot_visibility(user["id"]),
@@ -3671,12 +3673,12 @@ def pilot_upload_avatar():
         flash(i18n.t("fl.avatar_too_big", getattr(g, "lang", i18n.DEFAULT), mb=MAX_AVATAR_MB), "error")
         return redirect(url_for("pilot_edit"))
 
-    # Remplacement : supprime l'ancien fichier sur disque s'il existait.
-    _remove_upload(services.clear_user_avatar(user["id"]))
+    services.clear_user_avatar(user["id"])   # l'ancienne reste dans « Mes photos »
 
     safe = f"avatar_u{user['id']}_{int(time.time())}.{ext}"
     f.save(os.path.join(UPLOAD_DIR, safe))
     services.set_user_avatar(user["id"], f"uploads/{safe}")
+    services.trim_photo_history(user["id"], "avatar")
     flash(i18n.t("fl.avatar_updated", getattr(g, "lang", i18n.DEFAULT)), "success")
     return redirect(url_for("pilot_edit"))
 
@@ -3695,11 +3697,12 @@ def pilot_avatar_from_aubemail():
         flash(i18n.t("preset.aubemail_none", lang), "error")
         return redirect(url_for("pilot_edit"))
     data, ext = got
-    _remove_upload(services.clear_user_avatar(g.user["id"]))
+    services.clear_user_avatar(g.user["id"])   # l'ancienne reste dans « Mes photos »
     safe = f"avatar_u{g.user['id']}_{int(time.time())}.{ext}"
     with open(os.path.join(UPLOAD_DIR, safe), "wb") as fh:
         fh.write(data)
     services.set_user_avatar(g.user["id"], f"uploads/{safe}")
+    services.trim_photo_history(g.user["id"], "avatar")
     flash(i18n.t("fl.avatar_updated", lang), "success")
     return redirect(url_for("pilot_edit"))
 
@@ -3707,7 +3710,7 @@ def pilot_avatar_from_aubemail():
 @app.route("/espace/pilote/avatar/supprimer", methods=["POST"])
 @auth.login_required
 def pilot_delete_avatar():
-    _remove_upload(services.clear_user_avatar(g.user["id"]))
+    services.clear_user_avatar(g.user["id"])   # l'ancienne reste dans « Mes photos »
     flash(i18n.t("fl.avatar_removed", getattr(g, "lang", i18n.DEFAULT)), "info")
     return redirect(url_for("pilot_edit"))
 
@@ -3746,11 +3749,11 @@ def pilot_upload_cover():
     if size > MAX_COVER_MB * 1024 * 1024:
         flash(i18n.t("cover.too_big", lang, mb=MAX_COVER_MB), "error")
         return redirect(url_for("pilot_edit"))
-    # Remplacement : l'ancienne image part du disque.
-    _remove_upload(services.clear_user_cover(user["id"]))
+    services.clear_user_cover(user["id"])   # l'ancienne reste dans « Mes photos »
     safe = f"cover_u{user['id']}_{int(time.time())}.{ext}"
     f.save(os.path.join(UPLOAD_DIR, safe))
     services.set_user_cover(user["id"], f"uploads/{safe}")
+    services.trim_photo_history(user["id"], "cover")
     flash(i18n.t("cover.updated", lang), "success")
     return redirect(url_for("pilot_edit"))
 
@@ -3758,7 +3761,7 @@ def pilot_upload_cover():
 @app.route("/espace/pilote/couverture/supprimer", methods=["POST"])
 @auth.login_required
 def pilot_delete_cover():
-    _remove_upload(services.clear_user_cover(g.user["id"]))
+    services.clear_user_cover(g.user["id"])   # l'ancienne reste dans « Mes photos »
     flash(i18n.t("cover.removed", getattr(g, "lang", i18n.DEFAULT)), "info")
     return redirect(url_for("pilot_edit"))
 
@@ -3769,7 +3772,7 @@ def pilot_choose_cover():
     """Couverture toute faite (presets.py) a la place d'une photo televersee."""
     path = presets.valid_cover(request.form.get("preset") or "")
     if path:
-        _remove_upload(services.clear_user_cover(g.user["id"]))
+        services.clear_user_cover(g.user["id"])   # l'ancienne reste dans « Mes photos »
         services.set_user_cover(g.user["id"], path)
         flash(i18n.t("preset.saved", getattr(g, "lang", i18n.DEFAULT)), "success")
     return redirect(url_for("pilot_edit") + "#couverture")
@@ -3783,10 +3786,34 @@ def pilot_choose_avatar():
     prof = services.get_pilot_profile(g.user["id"]) or {}
     path = presets.valid_avatar(request.form.get("preset") or "", prof.get("kind"))
     if path:
-        _remove_upload(services.clear_user_avatar(g.user["id"]))
+        services.clear_user_avatar(g.user["id"])   # l'ancienne reste dans « Mes photos »
         services.set_user_avatar(g.user["id"], path)
         flash(i18n.t("preset.saved", getattr(g, "lang", i18n.DEFAULT)), "success")
     return redirect(url_for("pilot_edit"))
+
+
+@app.route("/espace/pilote/photos/<kind>/remettre", methods=["POST"])
+@auth.login_required
+def pilot_photo_reuse(kind):
+    """Remet une photo de « Mes photos » (photo de profil ou couverture)."""
+    if kind not in services.PHOTO_KINDS:
+        abort(404)
+    rel = services.own_photo(g.user["id"], kind, request.form.get("photo") or "")
+    if rel:
+        (services.set_user_avatar if kind == "avatar" else services.set_user_cover)(g.user["id"], rel)
+        flash(i18n.t("preset.saved", getattr(g, "lang", i18n.DEFAULT)), "success")
+    return redirect(url_for("pilot_edit") + ("#couverture" if kind == "cover" else ""))
+
+
+@app.route("/espace/pilote/photos/<kind>/supprimer", methods=["POST"])
+@auth.login_required
+def pilot_photo_delete(kind):
+    """Supprime pour de bon une photo de « Mes photos » (seul moyen de l'effacer)."""
+    if kind not in services.PHOTO_KINDS:
+        abort(404)
+    if services.delete_own_photo(g.user["id"], kind, request.form.get("photo") or ""):
+        flash(i18n.t("preset.photo_deleted", getattr(g, "lang", i18n.DEFAULT)), "info")
+    return redirect(url_for("pilot_edit") + ("#couverture" if kind == "cover" else ""))
 
 
 # Avatars et media portfolio servis depuis /media/<path>. Stockes

@@ -1,0 +1,38 @@
+{# Choisir sa photo de profil ou sa couverture (espace pilote, 2026-12-12).
+   « Mes photos » = tout ce que la personne a televerse (services.photo_history) :
+   rien n'est efface quand on change, on remet une ancienne en un clic, le
+   petit x la supprime pour de bon. Puis les images toutes faites (presets.py). #}
+{% macro photo_picker(kind, mine, ready, current, ready_action, ready_label, thumb_w, round=False) -%}
+{% if mine %}
+<div class="photo-group">
+  <h3 class="photo-group-title">{{ t('preset.my_photos') }}</h3>
+  <div class="preset-grid {{ 'avatars' if round else 'covers' }}">
+    {% for rel in mine %}
+    <form method="post" action="{{ url_for('pilot_photo_reuse', kind=kind) }}" class="photo-tile">
+      {{ csrf_input() }}
+      <button type="submit" name="photo" value="{{ rel }}" class="preset-btn{% if current == rel %} is-on{% endif %}"
+              title="{{ t('preset.choose') }}" aria-label="{{ t('preset.choose') }} {{ loop.index }}"{% if current == rel %} aria-pressed="true"{% endif %}>
+        <img src="{{ thumb(rel, thumb_w) }}" alt="" loading="lazy">
+      </button>
+      <button type="submit" name="photo" value="{{ rel }}" class="photo-del"
+              formaction="{{ url_for('pilot_photo_delete', kind=kind) }}"
+              data-confirm="{{ t('preset.delete_confirm') }}"
+              title="{{ t('preset.delete') }}" aria-label="{{ t('preset.delete') }}">×</button>
+    </form>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+<form method="post" action="{{ ready_action }}" class="photo-group">
+  {{ csrf_input() }}
+  <h3 class="photo-group-title">{{ ready_label }}</h3>
+  <div class="preset-grid {{ 'avatars' if round else 'covers' }}">
+    {% for name, path in ready %}
+    <button type="submit" name="preset" value="{{ name }}" class="preset-btn{% if current == path %} is-on{% endif %}"
+            title="{{ t('preset.choose') }}" aria-label="{{ t('preset.choose') }} {{ loop.index }}"{% if current == path %} aria-pressed="true"{% endif %}>
+      <img src="{{ thumb(path, thumb_w) }}" alt="" loading="lazy">
+    </button>
+    {% endfor %}
+  </div>
+</form>
+{%- endmacro %}

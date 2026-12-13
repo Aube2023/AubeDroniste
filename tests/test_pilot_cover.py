@@ -43,18 +43,31 @@ def test_couverture_televersee_affichee_remplacee_retiree(make_user, auth_client
     # og:image = la couverture (paysage) avant tout.
     assert 'property="og:image" content="' in html and first[8:] in html.split('property="og:image"')[1][:200]
 
-    # Remplacement : l'ancienne part du disque.
+    # Remplacement : l'ancienne RESTE (« Mes photos », règle de Nicolas 2026-12-12).
+    import time as _t
+    _t.sleep(1.05)                                   # nom horodaté à la seconde
     r = _upload(c, name="autre.jpg")
     assert r.status_code == 200
     second = db.fetchone("SELECT cover_path FROM users WHERE id=?", (u["id"],))["cover_path"]
     assert second != first and second.endswith(".jpg")
-    assert not os.path.exists(os.path.join(UPLOAD_DIR, first[8:]))
+    assert os.path.exists(os.path.join(UPLOAD_DIR, first[8:]))
     assert os.path.exists(os.path.join(UPLOAD_DIR, second[8:]))
+    edit = c.get("/espace/pilote").data.decode()
+    assert "Mes photos" in edit and first in edit and second in edit
 
-    # Retrait.
+    # Remettre l'ancienne en un clic.
+    c.post("/espace/pilote/photos/cover/remettre", data={"photo": first})
+    assert db.fetchone("SELECT cover_path FROM users WHERE id=?", (u["id"],))["cover_path"] == first
+
+    # Retrait : la fiche n'affiche plus de photo, mais le fichier est gardé.
     r = c.post("/espace/pilote/couverture/supprimer", follow_redirects=True)
     assert "Image de couverture retirée." in r.data.decode()
     assert db.fetchone("SELECT cover_path FROM users WHERE id=?", (u["id"],))["cover_path"] is None
+    assert os.path.exists(os.path.join(UPLOAD_DIR, first[8:]))
+
+    # Suppression pour de bon : seulement par le bouton dédié.
+    r = c.post("/espace/pilote/photos/cover/supprimer", data={"photo": second}, follow_redirects=True)
+    assert "Photo supprimée." in r.data.decode()
     assert not os.path.exists(os.path.join(UPLOAD_DIR, second[8:]))
     assert "/static/img/preset/couvertures/" in client.get(f"/pilotes/{u['id']}").data.decode()
 
@@ -144,7 +157,7 @@ def test_images_toutes_faites(make_user, auth_client, app_ctx, client):
     r = c.post("/espace/pilote/couverture/modele", data={"preset": "lac"}, follow_redirects=True)
     assert "Image enregistrée." in r.data.decode()
     assert db.fetchone("SELECT cover_path FROM users WHERE id=?", (u["id"],))["cover_path"] == presets.cover_path("lac")
-    assert not os.path.exists(os.path.join(UPLOAD_DIR, uploaded[8:]))   # l'ancienne photo part
+    assert os.path.exists(os.path.join(UPLOAD_DIR, uploaded[8:]))   # l'ancienne photo reste
     c.post("/espace/pilote/couverture/modele", data={"preset": "../../etc"})
     assert db.fetchone("SELECT cover_path FROM users WHERE id=?", (u["id"],))["cover_path"] == presets.cover_path("lac")
 
@@ -202,3 +215,19 @@ def test_fetch_avatar_refuse_un_autre_hote(monkeypatch):
     calls = []
     monkeypatch.setattr(aubemail_client.requests, "get", lambda url, **kw: calls.append(url) or R())
     assert aubemail_client.fetch_avatar("x", 1000) is None and len(calls) == 1
+
+
+def test_mes_photos_cloisonnees(make_user, auth_client, app_ctx):
+    """On ne remet ni ne supprime la photo de quelqu'un d'autre, ni un chemin fabriqué."""
+    import db
+    a = make_user("photos_a", role="pilot")
+    b = make_user("photos_b", role="pilot")
+    _upload(auth_client(a["id"]))
+    rel_a = db.fetchone("SELECT cover_path FROM users WHERE id=?", (a["id"],))["cover_path"]
+    cb = auth_client(b["id"])
+    for bad in (rel_a, "uploads/../aubepilot.db", "../x"):
+        cb.post("/espace/pilote/photos/cover/remettre", data={"photo": bad})
+        cb.post("/espace/pilote/photos/cover/supprimer", data={"photo": bad})
+    assert db.fetchone("SELECT cover_path FROM users WHERE id=?", (b["id"],))["cover_path"] is None
+    assert os.path.exists(os.path.join(UPLOAD_DIR, rel_a[8:]))
+    assert cb.post("/espace/pilote/photos/autre/remettre", data={"photo": "x"}).status_code == 404

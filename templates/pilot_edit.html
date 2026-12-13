@@ -4,6 +4,7 @@
 {% block content %}
 <span class="fond-aube-doux" hidden></span>{# fond d’aube derrière la page, cf. style.css #}
 {% from "_upload.html" import dropzone, upload_attrs with context %}
+{% from "_photo_picker.html" import photo_picker with context %}
 
 <div class="row-between" style="align-items: end; gap: 12px; flex-wrap: wrap; margin-bottom: 18px;">
   <h1 style="margin: 0;">{{ t('tpl.mon_profil_pilote') }}</h1>
@@ -29,89 +30,72 @@
 </nav>
 
 <div class="tab-panel" id="t-medias" data-tab="medias" role="tabpanel" aria-labelledby="tab-medias">
-{# ===== Photo de profil ===== #}
-<section class="card">
+{# ===== Photo de profil : la photo actuelle, en ajouter une, ou en choisir une ===== #}
+<section class="card photo-card" id="photo-profil">
   <span class="eyebrow">{{ t('tpl.photo_de_profil') }}</span>
-  <div class="avatar-uploader">
-    {# La photo de la fiche est celle choisie ici, rien d'autre (plus de photo
-       AubeMail appliquee d'office depuis le 2026-12-12 : bouton plus bas). #}
+  <div class="photo-current">
     {% if profile.avatar_path %}
-      <img class="avatar-frame"
-           src="{{ thumb(profile.avatar_path, 320) }}"
+      <img class="avatar-frame" src="{{ thumb(profile.avatar_path, 320) }}"
            alt="{{ t('tpl.avatar_de') }} {{ current_user.full_name }}">
     {% else %}
-      <div class="avatar-frame placeholder">
-        {{ current_user.full_name[:1] }}
-      </div>
+      <div class="avatar-frame placeholder" aria-hidden="true">{{ current_user.full_name[:1] }}</div>
     {% endif %}
-    <div class="uploader-body">
-      <p class="muted" style="margin: 0 0 10px;">{{ t('preset.avatar_intro') }}</p>
-      <form method="post" action="{{ url_for('pilot_upload_avatar') }}" enctype="multipart/form-data" {{ upload_attrs() }}>
-        {{ csrf_input() }}
-        {{ dropzone('avatar', accept='image/jpeg,image/png,image/webp', hint=t('tpl.photo_locale_jpg_png_webp_max')) }}
-        <button class="ghost" type="submit">{{ t('tpl.televerser') }}</button>
-      </form>
-      {% if profile.avatar_path %}
-      <form method="post" action="{{ url_for('pilot_delete_avatar') }}" style="margin-top: 8px;" data-confirm="{{ t('tpl.retirer_la_photo_locale') }}">
-        {{ csrf_input() }}
-        <button class="ghost danger" type="submit">{{ t('tpl.retirer_la_photo_locale_2') }}</button>
-      </form>
-      {% endif %}
-      {# Avatars tout faits (presets.py) : metier pour une personne, batiments pour une organisation. #}
-      <form method="post" action="{{ url_for('pilot_choose_avatar') }}" class="preset-picker" style="margin-top: 14px;">
-        {{ csrf_input() }}
-        <p class="muted" style="margin: 0 0 8px;">{{ t('preset.avatar_choose') }}</p>
-        <div class="preset-grid avatars">
-          {% for name, path in preset_avatars %}
-          <button type="submit" name="preset" value="{{ name }}" class="preset-btn{% if profile.avatar_path == path %} is-on{% endif %}"
-                  aria-label="{{ t('preset.choose') }} {{ loop.index }}" title="{{ t('preset.choose') }}"{% if profile.avatar_path == path %} aria-pressed="true"{% endif %}>
-            <img src="{{ thumb(path, 160) }}" alt="" width="56" height="56" loading="lazy">
-          </button>
-          {% endfor %}
-        </div>
-      </form>
-      {# Photo AubeMail : seulement si la personne la demande (copiee une fois, puis locale). #}
-      <form method="post" action="{{ url_for('pilot_avatar_from_aubemail') }}" style="margin-top: 12px;">
-        {{ csrf_input() }}
-        <button class="ghost" type="submit">{{ t('preset.aubemail_use') }}</button>
-      </form>
+    <div class="photo-current-body">
+      <p class="muted">{{ t('preset.avatar_intro') }}</p>
+      <div class="photo-actions">
+        <form method="post" action="{{ url_for('pilot_avatar_from_aubemail') }}">
+          {{ csrf_input() }}
+          <button class="ghost" type="submit">{{ t('preset.aubemail_use') }}</button>
+        </form>
+        {% if profile.avatar_path %}
+        <form method="post" action="{{ url_for('pilot_delete_avatar') }}" data-confirm="{{ t('tpl.retirer_la_photo_locale') }}">
+          {{ csrf_input() }}
+          <button class="ghost" type="submit">{{ t('tpl.retirer_la_photo_locale_2') }}</button>
+        </form>
+        {% endif %}
+      </div>
     </div>
   </div>
+
+  <div class="photo-group">
+    <h3 class="photo-group-title">{{ t('preset.add_photo') }}</h3>
+    <form method="post" action="{{ url_for('pilot_upload_avatar') }}" enctype="multipart/form-data" {{ upload_attrs() }}>
+      {{ csrf_input() }}
+      {{ dropzone('avatar', accept='image/jpeg,image/png,image/webp', hint=t('tpl.photo_locale_jpg_png_webp_max')) }}
+      <button class="ghost" type="submit">{{ t('tpl.televerser') }}</button>
+    </form>
+  </div>
+
+  {{ photo_picker('avatar', my_avatars, preset_avatars, profile.avatar_path,
+                  url_for('pilot_choose_avatar'), t('preset.avatar_choose'), 160, round=True) }}
 </section>
 
-{# ===== Image de couverture : bandeau paysage en haut de la fiche ===== #}
-<section class="card" id="couverture">
+{# ===== Image de couverture : meme principe, bandeau paysage en haut de la fiche ===== #}
+<section class="card photo-card" id="couverture">
   <span class="eyebrow">{{ t('tpl.image_de_couverture') }}</span>
   <p class="muted" style="margin: 8px 0 12px;">{{ t('tpl.couverture_intro') }}</p>
-  <div class="cover-uploader">
-    {% set _cover = profile.cover_path or default_cover(current_user.id) %}
-    <img class="cover-frame" src="{{ thumb(_cover, 1280) }}"
-         alt="{{ t('tpl.couverture_de') }} {{ current_user.full_name }}">
-    {% if not profile.cover_path %}<p class="muted" style="margin: 6px 0 0; font-size: 13px;">{{ t('preset.cover_default_note') }}</p>{% endif %}
-    <form method="post" action="{{ url_for('pilot_upload_cover') }}" enctype="multipart/form-data" {{ upload_attrs() }} style="margin-top: 12px;">
+  {% set _cover = profile.cover_path or default_cover(current_user.id) %}
+  <img class="cover-frame" src="{{ thumb(_cover, 1280) }}"
+       alt="{{ t('tpl.couverture_de') }} {{ current_user.full_name }}">
+  {% if not profile.cover_path %}<p class="muted" style="margin: 6px 0 0; font-size: 13px;">{{ t('preset.cover_default_note') }}</p>{% endif %}
+  {% if profile.cover_path %}
+  <form method="post" action="{{ url_for('pilot_delete_cover') }}" class="photo-actions" data-confirm="{{ t('tpl.retirer_la_couverture') }}">
+    {{ csrf_input() }}
+    <button class="ghost" type="submit">{{ t('tpl.retirer_la_couverture_2') }}</button>
+  </form>
+  {% endif %}
+
+  <div class="photo-group">
+    <h3 class="photo-group-title">{{ t('preset.add_photo') }}</h3>
+    <form method="post" action="{{ url_for('pilot_upload_cover') }}" enctype="multipart/form-data" {{ upload_attrs() }}>
       {{ csrf_input() }}
       {{ dropzone('cover', accept='image/jpeg,image/png,image/webp', hint=t('tpl.couverture_format', mb=max_cover_mb)) }}
       <button class="ghost" type="submit">{{ t('tpl.televerser') }}</button>
     </form>
-    {% if profile.cover_path %}
-    <form method="post" action="{{ url_for('pilot_delete_cover') }}" style="margin-top: 8px;" data-confirm="{{ t('tpl.retirer_la_couverture') }}">
-      {{ csrf_input() }}
-      <button class="ghost danger" type="submit">{{ t('tpl.retirer_la_couverture_2') }}</button>
-    </form>
-    {% endif %}
-    <form method="post" action="{{ url_for('pilot_choose_cover') }}" class="preset-picker" style="margin-top: 16px;">
-      {{ csrf_input() }}
-      <p class="muted" style="margin: 0 0 8px;">{{ t('preset.cover_choose') }}</p>
-      <div class="preset-grid covers">
-        {% for name, path in preset_covers %}
-        <button type="submit" name="preset" value="{{ name }}" class="preset-btn{% if profile.cover_path == path %} is-on{% endif %}"
-                aria-label="{{ t('preset.choose') }} {{ loop.index }}" title="{{ t('preset.choose') }}"{% if profile.cover_path == path %} aria-pressed="true"{% endif %}>
-          <img src="{{ thumb(path, 640) }}" alt="" width="192" height="60" loading="lazy">
-        </button>
-        {% endfor %}
-      </div>
-    </form>
   </div>
+
+  {{ photo_picker('cover', my_covers, preset_covers, profile.cover_path,
+                  url_for('pilot_choose_cover'), t('preset.cover_choose'), 640) }}
 </section>
 
 {# ===== Realisations : la galerie publique du pilote ===== #}

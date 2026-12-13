@@ -4156,6 +4156,79 @@ def list_portfolio_items(pilot_user_id: int) -> list:
     return [dict(r) for r in rows]
 
 
+# ---------------------------------------------------------------------------
+# Mes photos : historique des photos de profil et des couvertures (2026-12-12)
+# ---------------------------------------------------------------------------
+# Regle de Nicolas : une photo televersee n'est jamais effacee quand on en met
+# une autre (photo AubeMail, avatar tout fait, nouvelle photo). Elle reste dans
+# « Mes photos » et se remet en un clic ; seule la personne la supprime (bouton
+# dedie) ou la suppression du compte (_remove_user_uploads). Au-dela de
+# PHOTO_HISTORY_MAX par sorte, les plus anciennes non affichees partent (disque).
+PHOTO_KINDS = {"avatar": "avatar_u{}_", "cover": "cover_u{}_"}
+PHOTO_HISTORY_MAX = 20
+_PHOTO_NAME_RE = re.compile(r"^(avatar|cover)_u(\d+)_(\d+)\.(jpg|jpeg|png|webp)$")
+
+
+def photo_history(user_id: int, kind: str) -> list:
+    """Photos televersees de la personne pour `kind` ('avatar' ou 'cover'),
+    chemins 'uploads/...' de la plus recente a la plus ancienne."""
+    from config import UPLOAD_DIR
+    prefix = PHOTO_KINDS[kind].format(int(user_id))
+    try:
+        names = [n for n in os.listdir(UPLOAD_DIR)
+                 if n.startswith(prefix) and _PHOTO_NAME_RE.match(n)
+                 and os.path.isfile(os.path.join(UPLOAD_DIR, n))]
+    except OSError:
+        return []
+    names.sort(key=lambda n: int(_PHOTO_NAME_RE.match(n).group(3)), reverse=True)
+    return ["uploads/" + n for n in names]
+
+
+def own_photo(user_id: int, kind: str, rel: str) -> Optional[str]:
+    """`rel` s'il fait bien partie des photos de la personne, sinon None
+    (jamais le fichier de quelqu'un d'autre ni un chemin fabrique)."""
+    return rel if rel in photo_history(user_id, kind) else None
+
+
+def _current_photo(user_id: int, kind: str) -> Optional[str]:
+    col = "avatar_path" if kind == "avatar" else "cover_path"
+    row = db.fetchone(f"SELECT {col} FROM users WHERE id=?", (user_id,))
+    return row[col] if row else None
+
+
+def trim_photo_history(user_id: int, kind: str) -> int:
+    """Garde les PHOTO_HISTORY_MAX plus recentes (et toujours celle affichee)."""
+    from config import UPLOAD_DIR
+    current = _current_photo(user_id, kind)
+    removed = 0
+    for rel in photo_history(user_id, kind)[PHOTO_HISTORY_MAX:]:
+        if rel == current:
+            continue
+        try:
+            os.remove(os.path.join(UPLOAD_DIR, rel[len("uploads/"):]))
+            thumbs.remove(rel)
+            removed += 1
+        except OSError:
+            pass
+    return removed
+
+
+def delete_own_photo(user_id: int, kind: str, rel: str) -> bool:
+    """Supprime pour de bon une photo de la personne (bouton « Supprimer »).
+    Si c'etait la photo affichee, la fiche revient a l'initiale / au paysage."""
+    from config import UPLOAD_DIR
+    if not own_photo(user_id, kind, rel):
+        return False
+    if _current_photo(user_id, kind) == rel:
+        (clear_user_avatar if kind == "avatar" else clear_user_cover)(user_id)
+    try:
+        os.remove(os.path.join(UPLOAD_DIR, rel[len("uploads/"):]))
+    except OSError:
+        return False
+    thumbs.remove(rel)
+    return True
+
+
 def portfolio_cover(pilot_user_id: int) -> Optional[str]:
     """Chemin media de la premiere PHOTO du portfolio, ou None.
 
