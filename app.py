@@ -3035,14 +3035,14 @@ def pilot_insurance():
         ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
         if ext not in ALLOWED_DOC_EXT:
             flash(i18n.t("fl.insurance_bad_format", getattr(g, "lang", i18n.DEFAULT)), "error")
-            return redirect(url_for("pilot_edit") + "#assurance")
+            return redirect(url_for("pilot_edit") + "#attestation")
         safe = f"u{user['id']}_rc_{int(time.time())}.{ext}"
         f.save(os.path.join(UPLOAD_DIR, safe))
         doc_path = f"uploads/{safe}"
     profile = services.get_pilot_profile(user["id"]) or {}
     if not doc_path and not profile.get("insurance_document_path"):
         flash(i18n.t("fl.insurance_missing", getattr(g, "lang", i18n.DEFAULT)), "error")
-        return redirect(url_for("pilot_edit") + "#assurance")
+        return redirect(url_for("pilot_edit") + "#attestation")
     services.submit_insurance(
         user["id"],
         company=request.form.get("insurance_company") or "",
@@ -3052,7 +3052,7 @@ def pilot_insurance():
     )
     flash(i18n.t("fl.insurance_received", getattr(g, "lang", i18n.DEFAULT)), "success")
     _ping_index([f"/pilotes/{user['id']}"])
-    return redirect(url_for("pilot_edit") + "#assurance")
+    return redirect(url_for("pilot_edit") + "#attestation")
 
 
 @app.route("/pilotes/<int:user_id>/assurance/document")
@@ -3629,7 +3629,7 @@ def pilot_drone_photo(drone_id):
         flash(i18n.t("fl.drone_photo_updated", getattr(g, "lang", i18n.DEFAULT)), "success")
     else:
         abort(403)
-    return redirect(url_for("pilot_edit") + "#flotte")
+    return redirect(url_for("pilot_edit") + "#t-flotte")
 
 
 @app.route("/espace/pilote/drone/<int:drone_id>/supprimer", methods=["POST"])

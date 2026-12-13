@@ -25,14 +25,14 @@
   }
 
   function fromHash() {
-    var h = decodeURIComponent((location.hash || "").slice(1));
+    var h = location.hash.slice(1);
     if (!h) return false;
     var el = document.getElementById(h);
     if (!el) return false;
     var panel = el.classList.contains("tab-panel") ? el : el.closest(".tab-panel");
     if (!panel) return false;
     activate(panel.dataset.tab);
-    if (el !== panel) setTimeout(function () { el.scrollIntoView({ block: "start" }); }, 0);
+    requestAnimationFrame(function () { el.scrollIntoView({ block: "start" }); });
     return true;
   }
 
@@ -53,11 +53,9 @@
   });
   window.addEventListener("hashchange", fromHash);
 
-  if (!fromHash()) {
-    var last = null;
-    try { last = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {}
-    activate(last || "profil");
-  }
+  var last = null;
+  try { last = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {}
+  if (!fromHash()) activate(last || "profil");
 
   // Revenir sur le meme onglet apres un envoi (le serveur renvoie sur la page).
   document.addEventListener("submit", function (e) {

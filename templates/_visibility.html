@@ -3,17 +3,17 @@
    c'est pour ça que le libellé dit ce que le point DÉBLOQUE. #}
 {% set fr = (lang == 'fr') %}
 {% set LINKS = {
-  'location': url_for('pilot_edit') ~ '#t-profil', 'city': url_for('pilot_edit') ~ '#t-profil',
-  'specialties': url_for('pilot_edit') ~ '#specialites', 'available': url_for('pilot_edit') ~ '#t-profil',
-  'headline': url_for('pilot_edit') ~ '#presentation', 'bio': url_for('pilot_edit') ~ '#presentation',
+  'location': url_for('pilot_edit') ~ '#position', 'city': url_for('pilot_edit') ~ '#ville',
+  'specialties': url_for('pilot_edit') ~ '#specialites', 'available': url_for('pilot_edit') ~ '#disponibilite',
+  'headline': url_for('pilot_edit') ~ '#accroche', 'bio': url_for('pilot_edit') ~ '#bio',
   'avatar': url_for('pilot_edit') ~ '#t-medias',
   'certification': url_for('pilot_edit') ~ '#t-brevets', 'certification_document': url_for('pilot_edit') ~ '#t-brevets',
-  'certification_verified': url_for('pilot_edit') ~ '#t-brevets', 'insurance': url_for('pilot_edit') ~ '#assurance',
-  'drone': url_for('pilot_edit') ~ '#t-flotte', 'rate': url_for('pilot_packages'),
+  'certification_verified': url_for('pilot_edit') ~ '#t-brevets', 'insurance': url_for('pilot_edit') ~ '#attestation',
+  'drone': url_for('pilot_edit') ~ '#t-flotte', 'rate': url_for('pilot_edit') ~ '#tarifs',
   'portfolio': url_for('pilot_portfolio'), 'payouts': url_for('stripe_onboard'),
   'deliverables': url_for('pilot_edit') ~ '#livrables', 'links': url_for('pilot_edit') ~ '#liens',
 } %}
-{% set todo = vis['items'] | rejectattr('ok') | list %}
+{% set todo = vis['items'] | rejectattr('ok') | sort(attribute='blocking', reverse=true) | list %}
 
 <section class="visibility-block" aria-labelledby="vis-title">
   <div class="row-between" style="align-items: baseline; gap: 12px; flex-wrap: wrap;">
@@ -30,15 +30,24 @@
   {% endif %}
 
   {% if todo %}
+  {% macro steps(items) %}
   <ul class="vis-list">
-    {% for it in todo %}
-        <li class="{{ 'blocking' if it.blocking else '' }}">
+    {% for it in items %}
+    <li class="{{ 'blocking' if it.blocking else '' }}">
       <a href="{{ LINKS.get(it.key, url_for('pilot_edit')) }}">{{ t('tpl.vis_' ~ it.key ~ '_title') }} →</a>
       <span class="muted small">{{ t('tpl.vis_' ~ it.key ~ '_why') }}</span>
       {% if it.blocking %}<span class="tag tag-urgent" title="{{ t('vis.blocking') }}">{{ t('tpl.bloquant') }}</span>{% endif %}
     </li>
     {% endfor %}
   </ul>
+  {% endmacro %}
+  {{ steps(todo[:3]) }}
+  {% if todo|length > 3 %}
+  <details class="vis-more">
+    <summary>{{ t('common.see_all') }} ({{ todo|length }})</summary>
+    {{ steps(todo[3:]) }}
+  </details>
+  {% endif %}
   {% else %}
   <p class="muted">{{ t('vis.done') }}</p>
   {% endif %}

@@ -89,7 +89,7 @@
           {% if not p.is_active %} · {{ t('tpl.masque') }}{% endif %}
         </div>
       </div>
-      {% if p.price %}<div class="price big">{{ p.price|int }} <span class="cur">{{ p.currency }}</span></div>
+      {% if p.price %}<div class="price big">{{ p.price|money }} <span class="cur">{{ p.currency }}</span></div>
       {% else %}<div class="price big" style="font-size: 1.1rem;">{{ t('tpl.sur_devis_2') }}</div>{% endif %}
     </div>
 

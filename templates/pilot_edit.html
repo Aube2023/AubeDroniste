@@ -19,21 +19,16 @@
    arrive ici veut savoir quoi faire, pas parcourir dix champs. #}
 {% if vis and vis['total'] %}{% include "_visibility.html" %}{% endif %}
 
-{% set share_url = canonical_base ~ url_for('pilot_detail', user_id=current_user.id, lang=none) %}
-{% set share_text = profile.headline or current_user.full_name %}
-{% set share_hint = t('share.own_hint') %}
-{% include "_share.html" %}
-
 {# Onglets (static/js/profile-tabs.js) : sans JavaScript, tout reste affiche. #}
 <nav class="ptabs" role="tablist" aria-label="{{ t('tpl.mon_profil_pilote') }}">
-  <a href="#t-profil" role="tab" data-tab="profil">{{ t('plus.tab_profile') }}</a>
-  <a href="#t-medias" role="tab" data-tab="medias">{{ t('plus.tab_media') }}</a>
-  <a href="#t-paiement" role="tab" data-tab="paiement">{{ t('plus.tab_payment') }}</a>
-  <a href="#t-brevets" role="tab" data-tab="brevets">{{ t('plus.tab_licences') }}</a>
-  <a href="#t-flotte" role="tab" data-tab="flotte">{{ t('plus.tab_fleet') }}</a>
+  <a href="#t-profil" role="tab" id="tab-profil" aria-controls="t-profil" data-tab="profil">{{ t('plus.tab_profile') }}</a>
+  <a href="#t-medias" role="tab" id="tab-medias" aria-controls="t-medias" data-tab="medias">{{ t('plus.tab_media') }}</a>
+  <a href="#t-paiement" role="tab" id="tab-paiement" aria-controls="t-paiement" data-tab="paiement">{{ t('plus.tab_payment') }}</a>
+  <a href="#t-brevets" role="tab" id="tab-brevets" aria-controls="t-brevets" data-tab="brevets">{{ t('plus.tab_licences') }}</a>
+  <a href="#t-flotte" role="tab" id="tab-flotte" aria-controls="t-flotte" data-tab="flotte">{{ t('plus.tab_fleet') }}</a>
 </nav>
 
-<div class="tab-panel" id="t-medias" data-tab="medias" role="tabpanel">
+<div class="tab-panel" id="t-medias" data-tab="medias" role="tabpanel" aria-labelledby="tab-medias">
 {# ===== Photo de profil ===== #}
 <section class="card">
   <span class="eyebrow">{{ t('tpl.photo_de_profil') }}</span>
@@ -130,7 +125,7 @@
 
 </div>{# /t-medias #}
 
-<div class="tab-panel" id="t-paiement" data-tab="paiement" role="tabpanel">
+<div class="tab-panel" id="t-paiement" data-tab="paiement" role="tabpanel" aria-labelledby="tab-paiement">
 {# ===== Encaissement ===== #}
 {% if stripe_connect_enabled %}
 {% set stripe_ready = profile.stripe_charges_enabled and profile.stripe_payouts_enabled %}
@@ -206,7 +201,7 @@
 
 </div>{# /t-paiement #}
 
-<div class="tab-panel" id="t-profil" data-tab="profil" role="tabpanel">
+<div class="tab-panel" id="t-profil" data-tab="profil" role="tabpanel" aria-labelledby="tab-profil">
 <form method="post" class="card" id="profile-form">
         {{ csrf_input() }}
   <input type="hidden" name="profile_form" value="1">
@@ -240,10 +235,10 @@
         <optgroup label="{{ t('country.all') }}">{% for c, label in country_options(countries|reject('in', featured_countries)) %}<option value="{{ c }}"{% if _cur == c %} selected{% endif %}>{{ label }}</option>{% endfor %}</optgroup>
       </select>
     </label>
-    <label>{{ t('tpl.ville') }}<input name="city" value="{{ profile.city or '' }}"></label>
-    <input type="hidden" name="lat" value="{{ profile.lat or '' }}">
-    <input type="hidden" name="lng" value="{{ profile.lng or '' }}">
-    <label>{{ t('tpl.position_gps') }} <span class="muted">({{ t('tpl.visibilite_autour_de_moi_alertes_mission') }})</span>
+    <label>{{ t('tpl.ville') }}<input name="city" id="ville" value="{{ profile.city or '' }}"></label>
+    <input type="hidden" name="lat" value="{{ profile.lat if profile.lat is not none else '' }}">
+    <input type="hidden" name="lng" value="{{ profile.lng if profile.lng is not none else '' }}">
+    <label id="position">{{ t('tpl.position_gps') }} <span class="muted">({{ t('tpl.visibilite_autour_de_moi_alertes_mission') }})</span>
       <button type="button" class="ghost" data-action="use-location" style="margin-top:6px">📍 {{ t('tpl.utiliser_ma_position_actuelle') }}</button>
     </label>
   </div>
@@ -253,10 +248,10 @@
   <p class="form-hint">{{ t('tpl.affichee_en_en_tete_de_vos') }}</p>
   <label>{{ t('tpl.courriel_de_compagnie_public') }}<input name="business_email" type="email" value="{{ profile.business_email or '' }}" maxlength="160" placeholder="{{ t('tpl.ex_contact_skyvisiondrone_ca') }}"></label>
   <p class="form-hint">{{ t('tpl.affiche_sur_votre_fiche_publique_pour') }}</p>
-  <label>{{ t('tpl.accroche_courte') }}<input name="headline" value="{{ profile.headline or '' }}" maxlength="120" placeholder="{{ t('tpl.ex_prises_de_vue_aeriennes_inspections') }}"></label>
-  <label>{{ t('tpl.bio') }}<textarea name="bio" rows="4">{{ profile.bio or '' }}</textarea></label>
+  <label>{{ t('tpl.accroche_courte') }}<input name="headline" id="accroche" value="{{ profile.headline or '' }}" maxlength="120" placeholder="{{ t('tpl.ex_prises_de_vue_aeriennes_inspections') }}"></label>
+  <label>{{ t('tpl.bio') }}<textarea name="bio" id="bio" rows="4">{{ profile.bio or '' }}</textarea></label>
 
-  <h2>{{ t('tpl.tarifs_disponibilite') }}</h2>
+  <h2 id="tarifs">{{ t('tpl.tarifs_disponibilite') }}</h2>
   <div class="grid-3">
     <label>{{ t('tpl.annees_d_experience') }}<input name="years_experience" type="number" min="0" value="{{ profile.years_experience or 0 }}"></label>
     <label>{{ t('tpl.tarif_horaire') }}<input name="hourly_rate" type="number" step="0.01" value="{{ profile.hourly_rate or '' }}"></label>
@@ -266,11 +261,11 @@
         {% for c in currencies %}<option value="{{ c }}" {% if profile.p_currency==c %}selected{% endif %}>{{ c }}</option>{% endfor %}
       </select>
     </label>
-    <label>{{ t('tpl.rayon_de_deplacement_km') }}<input name="travel_radius_km" type="number" min="0" value="{{ profile.travel_radius_km or 50 }}"></label>
+    <label>{{ t('tpl.rayon_de_deplacement_km') }}<input name="travel_radius_km" type="number" min="0" value="{{ profile.travel_radius_km if profile.travel_radius_km is not none else 50 }}"></label>
     <label>{{ t('tpl.langues') }}<input name="languages" value="{{ profile.languages or '' }}" placeholder="fr,ar,en"></label>
   </div>
   <div class="grid-3">
-    <label class="check"><input type="checkbox" name="is_available" value="1" {% if profile.is_available %}checked{% endif %}> {{ t('tpl.disponible') }}</label>
+    <label class="check"><input type="checkbox" name="is_available" id="disponibilite" value="1" {% if profile.is_available %}checked{% endif %}> {{ t('tpl.disponible') }}</label>
     <label class="check"><input type="checkbox" name="accepts_remote" value="1" {% if profile.accepts_remote %}checked{% endif %}> {{ t('tpl.missions_hors_zone') }}</label>
     <label class="check"><input type="checkbox" name="accepts_urgent" value="1" {% if profile.accepts_urgent %}checked{% endif %}> {{ t('tpl.missions_urgentes') }}</label>
   </div>
@@ -355,16 +350,12 @@
   <label>{{ t('tpl.url_portfolio') }}<input name="portfolio_url" type="url" value="{{ profile.portfolio_url or '' }}" placeholder="https://…"></label>
 
   <div class="save-bar">
-    <span class="muted small">
-      {{ t('tpl.cliquez_sur') }} <strong>{{ t('tpl.enregistrer_le_profil') }}</strong> {{ t('tpl.pour_sauvegarder_vos_modifications') }}
-      {{ t('tpl.le_bloc') }} <em>{{ t('tpl.ajouter_une_formation') }}</em> {{ t('tpl.ci_dessous_est_independant') }}
-    </span>
     <button class="cta" type="submit">{{ t('tpl.enregistrer_le_profil') }}</button>
   </div>
 </form>
 </div>{# /t-profil #}
 
-<div class="tab-panel" id="t-brevets" data-tab="brevets" role="tabpanel">
+<div class="tab-panel" id="t-brevets" data-tab="brevets" role="tabpanel" aria-labelledby="tab-brevets">
 <section>
   <div class="card">
     <h2>{{ t('tpl.mes_formations_licences') }}</h2>
@@ -391,7 +382,7 @@
 
     {# ---- Attestation RC pro : depot + etat du controle ---- #}
     {% set ins = insurance_state %}
-    <h3 style="margin-top: 28px;">{{ t('tpl.attestation_d_assurance') }}</h3>
+    <h3 id="attestation" style="margin-top: 28px;">{{ t('tpl.attestation_d_assurance') }}</h3>
     {% if ins.status == 'verified' and not ins.is_expired %}
       <p><span class="tag tag-ok">{{ t('tpl.verifiee') }}</span>
         {% if profile.insurance_expires_at %} · {{ t('tpl.valide_jusqu_au') }} {{ profile.insurance_expires_at }}{% endif %}</p>
@@ -485,7 +476,7 @@
 </section>
 </div>{# /t-brevets #}
 
-<div class="tab-panel" id="t-flotte" data-tab="flotte" role="tabpanel">
+<div class="tab-panel" id="t-flotte" data-tab="flotte" role="tabpanel" aria-labelledby="tab-flotte">
 <section>
   <div class="card">
     <h2>{{ t('tpl.mes_drones') }}</h2>
@@ -587,6 +578,11 @@
 </section>
 </div>{# /t-flotte #}
 
+{% set share_url = canonical_base ~ url_for('pilot_detail', user_id=current_user.id, lang=none) %}
+{% set share_text = profile.headline or current_user.full_name %}
+{% set share_hint = t('share.own_hint') %}
+{% include "_share.html" %}
+
 {% endblock %}
 {% block scripts %}
 <script src="{{ url_for('static', filename='js/profile-tabs.js') }}" defer></script>
@@ -610,9 +606,10 @@ function removeTerritory(btn) {
   // Garde au moins une ligne (vide) pour permettre l'ajout
   if (wrap.children.length <= 1) {
     row.querySelectorAll('input').forEach(function (i) { i.value = ''; });
-    return;
+  } else {
+    row.remove();
   }
-  row.remove();
+  wrap.dispatchEvent(new Event('change', { bubbles: true }));
 }
 
 // Cablage sans gestionnaires inline (CSP a nonce). La delegation sur

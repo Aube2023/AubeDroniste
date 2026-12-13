@@ -1705,15 +1705,8 @@ body:has(.fond-aube) .wizard { box-shadow: 0 18px 50px rgba(20, 22, 40, .14); }
   background: linear-gradient(90deg, var(--amber) 0%, var(--amber) 30%, transparent 30%, transparent 32%, var(--amber) 32%, var(--amber) 70%, transparent 70%, transparent 73%, var(--amber) 73%);
   opacity: .85;
 }
-.flightbook-hero::after {
-  content: "CARNET DE VOL"; position: absolute;
-  top: 14px; inset-inline-end: 24px;
-  font: 700 10px/1 var(--mono); letter-spacing: .28em;
-  color: var(--ink-dim);
-}
-
 .flightbook-band {
-  display: grid; grid-template-columns: auto 1fr; gap: 28px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px;
   padding: 36px 32px 28px;
   align-items: start;
 }
@@ -1727,6 +1720,23 @@ body:has(.fond-aube) .wizard { box-shadow: 0 18px 50px rgba(20, 22, 40, .14); }
   font-size: clamp(2.2rem, 4.4vw, 3.6rem);
   margin: 0 0 6px;
 }
+.flightbook-identity { min-width: 0; overflow-wrap: anywhere; }
+.profile-badges { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.profile-headline, .profile-bio {
+  max-width: 65ch; font: 1.15rem/1.55 var(--serif); color: var(--ink-soft);
+}
+.profile-headline { margin: 12px 0; }
+.profile-bio { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.profile-sections {
+  display: flex; flex-wrap: wrap; gap: 2px 8px; margin: -6px 0 20px;
+  padding-block: 4px; border-block: 1px solid var(--rule);
+}
+.profile-sections a {
+  display: inline-flex; align-items: center; min-height: 44px; padding-inline: 10px;
+  color: var(--ink-soft); font-weight: 600; text-decoration: none;
+}
+.profile-sections a:hover, .profile-sections a:focus-visible { color: var(--ink); text-decoration: underline; }
+.profile-sections ~ [id] { scroll-margin-block-start: 96px; }
 .flightbook-band .loc {
   font: 500 12px/1.4 var(--mono); letter-spacing: .12em;
   color: var(--ink-dim); text-transform: uppercase;
@@ -1745,10 +1755,6 @@ body:has(.fond-aube) .wizard { box-shadow: 0 18px 50px rgba(20, 22, 40, .14); }
   display: block; width: 100%; height: 100%;
   object-fit: cover; cursor: zoom-in;
 }
-.flightbook-hero.has-cover::after {
-  color: #fff; background: rgba(0, 0, 0, .45);
-  padding: 6px 10px; border-radius: 999px; top: 12px;
-}
 .flightbook-hero.has-cover .flightbook-band { padding-top: 16px; }
 .flightbook-hero.has-cover .flightbook-band .avatar {
   margin-top: -64px;
@@ -1763,7 +1769,6 @@ body:has(.fond-aube) .wizard { box-shadow: 0 18px 50px rgba(20, 22, 40, .14); }
 /* Telephone : photo au-dessus, texte sur toute la largeur. En deux colonnes,
    le nom, les reperes et les boutons tenaient dans 160 px. */
 @media (max-width: 600px) {
-  .flightbook-hero::after { inset-inline-end: 14px; }
   .flightbook-band { grid-template-columns: 1fr; gap: 14px; padding: 30px 18px 22px; }
   .flightbook-hero.has-cover .flightbook-band { padding-top: 0; }
   .flightbook-band .avatar { width: 88px; height: 88px; font-size: 40px; }
@@ -1784,7 +1789,6 @@ body:has(.fond-aube) .wizard { box-shadow: 0 18px 50px rgba(20, 22, 40, .14); }
 .org-hero.kind-school { --org-1: #15803d; --org-2: #0d9488; }
 .org-hero.kind-shop { --org-1: #db2777; --org-2: #f97316; }
 .org-hero::before { background: linear-gradient(90deg, var(--org-1), var(--org-2)); opacity: 1; z-index: 1; }
-.org-hero::after { content: none; }
 .org-banner {
   width: 100%; aspect-ratio: 16 / 4; min-height: 120px; max-height: 220px;
   background:
@@ -3012,6 +3016,7 @@ html[lang="bn"] .eyebrow { font-size: 12.5px; }
 .vis-list li a { font-weight: 600; }
 .vis-list li.blocking a { color: var(--signal); }
 .vis-list li .small { flex: 1; min-width: 220px; }
+.vis-more summary { width: fit-content; padding-block: 10px; color: var(--ink-soft); cursor: pointer; font-weight: 600; }
 
 /* ---- Tuiles du cockpit : un seul chiffre par tuile, sa légende dessous ---- */
 .cockpit-tile .num-big .unit { font-size: 1.4rem; color: var(--ink-dim); margin-inline-start: 2px; }
@@ -3414,8 +3419,13 @@ form[data-drop-form].drag { outline: 2px dashed var(--amber); outline-offset: 2p
 .ptabs a.on { color: var(--amber); border-bottom-color: var(--amber); }
 .ptabs a.dirty::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--signal); vertical-align: middle; }
 .js-tabs .tab-panel[hidden] { display: none; }
-#profile-form .save-bar { position: sticky; bottom: 0; z-index: 4; background: var(--paper); border-top: 1px solid var(--rule); padding: 12px 0; }
-#profile-form.dirty .save-bar { box-shadow: 0 -6px 18px rgba(0,0,0,.08); }
+.tab-panel, .tab-panel [id] { scroll-margin-block-start: 130px; }
+#profile-form .save-bar { position: static; justify-content: flex-end; padding: 12px 0; }
+#profile-form.dirty .save-bar { position: sticky; box-shadow: 0 -6px 18px rgba(0,0,0,.08); }
+@media (max-width: 760px) {
+  #profile-form.dirty .save-bar { bottom: calc(74px + env(safe-area-inset-bottom)); }
+  #profile-form .save-bar button { width: 100%; }
+}
 .pf-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin-bottom: 14px; }
 .pf-thumb { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; border: 1px solid var(--rule); background: #111; }
 .pf-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }

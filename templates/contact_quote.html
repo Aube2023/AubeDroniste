@@ -34,7 +34,7 @@
         <select name="from_package_id" id="pkg-select">
           <option value="">{{ t('contact.quote_no_package') }}</option>
           {% for p in packages %}
-          <option value="{{ p.id }}" data-title="{{ p.title }}" data-desc="{{ p.description }}" data-type="{{ p.mission_type or '' }}" data-price="{{ p.price or '' }}" data-currency="{{ p.currency }}" data-duration="{{ p.duration_hours or '' }}" data-deliverables="{{ p.deliverables or '' }}"{% if form.get('from_package_id')|string == p.id|string %} selected{% endif %}>{{ p.title }}{% if p.price %} · {{ p.price|int }} {{ p.currency }}{% endif %}</option>
+          <option value="{{ p.id }}" data-title="{{ p.title }}" data-desc="{{ p.description }}" data-type="{{ p.mission_type or '' }}" data-price="{{ p.price or '' }}" data-currency="{{ p.currency }}" data-duration="{{ p.duration_hours or '' }}" data-deliverables="{{ p.deliverables or '' }}"{% if form.get('from_package_id')|string == p.id|string %} selected{% endif %}>{{ p.title }}{% if p.price %} · {{ p.price|money }} {{ p.currency }}{% endif %}</option>
           {% endfor %}
         </select>
       </label>

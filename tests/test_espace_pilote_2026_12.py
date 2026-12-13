@@ -271,3 +271,14 @@ def test_profil_en_onglets_et_tarif_des(make_user, auth_client, client, app_ctx)
                                   currency="CAD")
     page = client.get(f"/pilotes/{u['id']}").get_data(as_text=True)
     assert "dès" in page and "350.50" in page and 'id="forfaits"' in page
+    assert 'href="#forfaits"' in page and '>350.50 <span class="cur">CAD' in page
+
+
+def test_profil_conserve_latitude_et_rayon_a_zero(make_user, auth_client):
+    import services
+    u = make_user("profil_zero", role="pilot", lat=0, lng=15)
+    services.upsert_pilot_profile(u["id"], travel_radius_km=0)
+    assert "location" not in services.pilot_visibility(u["id"])["missing_blocking"]
+    page = auth_client(u["id"]).get("/espace/pilote").get_data(as_text=True)
+    assert 'name="lat" value="0.0"' in page
+    assert 'name="travel_radius_km" type="number" min="0" value="0"' in page

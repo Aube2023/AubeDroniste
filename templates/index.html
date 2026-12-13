@@ -103,7 +103,7 @@
       </div>
       <div class="foot">
         <span class="rating">{% if p.rating.count %}★ {{ '%.1f' % p.rating.avg }}{% endif %}</span>
-        <span>{% if p.hourly_rate %}{{ t('common.per_hour', amount=p.hourly_rate|int, currency=p.p_currency) }}{% else %}{{ t('common.no_quote') }}{% endif %}</span>
+        <span>{% if p.hourly_rate %}{{ t('common.per_hour', amount=p.hourly_rate|money, currency=p.p_currency) }}{% else %}{{ t('common.no_quote') }}{% endif %}</span>
       </div>
     </a>
     {% endfor %}

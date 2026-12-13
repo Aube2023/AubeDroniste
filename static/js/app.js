@@ -14,6 +14,7 @@ function useMyLocation() {
     const g = document.querySelector('input[name="lng"]');
     if (f) f.value = lat;
     if (g) g.value = lng;
+    if (f) f.dispatchEvent(new Event('change', { bubbles: true }));
     saveZone(lat, lng, null);
   }, function () {
     alert('Impossible d\'obtenir la position.');

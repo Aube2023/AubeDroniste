@@ -3,18 +3,21 @@
 {% set fr = (lang == 'fr') %}
 {% set is_school = (pilot.kind == 'school') %}
 {% set is_shop = (pilot.kind == 'shop') %}
+{% set is_company = (pilot.kind == 'company') %}
 {# Organisation (entreprise, école, boutique) : nom en clair et coordonnées
    publiques — elle VEUT être identifiée. Une boutique ne fait pas de missions :
    pas de flotte, pas de brevets, pas de devis. #}
 {% set is_org = pilot.kind in ('company', 'school', 'shop') %}
 {% set display_name = (pilot.business_name or pilot.full_name) if is_org else pilot.full_name %}
+{% set is_owner = current_user and current_user.id == pilot.id %}
+{% set show_fleet = not is_school and not is_shop and (not is_company or pilot.drones) %}
+{% set show_packages = packages and not is_shop %}
 {% block content %}
 {# Fiche d'organisation : nom de l'organisation (pas de la personne), logo carré,
    bandeau à la couleur du type, coordonnées en boutons ; les rubriques propres
    aux pilotes (brevets, flotte) n'apparaissent que si elles sont remplies. #}
-{% set is_company = (pilot.kind == 'company') %}
 {% set org_named = is_org and (pilot.business_name or '')|trim and (pilot.business_name or '')|trim != (pilot.full_name or '')|trim %}
-{% if is_org and not org_named and current_user and current_user.id == pilot.id %}
+{% if is_org and not org_named and is_owner %}
 <div class="alert org-nudge">
   <strong>{{ t('org.nudge_title') }}</strong>
   <p>{{ t('org.nudge_body') }}</p>
@@ -43,13 +46,15 @@
     {% else %}
     <div class="avatar big{% if is_org %} org-logo{% endif %}">{{ display_name[:1] }}</div>
     {% endif %}
-    <div>
+    <div class="flightbook-identity">
       <span class="callsign">{{ t('tpl.profil') }} nº {{ pilot.pilot_no or pilot.id }}</span>
-      <h1>{{ display_name }} <span class="kind-badge kind-{{ pilot.kind or 'pro' }}">{{ kind_label(pilot.kind or 'pro') }}</span> {% if pilot.is_verified %}<span class="badge verified">{{ t('tpl.verifie') }}</span>{% endif %}</h1>
+      <h1>{{ display_name }}</h1>
+      <div class="profile-badges"><span class="kind-badge kind-{{ pilot.kind or 'pro' }}">{{ kind_label(pilot.kind or 'pro') }}</span> {% if pilot.is_verified %}<span class="badge verified">{{ t('tpl.verifie') }}</span>{% endif %}</div>
       {% if org_named %}<div class="org-rep">{{ t('org.represented_by', name=pilot.full_name) }}</div>{% endif %}
       <div class="loc">
-        {% set _fl = country_flag(pilot.country) %}{% if _fl %}<span class="cflag" aria-hidden="true">{{ _fl }}</span> {% endif %}{{ pilot.country or '—' }}{% if pilot.city %} · {{ pilot.city }}{% endif %}
+        {% set _fl = country_flag(pilot.country) %}{% if _fl %}<span class="cflag" aria-hidden="true">{{ _fl }}</span> {% endif %}{{ country_name(pilot.country) if pilot.country else '—' }}{% if pilot.city %} · {{ pilot.city }}{% endif %}
       </div>
+      {% if pilot.headline %}<p class="profile-headline" dir="auto">{{ pilot.headline }}</p>{% endif %}
       {% if trust %}
       <ul class="trust-row" aria-label="{{ t('tpl.reperes') }}">
         {% if trust.member_since %}<li>{{ t('trust.member_since', date=trust.member_since) }}</li>{% endif %}
@@ -79,12 +84,11 @@
         <a href="mailto:{{ pilot.business_email }}" class="ghost">✉️ {{ pilot.business_email }}</a>
       </div>
       {% endif %}
-      {% if pilot.headline %}
-      <p class="serif-italic" style="margin-top: 16px; font-size: 1.2rem; color: var(--ink-soft); max-width: 56ch;">
-        « {{ pilot.headline }} »
-      </p>
-      {% endif %}
-      {% if not current_user or current_user.id != pilot.id %}
+      {% if is_owner %}
+      <div class="actions-row mt">
+        <a class="cta" href="{{ url_for('pilot_edit') }}#t-profil">{{ t('tpl.completer_mon_profil') }}</a>
+      </div>
+      {% else %}
       <div class="actions-row" style="margin-top: 18px;">
         {% if is_shop %}
           {% if pilot.business_email %}<a href="mailto:{{ pilot.business_email }}" class="cta">{{ t('tpl.contacter_la_boutique') }}</a>
@@ -117,7 +121,7 @@
   <div class="stat-rail{% if is_org %} org-rail{% endif %}">
     <div>
       <span class="v">{% if pilot.rating.count %}{{ '%.1f' % pilot.rating.avg }}<span style="color: var(--amber);"> ★</span>{% else %}—{% endif %}</span>
-      <span class="k">{{ t('tpl.note') }} · {{ pilot.rating.count }} {{ t('tpl.avis') }}</span>
+      <a href="#avis" class="k">{{ t('tpl.note') }} · {{ pilot.rating.count }} {{ t('tpl.avis') }}</a>
     </div>
     {% if not is_org or (pilot.years_experience or 0) > 0 %}
     <div>
@@ -134,7 +138,7 @@
     {% set priced = packages|selectattr('price')|list %}
     {% if pilot.hourly_rate %}
     <div>
-      <span class="v">{{ pilot.hourly_rate|int }}<span style="color: var(--ink-dim); font-size: 1rem;"> {{ pilot.p_currency or '' }}/h</span></span>
+      <span class="v">{{ pilot.hourly_rate|money }}<span style="color: var(--ink-dim); font-size: 1rem;"> {{ pilot.p_currency or '' }}/h</span></span>
       <span class="k">{{ t('tpl.tarif_horaire') }}</span>
     </div>
     {% elif priced %}
@@ -145,7 +149,7 @@
     </div>
     {% elif pilot.daily_rate %}
     <div>
-      <span class="v">{{ pilot.daily_rate|int }}<span style="color: var(--ink-dim); font-size: 1rem;"> {{ pilot.p_currency or '' }}/{{ t('plus.per_day') }}</span></span>
+      <span class="v">{{ pilot.daily_rate|money }}<span style="color: var(--ink-dim); font-size: 1rem;"> {{ pilot.p_currency or '' }}/{{ t('plus.per_day') }}</span></span>
       <span class="k">{{ t('tpl.tarif_journee') }}</span>
     </div>
     {% elif not is_org %}
@@ -168,16 +172,25 @@
   </div>
 </section>
 
+<nav class="profile-sections" aria-label="{{ t('tpl.profil') }}">
+  <a href="#presentation">{{ t('tpl.presentation') }}</a>
+  {% if portfolio %}<a href="#portfolio">{{ t('tpl.portfolio') }}</a>{% endif %}
+  {% if show_packages %}<a href="#forfaits">{% if is_school %}{{ t('tpl.formations') }}{% else %}{{ t('tpl.forfaits_proposes') }}{% endif %}</a>{% endif %}
+  {% if show_fleet and pilot.drones %}<a href="#flotte">{{ t('tpl.aeronefs_declares') }}</a>{% endif %}
+  {% if feed_posts %}<a href="#publications">{{ t('plus.recent_posts') }}</a>{% endif %}
+  <a href="#avis">{{ t('tpl.avis_des_clients') }}</a>
+</nav>
+
 {% if pilot.bio %}
-<div class="card">
-  <span class="eyebrow">{{ t('tpl.note_du_pilote') }}</span>
-  <p lang="{{ pilot.bio_tr.lang }}" dir="auto" style="font-family: var(--serif); font-size: 1.15rem; line-height: 1.65; color: var(--ink-soft); margin: 0;">{{ pilot.bio_tr.text }}</p>
+<div class="card" id="presentation">
+  <h2 class="card-title">{{ t('tpl.note_du_pilote') }}</h2>
+  <p class="profile-bio" lang="{{ pilot.bio_tr.lang }}" dir="auto">{{ pilot.bio_tr.text }}</p>
   {{ autotr_note(pilot.bio_tr) }}
 </div>
 {% endif %}
 
 {% set show_certs = not is_school and not is_shop and (not is_company or pilot.certifications) %}
-<div class="{% if show_certs %}grid-2{% endif %}">
+<div{% if not pilot.bio %} id="presentation"{% endif %} class="{% if show_certs %}grid-2{% endif %}">
   <div class="card">
     <span class="eyebrow">{% if is_school %}{{ t('tpl.a_propos_de_l_ecole') }}{% elif is_shop %}{{ t('tpl.a_propos_de_la_boutique') }}{% elif is_company %}{{ t('org.services') }}{% else %}{{ t('tpl.specialites_operationnelles') }}{% endif %}</span>
     {% if not is_school and not is_shop %}
@@ -210,7 +223,7 @@
       {% for terr in pilot.territories %}
         <li class="tag">{% set _fl = country_flag(terr.country) %}{% if _fl %}<span class="cflag" aria-hidden="true">{{ _fl }}</span> {% endif %}{{ country_name(terr.country) }}{% if terr.region %} · {{ terr.region }}{% endif %}</li>
       {% else %}
-        <li class="muted">{% set _fl = country_flag(pilot.country) %}{% if _fl %}<span class="cflag" aria-hidden="true">{{ _fl }}</span> {% endif %}{{ pilot.country or '—' }}</li>
+        <li class="muted">{% set _fl = country_flag(pilot.country) %}{% if _fl %}<span class="cflag" aria-hidden="true">{{ _fl }}</span> {% endif %}{{ country_name(pilot.country) if pilot.country else '—' }}</li>
       {% endfor %}
     </ul>
 
@@ -307,8 +320,78 @@
   {% endif %}
 </div>
 
-{% if not is_school and not is_shop and (not is_company or pilot.drones) %}
-<section class="card">
+{% if portfolio %}
+<section class="card" id="portfolio">
+  <span class="eyebrow">{{ t('pg.showreel') }}</span>
+  <h2 class="card-title">{{ t('tpl.portfolio') }} · {{ portfolio|length }} {{ t('tpl.realisation_s') }}</h2>
+  <div class="media-grid">
+    {% for it in portfolio %}
+    <figure class="media-figure">
+      <div class="media-frame">
+        {% if it.kind == 'video' %}
+          <video controls preload="none" playsinline poster="{{ video_poster(it.stored_filename) }}">
+            <source src="{{ video_src(it.stored_filename) }}" type="video/mp4">
+          </video>
+        {% else %}
+          <img src="{{ thumb(it.stored_filename, 1280) }}" data-full="{{ url_for('media_file', filename=it.stored_filename) }}"
+               width="1280" height="800" alt="{{ it.title_shown or t('tpl.work') }}" loading="lazy" decoding="async">
+        {% endif %}
+      </div>
+      {% if it.title or it.description %}
+      <figcaption class="media-body">
+        {% if it.title_shown %}<div class="media-title" lang="{{ it.title_lang }}" dir="auto"{% if it.title_original %} title="{{ t('gallery.original', text=it.title_original) }}"{% endif %}>{{ it.title_shown }}</div>{% endif %}
+        {% if it.description %}<p class="muted small prewrap" lang="{{ it.src_lang }}" dir="auto" style="margin: 4px 0 0;">{{ it.description }}</p>{% endif %}
+      </figcaption>
+      {% endif %}
+    </figure>
+    {% endfor %}
+  </div>
+  {% if portfolio|selectattr('title_original')|first %}<p class="muted small">{{ t('gallery.auto_note') }}</p>{% endif %}
+</section>
+{% endif %}
+
+{% if show_packages %}
+<section class="card" id="forfaits">
+  <span class="eyebrow">{% if is_school %}{{ t('tpl.nos_formations') }}{% else %}{{ t('tpl.catalogue') }}{% endif %}</span>
+  <h2 class="card-title" style="margin-bottom: 6px;">{% if is_school %}{{ t('tpl.formations_tarifs') }}{% else %}{{ t('tpl.forfaits_proposes') }}{% endif %}</h2>
+  <p class="muted small" style="margin: 0 0 18px;">
+    {% if is_school %}{{ t('tpl.inscrivez_vous_a_une_formation_une') }}{% else %}{{ t('tpl.reservez_un_forfait_la_mission_est') }}{% endif %}
+  </p>
+
+  <div class="pkg-grid">
+    {% for p in packages %}
+    <article class="pkg-card">
+      <header>
+        <h3 lang="{{ p.title_tr.lang }}" dir="auto">{{ p.title_tr.text }}</h3>
+        <div class="pkg-meta">
+          {% if p.mission_type %}{{ mission_label(p.mission_type) }}{% else %}{% if is_school %}{{ t('tpl.formation') }}{% else %}{{ t('tpl.forfait_general') }}{% endif %}{% endif %}
+          {% if p.duration_hours %} · {{ p.duration_hours }} h{% endif %}
+        </div>
+      </header>
+      <p class="prewrap" lang="{{ p.description_tr.lang }}" dir="auto" style="margin: 0; font-size: .95rem;">{{ p.description_tr.text }}</p>
+      {% if p.deliverables %}
+      <p class="muted small" style="margin: 0;"><strong>{{ t('tpl.inclus_2') }}</strong> <span lang="{{ p.deliverables_tr.lang }}" dir="auto">{{ p.deliverables_tr.text }}</span></p>
+      {% endif %}
+      {% if p.title_tr.original or p.description_tr.original or p.deliverables_tr.original %}{{ autotr_note({'original': [p.title, p.description, p.deliverables]|select|join('\n\n'), 'src': p.description_tr.src}) }}{% endif %}
+      <footer class="pkg-foot">
+        {% if p.price %}<div class="price big">{{ p.price|money }} <span class="cur">{{ p.currency }}</span></div>
+        {% else %}<div class="price big" style="font-size: 1.1rem;">{{ t('tpl.sur_devis_2') }}</div>{% endif %}
+        {% if pilot_unpayable and (not current_user or current_user.id != pilot.id) %}
+          <a class="cta" href="{{ url_for('pilot_message', user_id=pilot.id) }}">{{ t('contact.cta') }}</a>
+        {% elif current_user and current_user.id != pilot.id %}
+          <a class="cta" href="{{ url_for('mission_create', package=p.id, pilot=pilot.id) }}">{% if is_school %}{{ t('tpl.s_inscrire') }}{% else %}{{ t('tpl.reserver') }}{% endif %}</a>
+        {% elif not current_user %}
+          <a class="ghost" href="{{ url_for('login', next=url_for('mission_create', package=p.id, pilot=pilot.id)) }}">{% if is_school %}{{ t('tpl.se_connecter_pour_s_inscrire') }}{% else %}{{ t('tpl.se_connecter_pour_reserver') }}{% endif %}</a>
+        {% endif %}
+      </footer>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if show_fleet %}
+<section class="card" id="flotte">
   <div class="row-between" style="align-items: end; margin-bottom: 14px;">
     <div>
       <span class="eyebrow">{{ t('tpl.flotte_personnelle') }}</span>
@@ -358,36 +441,6 @@
     <p class="muted">{{ t('tpl.flotte_non_declaree') }}</p>
     {% endfor %}
   </div>
-</section>
-{% endif %}
-
-{% if portfolio %}
-<section class="card">
-  <span class="eyebrow">{{ t('pg.showreel') }}</span>
-  <h2 class="card-title">{{ t('tpl.portfolio') }} · {{ portfolio|length }} {{ t('tpl.realisation_s') }}</h2>
-  <div class="media-grid">
-    {% for it in portfolio %}
-    <figure class="media-figure">
-      <div class="media-frame">
-        {% if it.kind == 'video' %}
-          <video controls preload="none" playsinline poster="{{ video_poster(it.stored_filename) }}">
-            <source src="{{ video_src(it.stored_filename) }}" type="video/mp4">
-          </video>
-        {% else %}
-          <img src="{{ thumb(it.stored_filename, 1280) }}" data-full="{{ url_for('media_file', filename=it.stored_filename) }}"
-               width="1280" height="800" alt="{{ it.title_shown or t('tpl.work') }}" loading="lazy" decoding="async">
-        {% endif %}
-      </div>
-      {% if it.title or it.description %}
-      <figcaption class="media-body">
-        {% if it.title_shown %}<div class="media-title" lang="{{ it.title_lang }}" dir="auto"{% if it.title_original %} title="{{ t('gallery.original', text=it.title_original) }}"{% endif %}>{{ it.title_shown }}</div>{% endif %}
-        {% if it.description %}<p class="muted small prewrap" lang="{{ it.src_lang }}" dir="auto" style="margin: 4px 0 0;">{{ it.description }}</p>{% endif %}
-      </figcaption>
-      {% endif %}
-    </figure>
-    {% endfor %}
-  </div>
-  {% if portfolio|selectattr('title_original')|first %}<p class="muted small">{{ t('gallery.auto_note') }}</p>{% endif %}
 </section>
 {% endif %}
 
@@ -464,46 +517,6 @@
     {% endfor %}
   </ul>
   {% endif %}
-</section>
-{% endif %}
-
-{% if packages and not is_shop %}
-<section class="card" id="forfaits">
-  <span class="eyebrow">{% if is_school %}{{ t('tpl.nos_formations') }}{% else %}{{ t('tpl.catalogue') }}{% endif %}</span>
-  <h2 class="card-title" style="margin-bottom: 6px;">{% if is_school %}{{ t('tpl.formations_tarifs') }}{% else %}{{ t('tpl.forfaits_proposes') }}{% endif %}</h2>
-  <p class="muted small" style="margin: 0 0 18px;">
-    {% if is_school %}{{ t('tpl.inscrivez_vous_a_une_formation_une') }}{% else %}{{ t('tpl.reservez_un_forfait_la_mission_est') }}{% endif %}
-  </p>
-
-  <div class="pkg-grid">
-    {% for p in packages %}
-    <article class="pkg-card">
-      <header>
-        <h3 lang="{{ p.title_tr.lang }}" dir="auto">{{ p.title_tr.text }}</h3>
-        <div class="pkg-meta">
-          {% if p.mission_type %}{{ mission_label(p.mission_type) }}{% else %}{% if is_school %}{{ t('tpl.formation') }}{% else %}{{ t('tpl.forfait_general') }}{% endif %}{% endif %}
-          {% if p.duration_hours %} · {{ p.duration_hours }} h{% endif %}
-        </div>
-      </header>
-      <p class="prewrap" lang="{{ p.description_tr.lang }}" dir="auto" style="margin: 0; font-size: .95rem;">{{ p.description_tr.text }}</p>
-      {% if p.deliverables %}
-      <p class="muted small" style="margin: 0;"><strong>{{ t('tpl.inclus_2') }}</strong> <span lang="{{ p.deliverables_tr.lang }}" dir="auto">{{ p.deliverables_tr.text }}</span></p>
-      {% endif %}
-      {% if p.title_tr.original or p.description_tr.original or p.deliverables_tr.original %}{{ autotr_note({'original': [p.title, p.description, p.deliverables]|select|join('\n\n'), 'src': p.description_tr.src}) }}{% endif %}
-      <footer class="pkg-foot">
-        {% if p.price %}<div class="price big">{{ p.price|int }} <span class="cur">{{ p.currency }}</span></div>
-        {% else %}<div class="price big" style="font-size: 1.1rem;">{{ t('tpl.sur_devis_2') }}</div>{% endif %}
-        {% if pilot_unpayable and (not current_user or current_user.id != pilot.id) %}
-          <a class="cta" href="{{ url_for('pilot_message', user_id=pilot.id) }}">{{ t('contact.cta') }}</a>
-        {% elif current_user and current_user.id != pilot.id %}
-          <a class="cta" href="{{ url_for('mission_create', package=p.id, pilot=pilot.id) }}">{% if is_school %}{{ t('tpl.s_inscrire') }}{% else %}{{ t('tpl.reserver') }}{% endif %}</a>
-        {% elif not current_user %}
-          <a class="ghost" href="{{ url_for('login', next=url_for('mission_create', package=p.id, pilot=pilot.id)) }}">{% if is_school %}{{ t('tpl.se_connecter_pour_s_inscrire') }}{% else %}{{ t('tpl.se_connecter_pour_reserver') }}{% endif %}</a>
-        {% endif %}
-      </footer>
-    </article>
-    {% endfor %}
-  </div>
 </section>
 {% endif %}
 

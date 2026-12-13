@@ -727,7 +727,7 @@ def pilot_visibility(user_id: int) -> dict:
     items = [
         # Sans coordonnees, le pilote n'existe pas pour « pres de chez moi »
         # ni pour les pages pays/ville : c'est le premier canal du site.
-        ("location", bool(p.get("lat") and p.get("lng")), 3, True),
+        ("location", p.get("lat") is not None and p.get("lng") is not None, 3, True),
         ("city", bool((p.get("city") or "").strip()), 2, True),
         # Une specialite = une page d'atterrissage ou le pilote apparait.
         ("specialties", bool(p.get("specialties")), 3, True),

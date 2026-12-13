@@ -38,6 +38,6 @@
     </div>
     <div class="foot">
       <span class="rating">{% if p.rating.count %}★ {{ '%.1f' % p.rating.avg }} · {{ p.rating.count }}{% endif %}</span>
-      <span class="rate">{% if p.kind == 'school' %}{{ t('tpl.formations') }}{% elif p.kind == 'recreational' %}{{ t('tpl.loisir') }}{% elif p.hourly_rate %}{{ p.hourly_rate|int }} {{ p.p_currency }}/h{% else %}{{ t('tpl.sur_devis') }}{% endif %}</span>
+      <span class="rate">{% if p.kind == 'school' %}{{ t('tpl.formations') }}{% elif p.kind == 'recreational' %}{{ t('tpl.loisir') }}{% elif p.hourly_rate %}{{ p.hourly_rate|money }} {{ p.p_currency }}/h{% else %}{{ t('tpl.sur_devis') }}{% endif %}</span>
     </div>
   </a>
