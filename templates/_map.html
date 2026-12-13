@@ -269,6 +269,7 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
     }
   }
   map.on('style.load', function () { setup3D(); applyTerrain(); });
+  map.on('zoomend', function () { applyTerrain(); });
   // De pres, la carte s'incline une fois pour montrer le volume ; la boussole
   // la remet a plat. Rien de tout ca si le visiteur a coupe les animations.
   var tilted = false, spinning = false;
@@ -283,8 +284,11 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
     spinning = true;
     var stopSpin = function () { spinning = false; };
     ['mousedown', 'touchstart', 'wheel', 'dragstart'].forEach(function (ev) { map.on(ev, stopSpin); });
+    // Un clic sur un repere (element HTML) n'atteint pas la carte : on ecoute
+    // tout le cadre, et une fiche ouverte arrete aussi la rotation.
+    el.addEventListener('pointerdown', function () { if (spinning) { spinning = false; map.stop(); } }, true);
     var spin = function () {
-      if (!GLOBE || !spinning || map.getZoom() > 3 || document.hidden) return;
+      if (!GLOBE || !spinning || map.getZoom() > 3 || document.hidden || el.querySelector('.maplibregl-popup')) return;
       var c = map.getCenter(); c.lng -= 8;
       map.easeTo({center: c, duration: 2500, easing: function (t) { return t; }});
     };
@@ -298,7 +302,11 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
   // est garde sur l'appareil (localStorage, jamais envoye au serveur).
   var earthOn = false, earthBtn = function () {};
   function applyTerrain() {
-    try { map.setTerrain(earthOn && !FLAT && map.getSource('aube-dem') ? {source: 'aube-dem', exaggeration: 1.5} : null); } catch (e) {}
+    // Relief seulement de pres (zoom 5 et plus) : de loin il ne se voit pas, et
+    // MapLibre y croit les reperes caches par le relief (fiche qui ne s'ouvre plus).
+    var want = !!(earthOn && !FLAT && map.getSource('aube-dem') && map.getZoom() >= 5);
+    if (want === !!map.getTerrain()) return;
+    try { map.setTerrain(want ? {source: 'aube-dem', exaggeration: 1.5} : null); } catch (e) {}
   }
   function setEarth(on, remember) {
     if (!map.getLayer('aube-sat')) return;
@@ -870,7 +878,7 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
     // Pas de météo sur un pilote (elle décrit son domicile, pas un chantier) ;
     // elle reste sur les missions, où elle donne les conditions de vol sur place.
     var pop = new maplibregl.Popup({offset: 46, maxWidth: '270px'}).setHTML(popupPilot(pt.p));
-    var mk = new maplibregl.Marker({element: d, anchor: 'bottom', opacityWhenCovered: '1'}).setLngLat(pt.lngLat).setPopup(pop).addTo(map);
+    var mk = new maplibregl.Marker({element: d, anchor: 'bottom'}).setLngLat(pt.lngLat).setPopup(pop).addTo(map);
     markers[pt.p.id] = {type: 'single', marker: mk, el: d, lngLat: pt.lngLat};
     liveMarkers.push(mk);
     d.addEventListener('mouseenter', function () { setScale(d, true); });
@@ -885,7 +893,7 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
     arr.forEach(function (pt) { lng += pt.lngLat[0]; lat += pt.lngLat[1]; });
     var center = [lng / arr.length, lat / arr.length];
     var d = clusterEl(arr.length);
-    var mk = new maplibregl.Marker({element: d, anchor: 'center', opacityWhenCovered: '1'}).setLngLat(center).addTo(map);
+    var mk = new maplibregl.Marker({element: d, anchor: 'center'}).setLngLat(center).addTo(map);
     liveMarkers.push(mk);
     arr.forEach(function (pt) { markers[pt.p.id] = {type: 'cluster', marker: mk, el: d, lngLat: center}; });
     d.addEventListener('mouseenter', function () { setScale(d, true); });
@@ -1018,7 +1026,7 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
       map.addLayer({ id: 'search-area-line', type: 'line', source: 'search-area',
                      paint: { 'line-color': '#7a5fc4', 'line-width': 1.5, 'line-dasharray': [2, 2] } });
       var c = dotEl('area', 22);
-      var mk = new maplibregl.Marker({element: c, opacityWhenCovered: '1'}).setLngLat([CENTER.lng, CENTER.lat]).addTo(map);
+      var mk = new maplibregl.Marker({element: c}).setLngLat([CENTER.lng, CENTER.lat]).addTo(map);
       if (CENTER.label) mk.setPopup(new maplibregl.Popup({offset: 14}).setHTML(
         '<div class="aube-pop"><div class="aube-pop-head" style="background:#7a5fc4">' +
         iconSvg('area', 'width:14px;height:14px;flex:none') + '<span>' + esc(CENTER.label) + '</span></div>' +
@@ -1045,7 +1053,7 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
           var d = pinEl('mission', {size: 26});
           var mpop = new maplibregl.Popup({offset: 42, maxWidth: '270px'}).setHTML(popupMission(m));
           attachPopupMeteo(mpop, m.lat, m.lng);
-          new maplibregl.Marker({element: d, anchor: 'bottom', opacityWhenCovered: '1'}).setLngLat([m.lng, m.lat]).setPopup(mpop).addTo(map);
+          new maplibregl.Marker({element: d, anchor: 'bottom'}).setLngLat([m.lng, m.lat]).setPopup(mpop).addTo(map);
           d.addEventListener('mouseenter', function () { setScale(d, true); });
           d.addEventListener('mouseleave', function () { setScale(d, false); });
           allBounds.extend([m.lng, m.lat]);
