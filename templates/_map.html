@@ -26,6 +26,7 @@
       integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
 <style>
 /* Popups restyles (jour / nuit). Le contenu peint lui-meme son fond. */
+#aube-map .maplibregl-marker.maplibregl-marker-covered{visibility:hidden;pointer-events:none}
 #aube-map.earth{background:radial-gradient(ellipse at 50% 45%,#1a2a5e 0%,#0a1130 45%,#03050d 100%) !important}
 #aube-map .maplibregl-popup-content{padding:0;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.28);font:13.5px/1.5 system-ui;background:#fff}
 #aube-map .maplibregl-popup-close-button{color:#fff;font-size:17px;line-height:1;padding:3px 7px;right:0;top:0}
@@ -212,7 +213,7 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
   // Carte tres inclinee sur le relief : l'echelle n'a plus de sens (« NaN m ») : on la cache.
   map.on('moveend', function () {
     var sc = el.querySelector('.maplibregl-ctrl-scale');
-    if (sc) sc.style.visibility = /NaN/.test(sc.textContent) ? 'hidden' : '';
+    if (sc) sc.style.visibility = (/NaN/.test(sc.textContent) || map.getZoom() < 4) ? 'hidden' : '';
   });
 
   // Relief et volume (2026-12-12) : la Terre en globe quand on la regarde de
@@ -235,7 +236,25 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
     if (_p3 !== null) FLAT = _p3 === '0';
     if (_pg !== null) GLOBE = _pg === '1';
   } catch (e) {}
+  // Noms de lieux dans la langue de la page (2026-12-12) : le fond OpenFreeMap
+  // ecrit « nom latin + nom local » (Беларусь, ⵍⵎⵖⵔⵉⴱ...) ; on montre le nom
+  // dans la langue du visiteur, sinon en anglais, sinon le nom local.
+  var PAGE_LANG = (document.documentElement.lang || 'fr').toLowerCase();
+  var NAME_KEY = PAGE_LANG === 'zh-hant' ? 'name:zh-Hant' : 'name:' + PAGE_LANG.split('-')[0];
+  function localizeLabels() {
+    var ls = (map.getStyle() || {}).layers || [];
+    ls.forEach(function (l) {
+      if (l.type !== 'symbol' || !l.layout || !l.layout['text-field']) return;
+      if (OURS.some(function (o) { return l.id.indexOf(o) === 0; })) return;
+      if (JSON.stringify(l.layout['text-field']).indexOf('name') < 0) return;
+      try {
+        map.setLayoutProperty(l.id, 'text-field',
+          ['coalesce', ['get', NAME_KEY], ['get', 'name:en'], ['get', 'name_en'], ['get', 'name']]);
+      } catch (e) {}
+    });
+  }
   function setup3D() {
+    localizeLabels();
     try { map.setProjection({type: GLOBE ? 'globe' : 'mercator'}); } catch (e) {}
     if (FLAT) {
       try { map.setSky(null); } catch (e) {}
@@ -841,9 +860,15 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
     wrap.className = 'aube-marker';
     wrap.style.cssText = 'cursor:pointer';
     var lift = document.createElement('div');
-    lift.style.cssText = 'display:inline-flex;align-items:baseline;gap:6px;padding:7px 13px;border-radius:999px;background:#14151c;border:2px solid #7a5fc4;box-shadow:0 4px 12px rgba(0,0,0,.45);transition:transform .16s;transform-origin:center center;white-space:nowrap';
-    lift.innerHTML = '<span style="color:#fff;font:800 13px/1 system-ui">' + count + '</span>' +
-      '<span style="color:#b9a8ec;font:700 9px/1 system-ui;letter-spacing:.14em;text-transform:uppercase">' + L10N.members + '</span>';
+    // Rond compact avec le nombre (2026-12-12) : l'ancienne etiquette
+    // « N MEMBRES » se chevauchait sur le globe. Le mot reste pour les
+    // lecteurs d'ecran et au survol.
+    var sz = count < 10 ? 34 : (count < 100 ? 40 : 46);
+    lift.style.cssText = 'display:flex;align-items:center;justify-content:center;width:' + sz + 'px;height:' + sz + 'px;border-radius:50%;background:#14151c;border:2px solid #7a5fc4;box-shadow:0 0 0 4px rgba(122,95,196,.28),0 4px 12px rgba(0,0,0,.45);transition:transform .16s;transform-origin:center center;color:#fff;font:800 14px/1 system-ui';
+    lift.textContent = count;
+    wrap.setAttribute('role', 'button');
+    wrap.setAttribute('aria-label', count + ' ' + L10N.members);
+    wrap.title = count + ' ' + L10N.members;
     wrap.appendChild(lift);
     wrap._lift = lift;
     return wrap;
@@ -925,13 +950,29 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
   }
   // Regroupement par grille ecran (~54 px), recalcule apres chaque deplacement.
   function renderPilots() {
-    var cell = 54;
-    var buckets = {};
+    // Regroupement par distance a l'ecran (2026-12-12) : un point rejoint le
+    // groupe le plus proche a moins de RAYON px, sinon il en ouvre un. Fini la
+    // grille, dont les cases voisines donnaient des bulles empilees. Sur le
+    // globe, les points de la face cachee ne comptent pas (ils ne viennent plus
+    // grossir une bulle visible) : ils reapparaissent quand la Terre tourne.
+    var RAYON = 46;
+    var groups = [];
+    var tr = map.transform;
     pilotPts.forEach(function (pt) {
-      var px = map.project(pt.lngLat);
-      var k = Math.round(px.x / cell) + '_' + Math.round(px.y / cell);
-      (buckets[k] = buckets[k] || []).push(pt);
+      try { if (tr && tr.isLocationOccluded && tr.isLocationOccluded(maplibregl.LngLat.convert(pt.lngLat))) return; } catch (e) {}
+      var px = map.project(pt.lngLat), best = null, bd = RAYON * RAYON;
+      for (var i = 0; i < groups.length; i++) {
+        var dx = groups[i].x - px.x, dy = groups[i].y - px.y, dd = dx * dx + dy * dy;
+        if (dd < bd) { bd = dd; best = groups[i]; }
+      }
+      if (best) {
+        best.pts.push(pt);
+        best.x += (px.x - best.x) / best.pts.length;
+        best.y += (px.y - best.y) / best.pts.length;
+      } else groups.push({x: px.x, y: px.y, pts: [pt]});
     });
+    var buckets = {};
+    groups.forEach(function (g, i) { buckets[i] = g.pts; });
     var sig = Object.keys(buckets).map(function (k) {
       return buckets[k].map(function (pt) { return pt.p.id; }).sort().join(',');
     }).sort().join('|');
