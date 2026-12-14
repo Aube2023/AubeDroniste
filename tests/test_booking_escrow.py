@@ -159,8 +159,9 @@ def test_confirm_completion_without_stripe_account_returns_false(
 
 
 def test_connect_account_kwargs_same_country_vs_cross_border(monkeypatch):
-    """Meme pays que la plateforme : compte Express standard ; autre pays :
-    accord « recipient » (cross-border payouts) et capacite transfers seule."""
+    """Meme pays ou autre pays : compte Express a accord complet (jamais
+    « recipient », refuse par Stripe depuis une plateforme CA) et capacite
+    transfers seule."""
     import payments
     import config
     monkeypatch.setattr(config, "STRIPE_PLATFORM_COUNTRY", "CA")
@@ -171,7 +172,7 @@ def test_connect_account_kwargs_same_country_vs_cross_border(monkeypatch):
     assert "card_payments" not in same["capabilities"] and "business_type" not in same
     assert "tos_acceptance" not in same
     abroad = payments.account_create_kwargs(user, "FR")
-    assert abroad["tos_acceptance"] == {"service_agreement": "recipient"}
+    assert "tos_acceptance" not in abroad
     assert abroad["capabilities"] == {"transfers": {"requested": True}}
     assert abroad["metadata"]["user_id"] == "7"
 
@@ -280,3 +281,30 @@ def test_reglement_en_direct_est_dit_sur_la_reservation(auth_client, funded_book
         html = auth_client(uid).get(f"/reservations/{booking_id}").data.decode()
         assert "Réglé en direct" in html
         assert "aucune commission" in html
+
+
+def test_compte_etranger_redemande_card_payments_si_stripe_l_exige(monkeypatch):
+    """Si Stripe refuse `transfers` seul pour un pays, on recree le compte avec
+    `card_payments` au lieu d'echouer."""
+    import payments
+    appels = []
+
+    class FauxAccount:
+        @staticmethod
+        def create(**kw):
+            appels.append(dict(kw["capabilities"]))
+            if "card_payments" not in kw["capabilities"]:
+                raise Exception("Requesting `transfers` without `card_payments` is not supported")
+            return type("A", (), {"id": "acct_cz"})()
+
+    class FauxLink:
+        @staticmethod
+        def create(**kw):
+            return type("L", (), {"url": "https://connect.stripe.com/x"})()
+
+    faux = type("S", (), {"Account": FauxAccount, "AccountLink": FauxLink})
+    monkeypatch.setattr(payments, "_require_stripe_or_fake", lambda: faux)
+    acct, url = payments.create_pilot_account(
+        {"id": 161, "email": "p@x.cz", "username": "p", "country": "République tchèque"})
+    assert acct == "acct_cz" and len(appels) == 2
+    assert "card_payments" in appels[1]

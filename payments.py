@@ -140,7 +140,16 @@ def create_pilot_account(user: dict) -> Tuple[str, str]:
     country = _country_for_stripe(user.get("country") or "")
     if country is None:
         raise StripeCountryUnsupportedError(user.get("country") or "")
-    account = s.Account.create(**account_create_kwargs(user, country))
+    kwargs = account_create_kwargs(user, country)
+    try:
+        account = s.Account.create(**kwargs)
+    except Exception as exc:  # noqa: BLE001
+        # Certains pays exigent `card_payments` avec `transfers` pour un compte
+        # sous accord complet : on redemande avec les deux plutot que d'echouer.
+        if "card_payments" not in str(exc):
+            raise
+        kwargs["capabilities"]["card_payments"] = {"requested": True}
+        account = s.Account.create(**kwargs)
     link = s.AccountLink.create(
         account=account.id,
         refresh_url=f"{SITE_URL}/espace/pilote/stripe",
@@ -159,12 +168,16 @@ def account_create_kwargs(user: dict, country: str) -> dict:
       et indisponible dans plusieurs pays.
     - Pas de `business_type` force : Stripe le demande a l'onboarding (une
       ecole ou une societe choisit « entreprise », un pilote « particulier »).
-    - Pilote hors du pays de la plateforme : accord de service « recipient »
-      (cross-border payouts), obligatoire pour recevoir des virements depuis
-      une plateforme d'un autre pays. Le pays du compte plateforme est
-      STRIPE_PLATFORM_COUNTRY (env), CA par defaut.
+    - Accord de service COMPLET (celui par defaut) dans tous les pays, y
+      compris hors du Canada. Stripe refuse les virements transfrontaliers
+      vers un compte « recipient » (« You can't make cross-border payouts to
+      connected accounts under a recipient service agreement ») et refuse
+      meme de creer un compte « recipient » en CZ depuis une plateforme CA
+      (erreur reelle du 2026-12-13, pilote 161). Les cross-border payouts
+      d'une plateforme CA vers US/UK/EEE/CH passent par des comptes a accord
+      complet, en separate charges and transfers sans on_behalf_of : c'est
+      notre modele.
     """
-    from config import STRIPE_PLATFORM_COUNTRY
     kwargs = {
         "type": "express",
         "country": country,
@@ -184,8 +197,6 @@ def account_create_kwargs(user: dict, country: str) -> dict:
         },
         "metadata": {"user_id": str(user["id"]), "username": user.get("username", "")},
     }
-    if country.upper() != STRIPE_PLATFORM_COUNTRY:
-        kwargs["tos_acceptance"] = {"service_agreement": "recipient"}
     return kwargs
 
 
