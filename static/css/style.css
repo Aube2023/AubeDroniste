@@ -3570,3 +3570,75 @@ html[data-fx="off"] .pilot-card.tilt::after { display: none; }
 .freact-opt:hover, .freact-opt:focus-visible { transform: scale(1.3) translateY(-3px); }
 .freact-opt.on { background: rgba(var(--amber-rgb), .14); }
 .js-top { letter-spacing: -2px; margin-right: 2px; }
+
+/* --- Mascotte : ourson pilote manga (tuque, lunettes, drone à feuille d'érable) au-dessus de la barre de recherche
+   (2026-12-14). La tête est DERRIÈRE la barre (z-index -1, la barre n'ouvre pas
+   de contexte d'empilement), les mains DEVANT. Vie : static/js/mascotte.js. */
+.search-bar, .hero-search { position: relative; }
+/* contexte d'empilement local : la tête passe derrière la barre, pas derrière la page */
+.search-form, .hero-inner { isolation: isolate; }
+/* place pour la tête au-dessus de la barre : il ne cache ni les onglets ni « Spécialités » */
+.search-form:has(.mascotte) { margin-top: 96px; }
+.hero-search:has(.mascotte) { margin-top: 74px; }
+.mascotte {
+  position: absolute; inset-inline-end: 46px; bottom: calc(100% - 14px);
+  width: 114px; height: 103px; z-index: -1; pointer-events: none;
+}
+.mascotte svg { display: block; overflow: visible; }
+.mascotte .m-tete { width: 100%; height: 100%; }
+.mascotte-mains .m-mains { width: 100%; height: auto; }
+.mascotte .m-tete {
+  position: absolute; inset: 0; pointer-events: auto; cursor: pointer;
+  transform: translateY(90px); opacity: 0;
+  transition: transform .55s cubic-bezier(.3,1.6,.5,1), opacity .25s;
+}
+.mascotte.on .m-tete { transform: translateY(0); opacity: 1; }
+.mascotte.on.coucou .m-tete { transform: translateY(-6px) rotate(-4deg); }
+.mascotte.on.joie .m-tete { transform: translateY(-9px); }
+.mascotte.on.bond .m-tete { animation: m-bond .6s ease-out; }
+.mascotte .m-corps { transform-origin: 50px 80px; transition: transform .4s ease; }
+.mascotte.penche .m-corps { transform: rotate(6deg); }
+.mascotte .m-oeil { transform-box: fill-box; transform-origin: center; }
+.mascotte .m-oeil.cligne { transform: scaleY(.1); transition: transform .07s; }
+.mascotte .m-iris { transition: transform .12s ease-out; }
+.mascotte .m-bouche-joie { display: none; }
+.mascotte.joie .m-bouche-joie, .mascotte.coucou .m-bouche-joie { display: inline; }
+.mascotte.joie .m-bouche-repos, .mascotte.coucou .m-bouche-repos { display: none; }
+.mascotte.joie .m-joue { opacity: .75; }
+.mascotte .m-tuque { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .3s; }
+.mascotte.joie .m-tuque, .mascotte.coucou .m-tuque { transform: rotate(-6deg) translateY(-1px); }
+.mascotte .m-oreilles { transform-box: fill-box; transform-origin: 50% 100%; animation: m-oreilles 4s ease-in-out infinite; }
+@keyframes m-oreilles { 0%,86%,100% { transform: rotate(0); } 90% { transform: rotate(-5deg); } 94% { transform: rotate(4deg); } }
+.mascotte-mains {
+  position: absolute; inset-inline-end: 46px; top: -10px; width: 114px; height: 18px;
+  z-index: 1; pointer-events: none;
+}
+.mascotte-mains svg { display: block; overflow: visible; }
+.mascotte-mains .m-mains { transform: translateY(12px); opacity: 0; transition: transform .4s .25s ease-out, opacity .2s .25s; }
+.mascotte-mains.on .m-mains { transform: translateY(0); opacity: 1; }
+.mascotte-mains .m-main-d { transform-box: fill-box; transform-origin: 50% 100%; }
+.mascotte-mains.coucou .m-main-d { animation: m-coucou .45s ease-in-out infinite alternate; }
+.mascotte .m-drone {
+  position: absolute; inset-inline-end: -26px; top: 10px; pointer-events: none;
+  opacity: 0; transition: opacity .4s .5s; animation: m-flotte 2.6s ease-in-out infinite;
+}
+.mascotte.on .m-drone { opacity: 1; }
+.mascotte .m-helice { transform-box: fill-box; transform-origin: center; animation: m-helice .12s linear infinite alternate; }
+.mascotte.joie .m-drone { animation-duration: 1.1s; }
+@keyframes m-bond { 0%,100% { transform: translateY(0); } 35% { transform: translateY(-16px); } 60% { transform: translateY(2px); } }
+@keyframes m-ahoge { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-12deg); } }
+@keyframes m-coucou { from { transform: translateY(-22px) rotate(-18deg); } to { transform: translateY(-24px) rotate(18deg); } }
+@keyframes m-flotte { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-7px) rotate(3deg); } }
+@keyframes m-helice { from { transform: scaleX(1); } to { transform: scaleX(.25); } }
+@media (max-width: 760px) {
+  .mascotte { transform: scale(.78); transform-origin: 100% 100%; inset-inline-end: 18px; }
+  .mascotte-mains { transform: scale(.78); transform-origin: 100% 0; inset-inline-end: 18px; }
+  .search-form:has(.mascotte) { margin-top: 78px; }
+  .hero-search:has(.mascotte) { margin-top: 62px; }
+  .mascotte .m-drone { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mascotte *, .mascotte-mains * { animation: none !important; transition: none !important; }
+}
+html[data-fx="off"] .mascotte, html[data-fx="off"] .mascotte-mains { display: none; }
+@media print { .mascotte, .mascotte-mains { display: none; } }

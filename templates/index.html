@@ -18,6 +18,7 @@
     <h1>{{ t('home.h1_a') }}<br>{{ t('home.h1_b') }} <em>{{ t('home.h1_b_em') }}</em></h1>
     <p class="lead"><a class="hero-link" href="{{ url_for('pilots_search') }}">{{ t('home.lead_short') }}</a></p>
     <form class="hero-search" method="get" action="{{ url_for('pilots_search') }}" aria-label="{{ t('home.search_title') }}">
+      {% include "_mascotte.html" %}
       <label class="hero-field grow">
         <span>{{ t('home.search_near') }}</span>
         <input name="near" placeholder="{{ t('home.search_near_ph') }}" autocomplete="postal-code" maxlength="120">

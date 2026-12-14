@@ -48,6 +48,7 @@
 <form method="get" class="search-form centered">
   {% if params.kind %}<input type="hidden" name="kind" value="{{ params.kind }}">{% endif %}
   <div class="search-bar">
+    {% include "_mascotte.html" %}
     <label class="search-field grow">
       <span>{{ t('search.where') }}</span>
       <input name="near" value="{{ params.near }}" type="search" maxlength="120" autocomplete="postal-code" placeholder="{{ t('search.where_ph') }}">
