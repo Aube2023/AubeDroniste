@@ -3642,3 +3642,43 @@ html[data-fx="off"] .pilot-card.tilt::after { display: none; }
 }
 html[data-fx="off"] .mascotte, html[data-fx="off"] .mascotte-mains { display: none; }
 @media print { .mascotte, .mascotte-mains { display: none; } }
+
+/* --- Mascottes des pays sur la carte (static/js/map-mascotte.js) : entre par
+   la droite, traverse, fait coucou au milieu, s'assoit en bas à gauche. */
+.map-mascotte {
+  position: absolute; left: 12px; bottom: 34px; z-index: 3; width: 74px; height: 85px;
+  pointer-events: none; opacity: 0; transition: opacity .3s;
+}
+.map-mascotte.on { opacity: 1; }
+.map-mascotte.assise { pointer-events: auto; cursor: pointer; }
+.map-mascotte svg { display: block; overflow: visible; filter: drop-shadow(0 3px 3px rgba(0,0,0,.25)); }
+.map-mascotte.gauche svg { transform: scaleX(-1); }
+.map-mascotte.marche svg { animation: mm-sautille .36s ease-in-out infinite alternate; }
+.map-mascotte .mm-patte { transform-box: fill-box; transform-origin: 50% 0; }
+.map-mascotte.marche .mm-a { animation: mm-pas .36s ease-in-out infinite alternate; }
+.map-mascotte.marche .mm-b { animation: mm-pas .36s ease-in-out infinite alternate-reverse; }
+.map-mascotte .mm-bras { transform-box: fill-box; transform-origin: 50% 10%; }
+.map-mascotte.coucou .mm-bras { animation: mm-coucou .3s ease-in-out infinite alternate; }
+.map-mascotte.assise svg { transform: translateY(4px) scaleY(.94); transform-origin: 50% 100%; transition: transform .3s; }
+.map-mascotte .mm-oeil { transform-box: fill-box; transform-origin: center; animation: mm-cligne 4.5s infinite; }
+.map-mascotte.saute svg { animation: mm-saut .5s ease-out; }
+.map-mascotte .mm-bulle {
+  position: absolute; bottom: 100%; left: 50%; transform: translate(-30%, 4px) scale(.6);
+  white-space: nowrap; padding: 5px 10px; border-radius: 12px;
+  background: #fff; color: #14161f; font: 700 12px/1.2 var(--sans);
+  box-shadow: 0 4px 14px rgba(0,0,0,.2); opacity: 0; transition: opacity .2s, transform .2s;
+}
+.map-mascotte .mm-bulle::after {
+  content: ""; position: absolute; top: 100%; left: 24%; border: 6px solid transparent; border-top-color: #fff;
+}
+.map-mascotte.parle .mm-bulle { opacity: 1; transform: translate(-30%, -4px) scale(1); }
+@keyframes mm-sautille { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+.map-mascotte.gauche.marche svg { animation-name: mm-sautille-g; }
+@keyframes mm-sautille-g { from { transform: scaleX(-1) translateY(0); } to { transform: scaleX(-1) translateY(-3px); } }
+@keyframes mm-pas { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+@keyframes mm-coucou { from { transform: rotate(-150deg); } to { transform: rotate(-110deg); } }
+@keyframes mm-cligne { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes mm-saut { 0%,100% { transform: translateY(4px) scaleY(.94); } 40% { transform: translateY(-12px); } }
+@media (max-width: 640px) { .map-mascotte { width: 52px; height: 60px; } .map-mascotte svg { width: 52px; height: 60px; } }
+@media (prefers-reduced-motion: reduce) { .map-mascotte *, .map-mascotte svg { animation: none !important; } }
+html[data-fx="off"] .map-mascotte { display: none; }

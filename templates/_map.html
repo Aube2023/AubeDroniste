@@ -128,6 +128,7 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
 {# MapLibre servi par notre serveur (fichiers identiques à unpkg, même empreinte SRI). #}
 <script src="{{ url_for('static', filename='vendor/maplibre-gl-5.24.1/maplibre-gl.js') }}"
         integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous"></script>
+{% if not map_picker|default(false) %}<script src="{{ static_v('js/map-mascotte.js') }}" defer></script>{% endif %}
 <script nonce="{{ csp_nonce }}">
 (function () {
   var el = document.getElementById('aube-map');
