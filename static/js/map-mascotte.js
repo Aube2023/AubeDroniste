@@ -4,7 +4,8 @@
    dans le coin en bas à gauche et ne bouge plus. Un clic sur elle : petit saut
    et un bonjour. Une seule traversée par pays et par visite (sessionStorage).
    Canada = l'ourson à la tuque (comme la barre de recherche), France = le coq,
-   États-Unis = l'aigle. Pays reconnus par des cadres approximatifs : un pays
+   États-Unis = l'aigle, Royaume-Uni = le lion, Australie = le kangourou,
+   Inde = le tigre, Chine = le panda. Pays reconnus par des cadres approximatifs : un pays
    absent de PAYS n'a pas de mascotte. Décor seulement : aria-hidden, coupé
    par « Effets : Aucun », sans marche si animations réduites.
    Branché sur window.AubeMap (templates/_map.html) sans toucher à la carte. */
@@ -23,6 +24,14 @@
     return '<g class="mm-oeil"><ellipse cx="' + x + '" cy="' + y + '" rx="' + r + '" ry="' + (r * 1.2) + '" fill="#fff" stroke="#2a1a12" stroke-width=".8"/>' +
            '<ellipse cx="' + (x + .6) + '" cy="' + (y + .4) + '" rx="' + (r * .72) + '" ry="' + (r * .9) + '" fill="#2a1a12"/>' +
            '<circle cx="' + (x - .2) + '" cy="' + (y - r * .45) + '" r="' + (r * .32) + '" fill="#fff"/></g>';
+  };
+  var CRINIERE = function (cx, cy, r) {
+    var t = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#b8661c"/>';
+    for (var i = 0; i < 14; i++) {
+      var a = i / 14 * Math.PI * 2;
+      t += '<circle cx="' + (cx + Math.cos(a) * r).toFixed(1) + '" cy="' + (cy + Math.sin(a) * r).toFixed(1) + '" r="4.2" fill="#b8661c" stroke="#7a3a0a" stroke-width=".8"/>';
+    }
+    return t;
   };
   var DESSINS = {
     ourson:
@@ -65,7 +74,72 @@
       '<path d="M43.6 18.5 C49 18 51.5 21 50 25 C48.8 23.6 47 23.6 44.6 24.4 Z" fill="#f2b21b" stroke="#a87410" stroke-width="1" stroke-linejoin="round"/>' +
       '<path d="M35.6 16.6 Q39 15.2 42 17" fill="none" stroke="#3a2212" stroke-width="1.3" stroke-linecap="round"/>' +
       OEIL(38.6, 19.8, 2.3) +
-      '<ellipse cx="34" cy="25" rx="2" ry="1.1" fill="#ff8f8f" opacity=".5"/>'
+      '<ellipse cx="34" cy="25" rx="2" ry="1.1" fill="#ff8f8f" opacity=".5"/>',
+    tigre:
+      '<path d="M16 46 C5 44 5 31 11 28" fill="none" stroke="#7a3a0a" stroke-width="5.6" stroke-linecap="round"/>' +
+      '<path d="M16 46 C5 44 5 31 11 28" fill="none" stroke="#f08a24" stroke-width="3.6" stroke-linecap="round"/>' +
+      '<path d="M7 36 l3.4 .6 M8.4 31.4 l3 1.6" stroke="#222" stroke-width="1.5"/>' +
+      PATTES("#f08a24", "#7a3a0a") +
+      '<ellipse cx="29" cy="44" rx="14" ry="12" fill="#f08a24" stroke="#7a3a0a" stroke-width="1.3"/>' +
+      '<ellipse cx="31" cy="47" rx="8" ry="6.5" fill="#fff4e4"/>' +
+      '<path d="M19 38 q3 3 1 7 M23 34.5 q3 4 1 8 M28 33 q2.4 3.4 .6 6.6" fill="none" stroke="#222" stroke-width="1.5" stroke-linecap="round"/>' +
+      '<g class="mm-bras"><ellipse cx="38" cy="42" rx="3.4" ry="6" fill="#f08a24" stroke="#7a3a0a" stroke-width="1.2"/></g>' +
+      '<circle cx="23" cy="14" r="5" fill="#f08a24" stroke="#7a3a0a" stroke-width="1.2"/><circle cx="23" cy="14" r="2.4" fill="#fff4e4"/>' +
+      '<circle cx="41" cy="14" r="5" fill="#f08a24" stroke="#7a3a0a" stroke-width="1.2"/><circle cx="41" cy="14" r="2.4" fill="#fff4e4"/>' +
+      '<ellipse cx="32" cy="25" rx="14" ry="12.5" fill="#f08a24" stroke="#7a3a0a" stroke-width="1.3"/>' +
+      '<path d="M32 13.4 V17.6 M28 14 l1 3.4 M36 14 l-1 3.4 M18.4 24 h4 M18.8 27.4 h3.4" stroke="#222" stroke-width="1.5" stroke-linecap="round"/>' +
+      '<ellipse cx="39" cy="30" rx="7.4" ry="5.4" fill="#fff4e4" stroke="#7a3a0a" stroke-width=".9"/>' +
+      '<path d="M40.4 26.6 H45 L42.7 29 Z" fill="#e0607a" stroke="#7a3a0a" stroke-width=".7" stroke-linejoin="round"/>' +
+      '<path d="M42.7 29 V30.6 M39.6 31.4 Q41.2 33 42.7 30.6 Q44.2 33 45.6 31.2" fill="none" stroke="#7a3a0a" stroke-width="1" stroke-linecap="round"/>' +
+      OEIL(29.5, 22.6, 2.6) + OEIL(37.5, 22.6, 2.6),
+    lion:
+      '<path d="M16 46 C6 46 5 37 9 33" fill="none" stroke="#e0a640" stroke-width="3.4" stroke-linecap="round"/><circle cx="9" cy="32" r="3.4" fill="#b8661c"/>' +
+      PATTES("#e0a640", "#7a5010") +
+      '<ellipse cx="29" cy="44" rx="14" ry="12" fill="#e0a640" stroke="#7a5010" stroke-width="1.3"/>' +
+      '<ellipse cx="31" cy="47" rx="8" ry="6.5" fill="#f6dc9e"/>' +
+      '<g class="mm-bras"><ellipse cx="38" cy="42" rx="3.4" ry="6" fill="#e0a640" stroke="#7a5010" stroke-width="1.2"/></g>' +
+      CRINIERE(33, 25, 13.5) +
+      '<circle cx="26" cy="16.4" r="3.6" fill="#e0a640" stroke="#7a5010" stroke-width="1"/><circle cx="40" cy="16.4" r="3.6" fill="#e0a640" stroke="#7a5010" stroke-width="1"/>' +
+      '<ellipse cx="33" cy="25" rx="11.4" ry="11" fill="#e0a640" stroke="#7a5010" stroke-width="1.2"/>' +
+      '<ellipse cx="39" cy="30" rx="6.4" ry="4.8" fill="#f6dc9e" stroke="#7a5010" stroke-width=".9"/>' +
+      '<path d="M40.6 26.8 H44.6 L42.6 29 Z" fill="#6a3a1a"/>' +
+      '<path d="M42.6 29 V30.4 M39.8 31.2 Q41.2 32.8 42.6 30.4 Q44 32.8 45.4 31" fill="none" stroke="#7a5010" stroke-width="1" stroke-linecap="round"/>' +
+      OEIL(30, 23, 2.5) + OEIL(37.6, 23, 2.5) +
+      '<path d="M25.5 11.5 L26.6 4.6 L30 8.4 L33 3.2 L36 8.4 L39.4 4.6 L40.5 11.5 Z" fill="#f5c518" stroke="#9a7410" stroke-width="1" stroke-linejoin="round"/>' +
+      '<circle cx="33" cy="9.2" r="1.3" fill="#d52b1e"/>',
+    panda:
+      PATTES("#222", "#000") +
+      '<ellipse cx="29" cy="44" rx="14" ry="12" fill="#fff" stroke="#555" stroke-width="1.3"/>' +
+      '<path d="M16 40 C22 35 36 35 42 40 L42 44 C36 40 22 40 16 44 Z" fill="#222"/>' +
+      '<g class="mm-bras"><path d="M40 33 L44.6 53" stroke="#4f9a2c" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<path d="M41.2 38 l4.6 -3 M42.6 44.4 l4.6 -2.2" stroke="#4f9a2c" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<ellipse cx="38" cy="42" rx="3.6" ry="6" fill="#222"/></g>' +
+      '<circle cx="22.6" cy="14" r="5.4" fill="#222"/><circle cx="41.4" cy="14" r="5.4" fill="#222"/>' +
+      '<ellipse cx="32" cy="25" rx="14" ry="12.5" fill="#fff" stroke="#555" stroke-width="1.3"/>' +
+      '<ellipse cx="28.6" cy="23.6" rx="4.2" ry="5.4" transform="rotate(22 28.6 23.6)" fill="#222"/>' +
+      '<ellipse cx="37.6" cy="23.6" rx="4.2" ry="5.4" transform="rotate(-22 37.6 23.6)" fill="#222"/>' +
+      OEIL(29.2, 23, 2.2) + OEIL(37.2, 23, 2.2) +
+      '<ellipse cx="38.4" cy="29.6" rx="2.4" ry="1.6" fill="#222"/>' +
+      '<path d="M38.4 31.2 V32.4 M35.8 33 Q37.1 34.4 38.4 32.4 Q39.7 34.4 41 33" fill="none" stroke="#333" stroke-width="1" stroke-linecap="round"/>' +
+      '<ellipse cx="25" cy="29.6" rx="2.4" ry="1.3" fill="#ff8f8f" opacity=".55"/>',
+    kangourou:
+      '<path d="M20 52 C11 55 5 58 2 62" fill="none" stroke="#6a3a12" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M20 52 C11 55 5 58 2 62" fill="none" stroke="#c98a4b" stroke-width="5" stroke-linecap="round"/>' +
+      '<g class="mm-patte mm-a"><path d="M23 52 L23 61 L34 62 L34 59.6 L28 58 L29 52 Z" fill="#c98a4b" stroke="#6a3a12" stroke-width="1.1" stroke-linejoin="round"/></g>' +
+      '<g class="mm-patte mm-b"><path d="M27 52 L27 60 L37 61 L37 58.8 L31 57.4 L32 52 Z" fill="#b87a3e" stroke="#6a3a12" stroke-width="1.1" stroke-linejoin="round"/></g>' +
+      '<ellipse cx="28" cy="42" rx="12" ry="14" fill="#c98a4b" stroke="#6a3a12" stroke-width="1.3"/>' +
+      '<ellipse cx="31" cy="45" rx="7" ry="9" fill="#f1d6b0"/>' +
+      '<g class="mm-bras"><ellipse cx="37" cy="37" rx="2.6" ry="5.2" fill="#c98a4b" stroke="#6a3a12" stroke-width="1.1"/></g>' +
+      '<ellipse cx="28" cy="8" rx="3" ry="7.4" transform="rotate(-14 28 8)" fill="#c98a4b" stroke="#6a3a12" stroke-width="1.1"/>' +
+      '<ellipse cx="28" cy="8.6" rx="1.4" ry="5" transform="rotate(-14 28 8.6)" fill="#f0b0a0"/>' +
+      '<ellipse cx="35" cy="7.4" rx="3" ry="7.4" transform="rotate(12 35 7.4)" fill="#c98a4b" stroke="#6a3a12" stroke-width="1.1"/>' +
+      '<ellipse cx="35" cy="8" rx="1.4" ry="5" transform="rotate(12 35 8)" fill="#f0b0a0"/>' +
+      '<ellipse cx="33" cy="20" rx="9.4" ry="8.6" fill="#c98a4b" stroke="#6a3a12" stroke-width="1.2"/>' +
+      '<ellipse cx="40.6" cy="23" rx="6" ry="4" fill="#f1d6b0" stroke="#6a3a12" stroke-width=".9"/>' +
+      '<ellipse cx="45.2" cy="21.8" rx="1.8" ry="1.3" fill="#2a1a12"/>' +
+      '<path d="M40 25.4 Q42.4 27 44.6 25" fill="none" stroke="#6a3a12" stroke-width="1" stroke-linecap="round"/>' +
+      OEIL(31.4, 18.4, 2.3) + OEIL(37.4, 18.4, 2.2) +
+      '<ellipse cx="30" cy="23.6" rx="2" ry="1.1" fill="#ff8f8f" opacity=".5"/>'
   };
 
   // --- pays : cadre approximatif -> mascotte et bonjour ---------------------
@@ -90,8 +164,36 @@
         if (g >= 8.5 && g <= 9.6 && a >= 41.3 && a <= 43.1) return true;           // Corse
         if (g < -5.2 || g > 8.3 || a < 42.4 || a > 51.1) return false;
         if (a > 49.6 && g > 2.6) return false;                                       // Belgique, Luxembourg, Allemagne
-        if (g > 6.6 && a > 45.9 && a < 47.5) return false;                           // Suisse
+        if (g < 1.7 && a > 48.9 + (g + 5) * .227) return false;                     // la Manche : sud de l'Angleterre
+        if (g > 6.0 && a > 46.15 && a < 47.5) return false;                        // Suisse
         return !(g > 7.6 && a < 45.9 && a > 44) ;                                    // Italie
+      } },
+    { cc: "GB", qui: "lion", bonjour: "Hiya!", test: function (g, a) {
+        if (g < -8.2 || g > 1.8 || a < 49.9 || a > 60.9) return false;
+        if (g < -5.5 && a < 54) return false;                                        // Irlande
+        return !(g < -7.3 && a < 55.4);
+      } },
+    { cc: "AU", qui: "kangourou", bonjour: "G'day!", test: function (g, a) { return g >= 112.9 && g <= 153.7 && a >= -43.7 && a <= -10.6; } },
+    { cc: "IN", qui: "tigre", bonjour: "Namaste!", test: function (g, a) {
+        if (g < 68 || g > 97.4 || a < 6.6 || a > 35.5) return false;
+        if (a >= 24 && g < 70.5 + Math.max(0, a - 28) * 1.15) return false;               // Pakistan
+        if (g >= 80 && g <= 88.2 && a > 26.6 + (88.2 - g) * .25) return false;      // Népal
+        if (g >= 88.7 && g <= 92.1 && a >= 26.7 && a <= 28.3) return false;        // Bhoutan
+        if (g >= 88.1 && g <= 92.7 && a >= 20.7 && a <= 26.3 && !(g > 91.8 && a > 25)) return false; // Bangladesh
+        if (a > 30.5 && g > 79.5 || a > 29.5 && g > 81) return false;               // Tibet
+        if (g > 94.5 && a < 27) return false;                                       // Birmanie
+        return !(a < 10 && g > 79.6);                                               // Sri Lanka
+      } },
+    { cc: "CN", qui: "panda", bonjour: "你好！", test: function (g, a) {
+        if (g < 73.5 || g > 135 || a < 18 || a > 53.6) return false;
+        if (a < 28.5 && g < 97) return false;                                       // Inde, Népal, Bhoutan, Birmanie
+        if (a > 43 && g >= 88 && g <= 118) return false;                            // Mongolie
+        if (a > 42 && g < 80.5) return false;                                       // Kazakhstan
+        if (g < 78 && a < 36.5) return false;                                       // Pakistan, Cachemire
+        if (g > 124.5 && a < 40.5) return false;                                    // Corée, Japon
+        if (g > 119.5 && a < 25.5) return false;                                    // Taïwan
+        if (a < 21.5 && g < 108) return false;                                      // Viêt Nam, Laos
+        return !(a > 49.5 && g < 116);                                              // Russie
       } },
     { cc: "US", qui: "aigle", bonjour: "Howdy!", test: function (g, a) {
         return (g >= -125 && g <= -66.9 && a >= 24.5 && a <= 49.2 && !canada(g, a)) || (g >= -170 && g <= -141 && a >= 51 && a <= 72);
