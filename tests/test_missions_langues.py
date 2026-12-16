@@ -115,3 +115,8 @@ def test_coordonnees_permises_si_stripe_ne_peut_pas_payer_le_pilote(make_user, a
     direct = f"/messages/contact/{cl['id']}/{pid}"
     c.post(direct, data={"body": "Escribame a cliente@ejemplo.cl"})
     assert len(services.contact_thread(cl["id"], pid, cl["id"])) == 1
+
+
+def test_cgu_disent_ce_que_fait_la_messagerie(client):
+    html = client.get("/cgu").data.decode()
+    assert 'id="pays-sans-versement"' in html and "Version 2.2" in html
