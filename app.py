@@ -4888,6 +4888,8 @@ def messages_thread(mission_id, peer_id):
         "blocked_by_me": services.has_blocked(user["id"], peer_id),
         "blocked_me": services.has_blocked(peer_id, user["id"]),
     }
+    conv["contacts_ok"] = conv["funded"] or services.contacts_allowed(
+        user["id"] if conv["peer_is_client"] else peer_id)
     # Le fil d'abord (il marque les messages lus), la liste ensuite : la
     # pastille de la conversation ouverte disparait tout de suite.
     thread = services.thread(mission_id, user["id"], peer_id)
@@ -5011,7 +5013,9 @@ def mission_message(mission_id):
         funded = booking and booking["status"] in (
             "funded", "in_progress", "completed", "disputed"
         )
-        ok, reason = services.message_passes_filter(body, bool(funded)) if body else (True, None)
+        client = db.fetchone("SELECT client_user_id FROM missions WHERE id=?", (mission_id,))["client_user_id"]
+        contacts_ok = bool(funded) or services.contacts_allowed(peer if g.user["id"] == client else g.user["id"])
+        ok, reason = services.message_passes_filter(body, contacts_ok) if body else (True, None)
         if not ok:
             flash(reason or i18n.t("fl.message_blocked", getattr(g, "lang", i18n.DEFAULT)), "error")
             return redirect(request.referrer or url_for("dashboard"))
@@ -5055,7 +5059,8 @@ def _contact_conv(client_id, pilot_id, user):
         "peer_id": peer["id"], "peer_name": peer["full_name"] or peer["username"],
         "peer_avatar": peer["avatar_path"], "peer_is_client": peer_id == client_id,
         "booking_id": None, "booking_status": None,
-        "funded": funded, "peer_funded": funded, "i_am_pilot": user["id"] == pilot_id,
+        "funded": funded, "contacts_ok": funded or services.contacts_allowed(pilot_id),
+        "peer_funded": funded, "i_am_pilot": user["id"] == pilot_id,
         "blocked_by_me": services.has_blocked(user["id"], peer_id),
         "blocked_me": services.has_blocked(peer_id, user["id"]),
     }
@@ -5104,8 +5109,9 @@ def contact_message(client_id, pilot_id):
         flash(i18n.t("block.closed", lang), "error")
         return back
     # Meme filtre que les fils de mission : pas de coordonnees externes tant
-    # qu'aucune reservation payee ne lie les deux personnes.
-    ok, reason = services.message_passes_filter(body, conv["funded"]) if body else (True, None)
+    # qu'aucune reservation payee ne lie les deux personnes, sauf avec un
+    # pilote que Stripe ne peut pas payer (services.contacts_allowed).
+    ok, reason = services.message_passes_filter(body, conv["contacts_ok"]) if body else (True, None)
     if not ok:
         flash(reason or i18n.t("fl.message_blocked", lang), "error")
         return back

@@ -85,3 +85,33 @@ def test_pilote_hors_stripe_ecrit_au_client(make_user, app_ctx, auth_client, pil
     assert services.unread_count(pilot_user["id"]) == 1
     tiers = make_user("tiers_msg_cl", role="client")
     assert not services.can_message(mid, tiers["id"], cl["id"])
+
+
+def test_coordonnees_permises_si_stripe_ne_peut_pas_payer_le_pilote(make_user, app_ctx, auth_client, pilot_user):
+    import db, services
+    cl, pid = _client_cl(make_user, db, "coord"), pilot_user["id"]
+    mid = _mission(services, cl["id"])
+    url, msg = f"/missions/{mid}/messages", "Mi correo: piloto@ejemplo.cl, +56 9 1234 5678"
+    n = lambda: db.fetchone("SELECT COUNT(*) AS n FROM messages WHERE mission_id=?", (mid,))["n"]
+
+    def pays(country, payouts=0):
+        db.execute("UPDATE users SET country=? WHERE id=?", (country, pid))
+        db.execute("UPDATE pilot_profiles SET stripe_payouts_enabled=? WHERE user_id=?", (payouts, pid))
+
+    for country, payouts in (("Canada", 0), ("", 0), ("Nulle part", 0), ("Chili", 1)):
+        pays(country, payouts)
+        auth_client(pid).post(url, data={"peer_id": cl["id"], "body": msg})
+        assert n() == 0, country
+    pays("Chili")
+    auth_client(pid).post(url, data={"peer_id": cl["id"], "body": msg})
+    assert n() == 1
+    # Dans l'autre sens aussi, et le cadenas disparait
+    c = auth_client(cl["id"])
+    html = c.get(f"/messages/{mid}/{pid}").data.decode()
+    assert "piloto@ejemplo.cl" in html and 'class="thread-lock' not in html
+    c.post(url, data={"peer_id": pid, "body": "Gracias: cliente@ejemplo.cl"})
+    assert n() == 2
+    # Premier contact depuis la fiche du pilote : meme regle
+    direct = f"/messages/contact/{cl['id']}/{pid}"
+    c.post(direct, data={"body": "Escribame a cliente@ejemplo.cl"})
+    assert len(services.contact_thread(cl["id"], pid, cl["id"])) == 1

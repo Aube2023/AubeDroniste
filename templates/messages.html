@@ -100,7 +100,7 @@
     {% if is_contact %}
     <p class="thread-intro small">{% if conv.i_am_pilot %}{{ t('contact.intro_pilot') }}{% else %}{{ t('contact.intro_client', name=conv.peer_name) }}{% endif %}</p>
     {% endif %}
-    {% if not conv.funded %}
+    {% if not conv.contacts_ok %}
     <p class="thread-lock muted small">🔒 {{ t('messages.locked') }}</p>
     {% endif %}
     <div class="bubbles" id="bubbles" data-poll="{% if is_contact %}{{ url_for('contact_poll', client_id=conv.client_id, pilot_id=conv.pilot_id) }}{% else %}{{ url_for('messages_poll', mission_id=conv.mission_id, peer_id=conv.peer_id) }}{% endif %}" data-last="{{ thread[-1].id if thread else 0 }}">

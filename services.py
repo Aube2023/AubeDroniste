@@ -3555,6 +3555,21 @@ def thread_is_funded(mission_id: int, user_id: int, peer_id: int) -> bool:
     return bool(row and row["status"] in ("funded", "in_progress", "completed", "disputed"))
 
 
+def contacts_allowed(pilot_id: int) -> bool:
+    """Coordonnees externes permises des le depart avec ce pilote (decision de
+    Nicolas, 2026-12-16) : son pays ne peut pas recevoir de versement Stripe,
+    aucun paiement par AubePilot n'est donc possible entre lui et le client.
+    Pays vide ou inconnu : non. Compte Stripe deja actif : non, meme si le
+    pilote declare ensuite un autre pays."""
+    import payments
+    row = db.fetchone(
+        "SELECT u.country, COALESCE(p.stripe_payouts_enabled, 0) AS payouts "
+        "FROM users u LEFT JOIN pilot_profiles p ON p.user_id = u.id "
+        "WHERE u.id=? AND u.role IN ('pilot', 'both')", (pilot_id,))
+    country = ((row["country"] if row else "") or "").strip()
+    return bool(country in COUNTRIES and not row["payouts"] and not payments.country_is_payable(country))
+
+
 def unread_count(user_id: int) -> int:
     row = db.fetchone(
         "SELECT COUNT(*) AS n FROM messages WHERE recipient_user_id=? AND read_at IS NULL",
