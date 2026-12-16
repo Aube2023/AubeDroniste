@@ -1,4 +1,12 @@
-AUBEDRONISTE, NOUVEAU MESSAGE / NEW MESSAGE
+{% if lx %}{{ TX('contact.email_subject', name=sender.full_name) }}
+{{ mission.title }}
+
+> {{ body }}
+
+{{ TX('messages.open') }} : {{ site_url }}/messages/{{ mission.id }}/{{ sender.id }}
+
+AubePilot · {{ year }} · pilot.aubeetoilee.com
+{% else %}AUBEDRONISTE, NOUVEAU MESSAGE / NEW MESSAGE
 ============================================
 
 [FR]
@@ -19,3 +27,4 @@ Reply: {{ site_url }}/missions/{{ mission.id }}
 
 ------------------------------------------------------------
 AubePilot · {{ year }} · pilot.aubeetoilee.com
+{% endif %}

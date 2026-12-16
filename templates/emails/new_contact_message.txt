@@ -1,4 +1,11 @@
-AUBEPILOT, NOUVEAU MESSAGE / NEW MESSAGE
+{% if lx %}{{ TX('contact.email_subject', name=sender.full_name) }}
+
+> {{ body }}
+
+{{ TX('messages.open') }} : {{ site_url }}{{ thread_path }}
+
+AubePilot · {{ year }} · pilot.aubeetoilee.com
+{% else %}AUBEPILOT, NOUVEAU MESSAGE / NEW MESSAGE
 ========================================
 
 [FR]
@@ -19,3 +26,4 @@ Reply: {{ site_url }}{{ thread_path }}
 
 ------------------------------------------------------------
 AubePilot · {{ year }} · pilot.aubeetoilee.com
+{% endif %}

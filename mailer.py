@@ -198,15 +198,54 @@ def send_bid_accepted(pilot: dict, mission: dict, booking: dict, client: dict) -
     )
 
 
+# Pays ou une seule langue du site s'impose, pour les comptes qui n'ont pas
+# choisi la leur (Parametres). Pays a plusieurs langues (Canada, Suisse,
+# Belgique, Inde...) : absents, l'avis reste en francais et en anglais.
+_COUNTRY_LANG = {
+    **dict.fromkeys(("Argentine", "Bolivie", "Chili", "Colombie", "Costa Rica", "Cuba",
+                     "Équateur", "Espagne", "Guatemala", "Honduras", "Mexique", "Nicaragua",
+                     "Panama", "Paraguay", "Pérou", "République dominicaine", "Salvador",
+                     "Uruguay", "Venezuela"), "es"),
+    **dict.fromkeys(("Brésil", "Portugal", "Angola", "Mozambique"), "pt"),
+    **dict.fromkeys(("États-Unis", "Royaume-Uni", "Irlande", "Australie", "Nouvelle-Zélande"), "en"),
+    "France": "fr", "Allemagne": "de", "Autriche": "de", "Italie": "it", "Pays-Bas": "nl",
+    "Pologne": "pl", "Roumanie": "ro", "Grèce": "el", "Suède": "sv", "Danemark": "da",
+    "Hongrie": "hu", "Turquie": "tr", "Viêt Nam": "vi", "Vietnam": "vi", "Japon": "ja",
+    "Corée du Sud": "ko", "Indonésie": "id", "Thaïlande": "th",
+}
+
+
+def _recipient_lang(user: dict):
+    """Langue du destinataire : celle de son compte, sinon celle de son pays,
+    sinon None (avis bilingue francais et anglais)."""
+    try:
+        import db
+        row = db.fetchone("SELECT lang, country FROM users WHERE id=?", ((user or {}).get("id"),))
+    except Exception:
+        return None
+    if not row:
+        return None
+    lang = row["lang"] or _COUNTRY_LANG.get((row["country"] or "").strip())
+    return lang if lang in i18n.SUPPORTED else None
+
+
+def _lang_context(lang) -> dict:
+    if not lang:
+        return {"lx": None}
+    return {"lx": lang, "lx_dir": i18n.lang_dir(lang),
+            "TX": lambda k, **kw: i18n.t(k, lang=lang, **kw)}
+
+
 def send_new_message(recipient: dict, sender: dict, mission: dict, body: str) -> bool:
     if not _wants(recipient, "notify_messages"):
         return False
+    lang = _recipient_lang(recipient)
     return send(
         to=recipient["email"],
-        subject=i18n.t("email.new_message.subject", title=mission["title"]),
+        subject=i18n.t("email.new_message.subject", lang=lang, title=mission["title"]),
         template="new_message",
         context={"recipient": recipient, "sender": sender,
-                 "mission": mission, "body": body},
+                 "mission": mission, "body": body, **_lang_context(lang)},
     )
 
 
@@ -216,12 +255,13 @@ def send_new_contact_message(recipient: dict, sender: dict, body: str,
     meme preference courriel que les messages de mission."""
     if not _wants(recipient, "notify_messages"):
         return False
+    lang = _recipient_lang(recipient)
     return send(
         to=recipient["email"],
-        subject=i18n.t("contact.email_subject", name=sender["full_name"]),
+        subject=i18n.t("contact.email_subject", lang=lang, name=sender["full_name"]),
         template="new_contact_message",
         context={"recipient": recipient, "sender": sender, "body": body,
-                 "thread_path": thread_path},
+                 "thread_path": thread_path, **_lang_context(lang)},
     )
 
 

@@ -1,8 +1,19 @@
 {% extends "emails/_layout.html" %}
 {% block subject %}Nouveau message / New message, {{ sender.full_name }}{% endblock %}
-{% block preview %}{{ sender.full_name }} vous a envoyé un message · sent you a message.{% endblock %}
+{% block preview %}{% if lx %}{{ TX('contact.email_subject', name=sender.full_name) }}{% else %}{{ sender.full_name }} vous a envoyé un message · sent you a message.{% endif %}{% endblock %}
 
 {% block content %}
+{% if lx %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" lang="{{ lx }}" dir="{{ lx_dir }}">
+<tr><td style="padding:36px 32px;">
+  <h1 style="font-family:Georgia,serif;font-size:24px;line-height:1.25;font-weight:600;color:#15181f;margin:0 0 14px;">{{ TX('contact.email_subject', name=sender.full_name) }}</h1>
+  <blockquote dir="auto" style="margin:18px 0;padding:14px 22px;background:#fbfaf6;border-left:3px solid #b87519;font:400 16px/1.55 Georgia,serif;color:#15181f;white-space:pre-wrap;">{{ body }}</blockquote>
+  <p style="margin:20px 0 0;">
+    <a href="{{ site_url }}{{ thread_path }}" style="display:inline-block;background:#b87519;color:#ffffff;padding:12px 22px;text-decoration:none;font:600 13px/1 'Helvetica Neue',Arial,sans-serif;">{{ TX('messages.open') }}</a>
+  </p>
+</td></tr>
+</table>
+{% else %}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 <tr><td style="padding:36px 32px 16px;">
   <div style="font:700 10px/1 'Courier New',Courier,monospace;letter-spacing:0.22em;color:#b87519;text-transform:uppercase;margin-bottom:12px;">FR, Nouveau message</div>
@@ -27,4 +38,5 @@
   </p>
 </td></tr>
 </table>
+{% endif %}
 {% endblock %}
