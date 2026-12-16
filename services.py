@@ -1985,11 +1985,15 @@ def _group_by_slug(rows, key: str) -> list:
                                      **{k: v for k, v in r.items() if k not in (key, "n")}})
         g["n"] += r["n"]
         g["names"].append(r[key])
+        g.setdefault("legacy", []).append(seo.legacy_slug(r[key]))
         if r["n"] > g["_best"]:
             g["_best"], g["name"] = r["n"], r[key]
     out = sorted(groups.values(), key=lambda g: (-g["n"], g["name"]))
     for g in out:
         g.pop("_best")
+        # « NAIROBI » saisi en majuscules : affiche « Nairobi » (titre de la page)
+        if len(g["name"]) > 3 and g["name"].isupper():
+            g["name"] = g["name"].title()
     return out
 
 
@@ -2074,6 +2078,27 @@ def landing_specialties() -> list:
         "WHERE u.role IN ('pilot','both') AND u.deleted_at IS NULL AND p.is_available = 1 "
         "GROUP BY s.mission_type ORDER BY n DESC, s.mission_type"
     )
+    return [{"code": r["code"], "n": r["n"]} for r in rows if r["code"] in known]
+
+
+def city_slug_from_legacy(country_slug: str, slug: str) -> str:
+    """Ancienne adresse hachee d'une ville -> adresse actuelle ('' si inconnue)."""
+    for c in landing_cities():
+        if c["country_slug"] == country_slug and slug in c.get("legacy", ()):
+            return c["slug"]
+    return ""
+
+
+def specialties_of(pilot_ids) -> list:
+    """[{code, n}] : specialites proposees par ces pilotes, les plus courantes d'abord."""
+    ids = [int(i) for i in pilot_ids]
+    if not ids:
+        return []
+    known = {k for k, _ in MISSION_TYPES}
+    rows = db.fetchall(
+        "SELECT mission_type AS code, COUNT(DISTINCT pilot_user_id) AS n FROM pilot_specialties "
+        f"WHERE pilot_user_id IN ({','.join('?' * len(ids))}) "
+        "GROUP BY mission_type ORDER BY n DESC, mission_type", tuple(ids))
     return [{"code": r["code"], "n": r["n"]} for r in rows if r["code"] in known]
 
 

@@ -131,19 +131,35 @@ def test_pages_legales_une_seule_url(client):
     assert seo._S["home.description"]["fr"] not in html
 
 
-def test_faq_seulement_fr_et_en(client):
+def test_faq_dans_chaque_langue_traduite(client):
     alts = _alternates(client.get("/faq").data.decode())
-    assert set(alts) == {"fr", "en", "x-default"}
-    assert client.get("/en/faq").status_code == 200
-    assert client.get("/es/faq").status_code == 404
-    client.get("/lang/fr")          # la visite de /en/faq a pose le cookie
-    # depuis une page espagnole, le lien FAQ pointe vers l'URL francaise
-    assert 'href="/faq"' in client.get("/es/").data.decode()
-    # et le selecteur envoie vers /faq (pas /es/faq qui n'existe pas)
-    assert client.get("/lang/es?next=/faq").headers["Location"] == "/faq"
-    # pas de FAQPage en donnees structurees hors fr/en
-    assert '"FAQPage"' not in client.get("/es/").data.decode()
-    assert '"FAQPage"' in client.get("/en/").data.decode()
+    assert set(alts) == set(seo.FAQ_LANGS) | {"x-default"}
+    assert {"fr", "en", "es", "de", "ar", "ja", "pl", "nl"} <= set(seo.FAQ_LANGS)
+    html = client.get("/de/faq").data.decode()
+    assert "Wie finde ich" in html and '"FAQPage"' in html
+    assert client.get("/es/faq").status_code == 200
+    assert '"FAQPage"' in client.get("/es/").data.decode()
+    # une langue pas encore traduite (repli anglais) n'a pas de fausse page
+    for code in set(i18n.SUPPORTED) - set(seo.FAQ_LANGS):
+        assert client.get(f"/{code}/faq").status_code == 404
+
+
+def test_adresse_lisible_hors_alphabet_latin(client, make_user, app_ctx):
+    import db
+    u = make_user("seoulpilot", role="pilot")
+    db.execute("UPDATE users SET country=?, city=? WHERE id=?", ("Corée du Sud", "서울", u["id"]))
+    db.execute("UPDATE pilot_profiles SET is_available=1 WHERE user_id=?", (u["id"],))
+    db.execute("INSERT INTO pilot_specialties(pilot_user_id, mission_type) VALUES(?, 'toiture')", (u["id"],))
+    assert seo.slugify("서울") == "서울" and seo.slugify("दिल्ली") == "दिल्ली"
+    assert seo.slugify("Trois-Rivières") == "trois-rivieres"
+    r = client.get("/ko/pilotes/pays/coree-du-sud/서울")
+    html = r.data.decode()
+    assert r.status_code == 200 and "서울" in html
+    assert 'id="place-services"' in html      # services du lieu, en toutes lettres
+    old = client.get("/ko/pilotes/pays/coree-du-sud/" + seo.legacy_slug("서울"))
+    assert old.status_code == 301 and "%EC%84%9C%EC%9A%B8" in old.headers["Location"]
+    assert "/pilotes/pays/coree-du-sud/%EC%84%9C%EC%9A%B8</loc>" in client.get("/sitemap-ko.xml").data.decode()
+    assert 'rel="canonical" href="https://pilot.aubeetoilee.com/ko/pilotes/pays/coree-du-sud/%EC%84%9C%EC%9A%B8"' in html
 
 
 def test_connexion_noindex_inscription_decrite(client):
@@ -224,7 +240,7 @@ def test_sitemap_index_et_un_fichier_par_langue(client, app_ctx, make_user):
     assert "/ur/pilotes/pays/canada</loc>" in xml
     assert "/ur/pilotes/pays/canada/montreal</loc>" in xml
     # pages qui n'existent pas en ourdou : absentes de ce fichier
-    assert "/faq</loc>" not in xml and "/cgu</loc>" not in xml
+    assert "/ur/faq</loc>" in xml and "/cgu</loc>" not in xml
     fr = client.get("/sitemap-fr.xml").data.decode()
     assert "<loc>https://pilot.aubeetoilee.com/cgu</loc>" in fr
     assert "<loc>https://pilot.aubeetoilee.com/faq</loc>" in fr

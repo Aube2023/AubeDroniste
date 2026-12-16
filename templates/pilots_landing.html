@@ -33,5 +33,14 @@
   {% endfor %}
 </div>
 
+{% if landing.services %}
+<section class="directory-hub" aria-labelledby="place-services">
+  <h2 id="place-services">{{ landing.place }} · {{ t('landing.by_specialty') }}</h2>
+  <ul class="hub-list hub-inline">
+    {% for s in landing.services %}<li><a href="{{ url_for('pilots_by_specialty', code=s.code) }}">{{ mission_label(s.code) }}</a></li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
 {% include "_directory_hub.html" %}
 {% endblock %}

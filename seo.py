@@ -24,6 +24,7 @@ import secrets
 import threading
 import unicodedata
 import urllib.request
+from urllib.parse import quote
 
 import content
 import i18n
@@ -104,19 +105,30 @@ def _s(lang, key, *, city="", country="", **kw):
 
 def slugify(text: str) -> str:
     """Segment d'URL stable et neutre : 'Trois-Rivières' -> 'trois-rivieres'.
-    Une valeur sans equivalent ASCII (ex. « Москва ») recoit un court hachage
-    plutot qu'un slug vide qui ferait collision."""
+    Une valeur sans equivalent ASCII garde son ecriture (« 서울 », « 佐世保市 ») :
+    Google lit ces adresses, un hachage ne dit rien (2026-12-16). Les anciennes
+    adresses hachees sont redirigees, voir legacy_slug."""
     raw = " ".join((text or "").split())
     ascii_ = unicodedata.normalize("NFKD", raw).encode("ascii", "ignore").decode()
     slug = re.sub(r"[^a-z0-9]+", "-", ascii_.lower()).strip("-")
     if not slug and raw:
-        slug = "x" + hashlib.sha1(raw.encode("utf-8")).hexdigest()[:8]
+        # lettres, signes combinants (voyelles hindi, thai...) et chiffres
+        kept = "".join(c if unicodedata.category(c)[0] in "LMN" else "-"
+                       for c in unicodedata.normalize("NFC", raw).lower())
+        slug = re.sub(r"-+", "-", kept).strip("-") or legacy_slug(raw)
     return slug
+
+
+def legacy_slug(text: str) -> str:
+    """Adresse hachee d'avant le 2026-12-16 (« xde961c7c »), pour la redirection."""
+    raw = " ".join((text or "").split())
+    return "x" + hashlib.sha1(raw.encode("utf-8")).hexdigest()[:8]
 
 
 def lang_url(path: str, lang: str) -> str:
     """URL absolue d'une page publique dans une langue donnee."""
-    return CANONICAL_BASE + i18n.localized_path(path, lang)
+    # Adresse encodee (villes en ecriture non latine) ; % conserve = sans double encodage
+    return CANONICAL_BASE + quote(i18n.localized_path(path, lang), safe="/?&=#%:+,;@~!$'()*")
 ORG_NAME = "AubePilot"
 ORG_LOGO = CANONICAL_BASE + "/static/brand/og-image.png"
 
@@ -133,6 +145,8 @@ PUBLIC_ROUTES = [
     ("/avant-de-faire-voler", "0.5", "monthly"),
     ("/nouveautes", "0.5", "weekly"),
     ("/contact", "0.5", "monthly"),
+    ("/inscription", "0.6", "monthly"),
+    ("/fil", "0.5", "daily"),
     ("/mentions-legales", "0.3", "yearly"),
     ("/confidentialite", "0.3", "yearly"),
     ("/cgu", "0.3", "yearly"),
@@ -220,10 +234,20 @@ def _faq_ld(entries):
     }
 
 
-# La FAQ (content.py) n'existe qu'en francais et en anglais : ailleurs, pas
-# de FAQPage en donnees structurees, ce serait du francais annonce comme du
-# russe. La page /faq elle-meme n'a d'URL que dans ces deux langues.
-FAQ_LANGS = ("fr", "en")
+# La FAQ a une URL et des donnees structurees dans chaque langue ou elle est
+# VRAIMENT traduite (2026-12-16, avant : fr et en seulement). Une langue encore
+# en repli anglais reste fermee et s'ouvre toute seule une fois traduite.
+def _faq_langs() -> tuple:
+    en = {e["id"]: e for e in content.faq("en")}
+    fr = {e["id"]: e for e in content.faq("fr")}
+
+    def translated(code):
+        return all(e[k] not in (en[e["id"]][k], fr[e["id"]][k])
+                   for e in content.faq(code) for k in ("question", "answer"))
+    return tuple(c for c in i18n.SUPPORTED if c in ("fr", "en") or translated(c))
+
+
+FAQ_LANGS = _faq_langs()
 
 
 def home(lang="fr"):
@@ -237,7 +261,8 @@ def home(lang="fr"):
 def simple_page(lang="fr", *, title_key, description_key=None, robots=None):
     """Pages sans metadonnees dediees (connexion, inscription, legal) : un
     titre propre a la page plutot que celui de l'accueil en double."""
-    out = {"title": i18n.t(title_key, lang) + " | AubePilot"}
+    title = i18n.t(title_key, lang)
+    out = {"title": title if "AubePilot" in title else title + " | AubePilot"}
     if description_key:
         out["description"] = _truncate(i18n.t(description_key, lang))
     if robots:

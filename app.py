@@ -1053,7 +1053,7 @@ def _sitemap_entries() -> list:
     for c in services.landing_countries():
         entries.append((f"/pilotes/pays/{c['slug']}", "", "0.6", "weekly", all_langs))
     for c in services.landing_cities():
-        entries.append((f"/pilotes/pays/{c['country_slug']}/{c['slug']}", "", "0.6", "weekly", all_langs))
+        entries.append((f"/pilotes/pays/{c['country_slug']}/{quote(c['slug'])}", "", "0.6", "weekly", all_langs))
     for sp in services.landing_specialties():
         entries.append((f"/pilotes/specialite/{sp['code']}", "", "0.6", "weekly", all_langs))
     return entries
@@ -1873,6 +1873,9 @@ def _render_landing(*, path, pilots, specialty="", country="", country_slug="", 
         lang, path=path, specialty=specialty, city=city, country="" if city else country,
         count=len(pilots), pilot_ids=[p["id"] for p in pilots],
     )
+    # Services offerts sur place, en toutes lettres : « inspection par drone
+    # Montreal » menait a une page qui n'en parlait pas (Search Console, 2026-12-16).
+    landing["services"] = [] if specialty else services.specialties_of(p["id"] for p in pilots)
     return render_template("pilots_landing.html", pilots=pilots, landing=landing,
                            seo=page_seo, hub=_directory_hub())
 
@@ -1919,6 +1922,10 @@ def countries_page():
 def pilots_by_city(slug, city_slug):
     country = services.resolve_country_slug(slug)
     city = country and services.resolve_city_slug(slug, city_slug)
+    if country and not city:
+        current = services.city_slug_from_legacy(slug, city_slug)
+        if current:
+            return redirect(url_for("pilots_by_city", slug=slug, city_slug=current), code=301)
     if not city:
         abort(404)
     pilots = services.pilots_in_place(country_names=country["names"], city_slug=city_slug)
