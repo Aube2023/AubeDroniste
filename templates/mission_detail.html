@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_autotr.html" import autotr_note with context %}
 {% block content %}
 
 <div class="mission-brief">
@@ -8,7 +9,7 @@
     {% if mission.is_urgent %}<span class="tag tag-urgent">{{ t('md.urgent_tag') }}</span>{% endif %}
     {% if mission.is_private %}<span class="tag">{{ t('tpl.demande_privee') }}</span>{% endif %}
   </div>
-  <h1>{{ mission.title }}</h1>
+  <h1 lang="{{ mission.title_tr.lang }}" dir="auto">{{ mission.title_tr.text }}</h1>
   {% if current_user and mission.targeted_pilot_id == current_user.id and mission.status == 'open' %}
   <p class="notice" style="margin: 10px 0 14px;">{% if mission.is_private %}{{ t('tpl.cette_demande_vous_est_reservee_le') }}{% else %}{{ t('tpl.cette_demande_vous_est_adressee_directement') }}{% endif %}</p>
   {% endif %}
@@ -17,18 +18,19 @@
     <br>
     {{ t('md.posted_by', name=(mission.client_name if current_user and current_user.id == mission.client_user_id else mask_name(mission.client_name))) }} · {{ mission.created_at[:16] }}
   </div>
-  <p class="desc">{{ mission.description }}</p>
+  <p class="desc" lang="{{ mission.description_tr.lang }}" dir="auto">{{ mission.description_tr.text }}</p>
+  {% if mission.title_tr.original or mission.description_tr.original %}{{ autotr_note({'original': mission.title ~ '\n\n' ~ mission.description, 'src': mission.description_tr.src}) }}{% endif %}
 
   <ul class="badges">
     {% if mission.budget_min or mission.budget_max %}
       <li><strong>{% if mission.budget_min and mission.budget_max %}{{ mission.budget_min|int }}–{{ mission.budget_max|int }}{% else %}{{ (mission.budget_max or mission.budget_min)|int }}{% endif %}</strong>{{ mission.currency }}</li>
     {% endif %}
     {% if mission.duration_hours %}<li>{{ t('md.estimated_hours', n=(mission.duration_hours|e))|safe }}</li>{% endif %}
-    {% if mission.start_date %}<li>{{ t('md.start_date', date=mission.start_date) }}</li>{% endif %}
-    {% if mission.end_date %}<li>{{ t('md.end_date', date=mission.end_date) }}</li>{% endif %}
+    {% if mission.start_date %}<li>{{ t('md.start_date', date=mission.start_date|replace('T', ' ')) }}</li>{% endif %}
+    {% if mission.end_date %}<li>{{ t('md.end_date', date=mission.end_date|replace('T', ' ')) }}</li>{% endif %}
     {% if mission.requires_insurance %}<li>{{ t('md.insurance_required') }}</li>{% endif %}
-    {% if mission.requires_capabilities %}<li>{{ mission.requires_capabilities }}</li>{% endif %}
-    {% if mission.requires_certifications %}<li>{{ mission.requires_certifications }}</li>{% endif %}
+    {% if mission.requires_capabilities %}{% for c in mission.requires_capabilities.split(',') if c.strip() %}<li>{{ cap_label(c.strip()) }}</li>{% endfor %}{% endif %}
+    {% if mission.requires_certifications %}{% for c in mission.requires_certifications.split(',') if c.strip() %}<li>{{ auth_label(c.strip()) }}</li>{% endfor %}{% endif %}
   </ul>
 
   {% if current_user and current_user.id == mission.client_user_id and mission.status == 'open' %}
@@ -109,6 +111,30 @@
     <button class="cta" type="submit">
       {% if my_bid_rejected %}{{ t('md.submit_revised') }}{% elif has_my_bid %}{{ t('md.submit_update') }}{% else %}{{ t('md.submit_new') }}{% endif %}
     </button>
+  </form>
+</section>
+{% endif %}
+
+{% if can_write_client %}
+{% set fil = threads.get(mission.client_user_id, []) %}
+<section class="card" id="ecrire">
+  <h2 style="font-size: 1.3rem; margin: 0 0 10px;">{{ t('md.write_to_client') }}</h2>
+  {% if fil %}
+  <ul class="stack-list scroll">
+    {% for m in fil %}
+    <li>
+      <div class="who">{% if m.sender_user_id == current_user.id %}{{ t('md.you') }}{% else %}{{ mission.client_name }}{% endif %} · {{ m.created_at[:16] }}</div>
+      <div class="body" dir="auto">{{ m.body }}</div>
+    </li>
+    {% endfor %}
+  </ul>
+  <p><a href="{{ url_for('messages_thread', mission_id=mission.id, peer_id=mission.client_user_id) }}">{{ t('messages.open') }} →</a></p>
+  {% endif %}
+  <form method="post" action="{{ url_for('mission_message', mission_id=mission.id) }}">
+    {{ csrf_input() }}
+    <input type="hidden" name="peer_id" value="{{ mission.client_user_id }}">
+    <textarea name="body" rows="3" required aria-label="{{ t('md.write_to_client') }}" placeholder="{{ t('md.write_to_client_ph') }}"></textarea>
+    <button class="cta" type="submit" style="margin-top: 10px;">{{ t('md.send_button') }}</button>
   </form>
 </section>
 {% endif %}
@@ -390,7 +416,7 @@
 {% endif %}
 
 {% set share_url = seo_alternates.get(lang) or (canonical_base ~ request.path) %}
-{% set share_text = seo.title or mission.title %}
+{% set share_text = seo.title or mission.title_tr.text %}
 {% include "_share.html" %}
 
 {% endblock %}

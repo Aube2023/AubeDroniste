@@ -1,4 +1,5 @@
-"""Traduction automatique des textes publics des pilotes : titres des
+"""Traduction automatique des textes publics : missions ouvertes (titre,
+description ; 2026-12-16, jamais les demandes privees ni les devis), titres des
 réalisations (2026-10-22), présentation (bio) et forfaits (titre,
 description, inclus ; 2026-12-07).
 
@@ -293,6 +294,44 @@ def localize_fields(objs: list, fields: tuple, lang: str, src_lang: Optional[str
     return objs
 
 
+def _with_client_lang(missions: list) -> None:
+    """Pose `src_lang` (langue du compte du client) sur chaque mission."""
+    ids = sorted({m["client_user_id"] for m in missions})
+    rows = db.fetchall(
+        f"SELECT id, lang FROM users WHERE id IN ({','.join('?' * len(ids))})", ids) if ids else []
+    langs = {r["id"]: r["lang"] for r in rows}
+    for m in missions:
+        m["src_lang"] = langs.get(m["client_user_id"])
+
+
+def localize_missions(missions: list, lang: str) -> list:
+    """Titre et description des missions OUVERTES A TOUS dans la langue de la
+    page (`title_tr`, `description_tr`, cf. localize_fields). Une demande
+    privee n'est jamais envoyee au moteur : son texte reste tel quel."""
+    _with_client_lang(missions)
+    localize_fields([m for m in missions if not m.get("is_private")], ("title", "description"), lang)
+    for m in missions:
+        for f in ("title", "description"):
+            m.setdefault(f + "_tr", {"text": m.get(f) or "", "lang": m["src_lang"] or i18n.DEFAULT,
+                                     "original": "", "src": m["src_lang"] or i18n.DEFAULT})
+    return missions
+
+
+WARM_MAX_CHARS = 15000        # au plus un tiers du quota du jour par mission
+
+
+def warm_mission(mission: dict) -> None:
+    """A la publication d'une mission ouverte : demande d'avance ses
+    traductions, pour que le premier visiteur de chaque pays la lise deja dans
+    sa langue. Trop longue pour toutes les langues : les premieres
+    d'i18n.SUPPORTED seulement, les autres a la premiere visite."""
+    if mission.get("is_private"):
+        return
+    size = max(1, len(mission.get("title") or "") + len(mission.get("description") or ""))
+    for lang in list(i18n.SUPPORTED)[:max(1, WARM_MAX_CHARS // size)]:
+        localize_missions([dict(mission)], lang)
+
+
 def _live_sources(conn) -> set:
     """Tous les textes d'origine encore publiés, tels qu'ils sont envoyés au
     moteur : titres des réalisations, morceaux des bios et des forfaits."""
@@ -301,6 +340,8 @@ def _live_sources(conn) -> set:
     longs = [r[0] for r in conn.execute(
         "SELECT bio FROM users WHERE bio IS NOT NULL AND bio <> '' AND deleted_at IS NULL").fetchall()]
     for r in conn.execute("SELECT title, description, deliverables FROM pilot_packages").fetchall():
+        longs.extend(x for x in r if x)
+    for r in conn.execute("SELECT title, description FROM missions WHERE is_private=0").fetchall():
         longs.extend(x for x in r if x)
     for text in longs:
         live.update(piece for is_text, piece in split_text(text) if is_text)

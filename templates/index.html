@@ -302,7 +302,7 @@
         <span class="tag">{{ mission_label(m.mission_type) }}</span>
         {% if m.is_urgent %}<span class="tag tag-urgent">⚡ {{ t('common.urgent') }}</span>{% endif %}
       </div>
-      <h3>{{ m.title }}</h3>
+      <h3 lang="{{ m.title_tr.lang }}" dir="auto">{{ m.title_tr.text }}</h3>{% if m.title_tr.original %}<p class="muted small" style="margin: 0;">{{ t('autotr.machine') }}</p>{% endif %}
       <div class="coords">{{ country_name(m.country) }}{% if m.city %} · {{ m.city }}{% endif %}</div>
       <div class="footer">
         <span class="budget">

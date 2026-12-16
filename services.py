@@ -3421,10 +3421,12 @@ def send_message(*, mission_id: int, sender_user_id: int,
 def can_message(mission_id: int, sender_user_id: int, peer_id: int) -> bool:
     """Autorise la messagerie uniquement entre le client d'une mission et un
     pilote ayant depose un devis sur CETTE mission (peu importe le sens).
-    Empeche un tiers d'ecrire sur une mission qui ne le concerne pas, ou un
-    pilote d'ouvrir un fil sans avoir soumissionne."""
+    Depuis le 2026-12-16, un pilote peut aussi ecrire SANS devis au client
+    d'une mission ouverte a tous (can_write_first) : hors des pays payables par Stripe, il n'a
+    pas d'autre moyen de se manifester. Le client lui repond dans ce fil, mais
+    ne peut pas l'ouvrir lui-meme ; un tiers reste dehors."""
     mission = db.fetchone(
-        "SELECT client_user_id FROM missions WHERE id=?", (mission_id,)
+        "SELECT client_user_id, status, is_private FROM missions WHERE id=?", (mission_id,)
     )
     if not mission:
         return False
@@ -3436,10 +3438,24 @@ def can_message(mission_id: int, sender_user_id: int, peer_id: int) -> bool:
     if not others:
         return False  # client seul (lui-meme) : pas de fil
     pilot_id = others.pop()
-    return bool(db.fetchone(
-        "SELECT 1 FROM bids WHERE mission_id=? AND pilot_user_id=?",
-        (mission_id, pilot_id),
-    ))
+    if db.fetchone("SELECT 1 FROM bids WHERE mission_id=? AND pilot_user_id=?", (mission_id, pilot_id)):
+        return True
+    if mission["is_private"]:
+        return False
+    # Fil deja ouvert par ce pilote : il continue, meme mission fermee.
+    if db.fetchone("SELECT 1 FROM messages WHERE mission_id=? AND sender_user_id=? AND recipient_user_id=?",
+                   (mission_id, pilot_id, client_id)):
+        return True
+    return False
+
+
+def can_write_first(mission_id: int, pilot_id: int, client_id: int) -> bool:
+    """Premier message d'un pilote, sans devis, au client d'une mission ouverte
+    a tous et encore ouverte."""
+    return pilot_id != client_id and bool(db.fetchone(
+        "SELECT 1 FROM missions WHERE id=? AND client_user_id=? AND status='open' AND is_private=0",
+        (mission_id, client_id))) and bool(db.fetchone(
+        "SELECT 1 FROM users WHERE id=? AND role IN ('pilot', 'both') AND deleted_at IS NULL", (pilot_id,)))
 
 
 def thread(mission_id: int, user_id: int, peer_id: int) -> list:
@@ -4512,7 +4528,7 @@ def latest_missions(limit: int = 8) -> list:
     return [
         dict(r) for r in db.fetchall(
             "SELECT id, title, mission_type, country, city, budget_min, budget_max, "
-            "       currency, is_urgent, created_at "
+            "       currency, is_urgent, created_at, client_user_id, is_private "
             "FROM missions WHERE status='open' AND is_private=0 ORDER BY created_at DESC LIMIT ?",
             (limit,),
         )

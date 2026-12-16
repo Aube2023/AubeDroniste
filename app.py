@@ -905,7 +905,8 @@ def index():
         featured_pilots=services.featured_pilots(12),
         kind_counts=services.count_pilots_by_kind(),
         home_partners=services.list_partners(),
-        latest_missions=services.latest_missions(8),
+        latest_missions=autotranslate.localize_missions(services.latest_missions(8),
+                                                        getattr(g, "lang", i18n.DEFAULT)),
         latest_reviews=services.latest_reviews(3),
         home_gallery=autotranslate.localize_titles(services.public_portfolio(kind="image", limit=6),
                                                    getattr(g, "lang", i18n.DEFAULT)),
@@ -1956,6 +1957,7 @@ def missions_search():
         lat=geo["lat"], lng=geo["lng"], radius_km=geo["radius_km"],
         strict_radius=geo["near_only"],
     )
+    autotranslate.localize_missions(missions, getattr(g, "lang", i18n.DEFAULT))
     return render_template(
         "missions_search.html", missions=missions, params=params,
         map_center=_map_center(geo),
@@ -2257,19 +2259,27 @@ def mission_detail(mission_id):
             threads[mission["client_user_id"]] = services.thread(
                 mission_id, user["id"], mission["client_user_id"],
             )
+    # Pilote sans devis (pays sans versement Stripe, compte pas encore verifie,
+    # simple question) : il peut ecrire au client d'une mission ouverte a tous.
+    can_write_client = bool(
+        user and not is_client and not has_my_bid
+        and (services.can_write_first(mission_id, user["id"], mission["client_user_id"])
+             or services.can_message(mission_id, user["id"], mission["client_user_id"]))
+        and not services.is_blocked_between(user["id"], mission["client_user_id"]))
+    if can_write_client:
+        threads[mission["client_user_id"]] = services.thread(
+            mission_id, user["id"], mission["client_user_id"])
 
-    # Loi 101 / 96 : si client OU pilote (visiteur courant) est au
-    # Quebec, le devis signe doit etre redige en francais.
+    # Loi 101 / 96 : client ou chantier au Quebec = devis en francais. Le pilote
+    # qui regarde ne compte pas : un Montrealais qui repond a un client chilien
+    # n'a pas a lui ecrire en francais (2026-12-16).
     client_party = db.fetchone(
         "SELECT country, city FROM users WHERE id=?",
         (mission["client_user_id"],),
     )
-    pilot_party = None
-    if user and not is_client:
-        pilot_party = {"country": user.get("country"), "city": user.get("city")}
     french_only = services.contract_french_only([
         dict(client_party) if client_party else None,
-        pilot_party,
+        mission,
     ])
 
     # Reservation issue d'un devis accepte (pour lier vers le suivi de mission)
@@ -2285,8 +2295,12 @@ def mission_detail(mission_id):
         if bk:
             bookings_by_bid[my_bid["id"]] = bk
 
+    autotranslate.localize_missions([mission], getattr(g, "lang", i18n.DEFAULT))
     mission_seo = seo.mission_posting(
-        getattr(g, "lang", i18n.DEFAULT), mission=mission,
+        getattr(g, "lang", i18n.DEFAULT),
+        mission={**mission, "title": mission["title_tr"]["text"],
+                 "description": mission["description_tr"]["text"],
+                 "country": i18n.country_name(mission.get("country") or "", getattr(g, "lang", i18n.DEFAULT))},
         mission_type_label=_mission_label(mission.get("mission_type") or ""),
         url=seo.lang_url(f"/missions/{mission_id}", getattr(g, "lang", i18n.DEFAULT)),
     )
@@ -2299,6 +2313,7 @@ def mission_detail(mission_id):
         bid_count=len(all_bids),
         bid_revisions=bid_revisions,
         threads=threads,
+        can_write_client=can_write_client,
         french_only=french_only,
         bookings_by_bid=bookings_by_bid,
         bid_tax_note=_bid_tax_note(user, mission),
@@ -4208,6 +4223,8 @@ def mission_create():
         try:
             import mailer
             full = services.get_mission(mission_id)
+            if full and not is_private:
+                autotranslate.warm_mission(full)
             if full and targeted_pilot_id:
                 pilot = db.fetchone(
                     "SELECT id, email, full_name FROM users "
@@ -4978,7 +4995,8 @@ def mission_message(mission_id):
     if peer and (body or (upload and upload.filename)):
         # Autorisation : seuls le client de la mission et un pilote ayant
         # depose un devis dessus peuvent echanger (anti-spam / anti-tiers).
-        if not services.can_message(mission_id, g.user["id"], peer):
+        if not (services.can_message(mission_id, g.user["id"], peer)
+                or services.can_write_first(mission_id, g.user["id"], peer)):
             abort(403)
         if services.is_blocked_between(g.user["id"], peer):
             flash(i18n.t("block.closed", getattr(g, "lang", i18n.DEFAULT)), "error")

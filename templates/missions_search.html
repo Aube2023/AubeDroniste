@@ -58,6 +58,7 @@
   </div>
 </form>
 
+{% if missions|selectattr('title_tr.original')|first or missions|selectattr('description_tr.original')|first %}<p class="muted small">{{ t('autotr.machine') }}</p>{% endif %}
 {% set map_focus = 'missions' %}{% include "_map.html" with context %}
 
 <div class="grid-cards">
@@ -68,11 +69,11 @@
       {% if m.is_urgent %}<span class="tag tag-urgent">⚡ {{ t('common.urgent') }}</span>{% endif %}
       {% if m.distance_km is not none %}<span class="tag distance-chip">≈ {{ m.distance_km|round|int }} km</span>{% endif %}
     </div>
-    <h3>{{ m.title }}</h3>
+    <h3><span lang="{{ m.title_tr.lang }}" dir="auto">{{ m.title_tr.text }}</span></h3>
     <div class="coords">
       {{ country_name(m.country) }}{% if m.city %} · {{ m.city }}{% endif %}
     </div>
-    <div class="excerpt">{{ m.description[:140] }}{% if m.description|length > 140 %}…{% endif %}</div>
+    <div class="excerpt" lang="{{ m.description_tr.lang }}" dir="auto">{{ m.description_tr.text[:140] }}{% if m.description_tr.text|length > 140 %}…{% endif %}</div>
     <div class="footer">
       <span class="budget">
         {% if m.budget_min and m.budget_max %}{{ m.budget_min|int }}–{{ m.budget_max|int }}{% elif m.budget_max or m.budget_min %}{{ (m.budget_max or m.budget_min)|int }}{% else %}{{ t('tpl.sur_devis') }}{% endif %}
