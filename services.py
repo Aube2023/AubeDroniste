@@ -3561,13 +3561,14 @@ def contacts_allowed(pilot_id: int) -> bool:
     aucun paiement par AubePilot n'est donc possible entre lui et le client.
     Pays vide ou inconnu : non. Compte Stripe deja actif : non, meme si le
     pilote declare ensuite un autre pays."""
+    import config
     import payments
     row = db.fetchone(
         "SELECT u.country, COALESCE(p.stripe_payouts_enabled, 0) AS payouts "
         "FROM users u LEFT JOIN pilot_profiles p ON p.user_id = u.id "
         "WHERE u.id=? AND u.role IN ('pilot', 'both')", (pilot_id,))
     country = ((row["country"] if row else "") or "").strip()
-    return bool(country in COUNTRIES and not row["payouts"] and not payments.country_is_payable(country))
+    return bool(country in config.COUNTRIES and not row["payouts"] and not payments.country_is_payable(country))
 
 
 def unread_count(user_id: int) -> int:
