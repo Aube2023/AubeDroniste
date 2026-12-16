@@ -1,4 +1,12 @@
 {
+ "video.paused": {
+  "fr": "L'ajout de vidéos est suspendu pour le moment, faute de place sur nos serveurs. Les photos restent ouvertes.",
+  "en": "Adding videos is paused for now while we add server space. Photos are still welcome.",
+  "es": "La subida de vídeos está suspendida por ahora, por falta de espacio en nuestros servidores. Las fotos siguen abiertas.",
+  "pt": "O envio de vídeos está suspenso por enquanto, por falta de espaço nos nossos servidores. As fotos continuam abertas.",
+  "de": "Das Hochladen von Videos ist derzeit ausgesetzt, weil auf unseren Servern Platz fehlt. Fotos sind weiterhin möglich.",
+  "it": "Il caricamento dei video è sospeso per ora, per mancanza di spazio sui nostri server. Le foto restano disponibili."
+ },
  "bk.page_title": {
   "fr": "Réservation #{id} · AubePilot",
   "en": "Booking #{id} · AubePilot",

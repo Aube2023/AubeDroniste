@@ -40,6 +40,21 @@
     note.hidden = true;
     list.insertAdjacentElement("afterend", note);
 
+    // data-no-video : ajout de videos coupe ; on les retire avant l'envoi
+    // (le serveur les refuse aussi).
+    function dropVideos() {
+      if (!form.dataset.noVideo || !canSet) return;
+      var dt = new DataTransfer(), removed = false;
+      Array.prototype.forEach.call(input.files || [], function (f) {
+        if (/^video\//.test(f.type) || /\.(mp4|mov|webm|m4v)$/i.test(f.name)) removed = true;
+        else dt.items.add(f);
+      });
+      if (!removed) return;
+      input.files = dt.files;
+      note.textContent = form.dataset.noVideo;
+      note.hidden = false;
+    }
+
     function tooLong(file) {
       var dt = new DataTransfer();
       Array.prototype.forEach.call(input.files, function (f) { if (f !== file) dt.items.add(f); });
@@ -50,6 +65,7 @@
     }
 
     function render() {
+      dropVideos();
       urls.forEach(function (u) { URL.revokeObjectURL(u); });
       urls = [];
       list.innerHTML = "";

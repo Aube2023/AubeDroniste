@@ -15,7 +15,7 @@
   </header>
 
   {% if can_post %}
-  <form class="fcompose" method="post" action="{{ url_for('feed_index') }}" enctype="multipart/form-data" data-drop-form {{ upload_attrs(video_max_seconds) }}>
+  <form class="fcompose" method="post" action="{{ url_for('feed_index') }}" enctype="multipart/form-data" data-drop-form {{ upload_attrs(video_max_seconds, not videos_open) }}>
     {{ csrf_input() }}
     <div class="fcompose-top">
       {% if current_user.avatar_path %}<img class="fcompose-av" src="{{ thumb(current_user.avatar_path, 160) }}" alt="" width="46" height="46">
@@ -25,10 +25,10 @@
     <div class="upl-list" hidden></div>
     <div class="fcompose-bar">
       <label class="fcompose-file dropzone-inline">
-        <input type="file" name="media" multiple accept="image/jpeg,image/png,image/webp,image/heic,video/mp4,video/quicktime,video/webm,.heic,.m4v">
+        <input type="file" name="media" multiple accept="image/jpeg,image/png,image/webp,image/heic,.heic{% if videos_open %},video/mp4,video/quicktime,video/webm,.m4v{% endif %}">
         <span>📷 {{ t('feed.add_media') }}</span>
       </label>
-      <span class="muted small fcompose-hint">{{ t('plus.media_hint_multi', n=media_max, mb=max_mb) }}{% if video_max %} · <span class="fcompose-vquota">{{ t('feed.video_quota', used=video_used, max=video_max) }}</span>{% endif %}{% if video_max_seconds %} · {{ t('video.length_rule', s=video_max_seconds) }}{% endif %}</span>
+      <span class="muted small fcompose-hint">{{ t('plus.media_hint_multi', n=media_max, mb=max_mb) }}{% if not videos_open %} · {{ t('video.paused') }}{% else %}{% if video_max %} · <span class="fcompose-vquota">{{ t('feed.video_quota', used=video_used, max=video_max) }}</span>{% endif %}{% if video_max_seconds %} · {{ t('video.length_rule', s=video_max_seconds) }}{% endif %}{% endif %}</span>
       <button type="submit" class="cta">{{ t('feed.publish') }}</button>
     </div>
   </form>

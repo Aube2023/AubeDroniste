@@ -1,8 +1,9 @@
 {# Zone de depot pour <form data-upload {{ upload_attrs() }}> (static/js/upload.js).
    Sans JavaScript : un champ fichier ordinaire, cliquable sur toute la zone. #}
-{% macro upload_attrs(max_video_s=0) -%}
+{% macro upload_attrs(max_video_s=0, no_video=False) -%}
 data-upload data-t-sending="{{ t('plus.sending') }}" data-t-processing="{{ t('plus.processing') }}" data-t-error="{{ t('plus.upload_error') }}" data-t-remove="{{ t('plus.remove') }}"
 {%- if max_video_s %} data-max-video-s="{{ max_video_s }}" data-t-video-long="{{ t('video.too_long', s=max_video_s) }}"{% endif %}
+{%- if no_video %} data-no-video="{{ t('video.paused') }}"{% endif %}
 {%- endmacro %}
 
 {% macro dropzone(name='file', accept='', multiple=False, required=True, hint='', label='') -%}

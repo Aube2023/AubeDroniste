@@ -18,17 +18,18 @@
 
 <section class="card">
   <span class="eyebrow">{{ t('tpl.ajouter_une_realisation') }}</span>
-  <form method="post" enctype="multipart/form-data" {{ upload_attrs(video_max_seconds) }}>
+  <form method="post" enctype="multipart/form-data" {{ upload_attrs(video_max_seconds, not videos_open) }}>
         {{ csrf_input() }}
-    {{ dropzone('file', accept='image/jpeg,image/png,image/webp,image/heic,video/mp4,video/quicktime,video/webm', multiple=True,
+    {{ dropzone('file', accept='image/jpeg,image/png,image/webp,image/heic' ~ (',video/mp4,video/quicktime,video/webm' if videos_open else ''), multiple=True,
                 hint=t('tpl.file_field', mb=max_mb)) }}
     <p class="muted small" style="margin: 6px 0 12px;">
       {{ t('tpl.photos_illimitees') }}
+      {% if not videos_open %}<br>{{ t('video.paused') }}{% else %}
       {% if max_videos %}{{ t('tpl.videos') }}{{ colon }} {{ video_count }}/{{ max_videos }}
         {% if video_count >= max_videos %}({{ t('tpl.limite_atteinte_supprime_en_une_pour') }}){% endif %}
         <br>{{ t('plus.video_limit_why', n=max_videos) }}
       {% else %}{{ t('tpl.videos_illimitees') }}{% endif %}
-      {% if video_max_seconds %}<br>{{ t('video.length_rule', s=video_max_seconds) }}{% endif %}
+      {% if video_max_seconds %}<br>{{ t('video.length_rule', s=video_max_seconds) }}{% endif %}{% endif %}
     </p>
     <div class="grid-2">
       <label>{{ t('tpl.titre') }}
@@ -52,7 +53,7 @@
   {% if not items %}
   <div class="empty-state">
     <strong>{{ t('tpl.portfolio_vide') }}</strong>
-    <p>{{ t('tpl.ajoutez_vos_premieres_realisations_avec_le') }}{% if max_videos %}{{ t('tpl.plus_short_videos', n=max_videos) }}{% endif %}{{ t('tpl.une_dizaine_d_images_soignees_suffisent') }}</p>
+    <p>{{ t('tpl.ajoutez_vos_premieres_realisations_avec_le') }}{% if max_videos and videos_open %}{{ t('tpl.plus_short_videos', n=max_videos) }}{% endif %}{{ t('tpl.une_dizaine_d_images_soignees_suffisent') }}</p>
   </div>
   {% endif %}
 

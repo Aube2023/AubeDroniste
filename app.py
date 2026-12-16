@@ -82,6 +82,7 @@ from config import (
     MAX_PORTFOLIO_MB,
     MAX_PORTFOLIO_VIDEOS,
     MAX_FEED_VIDEOS,
+    PUBLIC_VIDEOS_ENABLED,
     ALLOWED_DELIVERABLE_EXT,
     ALLOWED_AVATAR_EXT,
     ALLOWED_PORTFOLIO_EXT,
@@ -743,6 +744,7 @@ def _inject_helpers():
                                    else "/media/" + (rel or "")[8:]),
         "default_cover": presets.default_cover,
         "feed_reactions": feed.REACTIONS,
+        "videos_open": PUBLIC_VIDEOS_ENABLED,   # ajout de videos au portfolio et au fil
         "video_max_seconds": videos.MAX_SECONDS,   # duree max d'une video publique (videos.compact)
         "activity_bucket": services.activity_bucket,
         "drone_label": _drone_label,
@@ -3999,6 +4001,8 @@ def _save_portfolio_file(user, f, *, title="", description="", default_title=Fal
     if ext not in ALLOWED_PORTFOLIO_EXT:
         return "fl.portfolio_bad_format", {"formats": ", ".join(sorted(ALLOWED_PORTFOLIO_EXT))}
     kind = services.portfolio_kind_from_ext(ext)
+    if kind == "video" and not PUBLIC_VIDEOS_ENABLED:
+        return "video.paused", {}
     if (kind == "video" and MAX_PORTFOLIO_VIDEOS
             and services.count_portfolio_items(user["id"], "video") >= MAX_PORTFOLIO_VIDEOS):
         return "fl.portfolio_video_cap", {"max": MAX_PORTFOLIO_VIDEOS}
@@ -5947,6 +5951,9 @@ def feed_index():
         # que ce soit : la publication est refusee entiere, rien a moitie.
         new_videos = sum(1 for f in files if _feed_ext(f.filename) in ALLOWED_PORTFOLIO_EXT
                          and _feed_ext(f.filename) not in _FEED_IMG_EXT)
+        if new_videos and not PUBLIC_VIDEOS_ENABLED:
+            flash(i18n.t("video.paused", lang), "error")
+            return redirect(url_for("feed_index"))
         if (new_videos and MAX_FEED_VIDEOS
                 and feed.count_active_videos(viewer["id"]) + new_videos > MAX_FEED_VIDEOS):
             flash(i18n.t("feed.err_video_cap", lang, max=MAX_FEED_VIDEOS), "error")

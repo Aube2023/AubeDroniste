@@ -126,6 +126,12 @@ MAX_PORTFOLIO_VIDEOS = int(os.environ.get("AUBEPILOT_MAX_PORTFOLIO_VIDEOS", "2")
 # 3, decision du 2026-12-07 (meme raison que le portfolio). 0 = illimite.
 MAX_FEED_VIDEOS = int(os.environ.get("AUBEPILOT_MAX_FEED_VIDEOS", "3"))
 
+# Ajout de videos publiques (portfolio et fil) : COUPE pour tout le monde depuis
+# le 2026-12-16 (decision de Nicolas, en attendant plus de place sur les
+# serveurs). Les videos deja en ligne restent ; les livrables prives d'une
+# reservation ne sont pas touches. AUBEPILOT_PUBLIC_VIDEOS=1 pour rouvrir.
+PUBLIC_VIDEOS_ENABLED = os.environ.get("AUBEPILOT_PUBLIC_VIDEOS", "0").strip().lower() in ("1", "true", "yes", "on")
+
 # Livrables booking : limite specifique (videos & rushs lourds)
 MAX_DELIVERABLE_MB = int(os.environ.get("AUBEPILOT_MAX_DELIVERABLE_MB", "1024"))
 ALLOWED_DELIVERABLE_EXT = {

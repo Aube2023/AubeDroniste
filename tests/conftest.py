@@ -32,6 +32,10 @@ sys.path.insert(0, ROOT)
 # AUBEPILOT_DATA fourni de l'exterieur (CI / orchestrateur).
 os.environ.setdefault("AUBEPILOT_DATA", tempfile.mkdtemp(prefix="aubepilot-test-"))
 
+# Ajout de videos publiques coupe par defaut (config.PUBLIC_VIDEOS_ENABLED) :
+# ouvert ici pour garder les tests des plafonds ; la coupure a son propre test.
+os.environ.setdefault("AUBEPILOT_PUBLIC_VIDEOS", "1")
+
 # En production, toute inscription DOIT creer l'identite AubeMail associee
 # (cf. config.ALLOW_LOCAL_ACCOUNTS). En test il n'y a pas de service AubeMail :
 # on autorise donc les comptes purement locaux, sinon toute inscription echoue.
