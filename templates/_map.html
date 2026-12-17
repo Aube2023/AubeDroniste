@@ -945,7 +945,7 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
     var d = clusterEl(arr.length);
     var mk = new maplibregl.Marker({element: d, anchor: 'center'}).setLngLat(center).addTo(map);
     liveMarkers.push(mk);
-    arr.forEach(function (pt) { markers[pt.p.id] = {type: 'cluster', marker: mk, el: d, lngLat: center}; });
+    arr.forEach(function (pt) { markers[pt.p.id] = {type: 'cluster', marker: mk, el: d, lngLat: center, open: showList}; });
     d.addEventListener('mouseenter', function () { setScale(d, true); });
     d.addEventListener('mouseleave', function () { setScale(d, false); });
     // Les points du groupe partagent-ils tous ~la meme coordonnee ? (les
@@ -969,7 +969,9 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
         .addTo(map);
     }
     d.addEventListener('click', function () {
-      if (sameSpot || map.getZoom() >= 11) showList();
+      // Differe : ce meme clic remonte ensuite a la carte, qui ferme toute
+      // bulle ouverte ; la liste s'ouvrait et se refermait aussitot.
+      if (sameSpot || map.getZoom() >= 11) setTimeout(showList, 0);
       else map.flyTo({center: center, zoom: map.getZoom() + 2.2, duration: 500});
     });
   }
@@ -1040,7 +1042,7 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
         map.once('idle', function () {
           var mm = markers[id];
           if (mm && mm.type === 'single' && !mm.marker.getPopup().isOpen()) mm.marker.togglePopup();
-          else if (mm && mm.type === 'cluster') setScale(mm.el, true);
+          else if (mm && mm.type === 'cluster') { setScale(mm.el, true); mm.open(); }
         });
       }
       return true;
