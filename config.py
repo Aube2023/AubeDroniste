@@ -212,6 +212,15 @@ MAX_SEARCH_RADIUS_KM = 500
 # la commission valait la peine d'etre contournee).
 PLATFORM_FEE_TIERS = [(0, 20.0), (3, 15.0), (9, 10.0)]
 PLATFORM_FEE_PCT = PLATFORM_FEE_TIERS[0][1]     # taux de base (1re mission), affiche partout
+# Prix minimum d'un devis, par devise (2026-12-17). Stripe facture a la
+# plateforme, en plus des 2,9 % + 0,30 du paiement, environ 2,30 $ (2 $ + taxes)
+# par pilote et par mois ou il recoit un versement, et 0,25 % + 0,25 $ par
+# versement. Un essai a 2 $ a mis le solde a -2,55 $. A 60 $, la commission
+# couvre ces frais meme au palier de 10 % (paiement par carte canadienne).
+MIN_QUOTE_PRICE = {"CAD": 60, "USD": 45, "EUR": 40, "CHF": 40,
+                   "MAD": 450, "TND": 140, "DZD": 6000, "XOF": 25000}
+# Frais Connect d'un pilote actif pour un mois, garde chez Stripe avant retrait.
+CONNECT_MONTHLY_COST = 4.0
 # Part reversee au pilote (derivee : l'affichage ne doit JAMAIS coder "80 %" en dur).
 PILOT_SHARE_PCT = 100.0 - PLATFORM_FEE_PCT
 

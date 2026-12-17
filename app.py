@@ -464,6 +464,7 @@ def _inject_globals():
         "featured_countries": FEATURED_COUNTRIES,
         "countries": COUNTRIES,
         "currencies": CURRENCIES,
+        "min_quote_label": services.min_quote_label,
         "default_currency": DEFAULT_CURRENCY,
         "now": lambda: datetime.now(timezone.utc),
         # i18n
@@ -3406,9 +3407,9 @@ def admin_stripe():
     d = payments.diagnostics()
     reserve = services.escrow_reserve()
     return render_template("admin_stripe.html", d=d, reserve=reserve,
-                           withdrawable=services.withdrawable(d.get("balance") or {}, reserve),
+                           withdrawable=services.withdrawable(d.get("balance") or {}, reserve, services.payout_buffer()),
                            auto_payout={"enabled": config.AUTO_PAYOUT_ENABLED, "min": config.AUTO_PAYOUT_MIN,
-                                        "buffer": config.AUTO_PAYOUT_BUFFER},
+                                        "buffer": services.payout_buffer()},
                            platform_country=config.STRIPE_PLATFORM_COUNTRY,
                            tax_summary=services.tax_summary(),
                            pst_exposure=services.pst_exposure(), seo=_NOINDEX)
@@ -3425,7 +3426,8 @@ def admin_stripe_payout():
     except ValueError:
         asked = 0.0
     d = payments.diagnostics()
-    cap = services.withdrawable(d.get("balance") or {}, services.escrow_reserve()).get(cur, 0.0)
+    cap = services.withdrawable(d.get("balance") or {}, services.escrow_reserve(),
+                                services.payout_buffer()).get(cur, 0.0)
     amount = round(min(asked, cap), 2) if asked > 0 else cap
     if amount <= 0:
         flash("Rien à retirer : tout le solde disponible est sous séquestre.", "info")

@@ -2250,6 +2250,22 @@ def list_missions_by_pilot(pilot_user_id: int) -> list:
 # Encheres
 # ---------------------------------------------------------------------------
 
+def min_quote_label(currency: str) -> str:
+    """« 60 CAD » : prix minimum d'un devis dans cette devise."""
+    import config
+    cur = (currency or DEFAULT_CURRENCY).upper()
+    return f"{config.MIN_QUOTE_PRICE.get(cur, 60)} {cur}"
+
+
+def require_min_quote(price, currency: str, lang: str = "fr"):
+    """Refuser un prix dont la commission ne couvre pas les frais Stripe
+    (solde de la plateforme negatif sinon). ValueError prete a afficher."""
+    import config
+    cur = (currency or DEFAULT_CURRENCY).upper()
+    if not float(price or 0) >= config.MIN_QUOTE_PRICE.get(cur, 60):
+        raise ValueError(i18n.t("pay.min_quote", lang, min=min_quote_label(cur)))
+
+
 def place_bid(mission_id: int, pilot_user_id: int, *, price: float,
               currency: str = DEFAULT_CURRENCY, eta_hours: Optional[float] = None,
               message: str = "", description: str = "",
@@ -2261,9 +2277,11 @@ def place_bid(mission_id: int, pilot_user_id: int, *, price: float,
       bid_revisions, incremente revision_no et repasse en 'pending'.
     - Mise a jour simple d'un devis 'pending' : on ecrase sans creer
       d'entree d'historique (le pilote retouche son brouillon).
-    - Refuse (ValueError) tant que Stripe ne peut pas payer le pilote.
+    - Refuse (ValueError) tant que Stripe ne peut pas payer le pilote, ou
+      sous le prix minimum.
     """
     require_pilot_payment_ready(pilot_user_id, lang)
+    require_min_quote(price, currency, lang)
     mission = db.fetchone(
         "SELECT client_user_id, status, country, region, city, address, lat, lng, mission_type "
         "FROM missions WHERE id=?", (mission_id,)
@@ -2571,6 +2589,7 @@ def accept_bid(mission_id: int, bid_id: int, client_user_id: int, lang: str = "f
         raise ValueError("ce devis n'est plus disponible")
     if bid["pilot_user_id"] == client_user_id:
         raise ValueError("vous ne pouvez pas accepter votre propre devis")
+    require_min_quote(bid["price"], bid["currency"], lang)
     # Commission degressive : selon les missions deja terminees entre les deux.
     # Calculee sur le prix AVANT les taxes du pilote, et taxes comprises
     # (part declaree par la plateforme, cf. taxes.commission_taxes).
@@ -3778,6 +3797,7 @@ def propose_quote_from_contact(client_id: int, pilot_id: int, *, mission: dict,
     # Avant de creer la demande au nom du client : sinon elle resterait
     # orpheline, sans devis.
     require_pilot_payment_ready(pilot_id, lang)
+    require_min_quote(price, bid.get("currency") or mission.get("currency"), lang)
     mission_id = create_mission(client_id, **mission)
     db.execute(
         "UPDATE missions SET targeted_pilot_id=?, is_private=1, from_contact=1, from_package_id=? WHERE id=?",
@@ -5342,6 +5362,19 @@ def withdrawable(balance: dict, reserve: dict, buffer: float = 0.0) -> dict:
     return out
 
 
+def payout_buffer() -> float:
+    """Marge laissee chez Stripe avant tout retrait, automatique ou manuel :
+    AUTO_PAYOUT_BUFFER, ou plus si les frais Connect a venir (factures le 1er
+    du mois suivant, par pilote paye depuis le debut du mois dernier) la
+    depassent."""
+    import config
+    row = db.fetchone(
+        "SELECT COUNT(DISTINCT pilot_user_id) AS n FROM bookings "
+        "WHERE stripe_transfer_id IS NOT NULL "
+        "AND released_at >= datetime('now','start of month','-1 month')")
+    return max(config.AUTO_PAYOUT_BUFFER, config.CONNECT_MONTHLY_COST * int(row["n"] or 0))
+
+
 def auto_platform_payout() -> list:
     """Cron de nuit : retire vers la banque de la plateforme, par devise, ce
     qui n'est pas sous sequestre (cf. withdrawable, avec AUTO_PAYOUT_BUFFER)
@@ -5349,7 +5382,7 @@ def auto_platform_payout() -> list:
     audit_log. Ne fait rien si le calendrier Stripe n'est pas manuel : dans ce
     cas Stripe vire deja tout de lui-meme (et le sequestre avec, a corriger
     dans le dashboard). Retourne [(montant, devise, payout_id)]."""
-    from config import AUTO_PAYOUT_BUFFER, AUTO_PAYOUT_ENABLED, AUTO_PAYOUT_MIN
+    from config import AUTO_PAYOUT_ENABLED, AUTO_PAYOUT_MIN
     import payments
     if not AUTO_PAYOUT_ENABLED or not payments.is_available() or payments.is_fake():
         return []
@@ -5360,7 +5393,7 @@ def auto_platform_payout() -> list:
                     "pas manuel (le sequestre part a la banque)", sched.get("interval"))
         return []
     done = []
-    for cur, amount in withdrawable(d.get("balance") or {}, escrow_reserve(), AUTO_PAYOUT_BUFFER).items():
+    for cur, amount in withdrawable(d.get("balance") or {}, escrow_reserve(), payout_buffer()).items():
         if amount < AUTO_PAYOUT_MIN:
             continue
         po = payments.create_platform_payout(amount, cur, note="Commission AubePilot (automatique)")

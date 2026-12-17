@@ -81,7 +81,7 @@
   <form method="post" action="{{ url_for('bid_place', mission_id=mission.id) }}">
         {{ csrf_input() }}
     <div class="grid-3">
-      <label>{{ t('md.price_label') }}<input name="price" type="number" step="0.01" required value="{{ my_bid.price if my_bid else '' }}"></label>
+      <label>{{ t('md.price_label') }}<input name="price" type="number" step="0.01" required value="{{ my_bid.price if my_bid else '' }}"><small class="muted">{{ t('pay.min_quote', min=min_quote_label(my_bid.currency if my_bid else mission.currency)) }}</small></label>
       <label>{{ t('md.currency_label') }}
         <select name="currency">
           {% for c in currencies %}<option value="{{ c }}" {% if (my_bid and c == my_bid.currency) or (not my_bid and c == mission.currency) %}selected{% endif %}>{{ c }}</option>{% endfor %}

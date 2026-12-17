@@ -247,7 +247,8 @@ def test_sequestre_et_retrait(client, auth_client, make_user, app_ctx, funded_bo
         "account": {"id": "acct_x", "name": "AubePilot", "country": "CA", "currency": "cad",
                     "charges_enabled": True, "payouts_enabled": True, "details_submitted": True},
         "payout_schedule": {"interval": "daily", "delay_days": 3, "manual": False},
-        "balance": {cur: {"available": reserve[cur] + 50.0, "pending": 12.0}},
+        # 50 de marge gardee chez Stripe, meme pour le retrait manuel
+        "balance": {cur: {"available": reserve[cur] + 100.0, "pending": 12.0}},
         "connect": True, "connected": [], "webhooks": [], "errors": []})
     payouts = []
     monkeypatch.setattr(payments, "create_platform_payout",
