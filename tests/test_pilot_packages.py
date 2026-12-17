@@ -224,4 +224,4 @@ def test_nom_complet_du_pilote_affiche_partout(client, make_user):
     fiche = client.get(f"/pilotes/{u['id']}").get_data(as_text=True)
     assert "Benoit Leroux" in fiche and "Benoit L." not in fiche
     assert "révélée après" not in fiche and "Québec" in fiche
-    assert "Benoit Leroux" in client.get("/pilotes?country=Canada").get_data(as_text=True)
+    assert "Benoit Leroux" in client.get("/pilotes?country=Canada&page=9999").get_data(as_text=True)

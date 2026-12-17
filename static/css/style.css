@@ -3472,8 +3472,14 @@ form[data-drop-form].drag { outline: 2px dashed var(--amber); outline-offset: 2p
 /* Espace : la colonne de boutons debordait de l'ecran du telephone. */
 @media (max-width: 720px) { .cockpit-banner { grid-template-columns: 1fr; } }
 
-/* Pagination des emplois et appels d'offres */
-.pager { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 28px 0 8px; flex-wrap: wrap; }
+/* Numéros de page des listes (pilotes, missions, réalisations, emplois, appels d'offres) */
+.pager { display: flex; justify-content: center; align-items: center; gap: 8px; margin: 28px 0 8px; flex-wrap: wrap; }
+.pager-num, .pager-step { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px;
+  padding: 0 12px; border: 1px solid var(--line, #dfe3ee); border-radius: 10px; color: inherit; text-decoration: none; }
+a.pager-num:hover, a.pager-step:hover { border-color: currentColor; }
+.pager-num.on { background: var(--amber); border-color: transparent; color: var(--cta-fg); font-weight: 600; }
+@media (max-width: 520px) { .pager { gap: 6px; } .pager-num { padding: 0 6px; } }
+#resultats { scroll-margin-top: 90px; }
 /* Drapeau du pays dans l'étiquette d'une offre ou d'un appel d'offres */
 .opp-card .tag .cflag { font-size: 1.3em; vertical-align: -0.14em; margin-right: 1px; }
 

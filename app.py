@@ -1200,13 +1200,15 @@ def gallery():
     if kind not in ("image", "video"):
         kind = ""
     counts = services.public_portfolio_counts()
+    pg = _pages(counts[kind or "all"], GALLERY_PER_PAGE)
+    items = services.public_portfolio(kind=kind, limit=LIST_MAX)[pg["start"]:pg["stop"]]
     page_seo = seo.simple_page(lang, title_key="gallery.title", description_key="gallery.description",
                                robots=None if counts["all"] else "noindex, follow")
-    if kind:
+    if kind or pg["page"] > 1:
         page_seo = seo.query_variant(page_seo)
     return render_template(
-        "gallery.html", items=autotranslate.localize_titles(services.public_portfolio(kind=kind), lang),
-        kind=kind,
+        "gallery.html", items=autotranslate.localize_titles(items, lang),
+        kind=kind, pg=pg,
         counts=counts, seo=page_seo,
     )
 
@@ -1304,7 +1306,37 @@ def admin_partner_delete(partner_id):
     return redirect(url_for("admin_partners"))
 
 
-OPP_PER_PAGE = 100
+# Fiches par page (numéros en bas des listes, templates/_pager.html).
+OPP_PER_PAGE = 20
+PILOTS_PER_PAGE = 12
+MISSIONS_PER_PAGE = 12
+GALLERY_PER_PAGE = 24
+# L'annuaire et la galerie chargent tout puis découpent : au-delà, il faudrait
+# paginer en SQL (la recherche par distance trie en Python).
+LIST_MAX = 5000
+
+
+def _pages(total: int, per_page: int) -> dict:
+    """Page demandée (?page=, ramenée dans les bornes) et numéros à afficher :
+    la première, la dernière et les voisines, None pour les points de suite."""
+    pages = max(1, -(-total // per_page))
+    try:
+        page = min(max(1, int(request.args.get("page") or 1)), pages)
+    except ValueError:
+        page = 1
+    numbers, last = [], 0
+    for n in range(1, pages + 1):
+        if n in (1, pages) or abs(n - page) <= 1:
+            if n - last == 2:
+                numbers.append(n - 1)
+            elif n - last > 2:
+                numbers.append(None)
+            numbers.append(n)
+            last = n
+    args = {k: v for k, v in request.args.to_dict().items() if not k.startswith("_")}
+    return {"page": page, "pages": pages, "numbers": numbers, "start": (page - 1) * per_page,
+            "stop": page * per_page,
+            "url": lambda n: url_for(request.endpoint, **{**args, "page": n}, _anchor="resultats")}
 
 
 def _opportunities_page(kind: str):
@@ -1322,19 +1354,13 @@ def _opportunities_page(kind: str):
         city = ""
     specialty = (request.args.get("mission_type") or "").strip()
     text = (request.args.get("q") or "").strip()[:80]
-    # Pages de 100 fiches : la liste entière (1 000 emplois) était coupée à 500 sans le dire.
     filters = dict(kind=kind, country=country, region=region, city=city, specialty=specialty, text=text)
     total = services.count_filtered_opportunities(**filters)
-    pages = max(1, -(-total // OPP_PER_PAGE))
-    try:
-        page = min(max(1, int(request.args.get("page") or 1)), pages)
-    except ValueError:
-        page = 1
+    pg = _pages(total, OPP_PER_PAGE)
     items = services.localize_opportunities(
-        services.list_opportunities(**filters, limit=OPP_PER_PAGE, offset=(page - 1) * OPP_PER_PAGE), lang)
-    page_url = lambda n: url_for(request.endpoint, **{**request.args.to_dict(), "page": n})   # noqa: E731
+        services.list_opportunities(**filters, limit=OPP_PER_PAGE, offset=pg["start"]), lang)
     return render_template(
-        "opportunities.html", kind=kind, items=items, total=total, page=page, pages=pages, page_url=page_url,
+        "opportunities.html", kind=kind, items=items, total=total, pg=pg,
         regions=services.opportunity_regions(country, kind) if country else [],
         cities=cities, city=city,
         countries=services.opportunity_countries(kind),
@@ -1833,11 +1859,12 @@ def pilots_search():
     }
     pilots = services.search_pilots(
         lat=geo["lat"], lng=geo["lng"], radius_km=geo["radius_km"],
-        strict_radius=geo["near_only"], **params,
+        strict_radius=geo["near_only"], limit=LIST_MAX, **params,
     )
     params.update(geo)
+    pg = _pages(len(pilots), PILOTS_PER_PAGE)
     return render_template(
-        "pilots_search.html", pilots=pilots, params=params,
+        "pilots_search.html", pilots=pilots, shown=pilots[pg["start"]:pg["stop"]], pg=pg, params=params,
         kind_counts=services.count_pilots_by_kind(params["only_available"]),
         map_center=_map_center(geo),
         seo=seo.pilots_list(getattr(g, "lang", i18n.DEFAULT), params,
@@ -1951,15 +1978,17 @@ def missions_search():
         **geo,
     }
     missions = services.search_missions(
-        status="open",
+        status="open", limit=LIST_MAX,
         country=params["country"], city=params["city"],
         mission_type=params["mission_type"], only_urgent=params["only_urgent"],
         lat=geo["lat"], lng=geo["lng"], radius_km=geo["radius_km"],
         strict_radius=geo["near_only"],
     )
-    autotranslate.localize_missions(missions, getattr(g, "lang", i18n.DEFAULT))
+    pg = _pages(len(missions), MISSIONS_PER_PAGE)
+    shown = missions[pg["start"]:pg["stop"]]
+    autotranslate.localize_missions(shown, getattr(g, "lang", i18n.DEFAULT))
     return render_template(
-        "missions_search.html", missions=missions, params=params,
+        "missions_search.html", missions=missions, shown=shown, pg=pg, params=params,
         map_center=_map_center(geo),
         seo=seo.missions_list(getattr(g, "lang", i18n.DEFAULT)),
     )

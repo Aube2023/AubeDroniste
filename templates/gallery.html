@@ -20,9 +20,10 @@
   </nav>
 
   {% if items %}
-  <div class="media-grid gallery-grid">
+  <div id="resultats" class="media-grid gallery-grid">
     {% for it in items %}{% include "_gallery_item.html" %}{% endfor %}
   </div>
+  {% include "_pager.html" %}
   {% if items|selectattr('title_original')|first %}<p class="muted small">{{ t('gallery.auto_note') }}</p>{% endif %}
   {% else %}
   <div class="empty-state"><strong>{{ t('gallery.empty') }}</strong></div>

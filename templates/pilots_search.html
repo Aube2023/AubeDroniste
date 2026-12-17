@@ -13,7 +13,7 @@
 </div>
 
 {% set base_args = request.args.to_dict() %}
-{% set _ = base_args.pop('kind', None) %}
+{% set _ = base_args.pop('kind', None) %}{% set _ = base_args.pop('page', None) %}
 <nav class="dir-tabs" aria-label="{{ t('tpl.type_de_profil') }}">
   <a href="{{ url_for('pilots_search', **base_args) }}" class="{{ 'on' if not params.kind else '' }}">{{ t('tpl.tous') }} <span class="n">{{ kind_counts.all }}</span></a>
   <a href="{{ url_for('pilots_search', kind='pro', **base_args) }}" class="{{ 'on' if params.kind == 'pro' else '' }}">{{ t('tpl.pilotes_pro') }} <span class="n">{{ kind_counts.pro }}</span></a>
@@ -25,7 +25,7 @@
 </nav>
 <details class="disclosure spec-chips" id="specialites" {% if params.mission_type %}open{% endif %}>
   <summary>{{ t('tpl.choisir_une_specialite') }}</summary>
-  {% set spec_args = request.args.to_dict() %}{% set _ = spec_args.pop('mission_type', None) %}
+  {% set spec_args = request.args.to_dict() %}{% set _ = spec_args.pop('mission_type', None) %}{% set _ = spec_args.pop('page', None) %}
   <div class="spec-groups" style="margin-top: 10px;">
     <div class="chips">
       <a class="chip-check {{ 'on' if not params.mission_type else '' }}" href="{{ url_for('pilots_search', **spec_args) }}">{{ t('tpl.toutes') }}</a>
@@ -115,8 +115,8 @@
 {% include "_map.html" with context %}
 
 {% include "_fx_picker.html" %}
-<div class="grid-cards">
-  {% for p in pilots %}
+<div id="resultats" class="grid-cards">
+  {% for p in shown %}
   {% include "_pilot_card.html" %}
   {% else %}
     <div class="empty-state">
@@ -129,6 +129,8 @@
     </div>
   {% endfor %}
 </div>
+
+{% include "_pager.html" %}
 
 {% include "_directory_hub.html" %}
 

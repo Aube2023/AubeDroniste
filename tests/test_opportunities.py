@@ -588,9 +588,9 @@ def test_emplois_pagines(client):
         for i in range(130):
             _job(conn, f"p{i}", f"Drone pilot number {i}", f"Org{i}", country="Canada", published=f"2026-12-{1 + i % 9:02d}")
     page1 = client.get("/emplois").get_data(as_text=True)
-    assert "130" in page1 and "1 / 2" in page1 and "page=2" in page1
-    page2 = client.get("/emplois?page=2").get_data(as_text=True)
-    assert "2 / 2" in page2 and page2.count("opp-card-full") == 30
+    assert "130" in page1 and "1 / 7" in page1 and "page=2#resultats" in page1 and page1.count("opp-card-full") == 20
+    last = client.get("/emplois?page=7").get_data(as_text=True)
+    assert "7 / 7" in last and last.count("opp-card-full") == 10
     assert client.get("/emplois?page=abc").status_code == 200
 
 

@@ -58,11 +58,11 @@
   </div>
 </form>
 
-{% if missions|selectattr('title_tr.original')|first or missions|selectattr('description_tr.original')|first %}<p class="muted small">{{ t('autotr.machine') }}</p>{% endif %}
+{% if shown|selectattr('title_tr.original')|first or shown|selectattr('description_tr.original')|first %}<p class="muted small">{{ t('autotr.machine') }}</p>{% endif %}
 {% set map_focus = 'missions' %}{% include "_map.html" with context %}
 
-<div class="grid-cards">
-  {% for m in missions %}
+<div id="resultats" class="grid-cards">
+  {% for m in shown %}
   <a class="mission-card" href="{{ url_for('mission_detail', mission_id=m.id) }}">
     <div class="header">
       <span class="tag">{{ mission_label(m.mission_type) }}</span>
@@ -103,5 +103,6 @@
     </div>
   {% endfor %}
 </div>
+{% include "_pager.html" %}
 
 {% endblock %}

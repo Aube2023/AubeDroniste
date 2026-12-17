@@ -120,12 +120,12 @@ def test_couverture_sur_les_cartes_et_la_carte(make_user, auth_client, app_ctx, 
     db.execute("UPDATE pilot_profiles SET is_available=1 WHERE user_id=?", (u["id"],))
     # Sans couverture : la carte de l'annuaire montre le paysage par défaut.
     import presets
-    html = client.get("/pilotes").data.decode()
+    html = client.get("/pilotes?page=9999").data.decode()
     card = html.split(f'data-pilot-id="{u["id"]}"')[1].split("</a>")[0]
     assert '<div class="cover"><img src="/static/img/' + presets.default_cover(u["id"]) in card
     _upload(auth_client(u["id"]))
     rel = db.fetchone("SELECT cover_path FROM users WHERE id=?", (u["id"],))["cover_path"]
-    html = client.get("/pilotes").data.decode()
+    html = client.get("/pilotes?page=9999").data.decode()
     head, card = html.split(f'data-pilot-id="{u["id"]}"')
     assert "has-cover" in head[-160:]                 # classe sur la balise <a> de cette carte
     card = card.split("</a>")[0]

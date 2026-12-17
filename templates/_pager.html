@@ -1,0 +1,13 @@
+{# Numéros de page (1 2 3 … 47) sous une liste. `pg` vient de app._pages().
+   Les liens visent #resultats : on arrive sur la liste, pas en haut de page. #}
+{% if pg.pages > 1 %}
+<nav class="pager" aria-label="{{ t('pg.pager_label') }}">
+  {% if pg.page > 1 %}<a class="pager-step" href="{{ pg.url(pg.page - 1) }}" rel="prev">‹ {{ t('plus.prev') }}</a>{% endif %}
+  {% for n in pg.numbers %}
+  {% if n is none %}<span class="pager-gap" aria-hidden="true">…</span>
+  {% elif n == pg.page %}<span class="pager-num on" aria-current="page">{{ n }}</span>
+  {% else %}<a class="pager-num" href="{{ pg.url(n) }}">{{ n }}</a>{% endif %}
+  {% endfor %}
+  {% if pg.page < pg.pages %}<a class="pager-step" href="{{ pg.url(pg.page + 1) }}" rel="next">{{ t('plus.next') }} ›</a>{% endif %}
+</nav>
+{% endif %}
