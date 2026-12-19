@@ -1311,7 +1311,7 @@ def admin_partner_delete(partner_id):
 # Longues pages (demande de Nicolas du 2026-12-19 : changer de page pour voir
 # les autres pilotes gênait) : les numéros ne servent qu'au-delà.
 OPP_PER_PAGE = 20
-PILOTS_PER_PAGE = 60
+PILOTS_PER_PAGE = 120
 MISSIONS_PER_PAGE = 40
 GALLERY_PER_PAGE = 60
 # L'annuaire et la galerie chargent tout puis découpent : au-delà, il faudrait

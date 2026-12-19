@@ -9,7 +9,7 @@ def _cards(html):
 
 
 def test_annuaire_montre_tous_les_pilotes_page_par_page(client, make_user):
-    ids = {str(make_user(f"pagineur{i}", role="pilot", city="Pagineville")["id"]) for i in range(130)}
+    ids = {str(make_user(f"pagineur{i}", role="pilot", city="Pagineville")["id"]) for i in range(250)}
     seen, sizes = set(), []
     for n in range(1, 4):
         html = client.get(f"/es/pilotes?city=Pagineville&only_available=0&page={n}").data.decode()
@@ -17,7 +17,7 @@ def test_annuaire_montre_tous_les_pilotes_page_par_page(client, make_user):
         assert not (got & seen)
         seen |= got
         sizes.append(len(got))
-    assert seen == ids and sizes == [60, 60, 10]     # 130 pilotes : longues pages de 60
+    assert seen == ids and sizes == [120, 120, 10]     # 250 pilotes : longues pages de 120
     assert 'aria-current="page">3<' in html and "page=2#resultats" in html
     assert "city=Pagineville" in html.split('class="pager"')[1]
     tabs = html.split('class="dir-tabs"')[1].split("</nav>")[0]
