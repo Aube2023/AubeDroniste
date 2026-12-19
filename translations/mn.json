@@ -1163,7 +1163,7 @@
   "tpl.photo_de": "Зураг:",
   "tpl.photo_de_l_appareil": "Агаарын хөлгийн зураг",
   "tpl.photo_de_profil": "Профайл зураг",
-  "tpl.photo_locale_jpg_png_webp_max": "Төхөөрөмж дээрх зураг (JPG/PNG/WebP, дээд тал нь 5 МБ)",
+  "tpl.photo_locale_jpg_png_webp_max": "Төхөөрөмж дээрх зураг (JPG/PNG/WebP, дээд тал нь 25 МБ)",
   "tpl.photo_pilote": "Нисгэгчийн зураг",
   "tpl.photo_s_et_video_s": "зураг, видео",
   "tpl.photos_illimitees": "Зураг хязгааргүй ·",

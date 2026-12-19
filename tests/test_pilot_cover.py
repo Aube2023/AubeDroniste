@@ -49,7 +49,7 @@ def test_couverture_televersee_affichee_remplacee_retiree(make_user, auth_client
     r = _upload(c, name="autre.jpg")
     assert r.status_code == 200
     second = db.fetchone("SELECT cover_path FROM users WHERE id=?", (u["id"],))["cover_path"]
-    assert second != first and second.endswith(".jpg")
+    assert second != first and second.endswith(".png")   # format selon le contenu
     assert os.path.exists(os.path.join(UPLOAD_DIR, first[8:]))
     assert os.path.exists(os.path.join(UPLOAD_DIR, second[8:]))
     edit = c.get("/espace/pilote").data.decode()

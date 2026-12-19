@@ -1163,7 +1163,7 @@
   "tpl.photo_de": "Сүрөт:",
   "tpl.photo_de_l_appareil": "Аппараттын сүрөтү",
   "tpl.photo_de_profil": "Профиль сүрөтү",
-  "tpl.photo_locale_jpg_png_webp_max": "Жергиликтүү сүрөт (JPG/PNG/WebP, эң көп 5 МБ)",
+  "tpl.photo_locale_jpg_png_webp_max": "Жергиликтүү сүрөт (JPG/PNG/WebP, эң көп 25 МБ)",
   "tpl.photo_pilote": "Учкучтун сүрөтү",
   "tpl.photo_s_et_video_s": "сүрөт жана видео",
   "tpl.photos_illimitees": "Сүрөттөрдүн саны чектелбейт ·",

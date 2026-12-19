@@ -1163,7 +1163,7 @@
   "tpl.photo_de": "Фотографија на",
   "tpl.photo_de_l_appareil": "Фотографија на леталото",
   "tpl.photo_de_profil": "Профилна фотографија",
-  "tpl.photo_locale_jpg_png_webp_max": "Локална фотографија (JPG/PNG/WebP, макс. 5 MB)",
+  "tpl.photo_locale_jpg_png_webp_max": "Локална фотографија (JPG/PNG/WebP, макс. 25 MB)",
   "tpl.photo_pilote": "Фотографија на пилотот",
   "tpl.photo_s_et_video_s": "фотографии и видеа",
   "tpl.photos_illimitees": "Неограничен број фотографии ·",

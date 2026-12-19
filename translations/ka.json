@@ -1163,7 +1163,7 @@
   "tpl.photo_de": "ფოტო:",
   "tpl.photo_de_l_appareil": "აპარატის ფოტო",
   "tpl.photo_de_profil": "პროფილის ფოტო",
-  "tpl.photo_locale_jpg_png_webp_max": "ლოკალური ფოტო (JPG/PNG/WebP, მაქს. 5 მბ)",
+  "tpl.photo_locale_jpg_png_webp_max": "ლოკალური ფოტო (JPG/PNG/WebP, მაქს. 25 მბ)",
   "tpl.photo_pilote": "პილოტის ფოტო",
   "tpl.photo_s_et_video_s": "ფოტო და ვიდეო",
   "tpl.photos_illimitees": "ულიმიტო ფოტოები ·",

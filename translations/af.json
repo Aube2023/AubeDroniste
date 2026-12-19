@@ -1163,7 +1163,7 @@
   "tpl.photo_de": "Foto van",
   "tpl.photo_de_l_appareil": "Foto van die toestel",
   "tpl.photo_de_profil": "Profielfoto",
-  "tpl.photo_locale_jpg_png_webp_max": "Plaaslike foto (JPG/PNG/WebP, maks. 5 MB)",
+  "tpl.photo_locale_jpg_png_webp_max": "Plaaslike foto (JPG/PNG/WebP, maks. 25 MB)",
   "tpl.photo_pilote": "Vlieënierfoto",
   "tpl.photo_s_et_video_s": "foto('s) en video('s)",
   "tpl.photos_illimitees": "Onbeperkte foto's ·",

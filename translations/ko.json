@@ -1004,7 +1004,7 @@
   "tpl.photo_de": "사진:",
   "tpl.photo_de_l_appareil": "기체 사진",
   "tpl.photo_de_profil": "프로필 사진",
-  "tpl.photo_locale_jpg_png_webp_max": "로컬 사진(JPG/PNG/WebP, 최대 5 MB)",
+  "tpl.photo_locale_jpg_png_webp_max": "로컬 사진(JPG/PNG/WebP, 최대 25 MB)",
   "tpl.photo_pilote": "조종자 사진",
   "tpl.photo_s_et_video_s": "개의 사진 및 영상",
   "tpl.photos_illimitees": "사진 무제한 ·",

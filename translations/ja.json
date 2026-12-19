@@ -1004,7 +1004,7 @@
   "tpl.photo_de": "写真：",
   "tpl.photo_de_l_appareil": "機体の写真",
   "tpl.photo_de_profil": "プロフィール写真",
-  "tpl.photo_locale_jpg_png_webp_max": "ローカルの写真（JPG/PNG/WebP、最大5 MB）",
+  "tpl.photo_locale_jpg_png_webp_max": "ローカルの写真（JPG/PNG/WebP、最大25 MB）",
   "tpl.photo_pilote": "パイロットの写真",
   "tpl.photo_s_et_video_s": "件の写真・動画",
   "tpl.photos_illimitees": "写真は無制限 · ",

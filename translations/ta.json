@@ -1004,7 +1004,7 @@
   "tpl.photo_de": "புகைப்படம்:",
   "tpl.photo_de_l_appareil": "வானூர்தியின் புகைப்படம்",
   "tpl.photo_de_profil": "சுயவிவரப் புகைப்படம்",
-  "tpl.photo_locale_jpg_png_webp_max": "உள்ளூர் புகைப்படம் (JPG/PNG/WebP, அதிகபட்சம் 5 MB)",
+  "tpl.photo_locale_jpg_png_webp_max": "உள்ளூர் புகைப்படம் (JPG/PNG/WebP, அதிகபட்சம் 25 MB)",
   "tpl.photo_pilote": "விமானி புகைப்படம்",
   "tpl.photo_s_et_video_s": "புகைப்படம்(கள்) மற்றும் வீடியோ(க்கள்)",
   "tpl.photos_illimitees": "வரம்பற்ற புகைப்படங்கள் ·",

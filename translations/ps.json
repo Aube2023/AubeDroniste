@@ -1163,7 +1163,7 @@
   "tpl.photo_de": "عکس:",
   "tpl.photo_de_l_appareil": "د الوتکې عکس",
   "tpl.photo_de_profil": "د پروفایل عکس",
-  "tpl.photo_locale_jpg_png_webp_max": "ځایي عکس (JPG/PNG/WebP، اعظمي 5 MB)",
+  "tpl.photo_locale_jpg_png_webp_max": "ځایي عکس (JPG/PNG/WebP، اعظمي 25 MB)",
   "tpl.photo_pilote": "د پیلوټ عکس",
   "tpl.photo_s_et_video_s": "عکسونه او ویډیوګانې",
   "tpl.photos_illimitees": "بې شمېره عکسونه ·",

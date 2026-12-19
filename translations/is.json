@@ -1163,7 +1163,7 @@
   "tpl.photo_de": "Mynd:",
   "tpl.photo_de_l_appareil": "Mynd af loftfarinu",
   "tpl.photo_de_profil": "Prófílmynd",
-  "tpl.photo_locale_jpg_png_webp_max": "Eigin mynd (JPG/PNG/WebP, hámark 5 MB)",
+  "tpl.photo_locale_jpg_png_webp_max": "Eigin mynd (JPG/PNG/WebP, hámark 25 MB)",
   "tpl.photo_pilote": "Mynd flugmanns",
   "tpl.photo_s_et_video_s": "myndir og myndbönd",
   "tpl.photos_illimitees": "Ótakmarkaður fjöldi mynda ·",

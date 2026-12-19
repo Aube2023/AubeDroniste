@@ -1163,7 +1163,7 @@
   "tpl.photo_de": "Fotografija:",
   "tpl.photo_de_l_appareil": "Fotografija letelice",
   "tpl.photo_de_profil": "Profilna fotografija",
-  "tpl.photo_locale_jpg_png_webp_max": "Lokalna fotografija (JPG/PNG/WebP, najviše 5 MB)",
+  "tpl.photo_locale_jpg_png_webp_max": "Lokalna fotografija (JPG/PNG/WebP, najviše 25 MB)",
   "tpl.photo_pilote": "Fotografija pilota",
   "tpl.photo_s_et_video_s": "fotografija i video-snimaka",
   "tpl.photos_illimitees": "Neograničen broj fotografija ·",

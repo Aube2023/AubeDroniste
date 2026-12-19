@@ -1163,7 +1163,7 @@
   "tpl.photo_de": "Акси",
   "tpl.photo_de_l_appareil": "Акси дастгоҳ",
   "tpl.photo_de_profil": "Акси профил",
-  "tpl.photo_locale_jpg_png_webp_max": "Акси маҳаллӣ (JPG/PNG/WebP, ҳадди аксар 5 МБ)",
+  "tpl.photo_locale_jpg_png_webp_max": "Акси маҳаллӣ (JPG/PNG/WebP, ҳадди аксар 25 МБ)",
   "tpl.photo_pilote": "Акси пилот",
   "tpl.photo_s_et_video_s": "акс ва видео",
   "tpl.photos_illimitees": "Аксҳо бемаҳдуд ·",

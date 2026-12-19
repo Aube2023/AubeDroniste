@@ -1004,7 +1004,7 @@
   "tpl.photo_de": "फोटो:",
   "tpl.photo_de_l_appareil": "वायुयानको फोटो",
   "tpl.photo_de_profil": "प्रोफाइल फोटो",
-  "tpl.photo_locale_jpg_png_webp_max": "स्थानीय फोटो (JPG/PNG/WebP, अधिकतम 5 MB)",
+  "tpl.photo_locale_jpg_png_webp_max": "स्थानीय फोटो (JPG/PNG/WebP, अधिकतम 25 MB)",
   "tpl.photo_pilote": "पाइलट फोटो",
   "tpl.photo_s_et_video_s": "फोटो र भिडियो",
   "tpl.photos_illimitees": "असीमित फोटो ·",

@@ -1163,7 +1163,7 @@
   "tpl.photo_de": "Фото:",
   "tpl.photo_de_l_appareil": "Аппараттың фотосы",
   "tpl.photo_de_profil": "Профиль фотосы",
-  "tpl.photo_locale_jpg_png_webp_max": "Жергілікті фото (JPG/PNG/WebP, ең көбі 5 МБ)",
+  "tpl.photo_locale_jpg_png_webp_max": "Жергілікті фото (JPG/PNG/WebP, ең көбі 25 МБ)",
   "tpl.photo_pilote": "Ұшқыш фотосы",
   "tpl.photo_s_et_video_s": "фото мен бейне",
   "tpl.photos_illimitees": "Фото саны шектелмеген ·",

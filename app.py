@@ -1308,10 +1308,12 @@ def admin_partner_delete(partner_id):
 
 
 # Fiches par page (numéros en bas des listes, templates/_pager.html).
+# Longues pages (demande de Nicolas du 2026-12-19 : changer de page pour voir
+# les autres pilotes gênait) : les numéros ne servent qu'au-delà.
 OPP_PER_PAGE = 20
-PILOTS_PER_PAGE = 12
-MISSIONS_PER_PAGE = 12
-GALLERY_PER_PAGE = 24
+PILOTS_PER_PAGE = 60
+MISSIONS_PER_PAGE = 40
+GALLERY_PER_PAGE = 60
 # L'annuaire et la galerie chargent tout puis découpent : au-delà, il faudrait
 # paginer en SQL (la recherche par distance trie en Python).
 LIST_MAX = 5000
@@ -3005,7 +3007,7 @@ def pilot_edit():
     return render_template(
         "pilot_edit.html",
         profile=profile,
-        max_cover_mb=MAX_COVER_MB,
+        max_cover_mb=PHOTO_INPUT_MB,
         preset_covers=[(n, presets.cover_path(n)) for n in presets.COVERS],
         my_avatars=services.photo_history(user["id"], "avatar"),
         my_covers=services.photo_history(user["id"], "cover"),
@@ -3706,34 +3708,78 @@ def pilot_delete_drone(drone_id):
 # Avatar pilote (photo de profil)
 # ---------------------------------------------------------------------------
 
+# Photos de profil et de couverture : une photo prise au téléphone pèse
+# souvent 5 à 12 Mo et arrive couchée (orientation EXIF). Avant le
+# 2026-12-19 on refusait au-delà de 5 Mo (profil) / 8 Mo (couverture) : des
+# pilotes abandonnaient sans photo. On accepte donc jusqu'à PHOTO_INPUT_MB,
+# on redresse, on réduit (côté le plus long PHOTO_MAX_SIDE) et on enregistre
+# en JPEG (PNG si l'image a de la transparence, pour les logos).
+PHOTO_INPUT_MB = 25
+PHOTO_MAX_SIDE = {"avatar": 1200, "cover": 2400}
+try:  # photos HEIC/HEIF (iPhone, certains Android) si la bibliothèque est là
+    import pillow_heif  # type: ignore
+    pillow_heif.register_heif_opener()
+    PHOTO_EXT = set(ALLOWED_AVATAR_EXT) | {"heic", "heif"}
+except Exception:  # noqa: BLE001
+    PHOTO_EXT = set(ALLOWED_AVATAR_EXT)
+
+
+def _store_photo(f, kind: str, user_id: int):
+    """Enregistre la photo `f` (FileStorage) et renvoie (chemin relatif, None)
+    ou (None, code d'erreur : 'format' | 'size')."""
+    ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
+    if ext not in PHOTO_EXT:
+        return None, "format"
+    f.stream.seek(0, os.SEEK_END)
+    size = f.stream.tell()
+    f.stream.seek(0)
+    if size > PHOTO_INPUT_MB * 1024 * 1024:
+        return None, "size"
+    stamp = int(time.time())
+    try:
+        from PIL import Image, ImageOps
+        with Image.open(f.stream) as im:
+            im = ImageOps.exif_transpose(im)
+            im.thumbnail((PHOTO_MAX_SIDE[kind],) * 2)
+            alpha = im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info)
+            name = f"{kind}_u{user_id}_{stamp}.{'png' if alpha else 'jpg'}"
+            out = os.path.join(UPLOAD_DIR, name)
+            if alpha:
+                im.convert("RGBA").save(out, "PNG", optimize=True)
+            else:
+                im.convert("RGB").save(out, "JPEG", quality=85, optimize=True, progressive=True)
+        return f"uploads/{name}", None
+    except Exception:  # noqa: BLE001 - fichier illisible par Pillow
+        log.warning("photo %s illisible pour u%s (%s)", kind, user_id, ext, exc_info=True)
+        if ext in ALLOWED_AVATAR_EXT and size <= MAX_AVATAR_MB * 1024 * 1024:
+            f.stream.seek(0)
+            name = f"{kind}_u{user_id}_{stamp}.{ext}"
+            f.save(os.path.join(UPLOAD_DIR, name))
+            return f"uploads/{name}", None
+        return None, "format"
+
+
 @app.route("/espace/pilote/avatar", methods=["POST"])
 @auth.login_required
 @security.rate_limit(per_minute=15, per_hour=60)
 def pilot_upload_avatar():
     user = g.user
+    lang = getattr(g, "lang", i18n.DEFAULT)
     f = request.files.get("avatar")
     if not f or not f.filename:
-        flash(i18n.t("fl.avatar_no_file", getattr(g, "lang", i18n.DEFAULT)), "error")
+        flash(i18n.t("fl.avatar_no_file", lang), "error")
         return redirect(url_for("pilot_edit"))
-    ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
-    if ext not in ALLOWED_AVATAR_EXT:
-        flash(i18n.t("fl.format_refused", getattr(g, "lang", i18n.DEFAULT),
-                     formats=", ".join(sorted(ALLOWED_AVATAR_EXT))), "error")
+    rel, err = _store_photo(f, "avatar", user["id"])
+    if err == "size":
+        flash(i18n.t("fl.avatar_too_big", lang, mb=PHOTO_INPUT_MB), "error")
         return redirect(url_for("pilot_edit"))
-    f.stream.seek(0, os.SEEK_END)
-    size = f.stream.tell()
-    f.stream.seek(0)
-    if size > MAX_AVATAR_MB * 1024 * 1024:
-        flash(i18n.t("fl.avatar_too_big", getattr(g, "lang", i18n.DEFAULT), mb=MAX_AVATAR_MB), "error")
+    if err:
+        flash(i18n.t("fl.format_refused", lang, formats=", ".join(sorted(PHOTO_EXT))), "error")
         return redirect(url_for("pilot_edit"))
-
     services.clear_user_avatar(user["id"])   # l'ancienne reste dans « Mes photos »
-
-    safe = f"avatar_u{user['id']}_{int(time.time())}.{ext}"
-    f.save(os.path.join(UPLOAD_DIR, safe))
-    services.set_user_avatar(user["id"], f"uploads/{safe}")
+    services.set_user_avatar(user["id"], rel)
     services.trim_photo_history(user["id"], "avatar")
-    flash(i18n.t("fl.avatar_updated", getattr(g, "lang", i18n.DEFAULT)), "success")
+    flash(i18n.t("fl.avatar_updated", lang), "success")
     return redirect(url_for("pilot_edit"))
 
 
@@ -3793,20 +3839,15 @@ def pilot_upload_cover():
     if not f or not f.filename:
         flash(i18n.t("cover.no_file", lang), "error")
         return redirect(url_for("pilot_edit"))
-    ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
-    if ext not in ALLOWED_AVATAR_EXT:
+    rel, err = _store_photo(f, "cover", user["id"])
+    if err == "size":
+        flash(i18n.t("cover.too_big", lang, mb=PHOTO_INPUT_MB), "error")
+        return redirect(url_for("pilot_edit"))
+    if err:
         flash(i18n.t("cover.bad_format", lang), "error")
         return redirect(url_for("pilot_edit"))
-    f.stream.seek(0, os.SEEK_END)
-    size = f.stream.tell()
-    f.stream.seek(0)
-    if size > MAX_COVER_MB * 1024 * 1024:
-        flash(i18n.t("cover.too_big", lang, mb=MAX_COVER_MB), "error")
-        return redirect(url_for("pilot_edit"))
     services.clear_user_cover(user["id"])   # l'ancienne reste dans « Mes photos »
-    safe = f"cover_u{user['id']}_{int(time.time())}.{ext}"
-    f.save(os.path.join(UPLOAD_DIR, safe))
-    services.set_user_cover(user["id"], f"uploads/{safe}")
+    services.set_user_cover(user["id"], rel)
     services.trim_photo_history(user["id"], "cover")
     flash(i18n.t("cover.updated", lang), "success")
     return redirect(url_for("pilot_edit"))

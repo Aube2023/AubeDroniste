@@ -1004,7 +1004,7 @@
   "tpl.photo_de": "Fotka uživatele",
   "tpl.photo_de_l_appareil": "Fotka letadla",
   "tpl.photo_de_profil": "Profilová fotka",
-  "tpl.photo_locale_jpg_png_webp_max": "Místní fotka (JPG/PNG/WebP, max. 5 MB)",
+  "tpl.photo_locale_jpg_png_webp_max": "Místní fotka (JPG/PNG/WebP, max. 25 MB)",
   "tpl.photo_pilote": "Fotka pilota",
   "tpl.photo_s_et_video_s": "fotek a videí",
   "tpl.photos_illimitees": "Neomezený počet fotek ·",

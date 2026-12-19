@@ -1004,7 +1004,7 @@
   "tpl.photo_de": "Foto von",
   "tpl.photo_de_l_appareil": "Foto des Fluggeräts",
   "tpl.photo_de_profil": "Profilfoto",
-  "tpl.photo_locale_jpg_png_webp_max": "Lokales Foto (JPG/PNG/WebP, max. 5 MB)",
+  "tpl.photo_locale_jpg_png_webp_max": "Lokales Foto (JPG/PNG/WebP, max. 25 MB)",
   "tpl.photo_pilote": "Pilotenfoto",
   "tpl.photo_s_et_video_s": "Foto(s) und Video(s)",
   "tpl.photos_illimitees": "Unbegrenzt viele Fotos ·",

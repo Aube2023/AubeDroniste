@@ -1163,7 +1163,7 @@
   "tpl.photo_de": "Foto:",
   "tpl.photo_de_l_appareil": "Aparatın fotosu",
   "tpl.photo_de_profil": "Profil fotosu",
-  "tpl.photo_locale_jpg_png_webp_max": "Lokal foto (JPG/PNG/WebP, maks. 5 MB)",
+  "tpl.photo_locale_jpg_png_webp_max": "Lokal foto (JPG/PNG/WebP, maks. 25 MB)",
   "tpl.photo_pilote": "Pilotun fotosu",
   "tpl.photo_s_et_video_s": "foto və video",
   "tpl.photos_illimitees": "Limitsiz foto ·",

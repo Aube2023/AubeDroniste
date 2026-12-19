@@ -1004,7 +1004,7 @@
   "tpl.photo_de": "Ảnh của",
   "tpl.photo_de_l_appareil": "Ảnh máy bay",
   "tpl.photo_de_profil": "Ảnh hồ sơ",
-  "tpl.photo_locale_jpg_png_webp_max": "Ảnh trên máy (JPG/PNG/WebP, tối đa 5 MB)",
+  "tpl.photo_locale_jpg_png_webp_max": "Ảnh trên máy (JPG/PNG/WebP, tối đa 25 MB)",
   "tpl.photo_pilote": "Ảnh phi công",
   "tpl.photo_s_et_video_s": "ảnh và video",
   "tpl.photos_illimitees": "Không giới hạn ảnh ·",

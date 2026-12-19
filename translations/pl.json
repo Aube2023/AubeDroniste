@@ -1004,7 +1004,7 @@
   "tpl.photo_de": "Zdjęcie:",
   "tpl.photo_de_l_appareil": "Zdjęcie statku powietrznego",
   "tpl.photo_de_profil": "Zdjęcie profilowe",
-  "tpl.photo_locale_jpg_png_webp_max": "Zdjęcie lokalne (JPG/PNG/WebP, maks. 5 MB)",
+  "tpl.photo_locale_jpg_png_webp_max": "Zdjęcie lokalne (JPG/PNG/WebP, maks. 25 MB)",
   "tpl.photo_pilote": "Zdjęcie pilota",
   "tpl.photo_s_et_video_s": "zdjęć i filmów",
   "tpl.photos_illimitees": "Zdjęcia bez limitu ·",

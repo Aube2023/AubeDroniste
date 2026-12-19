@@ -1004,7 +1004,7 @@
   "tpl.photo_de": "صورة",
   "tpl.photo_de_l_appareil": "صورة الطائرة",
   "tpl.photo_de_profil": "صورة الملف",
-  "tpl.photo_locale_jpg_png_webp_max": "صورة محلية (JPG/PNG/WebP، بحد أقصى 5 م.ب)",
+  "tpl.photo_locale_jpg_png_webp_max": "صورة محلية (JPG/PNG/WebP، بحد أقصى 25 م.ب)",
   "tpl.photo_pilote": "صورة الطيار",
   "tpl.photo_s_et_video_s": "صور وفيديوهات",
   "tpl.photos_illimitees": "صور بلا حدود ·",

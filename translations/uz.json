@@ -1163,7 +1163,7 @@
   "tpl.photo_de": "Fotosurat:",
   "tpl.photo_de_l_appareil": "Apparat fotosurati",
   "tpl.photo_de_profil": "Profil fotosurati",
-  "tpl.photo_locale_jpg_png_webp_max": "Mahalliy fotosurat (JPG/PNG/WebP, koʻpi bilan 5 MB)",
+  "tpl.photo_locale_jpg_png_webp_max": "Mahalliy fotosurat (JPG/PNG/WebP, koʻpi bilan 25 MB)",
   "tpl.photo_pilote": "Uchuvchi fotosurati",
   "tpl.photo_s_et_video_s": "ta fotosurat va video",
   "tpl.photos_illimitees": "Fotosuratlar soni cheklanmagan ·",

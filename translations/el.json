@@ -1004,7 +1004,7 @@
   "tpl.photo_de": "Φωτογραφία:",
   "tpl.photo_de_l_appareil": "Φωτογραφία του αεροσκάφους",
   "tpl.photo_de_profil": "Φωτογραφία προφίλ",
-  "tpl.photo_locale_jpg_png_webp_max": "Τοπική φωτογραφία (JPG/PNG/WebP, έως 5 MB)",
+  "tpl.photo_locale_jpg_png_webp_max": "Τοπική φωτογραφία (JPG/PNG/WebP, έως 25 MB)",
   "tpl.photo_pilote": "Φωτογραφία χειριστή",
   "tpl.photo_s_et_video_s": "φωτογραφίες και βίντεο",
   "tpl.photos_illimitees": "Απεριόριστες φωτογραφίες ·",

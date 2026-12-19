@@ -1004,7 +1004,7 @@
   "tpl.photo_de": "照片：",
   "tpl.photo_de_l_appareil": "飞行器照片",
   "tpl.photo_de_profil": "头像",
-  "tpl.photo_locale_jpg_png_webp_max": "本地照片（JPG/PNG/WebP，最大 5 MB）",
+  "tpl.photo_locale_jpg_png_webp_max": "本地照片（JPG/PNG/WebP，最大 25 MB）",
   "tpl.photo_pilote": "飞手照片",
   "tpl.photo_s_et_video_s": "个照片/视频",
   "tpl.photos_illimitees": "照片不限量 · ",

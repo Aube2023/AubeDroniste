@@ -1004,7 +1004,7 @@
   "tpl.photo_de": "Foto af",
   "tpl.photo_de_l_appareil": "Foto af luftfartøjet",
   "tpl.photo_de_profil": "Profilfoto",
-  "tpl.photo_locale_jpg_png_webp_max": "Lokalt foto (JPG/PNG/WebP, maks. 5 MB)",
+  "tpl.photo_locale_jpg_png_webp_max": "Lokalt foto (JPG/PNG/WebP, maks. 25 MB)",
   "tpl.photo_pilote": "Pilotfoto",
   "tpl.photo_s_et_video_s": "foto(s) og video(er)",
   "tpl.photos_illimitees": "Ubegrænset antal fotos ·",

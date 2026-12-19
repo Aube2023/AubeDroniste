@@ -4125,15 +4125,15 @@
   "bn": "প্রোফাইল ছবি"
  },
  "tpl.photo_locale_jpg_png_webp_max": {
-  "fr": "Photo locale (JPG/PNG/WebP, max 5 Mo)",
-  "en": "Local photo (JPG/PNG/WebP, max 5 MB)",
-  "es": "Foto local (JPG/PNG/WebP, máx. 5 MB)",
-  "ru": "Локальное фото (JPG/PNG/WebP, макс. 5 МБ)",
-  "hi": "स्थानीय फ़ोटो (JPG/PNG/WebP, अधिकतम 5 MB)",
-  "uk": "Локальне фото (JPG/PNG/WebP, макс. 5 МБ)",
-  "tr": "Yerel fotoğraf (JPG/PNG/WebP, en fazla 5 MB)",
-  "ur": "مقامی تصویر (JPG/PNG/WebP، زیادہ سے زیادہ 5 MB)",
-  "bn": "স্থানীয় ছবি (JPG/PNG/WebP, সর্বোচ্চ 5 MB)"
+  "fr": "Photo locale (JPG/PNG/WebP, max 25 Mo)",
+  "en": "Local photo (JPG/PNG/WebP, max 25 MB)",
+  "es": "Foto local (JPG/PNG/WebP, máx. 25 MB)",
+  "ru": "Локальное фото (JPG/PNG/WebP, макс. 25 МБ)",
+  "hi": "स्थानीय फ़ोटो (JPG/PNG/WebP, अधिकतम 25 MB)",
+  "uk": "Локальне фото (JPG/PNG/WebP, макс. 25 МБ)",
+  "tr": "Yerel fotoğraf (JPG/PNG/WebP, en fazla 25 MB)",
+  "ur": "مقامی تصویر (JPG/PNG/WebP، زیادہ سے زیادہ 25 MB)",
+  "bn": "স্থানীয় ছবি (JPG/PNG/WebP, সর্বোচ্চ 25 MB)"
  },
  "tpl.photo_pilote": {
   "fr": "Photo pilote",

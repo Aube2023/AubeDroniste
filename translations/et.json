@@ -1004,7 +1004,7 @@
   "tpl.photo_de": "Foto:",
   "tpl.photo_de_l_appareil": "Õhusõiduki foto",
   "tpl.photo_de_profil": "Profiilifoto",
-  "tpl.photo_locale_jpg_png_webp_max": "Kohalik foto (JPG/PNG/WebP, kuni 5 MB)",
+  "tpl.photo_locale_jpg_png_webp_max": "Kohalik foto (JPG/PNG/WebP, kuni 25 MB)",
   "tpl.photo_pilote": "Piloodi foto",
   "tpl.photo_s_et_video_s": "fotot ja videot",
   "tpl.photos_illimitees": "Piiramatult fotosid ·",

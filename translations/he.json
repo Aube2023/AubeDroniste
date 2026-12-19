@@ -1004,7 +1004,7 @@
   "tpl.photo_de": "תמונה של",
   "tpl.photo_de_l_appareil": "תמונת כלי הטיס",
   "tpl.photo_de_profil": "תמונת פרופיל",
-  "tpl.photo_locale_jpg_png_webp_max": "תמונה מקומית (JPG/PNG/WebP, עד 5 MB)",
+  "tpl.photo_locale_jpg_png_webp_max": "תמונה מקומית (JPG/PNG/WebP, עד 25 MB)",
   "tpl.photo_pilote": "תמונת טייס",
   "tpl.photo_s_et_video_s": "תמונות וסרטונים",
   "tpl.photos_illimitees": "תמונות ללא הגבלה ·",

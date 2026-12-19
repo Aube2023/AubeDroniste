@@ -1163,7 +1163,7 @@
   "tpl.photo_de": "ఫోటో:",
   "tpl.photo_de_l_appareil": "డ్రోన్ ఫోటో",
   "tpl.photo_de_profil": "ప్రొఫైల్ ఫోటో",
-  "tpl.photo_locale_jpg_png_webp_max": "లోకల్ ఫోటో (JPG/PNG/WebP, గరిష్ఠంగా 5 MB)",
+  "tpl.photo_locale_jpg_png_webp_max": "లోకల్ ఫోటో (JPG/PNG/WebP, గరిష్ఠంగా 25 MB)",
   "tpl.photo_pilote": "పైలట్ ఫోటో",
   "tpl.photo_s_et_video_s": "ఫోటోలు, వీడియోలు",
   "tpl.photos_illimitees": "అపరిమిత ఫోటోలు ·",

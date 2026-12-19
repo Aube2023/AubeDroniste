@@ -1004,7 +1004,7 @@
   "tpl.photo_de": "Kuva:",
   "tpl.photo_de_l_appareil": "Ilma-aluksen kuva",
   "tpl.photo_de_profil": "Profiilikuva",
-  "tpl.photo_locale_jpg_png_webp_max": "Paikallinen kuva (JPG/PNG/WebP, enintään 5 Mt)",
+  "tpl.photo_locale_jpg_png_webp_max": "Paikallinen kuva (JPG/PNG/WebP, enintään 25 Mt)",
   "tpl.photo_pilote": "Lentäjän kuva",
   "tpl.photo_s_et_video_s": "kuva(a) ja video(ta)",
   "tpl.photos_illimitees": "Rajattomasti kuvia ·",

@@ -1004,7 +1004,7 @@
   "tpl.photo_de": "รูปภาพของ",
   "tpl.photo_de_l_appareil": "รูปภาพอากาศยาน",
   "tpl.photo_de_profil": "รูปโปรไฟล์",
-  "tpl.photo_locale_jpg_png_webp_max": "รูปภาพจากเครื่อง (JPG/PNG/WebP สูงสุด 5 MB)",
+  "tpl.photo_locale_jpg_png_webp_max": "รูปภาพจากเครื่อง (JPG/PNG/WebP สูงสุด 25 MB)",
   "tpl.photo_pilote": "รูปภาพนักบิน",
   "tpl.photo_s_et_video_s": "รูปภาพและวิดีโอ",
   "tpl.photos_illimitees": "รูปภาพไม่จำกัด ·",

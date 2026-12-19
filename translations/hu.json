@@ -1004,7 +1004,7 @@
   "tpl.photo_de": "Fotó:",
   "tpl.photo_de_l_appareil": "A légi jármű fotója",
   "tpl.photo_de_profil": "Profilfotó",
-  "tpl.photo_locale_jpg_png_webp_max": "Helyi fotó (JPG/PNG/WebP, legfeljebb 5 MB)",
+  "tpl.photo_locale_jpg_png_webp_max": "Helyi fotó (JPG/PNG/WebP, legfeljebb 25 MB)",
   "tpl.photo_pilote": "Pilóta fotója",
   "tpl.photo_s_et_video_s": "fotó és videó",
   "tpl.photos_illimitees": "Korlátlan számú fotó ·",

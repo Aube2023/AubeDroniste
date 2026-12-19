@@ -1004,7 +1004,7 @@
   "tpl.photo_de": "Picha ya",
   "tpl.photo_de_l_appareil": "Picha ya ndege",
   "tpl.photo_de_profil": "Picha ya wasifu",
-  "tpl.photo_locale_jpg_png_webp_max": "Picha ya kwenye kifaa (JPG/PNG/WebP, upeo MB 5)",
+  "tpl.photo_locale_jpg_png_webp_max": "Picha ya kwenye kifaa (JPG/PNG/WebP, upeo MB 25)",
   "tpl.photo_pilote": "Picha ya rubani",
   "tpl.photo_s_et_video_s": "picha na video",
   "tpl.photos_illimitees": "Picha bila kikomo ·",
