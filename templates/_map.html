@@ -45,6 +45,22 @@
 #aube-map .aube-pop-list{margin:0;padding:0 0 0 2px;list-style:none;max-height:180px;overflow:auto}
 #aube-map .aube-pop-list li{padding:3px 0;border-bottom:1px solid rgba(128,128,128,.15)}
 #aube-map .aube-pop-list li:last-child{border-bottom:0}
+#aube-map .aube-pop-mixes{display:flex;flex-wrap:wrap;gap:5px;padding:8px 12px 0;background:#fff}
+#aube-map .aube-pop-mix{color:#fff;font:700 10.5px/1 system-ui;padding:4px 8px;border-radius:999px;letter-spacing:.02em}
+#aube-map .aube-pop-members{padding:4px 6px 6px;min-width:240px;max-width:290px}
+#aube-map .aube-pop-members .aube-pop-list{max-height:260px;padding:0}
+#aube-map .aube-pop-members .aube-pop-list li{padding:0}
+#aube-map .aube-mem{display:flex;align-items:center;gap:10px;padding:7px 6px;border-radius:9px;text-decoration:none;color:inherit}
+#aube-map .aube-mem:hover,#aube-map .aube-mem:focus-visible{background:rgba(122,95,196,.1);outline:none}
+#aube-map .aube-mem-face{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;display:grid;place-items:center;color:#fff;font:700 15px/1 system-ui;border:1px solid rgba(128,128,128,.25)}
+#aube-map .aube-mem-txt{display:flex;flex-direction:column;min-width:0;flex:1}
+#aube-map .aube-mem-txt b{font-size:13.5px;color:#1f2a7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#aube-map .aube-mem-ok{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#16a34a;color:#fff;font-size:9.5px;vertical-align:1px}
+#aube-map .aube-mem-sub{font-size:12px;color:#6b7280;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#aube-map .aube-mem-kind{display:inline-flex;align-items:center;gap:3px;font-weight:600}
+#aube-map .aube-mem-go{color:#9ca3af;font-size:20px;line-height:1}
+html[data-theme="dark"] #aube-map .aube-pop-mixes{background:#17181d}
+html[data-theme="dark"] #aube-map .aube-mem-txt b{color:#c7d2fe}
 #aube-map .aube-sat-ctrl button{width:auto;min-width:78px;height:29px;padding:0 11px;border:0;cursor:pointer;background:#fff;color:#2b2b31;font:600 11px/29px system-ui;letter-spacing:.07em;text-transform:uppercase}
 #aube-map .aube-sat-ctrl button:hover{background:#f2f2f4}
 #aube-map .aube-style-ctrl select{appearance:auto;-webkit-appearance:menulist;width:auto;min-width:78px;height:29px;margin:0;padding:0 8px;border:0;border-radius:4px;cursor:pointer;background:#fff;color:#2b2b31;font:600 11px/29px system-ui;letter-spacing:.07em;text-transform:uppercase;box-shadow:none}
@@ -955,17 +971,41 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
     var sameSpot = arr.every(function (pt) {
       return Math.abs(pt.lngLat[0] - center[0]) < 0.002 && Math.abs(pt.lngLat[1] - center[1]) < 0.002;
     });
+    // Liste d'un meme endroit (refaite le 2026-12-20) : photo ou initiale,
+    // nom, type en couleur, ✓ verifie, ville ; toute la ligne est un lien.
+    // Verifies d'abord, puis ceux qui ont une photo. En-tete : total + types.
+    function niceName(n) {
+      // Un nom saisi tout en minuscules (« nestor mercado ») s'affiche avec
+      // ses majuscules ; un nom deja casse par son auteur (« ADENTU ») reste tel quel.
+      n = String(n || '');
+      return n === n.toLowerCase() ? n.replace(/(^|[\s\-'’])(\S)/g, function (m, a, b) { return a + b.toUpperCase(); }) : n;
+    }
     function showList() {
-      var items = arr.map(function (pt) {
-        var nm = esc(pt.p.name || KIND_LABEL[pt.p.kind] || KIND_LABEL.pro);
-        return '<li><a href="' + LANG_PREFIX + '/pilotes/' + pt.p.id + '" style="font-weight:600">' + nm + '</a>' +
-          ' <span class="aube-pop-muted">· ' + (KIND_LABEL[pt.p.kind] || KIND_LABEL.pro) + (pt.p.verified ? ' ✓' : '') + '</span></li>';
+      var sorted = arr.slice().sort(function (a, b) {
+        return (b.p.verified ? 1 : 0) - (a.p.verified ? 1 : 0) || (b.p.avatar ? 1 : 0) - (a.p.avatar ? 1 : 0) ||
+          String(a.p.name || '').localeCompare(String(b.p.name || ''));
+      });
+      var byKind = {};
+      arr.forEach(function (pt) { var k = pt.p.kind || 'pro'; byKind[k] = (byKind[k] || 0) + 1; });
+      var mix = Object.keys(byKind).map(function (k) {
+        return '<span class="aube-pop-mix" style="background:' + (KIND_COLOR[k] || KIND_COLOR.pro) + '">' + byKind[k] + ' ' + esc(KIND_LABEL[k] || KIND_LABEL.pro) + '</span>';
       }).join('');
-      new maplibregl.Popup({offset: 20, maxWidth: '270px'})
+      var items = sorted.map(function (pt) {
+        var p = pt.p, k = p.kind || 'pro', col = KIND_COLOR[k] || KIND_COLOR.pro;
+        var nm = p.name ? niceName(p.name) : (KIND_LABEL[k] || KIND_LABEL.pro);
+        var face = p.avatar ? '<img class="aube-mem-face" src="' + esc(p.avatar) + '" alt="" loading="lazy">'
+                            : '<span class="aube-mem-face" aria-hidden="true" style="background:' + col + '">' + esc(nm.charAt(0).toUpperCase()) + '</span>';
+        return '<li><a class="aube-mem" href="' + LANG_PREFIX + '/pilotes/' + p.id + '">' + face +
+          '<span class="aube-mem-txt"><b>' + esc(nm) + (p.verified ? ' <span class="aube-mem-ok" title="' + esc(L10N.verified) + '">✓</span>' : '') + '</b>' +
+          '<span class="aube-mem-sub"><span class="aube-mem-kind" style="color:' + col + '">' + iconSvg(k, 'width:12px;height:12px;flex:none', col) + esc(KIND_LABEL[k] || KIND_LABEL.pro) + '</span>' +
+          (p.city ? ' · ' + esc(p.city) : '') + '</span></span><span class="aube-mem-go" aria-hidden="true">›</span></a></li>';
+      }).join('');
+      new maplibregl.Popup({offset: 20, maxWidth: '300px'})
         .setLngLat(center)
-        .setHTML('<div class="aube-pop"><div class="aube-pop-head" style="background:#7a5fc4">' +
+        .setHTML('<div class="aube-pop"><div class="aube-pop-head" style="background:linear-gradient(90deg,#5b47a8,#7a5fc4)">' +
           '<span>' + arr.length + ' ' + L10N.members + '</span></div>' +
-          '<div class="aube-pop-body"><ul class="aube-pop-list">' + items + '</ul></div></div>')
+          '<div class="aube-pop-mixes">' + mix + '</div>' +
+          '<div class="aube-pop-body aube-pop-members"><ul class="aube-pop-list">' + items + '</ul></div></div>')
         .addTo(map);
     }
     d.addEventListener('click', function () {

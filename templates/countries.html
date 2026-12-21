@@ -6,19 +6,34 @@
    meme SRI). #}
 {% block content %}
 
+{# 2026-12-20 : la page devient le « Reseau mondial » : bandeau geant,
+   pilotes / entreprises / ecoles comptes a part, carte filtrable. #}
+{% if rows %}
+<section class="net-band" aria-labelledby="net-h" style="margin-top:0">
+  <div class="net-inner">
+    <span class="eyebrow">{{ t('net.eyebrow') }}</span>
+    <h1 id="net-h">{{ t('net.h') }}</h1>
+    <p class="net-lead">{{ t('net.lead') }}</p>
+    <div class="net-stats">
+      <a class="net-stat" href="{{ url_for('pilots_search') }}"><span class="v">{{ network.pilots }}</span><span class="k">{{ t('net.pilots') }}</span></a>
+      <a class="net-stat" href="{{ url_for('pilots_search', kind='company') }}"><span class="v">{{ network.companies }}</span><span class="k">{{ t('net.companies') }}</span></a>
+      <a class="net-stat" href="{{ url_for('schools') }}"><span class="v">{{ network.schools }}</span><span class="k">{{ t('net.schools') }}</span></a>
+      <a class="net-stat" href="#countries-table"><span class="v">{{ network.countries }}</span><span class="k">{{ t('net.countries') }}</span></a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
 <section class="section" style="padding-top: 28px;">
+  {% if not rows %}
   <div class="section-header">
     <span class="eyebrow">{{ t('countries.nav') }}</span>
     <h1>{{ t('countries.h1') }}</h1>
     <p class="lead muted">{{ t('countries.lead') }}</p>
   </div>
+  {% endif %}
 
   {% if rows %}
-  <div class="stat-rail" style="margin: 18px 0 22px;">
-    <div><span class="v">{{ rows|length }}</span><span class="k">{{ t('countries.col_country') }}</span></div>
-    <div><span class="v">{{ total }}</span><span class="k">{{ t('countries.col_pilots') }}</span></div>
-  </div>
-
   <link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre-gl-5.24.1/maplibre-gl.css') }}"
         integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
   <style>
@@ -30,17 +45,26 @@
     .countries-table th{text-align:start}
     .countries-table td.n,.countries-table th.n{text-align:end}
   </style>
+  <div class="net-filters" role="group" aria-label="{{ t('countries.map_label') }}">
+    <button type="button" data-fam="n" aria-pressed="true"><span class="dot" style="background:#7a5fc4"></span>{{ t('net.all') }}</button>
+    <button type="button" data-fam="pilots" aria-pressed="false"><span class="dot" style="background:#3b82f6"></span>{{ t('net.pilots') }}</button>
+    <button type="button" data-fam="companies" aria-pressed="false"><span class="dot" style="background:#6366f1"></span>{{ t('net.companies') }}</button>
+    <button type="button" data-fam="schools" aria-pressed="false"><span class="dot" style="background:#22c55e"></span>{{ t('net.schools') }}</button>
+  </div>
   <div id="countries-map" role="region" aria-label="{{ t('countries.map_label') }}"></div>
 
-  <table class="countries-table">
+  <table class="countries-table" id="countries-table">
     <thead>
-      <tr><th>{{ t('countries.col_country') }}</th><th class="n">{{ t('countries.col_pilots') }}</th><th><span class="sr-only">{{ t('countries.see') }}</span></th></tr>
+      <tr><th>{{ t('countries.col_country') }}</th><th class="n">{{ t('net.pilots') }}</th><th class="n">{{ t('net.companies') }}</th><th class="n">{{ t('net.schools') }}</th><th class="n">{{ t('net.all') }}</th><th><span class="sr-only">{{ t('countries.see') }}</span></th></tr>
     </thead>
     <tbody>
       {% for r in rows %}
       <tr>
         <td><span aria-hidden="true">{{ r.flag }}</span> <a href="{{ r.url }}">{{ r.label }}</a></td>
-        <td class="n mono">{{ r.n }}</td>
+        <td class="n mono">{{ r.pilots or '·' }}</td>
+        <td class="n mono">{{ r.companies or '·' }}</td>
+        <td class="n mono">{{ r.schools or '·' }}</td>
+        <td class="n mono"><b>{{ r.n }}</b></td>
         <td><a class="small" href="{{ r.url }}">{{ t('countries.see') }} →</a></td>
       </tr>
       {% endfor %}
@@ -70,20 +94,36 @@
     map.addControl(new maplibregl.NavigationControl({showCompass: false}), 'top-right');
     // La carte des pays en globe (2026-12-12), comme celle des pilotes.
     map.on('style.load', function () { try { map.setProjection({type: 'globe'}); } catch (e) {} });
-    var max = 1;
-    POINTS.forEach(function (p) { if (p.n > max) max = p.n; });
+    var COLOR = {n: 'rgba(122,95,196,.9)', pilots: 'rgba(59,130,246,.9)', companies: 'rgba(99,102,241,.9)', schools: 'rgba(34,197,94,.92)'};
     var bounds = new maplibregl.LngLatBounds();
-    POINTS.forEach(function (p) {
-      var size = Math.round(24 + 26 * Math.sqrt(p.n / max));
-      var a = document.createElement('a');
-      a.className = 'cmark';
-      a.href = p.url;
-      a.style.width = a.style.height = size + 'px';
-      a.textContent = p.n;
-      a.setAttribute('aria-label', p.name + ' : ' + p.n);
-      a.title = p.name;
-      new maplibregl.Marker({element: a}).setLngLat([p.lng, p.lat]).addTo(map);
-      bounds.extend([p.lng, p.lat]);
+    var live = [];
+    function draw(fam) {
+      live.forEach(function (m) { m.remove(); });
+      live = [];
+      var max = 1;
+      POINTS.forEach(function (p) { if (p[fam] > max) max = p[fam]; });
+      POINTS.forEach(function (p) {
+        var n = p[fam] || 0;
+        if (!n) return;
+        var size = Math.round(24 + 30 * Math.sqrt(n / max));
+        var a = document.createElement('a');
+        a.className = 'cmark';
+        a.href = p.url;
+        a.style.width = a.style.height = size + 'px';
+        a.style.background = COLOR[fam];
+        a.textContent = n;
+        a.setAttribute('aria-label', p.name + ' : ' + n);
+        a.title = p.name + ' · ' + p.pilots + ' / ' + p.companies + ' / ' + p.schools;
+        live.push(new maplibregl.Marker({element: a}).setLngLat([p.lng, p.lat]).addTo(map));
+      });
+    }
+    POINTS.forEach(function (p) { bounds.extend([p.lng, p.lat]); });
+    draw('n');
+    document.querySelectorAll('.net-filters button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('.net-filters button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        draw(b.getAttribute('data-fam'));
+      });
     });
     if (POINTS.length > 1) map.fitBounds(bounds, {padding: 60, maxZoom: 4, duration: 0});
     else if (POINTS.length === 1) map.jumpTo({center: [POINTS[0].lng, POINTS[0].lat], zoom: 3});

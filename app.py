@@ -897,6 +897,19 @@ def _localized_next(next_url: str, code: str) -> str:
 # Pages publiques
 # ---------------------------------------------------------------------------
 
+def _network_summary(lang: str, top: int = 14) -> dict:
+    """Bandeau « Reseau mondial » de l'accueil : totaux + pays les plus
+    fournis (drapeau, nom, lien). Comptes seulement, aucune personne."""
+    rows = services.covered_countries()
+    rows.sort(key=lambda r: -r["n"])
+    return {
+        **services.network_totals(rows),
+        "top": [{"flag": geoip.flag(r["iso"]) if r["iso"] else "🌐",
+                 "label": i18n.country_name(r["name"], lang), "n": r["n"],
+                 "url": url_for("pilots_by_country", slug=r["slug"])} for r in rows[:top]],
+    }
+
+
 @app.route("/")
 def index():
     return render_template(
@@ -912,6 +925,7 @@ def index():
         home_gallery=autotranslate.localize_titles(services.public_portfolio(kind="image", limit=6),
                                                    getattr(g, "lang", i18n.DEFAULT)),
         country_breakdown=services.country_breakdown(12),
+        network=_network_summary(getattr(g, "lang", i18n.DEFAULT)),
         faq_entries=content.faq(getattr(g, "lang", i18n.DEFAULT), featured_only=True),
         seo=seo.home(getattr(g, "lang", i18n.DEFAULT)),
     )
@@ -1941,10 +1955,13 @@ def countries_page():
         r["flag"] = geoip.flag(r["iso"]) if r["iso"] else "🌐"
         r["url"] = url_for("pilots_by_country", slug=r["slug"])
     rows.sort(key=lambda r: (-r["n"], r["label"]))
-    points = [{"lat": r["lat"], "lng": r["lng"], "n": r["n"], "name": r["label"], "url": r["url"]}
+    points = [{"lat": r["lat"], "lng": r["lng"], "n": r["n"], "pilots": r["pilots"],
+               "companies": r["companies"], "schools": r["schools"],
+               "name": r["label"], "url": r["url"]}
               for r in rows if r["lat"] is not None]
     return render_template(
         "countries.html", rows=rows, points=points, total=sum(r["n"] for r in rows),
+        network=services.network_totals(rows),
         seo=seo.simple_page(lang, title_key="countries.h1", description_key="countries.lead"),
     )
 

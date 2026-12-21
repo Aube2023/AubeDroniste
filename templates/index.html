@@ -125,14 +125,35 @@
 </section>
 {% endif %}
 
+{# Reseau mondial (2026-12-20) : grand bandeau, les pilotes, les entreprises
+   et les ecoles inscrits, comptes par pays (services.covered_countries). #}
+{% if network and network.total %}
+<section class="net-band" id="reseau-mondial" aria-labelledby="net-h">
+  <div class="net-inner">
+    <span class="eyebrow">{{ t('net.eyebrow') }}</span>
+    <h2 id="net-h">{{ t('net.h') }}</h2>
+    <p class="net-lead">{{ t('net.lead') }}</p>
+    <div class="net-stats">
+      <a class="net-stat" href="{{ url_for('pilots_search') }}"><span class="v">{{ network.pilots }}</span><span class="k">{{ t('net.pilots') }}</span></a>
+      <a class="net-stat" href="{{ url_for('pilots_search', kind='company') }}"><span class="v">{{ network.companies }}</span><span class="k">{{ t('net.companies') }}</span></a>
+      <a class="net-stat" href="{{ url_for('schools') }}"><span class="v">{{ network.schools }}</span><span class="k">{{ t('net.schools') }}</span></a>
+      <a class="net-stat" href="{{ url_for('countries_page') }}"><span class="v">{{ network.countries }}</span><span class="k">{{ t('net.countries') }}</span></a>
+    </div>
+    <div class="net-flags">
+      {% for c in network.top %}<a class="net-flag" href="{{ c.url }}"><span aria-hidden="true">{{ c.flag }}</span> {{ c.label }} <b>{{ c.n }}</b></a>{% endfor %}
+    </div>
+    <a class="cta net-cta" href="{{ url_for('countries_page') }}">{{ t('net.see') }}</a>
+  </div>
+</section>
+{% endif %}
+
 <section class="section section-tight" id="pays">
   <div class="country-grid">
     {% for c in country_breakdown %}
     <a class="country-tile" href="{{ url_for('pilots_search', country=c.country) }}">
       <div class="country-name">{{ country_name(c.country) }}</div>
       <div class="country-stats">
-        {{ t('tpl.n_pilotes', n=c.pilots) }} ·
-        {{ t('tpl.n_missions', n=c.missions) }}
+        {{ t('tpl.n_pilotes', n=c.pilots) }}{% if c.missions %} · {{ t('tpl.n_missions', n=c.missions) }}{% endif %}
       </div>
       <span class="arrow">→</span>
     </a>

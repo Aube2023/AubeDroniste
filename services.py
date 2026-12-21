@@ -2006,10 +2006,27 @@ def landing_countries() -> list:
     return _group_by_slug([dict(r) for r in rows], "name")
 
 
+# Famille de chaque type de fiche pour le reseau mondial (/pays, accueil).
+NETWORK_FAMILY = {"pro": "pilots", "recreational": "pilots",
+                  "company": "companies", "shop": "companies", "school": "schools"}
+
+
+def network_totals(rows: Optional[list] = None) -> dict:
+    """Totaux du reseau mondial : {countries, pilots, companies, schools, total}."""
+    rows = covered_countries() if rows is None else rows
+    return {
+        "countries": len(rows),
+        "pilots": sum(r["pilots"] for r in rows),
+        "companies": sum(r["companies"] for r in rows),
+        "schools": sum(r["schools"] for r in rows),
+        "total": sum(r["n"] for r in rows),
+    }
+
+
 def covered_countries() -> list:
     """Page publique « Pays couverts » (/pays) : les pays qui ont au moins un
     pilote VISIBLE (meme filtre que l'annuaire et ses pages par pays), avec
-    [{name, names, slug, n, iso, lat, lng}]. lat/lng = centre des positions
+    [{name, names, slug, n, pilots, companies, schools, iso, lat, lng}]. lat/lng = centre des positions
     publiques de ces pilotes, arrondi au dixieme de degre (une dizaine de km),
     pour poser un rond par pays sur la carte ; None sans position connue.
     Aucun nom, aucun compte : seulement des comptes par pays."""
@@ -2025,8 +2042,23 @@ def covered_countries() -> list:
     ):
         pos[r["name"]] = (r["lat"], r["lng"], r["n"])
     iso_of = {v: k for k, v in geoip._NAMES.items() if len(k) == 2 and k.isalpha()}
+    # Reseau mondial (2026-12-20) : chaque pays compte a part ses pilotes,
+    # ses entreprises (entreprises de services et boutiques) et ses ecoles.
+    by_kind: dict = {}
+    for r in db.fetchall(
+        "SELECT u.country AS name, p.kind AS kind, COUNT(*) AS n " + _LANDING_BASE +
+        "AND u.country IS NOT NULL AND u.country <> '' GROUP BY u.country, p.kind"
+    ):
+        fam = NETWORK_FAMILY.get(r["kind"] or "pro", "pilots")
+        by_kind.setdefault(r["name"], {}).setdefault(fam, 0)
+        by_kind[r["name"]][fam] += r["n"]
     out = []
     for grp in groups:
+        fams = {"pilots": 0, "companies": 0, "schools": 0}
+        for name in grp["names"]:
+            for fam, n in by_kind.get(name, {}).items():
+                fams[fam] += n
+        grp = {**grp, **fams}
         lat_sum = lng_sum = weight = 0.0
         for name in grp["names"]:
             if name in pos:
