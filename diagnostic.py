@@ -27,7 +27,11 @@ from __future__ import annotations
 import os
 from typing import Optional
 
+import logging
+
 import db
+
+log = logging.getLogger("aubepilot")
 
 TABLES = [
     """CREATE TABLE IF NOT EXISTS upload_errors (
@@ -86,7 +90,7 @@ def record(user_id: Optional[int], place: str, *, filename: str = "", ext: str =
              (detail or "")[:300], (user_agent or "")[:300], "browser" if side == "browser" else "server"),
         )
     except Exception:  # noqa: BLE001
-        pass
+        log.warning("diagnostic.record a echoue", exc_info=True)
 
 
 def recent_for_user(user_id: int, days: int = 14, limit: int = 5) -> list:
@@ -173,7 +177,7 @@ def record_crash(exc: BaseException, *, method: str = "", path: str = "", endpoi
             (sig, method[:10], (path or "")[:300], (endpoint or "")[:100], user_id, type(exc).__name__,
              str(exc)[:500], trace, (user_agent or "")[:300]))
     except Exception:  # noqa: BLE001
-        pass
+        log.warning("diagnostic.record_crash a echoue", exc_info=True)
 
 
 def recent_crashes(limit: int = 50) -> list:
