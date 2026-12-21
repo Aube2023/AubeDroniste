@@ -9,12 +9,22 @@ from io import BytesIO
 # IMPORTANT : pas d'import db/services/config/app au niveau module (cf conftest).
 
 
-def _upload(c, filename, content=b"\x00" * 32):
+def _real_image(name):
+    """Contenu d'une vraie petite image (le portfolio decode et reduit les photos)."""
+    from PIL import Image
+    buf = BytesIO()
+    Image.new("RGB", (40, 30), (20, 120, 200)).save(buf, "PNG" if name.lower().endswith(".png") else "JPEG")
+    return buf.getvalue()
+
+
+def _upload(c, filename, content=None):
     """POST multipart d'un fichier au portfolio. follow_redirects pour rendre
     la page (et donc les flashs) après le redirect PRG."""
     return c.post(
         "/espace/pilote/portfolio",
-        data={"file": (BytesIO(content), filename)},
+        data={"file": (BytesIO(content if content is not None else
+                               (_real_image(filename) if filename.lower().endswith((".jpg", ".png")) else b"\x00" * 32)),
+                       filename)},
         content_type="multipart/form-data",
         follow_redirects=True,
     )

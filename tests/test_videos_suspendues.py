@@ -9,6 +9,11 @@ import services
 
 
 def _f(name):
+    if name.endswith(".jpg"):
+        from PIL import Image
+        buf = io.BytesIO()
+        Image.new("RGB", (40, 30)).save(buf, "JPEG")
+        return (io.BytesIO(buf.getvalue()), name)
     return (io.BytesIO(b"\x00" * 64), name)
 
 

@@ -3,6 +3,7 @@
 {% from "_upload.html" import dropzone, upload_attrs with context %}
 {% block title %}{{ t('tpl.mon_portfolio_2') }} · AubePilot{% endblock %}
 {% block content %}
+{% include "_upload_refusals.html" %}
 
 <div class="row-between" style="align-items: end; gap: 12px; flex-wrap: wrap; margin-bottom: 24px;">
   <div>
@@ -18,9 +19,9 @@
 
 <section class="card">
   <span class="eyebrow">{{ t('tpl.ajouter_une_realisation') }}</span>
-  <form method="post" enctype="multipart/form-data" {{ upload_attrs(video_max_seconds, not videos_open) }}>
+  <form method="post" enctype="multipart/form-data" {{ upload_attrs(video_max_seconds, not videos_open, place='portfolio', side=3000, formats='jpg,jpeg,png,webp,heic,heif' ~ (',mp4,mov,webm,m4v' if videos_open else '')) }}>
         {{ csrf_input() }}
-    {{ dropzone('file', accept='image/jpeg,image/png,image/webp,image/heic' ~ (',video/mp4,video/quicktime,video/webm' if videos_open else ''), multiple=True,
+    {{ dropzone('file', accept='image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif' ~ (',video/mp4,video/quicktime,video/webm' if videos_open else ''), multiple=True,
                 hint=t('tpl.file_field', mb=max_mb)) }}
     <p class="muted small" style="margin: 6px 0 12px;">
       {{ t('tpl.photos_illimitees') }}

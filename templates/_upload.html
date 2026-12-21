@@ -1,7 +1,14 @@
 {# Zone de depot pour <form data-upload {{ upload_attrs() }}> (static/js/upload.js).
    Sans JavaScript : un champ fichier ordinaire, cliquable sur toute la zone. #}
-{% macro upload_attrs(max_video_s=0, no_video=False) -%}
+{% macro upload_attrs(max_video_s=0, no_video=False, place='autre', img_mb=50, side=3000, formats='') -%}
 data-upload data-t-sending="{{ t('plus.sending') }}" data-t-processing="{{ t('plus.processing') }}" data-t-error="{{ t('plus.upload_error') }}" data-t-remove="{{ t('plus.remove') }}"
+{#- Diagnostic (2026-12-21) : photos reduites avant l'envoi, refus expliques, echecs signales a /api/diagnostic/envoi. #}
+ data-place="{{ place }}" data-img-mb="{{ img_mb }}" data-side="{{ side }}"{% if formats %} data-formats="{{ formats }}"{% endif %}
+ data-diag-url="{{ url_for('diagnostic_upload_report') }}" data-t-shrinking="{{ t('up.shrinking') }}"
+ data-t-refused="{{ t('up.refused', name='{name}', size='{size}', reason='{reason}') }}"
+ data-t-r-size="{{ t('up.r_size', mb='{mb}') }}" data-t-r-format="{{ t('up.r_format', ext='{ext}', formats='{formats}') }}"
+ data-t-r-network="{{ t('up.r_network', pct='{pct}') }}" data-t-r-timeout="{{ t('up.r_timeout') }}"
+ data-t-r-server="{{ t('up.r_server', code='{code}') }}"
 {%- if max_video_s %} data-max-video-s="{{ max_video_s }}" data-t-video-long="{{ t('video.too_long', s=max_video_s) }}"{% endif %}
 {%- if no_video %} data-no-video="{{ t('video.paused') }}"{% endif %}
 {%- endmacro %}

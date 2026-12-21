@@ -113,7 +113,7 @@ MAX_COVER_MB = 8
 # formats etendus aux videos. Surchargable via env.
 MAX_PORTFOLIO_MB = int(os.environ.get("AUBEPILOT_MAX_PORTFOLIO_MB", "500"))
 ALLOWED_PORTFOLIO_EXT = {
-    "jpg", "jpeg", "png", "webp", "heic",
+    "jpg", "jpeg", "png", "webp", "heic", "heif",
     "mp4", "mov", "webm", "m4v",
 }
 # Photos illimitees ; videos plafonnees (hebergement lourd) : 2, decision du

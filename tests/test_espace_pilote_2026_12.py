@@ -29,9 +29,18 @@ def _fil_vide_apres(_app):
                 pass
 
 
+def _real_image(name):
+    """Contenu d'une vraie petite image (le portfolio decode et reduit les photos)."""
+    from PIL import Image
+    buf = BytesIO()
+    Image.new("RGB", (40, 30), (20, 120, 200)).save(buf, "PNG" if name.lower().endswith(".png") else "JPEG")
+    return buf.getvalue()
+
+
 def _post_files(c, url, field, names, extra=None, follow=True):
     data = dict(extra or {})
-    data[field] = [(BytesIO(b"\x00" * 64), n) for n in names]
+    data[field] = [(BytesIO(_real_image(n) if n.lower().endswith((".jpg", ".png")) else b"\x00" * 64), n)
+                   for n in names]
     return c.post(url, data=data, content_type="multipart/form-data", follow_redirects=follow)
 
 

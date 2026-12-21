@@ -33371,5 +33371,75 @@
   "fr": "{n} pilotes",
   "en": "{n} pilots",
   "es": "{n} pilotos"
+ },
+ "tpl.vis_cover_title": {
+  "fr": "Ajoutez une image de couverture",
+  "en": "Add a cover image",
+  "es": "Agregue una imagen de portada"
+ },
+ "tpl.vis_cover_why": {
+  "fr": "Le grand bandeau en haut de votre fiche : une photo prise avec votre drone montre votre travail dès qu'un client arrive.",
+  "en": "The wide banner at the top of your profile: a photo taken with your drone shows your work as soon as a client arrives.",
+  "es": "La franja grande en la parte superior de su ficha: una foto tomada con su dron muestra su trabajo en cuanto llega un cliente."
+ },
+ "up.refused": {
+  "fr": "{name} ({size}) n'a pas été enregistré : {reason}",
+  "en": "{name} ({size}) was not saved: {reason}",
+  "es": "{name} ({size}) no se guardó: {reason}"
+ },
+ "up.r_format": {
+  "fr": "le format .{ext} n'est pas accepté. Formats acceptés : {formats}.",
+  "en": "the .{ext} format is not accepted. Accepted formats: {formats}.",
+  "es": "el formato .{ext} no se acepta. Formatos aceptados: {formats}."
+ },
+ "up.r_size": {
+  "fr": "le fichier dépasse la limite de {mb} Mo. Choisissez une photo plus légère ou réduisez-la avant de l'envoyer.",
+  "en": "the file is over the {mb} MB limit. Choose a lighter photo or shrink it before sending.",
+  "es": "el archivo supera el límite de {mb} MB. Elija una foto más ligera o redúzcala antes de enviarla."
+ },
+ "up.r_unreadable": {
+  "fr": "le fichier ne s'ouvre pas comme une image : il est abîmé, ou son contenu n'est pas celui de son nom (.{ext}). Ouvrez-le sur votre appareil, enregistrez-le de nouveau en JPG, puis réessayez.",
+  "en": "the file does not open as an image: it is damaged, or its content does not match its name (.{ext}). Open it on your device, save it again as JPG, then try again.",
+  "es": "el archivo no se abre como imagen: está dañado o su contenido no corresponde a su nombre (.{ext}). Ábralo en su dispositivo, guárdelo de nuevo en JPG y vuelva a intentarlo."
+ },
+ "up.r_network": {
+  "fr": "l'envoi s'est arrêté à {pct} % : la connexion a été coupée. Vérifiez votre connexion (Wi-Fi ou données) et réessayez.",
+  "en": "the upload stopped at {pct}%: the connection was lost. Check your connection (Wi-Fi or data) and try again.",
+  "es": "el envío se detuvo en {pct} %: se cortó la conexión. Verifique su conexión (Wi-Fi o datos) y vuelva a intentarlo."
+ },
+ "up.r_timeout": {
+  "fr": "l'envoi a pris trop de temps. Envoyez moins de fichiers à la fois, ou réessayez avec une meilleure connexion.",
+  "en": "the upload took too long. Send fewer files at once, or try again with a better connection.",
+  "es": "el envío tardó demasiado. Envíe menos archivos a la vez o vuelva a intentarlo con una mejor conexión."
+ },
+ "up.r_server": {
+  "fr": "le serveur a répondu une erreur (code {code}). Réessayez dans un moment : l'équipe voit cette erreur dans son diagnostic.",
+  "en": "the server returned an error (code {code}). Try again in a moment: the team sees this error in its diagnostics.",
+  "es": "el servidor respondió con un error (código {code}). Vuelva a intentarlo en un momento: el equipo ve este error en su diagnóstico."
+ },
+ "up.r_video": {
+  "fr": "l'ajout de vidéos est suspendu pour le moment.",
+  "en": "adding videos is paused for now.",
+  "es": "la carga de videos está suspendida por ahora."
+ },
+ "up.shrinking": {
+  "fr": "Préparation des photos…",
+  "en": "Preparing photos…",
+  "es": "Preparando las fotos…"
+ },
+ "up.recent_title": {
+  "fr": "Vos derniers envois refusés",
+  "en": "Your latest refused uploads",
+  "es": "Sus últimos envíos rechazados"
+ },
+ "up.recent_hint": {
+  "fr": "Voici le motif exact et quoi faire. Si le problème continue, écrivez-nous.",
+  "en": "Here is the exact reason and what to do. If the problem continues, write to us.",
+  "es": "Este es el motivo exacto y qué hacer. Si el problema continúa, escríbanos."
+ },
+ "up.admin_link": {
+  "fr": "Diagnostic des envois",
+  "en": "Upload diagnostics",
+  "es": "Diagnóstico de envíos"
  }
 }

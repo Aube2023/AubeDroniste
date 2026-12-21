@@ -1,0 +1,10 @@
+{# Derniers envois refuses du compte (diagnostic.py), avec le motif et quoi faire. Attend `upload_refusals`. #}
+{% if upload_refusals %}
+<section class="alert alert-warn upload-refusals" id="envois-refuses">
+  <strong>{{ t('up.recent_title') }}</strong>
+  <ul style="margin: 8px 0;">
+    {% for msg in upload_refusals %}<li dir="auto">{{ msg }}</li>{% endfor %}
+  </ul>
+  <p class="small" style="margin: 0;">{{ t('up.recent_hint') }} <a href="{{ url_for('contact_form') }}">{{ t('contact.h2') }} →</a></p>
+</section>
+{% endif %}

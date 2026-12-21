@@ -735,6 +735,8 @@ def pilot_visibility(user_id: int) -> dict:
         ("headline", bool((p.get("headline") or "").strip()), 2, False),
         ("bio", len((p.get("bio") or "").strip()) >= 80, 2, False),
         ("avatar", (p.get("avatar_path") or "").startswith("uploads/"), 1, False),   # avatar tout fait : pas une vraie photo
+        # Bandeau en haut de la fiche (2026-12-21) : 59 pilotes sur 71 n'en avaient pas.
+        ("cover", (p.get("cover_path") or "").startswith("uploads/"), 1, False),
         ("certification", bool(certs), 2, False),
         # Un brevet sans justificatif reste declaratif : pas de badge.
         ("certification_document", any(c.get("document_path") for c in certs), 3, False),

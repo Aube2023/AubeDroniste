@@ -95,11 +95,20 @@ UPDATES_LANGS = ("fr", "en", "es")
 # Version du site affichee dans le pied de page et en tete de /nouveautes :
 # la date de la derniere mise a jour visible. A changer avec chaque nouvelle
 # entree ci-dessous.
-VERSION = "2026.12.21"
+VERSION = "2026.12.21.2"
 VERSION_DATE = "2026-12-21"
 
 _UPDATES = [
     ("2026-12", {"fr": "Décembre 2026", "en": "December 2026", "es": "Diciembre de 2026"}, [
+        {"fr": "Ajouter des photos à ses réalisations va plus vite : les photos sont allégées avant l'envoi, ce qui "
+               "passe même sur une connexion lente. Si un fichier est refusé, le message donne son nom, son poids, "
+               "la raison exacte (format, taille, image abîmée, connexion coupée) et quoi faire.",
+         "en": "Adding photos to your work is faster: photos are made lighter before sending, so it works even on a "
+               "slow connection. If a file is refused, the message gives its name, its size, the exact reason "
+               "(format, size, damaged image, lost connection) and what to do.",
+         "es": "Agregar fotos a sus trabajos es más rápido: las fotos se aligeran antes del envío, lo que funciona "
+               "incluso con una conexión lenta. Si se rechaza un archivo, el mensaje indica su nombre, su peso, el "
+               "motivo exacto (formato, tamaño, imagen dañada, conexión cortada) y qué hacer."},
         {"fr": "Le client peut fermer sa mission d'un clic : « J'ai trouvé mon pilote » ou « Annuler ». Les pilotes "
                "qui avaient répondu sont prévenus, et plus personne ne peut lui écrire ni lui envoyer de devis pour "
                "cette mission. Il peut la rouvrir à tout moment.",

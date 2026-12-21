@@ -102,6 +102,7 @@ from config import (
 import aube_push
 import mailer
 import mission_suivi
+import diagnostic
 
 logging.basicConfig(
     level=logging.INFO,
@@ -3138,7 +3139,9 @@ def pilot_edit():
     return render_template(
         "pilot_edit.html",
         profile=profile,
-        max_cover_mb=PHOTO_INPUT_MB, photo_accept=PHOTO_ACCEPT,
+        max_cover_mb=PHOTO_INPUT_MB, photo_accept=PHOTO_ACCEPT, photo_exts=",".join(sorted(PHOTO_EXT)),
+        upload_refusals=[diagnostic.message(r, getattr(g, "lang", i18n.DEFAULT))
+                         for r in diagnostic.recent_for_user(user["id"])],
         preset_covers=[(n, presets.cover_path(n)) for n in presets.COVERS],
         my_avatars=services.photo_history(user["id"], "avatar"),
         my_covers=services.photo_history(user["id"], "cover"),
@@ -3858,6 +3861,39 @@ PHOTO_ACCEPT = ",".join(["image/jpeg", "image/png", "image/webp"]
                         + (["image/heic", "image/heif", ".heic", ".heif"] if "heic" in PHOTO_EXT else []))
 
 
+def _upload_refused(place: str, f_or_name, reason: str, *, ext: str = "", size=None, **detail) -> str:
+    """Note un envoi refuse (diagnostic.py) et rend le message precis a
+    afficher : nom du fichier, poids, motif et quoi faire."""
+    import json as _json
+    name = getattr(f_or_name, "filename", None) or str(f_or_name or "")
+    lang = getattr(g, "lang", i18n.DEFAULT)
+    uid = g.user["id"] if getattr(g, "user", None) else None
+    row = {"filename": name, "ext": ext, "size_bytes": size, "reason": reason,
+           "detail": _json.dumps({k: v for k, v in detail.items()}, ensure_ascii=False)}
+    diagnostic.record(uid, place, filename=name, ext=ext, size=size, reason=reason,
+                      detail=row["detail"], user_agent=request.headers.get("User-Agent", ""))
+    log.warning("envoi refuse u%s %s : %s (.%s, %s) %s", uid, place, reason, ext, size, detail)
+    return diagnostic.message(row, lang)
+
+
+def _reduce_image(stream, out_base: str, max_side: int):
+    """Redresse (EXIF), reduit (cote le plus long max_side) et enregistre une
+    image en JPEG (PNG si transparence). out_base : chemin relatif a UPLOAD_DIR,
+    sans extension. Rend (chemin relatif, mime, taille) ; leve si illisible."""
+    from PIL import Image, ImageOps
+    with Image.open(stream) as im:
+        im = ImageOps.exif_transpose(im)
+        im.thumbnail((max_side, max_side))
+        alpha = im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info)
+        rel = out_base + (".png" if alpha else ".jpg")
+        out = os.path.join(UPLOAD_DIR, rel)
+        if alpha:
+            im.convert("RGBA").save(out, "PNG", optimize=True)
+        else:
+            im.convert("RGB").save(out, "JPEG", quality=86, optimize=True, progressive=True)
+    return rel, ("image/png" if alpha else "image/jpeg"), os.path.getsize(out)
+
+
 def _store_photo(f, kind: str, user_id: int):
     """Enregistre la photo `f` (FileStorage) et renvoie (chemin relatif, None)
     ou (None, code d'erreur : 'format' | 'size')."""
@@ -3868,10 +3904,8 @@ def _store_photo(f, kind: str, user_id: int):
     # Refus notes dans le journal : avant le 2026-12-21 ils ne laissaient aucune
     # trace et on ne savait pas pourquoi un pilote n'arrivait pas a mettre sa photo.
     if ext not in PHOTO_EXT:
-        log.warning("photo %s refusee pour u%s : format .%s (%d Ko)", kind, user_id, ext, size // 1024)
         return None, "format"
     if size > PHOTO_INPUT_MB * 1024 * 1024:
-        log.warning("photo %s refusee pour u%s : trop lourde (%d Mo)", kind, user_id, size // (1024 * 1024))
         return None, "size"
     stamp = int(time.time())
     try:
@@ -3889,12 +3923,16 @@ def _store_photo(f, kind: str, user_id: int):
         return f"uploads/{name}", None
     except Exception:  # noqa: BLE001 - fichier illisible par Pillow
         log.warning("photo %s illisible pour u%s (%s)", kind, user_id, ext, exc_info=True)
-        if ext in ALLOWED_AVATAR_EXT and size <= MAX_AVATAR_MB * 1024 * 1024:
-            f.stream.seek(0)
-            name = f"{kind}_u{user_id}_{stamp}.{ext}"
-            f.save(os.path.join(UPLOAD_DIR, name))
-            return f"uploads/{name}", None
-        return None, "format"
+        return None, "unreadable"
+
+
+def _photo_refusal(f, place: str, err: str) -> str:
+    f.stream.seek(0, os.SEEK_END)
+    size = f.stream.tell()
+    f.stream.seek(0)
+    ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
+    return _upload_refused(place, f, err, ext=ext, size=size, mb=PHOTO_INPUT_MB,
+                           formats=", ".join(e.upper() for e in sorted(PHOTO_EXT)))
 
 
 @app.route("/espace/pilote/avatar", methods=["POST"])
@@ -3908,12 +3946,9 @@ def pilot_upload_avatar():
         flash(i18n.t("fl.avatar_no_file", lang), "error")
         return redirect(url_for("pilot_edit"))
     rel, err = _store_photo(f, "avatar", user["id"])
-    if err == "size":
-        flash(i18n.t("fl.avatar_too_big", lang, mb=PHOTO_INPUT_MB), "error")
-        return redirect(url_for("pilot_edit"))
     if err:
-        flash(i18n.t("fl.format_refused", lang, formats=", ".join(sorted(PHOTO_EXT))), "error")
-        return redirect(url_for("pilot_edit"))
+        flash(_photo_refusal(f, "avatar", err), "error")
+        return redirect(url_for("pilot_edit") + "#photo-profil")
     services.clear_user_avatar(user["id"])   # l'ancienne reste dans « Mes photos »
     services.set_user_avatar(user["id"], rel)
     services.trim_photo_history(user["id"], "avatar")
@@ -3978,12 +4013,9 @@ def pilot_upload_cover():
         flash(i18n.t("cover.no_file", lang), "error")
         return redirect(url_for("pilot_edit"))
     rel, err = _store_photo(f, "cover", user["id"])
-    if err == "size":
-        flash(i18n.t("cover.too_big", lang, mb=PHOTO_INPUT_MB), "error")
-        return redirect(url_for("pilot_edit"))
     if err:
-        flash(i18n.t("cover.bad_format", lang), "error")
-        return redirect(url_for("pilot_edit"))
+        flash(_photo_refusal(f, "cover", err), "error")
+        return redirect(url_for("pilot_edit") + "#t-medias")
     services.clear_user_cover(user["id"])   # l'ancienne reste dans « Mes photos »
     services.set_user_cover(user["id"], rel)
     services.trim_photo_history(user["id"], "cover")
@@ -4226,29 +4258,47 @@ def _ensure_web_video(stored_rel, fallback_mime="application/octet-stream"):
 # Portfolio pilote (showreel photos + videos)
 # ---------------------------------------------------------------------------
 
+PORTFOLIO_IMG_SIDE = 3000
+
+
 def _save_portfolio_file(user, f, *, title="", description="", default_title=False):
     """Enregistre une piece du portfolio. Retourne None, ou le motif du refus :
     (cle fl.portfolio_*, variables du texte), a completer du nom du fichier."""
     ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
-    if ext not in ALLOWED_PORTFOLIO_EXT:
-        return "fl.portfolio_bad_format", {"formats": ", ".join(sorted(ALLOWED_PORTFOLIO_EXT))}
-    kind = services.portfolio_kind_from_ext(ext)
-    if kind == "video" and not PUBLIC_VIDEOS_ENABLED:
-        return "video.paused", {}
-    if (kind == "video" and MAX_PORTFOLIO_VIDEOS
-            and services.count_portfolio_items(user["id"], "video") >= MAX_PORTFOLIO_VIDEOS):
-        return "fl.portfolio_video_cap", {"max": MAX_PORTFOLIO_VIDEOS}
     f.stream.seek(0, os.SEEK_END)
     size = f.stream.tell()
     f.stream.seek(0)
-    if size > MAX_PORTFOLIO_MB * 1024 * 1024:
-        return "fl.portfolio_too_big", {"mb": MAX_PORTFOLIO_MB}
+    if ext not in ALLOWED_PORTFOLIO_EXT:
+        return _upload_refused("portfolio", f, "format", ext=ext, size=size,
+                               formats=", ".join(e.upper() for e in sorted(ALLOWED_PORTFOLIO_EXT)))
+    kind = services.portfolio_kind_from_ext(ext)
+    if kind == "video" and not PUBLIC_VIDEOS_ENABLED:
+        diagnostic.record(user["id"], "portfolio", filename=f.filename, ext=ext, size=size, reason="video",
+                          detail="videos suspendues")
+        return f"{f.filename} : " + i18n.t("video.paused", getattr(g, "lang", i18n.DEFAULT))
+    if (kind == "video" and MAX_PORTFOLIO_VIDEOS
+            and services.count_portfolio_items(user["id"], "video") >= MAX_PORTFOLIO_VIDEOS):
+        return i18n.t("fl.portfolio_video_cap", getattr(g, "lang", i18n.DEFAULT),
+                      name=f.filename, max=MAX_PORTFOLIO_VIDEOS)
+    limit_mb = PHOTO_INPUT_MB if kind == "image" else MAX_PORTFOLIO_MB
+    if size > limit_mb * 1024 * 1024:
+        return _upload_refused("portfolio", f, "size", ext=ext, size=size, mb=limit_mb)
     safe_base = "".join(c for c in f.filename if c.isalnum() or c in "._-")[:80] or "file"
     folder = f"portfolio_u{user['id']}"
     os.makedirs(os.path.join(UPLOAD_DIR, folder), exist_ok=True)
     stored = f"{folder}/{int(time.time())}_{secrets.token_hex(3)}_{safe_base}"
-    f.save(os.path.join(UPLOAD_DIR, stored))
     mime = f.mimetype or "application/octet-stream"
+    if kind == "image":
+        # Photos (2026-12-21) : redressees et reduites (3000 px) au lieu d'etre
+        # gardees telles quelles (4 Mo en moyenne) ; HEIC d'iPhone en JPEG,
+        # lisible dans tous les navigateurs.
+        try:
+            stored, mime, size = _reduce_image(f.stream, stored.rsplit(".", 1)[0], PORTFOLIO_IMG_SIDE)
+        except Exception:  # noqa: BLE001
+            log.warning("photo de portfolio illisible u%s (%s)", user["id"], ext, exc_info=True)
+            return _upload_refused("portfolio", f, "unreadable", ext=ext, size=size)
+    else:
+        f.save(os.path.join(UPLOAD_DIR, stored))
     if kind == "video":
         # .mov -> .mp4 (remux sans perte), puis apercu + version allegee.
         stored, mime = _ensure_web_video(stored, mime)
@@ -4288,7 +4338,7 @@ def pilot_portfolio():
                                        description=(request.form.get("description") or "").strip() if idx == 0 else "",
                                        default_title=len(files) > 1)
             if err:
-                refused.append(i18n.t(err[0], getattr(g, "lang", i18n.DEFAULT), name=f.filename, **err[1]))
+                refused.append(err)
             else:
                 added += 1
         if added:
@@ -4300,6 +4350,8 @@ def pilot_portfolio():
     return render_template(
         "pilot_portfolio.html",
         items=services.list_portfolio_items(user["id"]),
+        upload_refusals=[diagnostic.message(r, getattr(g, "lang", i18n.DEFAULT))
+                         for r in diagnostic.recent_for_user(user["id"])],
         max_mb=MAX_PORTFOLIO_MB,
         max_videos=MAX_PORTFOLIO_VIDEOS,
         video_count=services.count_portfolio_items(user["id"], "video"),
@@ -5203,6 +5255,43 @@ def report_content():
     return _back()
 
 
+@app.route("/api/diagnostic/envoi", methods=["POST"])
+@security.rate_limit(per_minute=10, per_hour=60)
+def diagnostic_upload_report():
+    """static/js/upload.js signale ici un envoi qui a echoue dans le navigateur
+    (connexion coupee, delai, erreur du serveur, fichier refuse avant l'envoi) :
+    ces echecs n'arrivent jamais jusqu'aux routes d'envoi."""
+    import json as _json
+    data = request.get_json(silent=True) or {}
+    uid = g.user["id"] if getattr(g, "user", None) else None
+    files = data.get("files") if isinstance(data.get("files"), list) else [data]
+    for it in files[:20]:
+        if not isinstance(it, dict):
+            continue
+        name = str(it.get("name") or "")[:200]
+        detail = {k: it.get(k) for k in ("pct", "code", "mb", "formats") if it.get(k) is not None}
+        try:
+            size = int(it.get("size")) if it.get("size") is not None else None
+        except (TypeError, ValueError):
+            size = None
+        diagnostic.record(uid, str(data.get("place") or "autre"), filename=name,
+                          ext=name.rsplit(".", 1)[-1] if "." in name else "", size=size,
+                          reason=str(it.get("reason") or data.get("reason") or "server"),
+                          detail=_json.dumps(detail, ensure_ascii=False),
+                          user_agent=request.headers.get("User-Agent", ""), side="browser")
+    return ("", 204)
+
+
+@app.route("/admin/diagnostic")
+@auth.admin_required
+def admin_diagnostic():
+    lang = getattr(g, "lang", i18n.DEFAULT)
+    rows = diagnostic.recent(200)
+    for r in rows:
+        r["message"] = diagnostic.message(r, lang)
+    return render_template("admin_diagnostic.html", rows=rows, summary=diagnostic.summary(30), seo=_NOINDEX)
+
+
 @app.route("/admin/signalements")
 @auth.admin_required
 def admin_reports():
@@ -5295,44 +5384,30 @@ def _save_message_attachment(user_id, f, funded):
         return None, None
     ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
     allowed = _MSG_ATT_EXT if funded else _MSG_ATT_EXT_PREPAY
-    if ext not in allowed:
-        return None, i18n.t("fl.attachment_bad_format", getattr(g, "lang", i18n.DEFAULT),
-                            formats=", ".join(sorted(allowed)))
     f.stream.seek(0, os.SEEK_END)
     size = f.stream.tell()
     f.stream.seek(0)
+    if ext not in allowed:
+        return None, _upload_refused("message", f, "format", ext=ext, size=size,
+                                     formats=", ".join(e.upper() for e in sorted(allowed)))
     is_img = ext in _MSG_IMG_EXT
     limit = _MSG_IMG_MAX_MB if is_img else _MSG_ATT_MAX_MB
     if size > limit * 1024 * 1024:
-        log.warning("piece jointe refusee pour u%s : .%s de %d Mo", user_id, ext, size // (1024 * 1024))
-        return None, i18n.t("fl.attachment_too_big", getattr(g, "lang", i18n.DEFAULT), mb=limit)
+        return None, _upload_refused("message", f, "size", ext=ext, size=size, mb=limit)
     safe_base = "".join(c for c in f.filename if c.isalnum() or c in "._-")[:80] or "fichier"
     folder = f"msg_u{user_id}"
     os.makedirs(os.path.join(UPLOAD_DIR, folder), exist_ok=True)
     stored = f"{folder}/{int(time.time())}_{secrets.token_hex(4)}_{safe_base}"
     if is_img:
         try:
-            from PIL import Image, ImageOps
-            with Image.open(f.stream) as im:
-                im = ImageOps.exif_transpose(im)
-                im.thumbnail((_MSG_IMG_SIDE, _MSG_IMG_SIDE))
-                alpha = im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info)
-                stored = stored.rsplit(".", 1)[0] + (".png" if alpha else ".jpg")
-                out = os.path.join(UPLOAD_DIR, stored)
-                if alpha:
-                    im.convert("RGBA").save(out, "PNG", optimize=True)
-                else:
-                    im.convert("RGB").save(out, "JPEG", quality=85, optimize=True, progressive=True)
+            stored, mime, new_size = _reduce_image(f.stream, stored.rsplit(".", 1)[0], _MSG_IMG_SIDE)
             name = f.filename[:200]
             if not name.lower().endswith(stored[-4:]):
                 name = name.rsplit(".", 1)[0][:195] + stored[-4:]
-            return {"path": stored, "name": name, "mime": "image/png" if alpha else "image/jpeg",
-                    "size": os.path.getsize(out)}, None
-        except Exception:  # noqa: BLE001 - image illisible : gardee telle quelle si petite
+            return {"path": stored, "name": name, "mime": mime, "size": new_size}, None
+        except Exception:  # noqa: BLE001
             log.warning("piece jointe image illisible pour u%s (.%s)", user_id, ext, exc_info=True)
-            f.stream.seek(0)
-            if size > _MSG_ATT_MAX_MB * 1024 * 1024:
-                return None, i18n.t("fl.attachment_too_big", getattr(g, "lang", i18n.DEFAULT), mb=_MSG_ATT_MAX_MB)
+            return None, _upload_refused("message", f, "unreadable", ext=ext, size=size)
     f.save(os.path.join(UPLOAD_DIR, stored))
     return {"path": stored, "name": f.filename[:200], "mime": f.mimetype or "application/octet-stream",
             "size": size}, None

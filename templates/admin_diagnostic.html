@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Diagnostic des envois, AubePilot admin{% endblock %}
+{% block content %}
+<div style="margin-bottom: 24px;">
+  <span class="eyebrow">Admin · Diagnostic</span>
+  <h1>Envois de fichiers ratés.</h1>
+  <p class="lead muted">Chaque photo, vidéo ou pièce jointe refusée par le serveur, et chaque envoi coupé dans le navigateur (connexion, délai, erreur), avec le motif exact.</p>
+</div>
+
+{% set p = summary.pilots %}
+<div class="card">
+  <h2 style="margin-top: 0;">30 derniers jours</h2>
+  {% set labels = {'format': 'Format refusé', 'size': 'Trop lourd', 'unreadable': 'Image illisible', 'network': 'Connexion coupée', 'timeout': 'Délai dépassé', 'server': 'Erreur du serveur', 'video': 'Vidéos suspendues'} %}
+  <ul class="badges">
+    {% for k, n in summary.by_reason.items() %}<li><strong>{{ n }}</strong> {{ labels.get(k, k) }}</li>{% else %}<li>Aucun envoi raté.</li>{% endfor %}
+  </ul>
+  <p class="muted small" style="margin-bottom: 0;">Fiches pilotes : {{ p.n or 0 }} · sans photo de profil : <strong>{{ p.no_avatar or 0 }}</strong> · sans couverture : <strong>{{ p.no_cover or 0 }}</strong> · sans réalisation : <strong>{{ p.no_portfolio or 0 }}</strong></p>
+</div>
+
+<div class="card" style="overflow-x: auto;">
+  <table class="table small">
+    <thead><tr><th>Date (UTC)</th><th>Compte</th><th>Où</th><th>Côté</th><th>Ce que la personne a vu</th><th>Navigateur</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr>
+        <td class="mono">{{ r.created_at[:16] }}</td>
+        <td>{% if r.user_id %}<a href="{{ url_for('pilot_detail', user_id=r.user_id) }}">{{ r.full_name or r.username }}</a>{% if r.country %} · {{ r.country }}{% endif %}{% else %}visiteur{% endif %}</td>
+        <td>{{ r.place }}</td>
+        <td>{{ 'navigateur' if r.side == 'browser' else 'serveur' }}</td>
+        <td dir="auto">{{ r.message }}</td>
+        <td class="muted" style="max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="{{ r.user_agent }}">{{ r.user_agent }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="muted">Rien pour l'instant.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

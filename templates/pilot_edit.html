@@ -19,6 +19,7 @@
 {# Ce qui manque pour etre trouve, juste sous le titre : un pilote qui
    arrive ici veut savoir quoi faire, pas parcourir dix champs. #}
 {% if vis and vis['total'] %}{% include "_visibility.html" %}{% endif %}
+{% include "_upload_refusals.html" %}
 
 {# Onglets (static/js/profile-tabs.js) : sans JavaScript, tout reste affiche. #}
 <nav class="ptabs" role="tablist" aria-label="{{ t('tpl.mon_profil_pilote') }}">
@@ -59,7 +60,7 @@
 
   <div class="photo-group">
     <h3 class="photo-group-title">{{ t('preset.add_photo') }}</h3>
-    <form method="post" action="{{ url_for('pilot_upload_avatar') }}" enctype="multipart/form-data" {{ upload_attrs() }}>
+    <form method="post" action="{{ url_for('pilot_upload_avatar') }}" enctype="multipart/form-data" {{ upload_attrs(place='avatar', img_mb=max_cover_mb, side=1600, formats=photo_exts) }}>
       {{ csrf_input() }}
       {{ dropzone('avatar', accept=photo_accept, hint=t('tpl.photo_locale_jpg_png_webp_max')) }}
       <button class="ghost" type="submit">{{ t('tpl.televerser') }}</button>
@@ -87,7 +88,7 @@
 
   <div class="photo-group">
     <h3 class="photo-group-title">{{ t('preset.add_photo') }}</h3>
-    <form method="post" action="{{ url_for('pilot_upload_cover') }}" enctype="multipart/form-data" {{ upload_attrs() }}>
+    <form method="post" action="{{ url_for('pilot_upload_cover') }}" enctype="multipart/form-data" {{ upload_attrs(place='cover', img_mb=max_cover_mb, side=2400, formats=photo_exts) }}>
       {{ csrf_input() }}
       {{ dropzone('cover', accept=photo_accept, hint=t('tpl.couverture_format', mb=max_cover_mb)) }}
       <button class="ghost" type="submit">{{ t('tpl.televerser') }}</button>

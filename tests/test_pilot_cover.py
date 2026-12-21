@@ -77,7 +77,7 @@ def test_couverture_refuse_pdf_et_fichier_manquant(make_user, auth_client, app_c
     u = make_user("cover_refus", role="pilot")
     c = auth_client(u["id"])
     r = _upload(c, name="doc.pdf", data=b"%PDF-1.4")
-    assert "Format non accepté" in r.data.decode()
+    assert "le format .pdf n&#39;est pas accepté" in r.data.decode()
     r = c.post("/espace/pilote/couverture", data={}, content_type="multipart/form-data", follow_redirects=True)
     assert "Aucun fichier sélectionné." in r.data.decode()
     assert db.fetchone("SELECT cover_path FROM users WHERE id=?", (u["id"],))["cover_path"] is None
