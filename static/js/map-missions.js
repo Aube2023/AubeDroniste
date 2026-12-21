@@ -49,7 +49,8 @@ window.aubeMissionLayer = function (ui) {
     if (key !== 'all') btn.querySelector('b').textContent = data[key].length;
     btn.addEventListener('click', () => select(key, true));
   });
-  toolbar.hidden = false;
+  // Page Missions : les missions seules, sans la bascule Tous / Pilotes / Missions.
+  if (ui.focus !== 'missions') toolbar.hidden = false;
   select(layer, false);
 
   function popupFor(m) {

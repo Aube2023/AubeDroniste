@@ -3588,6 +3588,7 @@ html[data-fx="off"] .pilot-card.tilt::after { display: none; }
 .hero-band .pilot-first .cta:hover { background:#bce3ff; }
 .hero-band:has(.pilot-first) h1 { line-height:1.12; text-wrap:balance; }
 .map-tools { padding:12px 16px; background:var(--paper); border-bottom:1px solid var(--rule); }
+.map-tools[hidden] { display:none; }
 .map-tools .cta,.map-tools .ghost { font-size:.86rem; padding:10px 14px; text-align:center; }
 .map-switch { background:var(--paper-3); border-radius:14px; padding:4px; gap:2px; }
 .map-switch[hidden], #mission-remove[hidden], [data-mission-map][hidden] { display:none; }

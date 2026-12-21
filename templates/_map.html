@@ -130,7 +130,8 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
 </style>
 <div class="map-wrap card" style="padding:0;overflow:hidden;margin-bottom:24px;">
   {% if _markers %}
-  <div class="map-tools">
+  {# Page Missions : carte des missions seules, sans bascule ni boutons (2026-12-21, « faire simple »). #}
+  <div class="map-tools" {% if _focus == 'missions' %}hidden{% endif %}>
     <div class="map-switch" role="group" aria-label="{{ t('home.map.eyebrow') }}" hidden>
       <button type="button" data-layer="all">{{ t('tpl.tous') }}</button>
       <button type="button" data-layer="pilots"><span class="map-legend-icon" data-kind="pro"></span>{{ t('nav.pilots') }} <b></b></button>
