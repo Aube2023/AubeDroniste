@@ -1,0 +1,15 @@
+{{ subject }}
+{% if crashes %}
+PLANTAGES DU SITE (erreur 500)
+{% for c in crashes %}
+- {{ c.exc_type }} : {{ c.message }}
+  {{ c.method }} {{ c.path }} · {{ c.count }} fois · {{ c.created_at[:16] }} UTC{% if c.user_id %} · compte #{{ c.user_id }}{% endif %}
+{{ c.trace[-1800:] }}
+{% endfor %}{% endif %}{% if uploads %}
+ENVOIS DE FICHIERS RATÉS
+{% for r in uploads %}
+- {{ r.message }}
+  {{ r.place }} · {{ 'navigateur' if r.side == 'browser' else 'serveur' }} · {{ r.created_at[:16] }} UTC · {% if r.user_id %}{{ r.full_name or r.username }} (#{{ r.user_id }}){% else %}visiteur{% endif %}
+  {{ r.user_agent }}
+{% endfor %}{% endif %}
+Diagnostic complet : {{ site_url }}/admin/diagnostic

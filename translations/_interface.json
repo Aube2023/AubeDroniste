@@ -33441,5 +33441,10 @@
   "fr": "Diagnostic des envois",
   "en": "Upload diagnostics",
   "es": "Diagnóstico de envíos"
+ },
+ "fl.err_server": {
+  "fr": "Une erreur s'est produite de notre côté. L'équipe a reçu le diagnostic et va corriger. Réessayez dans un moment.",
+  "en": "Something went wrong on our side. The team received the diagnostic and will fix it. Try again in a moment.",
+  "es": "Se produjo un error de nuestro lado. El equipo recibió el diagnóstico y lo corregirá. Vuelva a intentarlo en un momento."
  }
 }

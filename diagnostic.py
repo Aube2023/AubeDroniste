@@ -11,9 +11,20 @@ cinq photos de profil le 2026-12-17 sans qu'on sache pourquoi.
 - `recent_for_user` : les refus recents d'un compte, affiches dans son espace
   avec le motif en clair ;
 - `recent` / `summary` : la page /admin/diagnostic.
+
+Plantages du site (2026-12-21) : chaque erreur 500 laisse une ligne dans
+app_errors (adresse, compte, type d'erreur, trace), via `record_crash`
+appele par le gestionnaire d'erreurs d'app.py. Les plantages identiques
+(meme endroit du code) sont regroupes : `count` augmente.
+
+Alerte : scripts/alerte_diagnostic.py (minuterie aubepilot-alertes.timer,
+toutes les 15 min) envoie a CONTACT_EMAIL un seul courriel qui regroupe les
+envois rates et les plantages pas encore signales (`pending_alerts`, puis
+`mark_alerted`). Rien de nouveau : aucun courriel.
 """
 from __future__ import annotations
 
+import os
 from typing import Optional
 
 import db
@@ -34,6 +45,28 @@ TABLES = [
 )""",
     "CREATE INDEX IF NOT EXISTS idx_upload_errors_user ON upload_errors(user_id, created_at)",
     "CREATE INDEX IF NOT EXISTS idx_upload_errors_date ON upload_errors(created_at)",
+    """CREATE TABLE IF NOT EXISTS app_errors (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    signature   TEXT NOT NULL,      -- type d'erreur + fichier:ligne du code : regroupe les memes plantages
+    method      TEXT,
+    path        TEXT,
+    endpoint    TEXT,
+    user_id     INTEGER,
+    exc_type    TEXT,
+    message     TEXT,
+    trace       TEXT,
+    user_agent  TEXT,
+    count       INTEGER NOT NULL DEFAULT 1,
+    alerted     INTEGER NOT NULL DEFAULT 0,
+    created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+    last_at     TEXT NOT NULL DEFAULT (datetime('now'))
+)""",
+    "CREATE INDEX IF NOT EXISTS idx_app_errors_sig ON app_errors(signature, alerted)",
+]
+
+COLUMNS = [
+    # Deja signale par courriel (scripts/alerte_diagnostic.py).
+    ("upload_errors", "alerted", "INTEGER NOT NULL DEFAULT 0"),
 ]
 
 PLACES = ("avatar", "cover", "portfolio", "message", "feed", "drone", "autre")
@@ -112,3 +145,53 @@ def message(row: dict, lang: str) -> str:
                     code=d.get("code", "?"))
     return i18n.t("up.refused", lang, name=row.get("filename") or "?",
                   size=fmt_size(row.get("size_bytes"), lang), reason=reason)
+
+
+# ---------------------------------------------------------------------------
+# Plantages du site et alertes
+# ---------------------------------------------------------------------------
+
+def record_crash(exc: BaseException, *, method: str = "", path: str = "", endpoint: str = "",
+                 user_id: Optional[int] = None, user_agent: str = "") -> None:
+    """Note un plantage (erreur 500). Le meme plantage pas encore signale
+    n'ajoute pas de ligne : son compteur augmente. Ne leve jamais."""
+    try:
+        import traceback
+        tb = traceback.extract_tb(exc.__traceback__)
+        ours = [f for f in tb if "site-packages" not in f.filename] or tb
+        where = f"{os.path.basename(ours[-1].filename)}:{ours[-1].lineno}" if ours else "?"
+        sig = f"{type(exc).__name__}@{where}"
+        trace = "".join(traceback.format_exception(type(exc), exc, exc.__traceback__))[-6000:]
+        row = db.fetchone("SELECT id FROM app_errors WHERE signature=? AND alerted=0", (sig,))
+        if row:
+            db.execute("UPDATE app_errors SET count=count+1, last_at=datetime('now'), path=?, user_id=? WHERE id=?",
+                       ((path or "")[:300], user_id, row["id"]))
+            return
+        db.execute(
+            "INSERT INTO app_errors (signature, method, path, endpoint, user_id, exc_type, message, trace, user_agent) "
+            "VALUES (?,?,?,?,?,?,?,?,?)",
+            (sig, method[:10], (path or "")[:300], (endpoint or "")[:100], user_id, type(exc).__name__,
+             str(exc)[:500], trace, (user_agent or "")[:300]))
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def recent_crashes(limit: int = 50) -> list:
+    return [dict(r) for r in db.fetchall("SELECT * FROM app_errors ORDER BY last_at DESC LIMIT ?", (limit,))]
+
+
+def pending_alerts() -> dict:
+    """Ce qui n'a pas encore ete signale par courriel."""
+    uploads = [dict(r) for r in db.fetchall(
+        "SELECT e.*, u.full_name, u.username, u.country FROM upload_errors e "
+        "LEFT JOIN users u ON u.id = e.user_id WHERE e.alerted=0 ORDER BY e.id")]
+    crashes = [dict(r) for r in db.fetchall("SELECT * FROM app_errors WHERE alerted=0 ORDER BY id")]
+    return {"uploads": uploads, "crashes": crashes}
+
+
+def mark_alerted(pending: dict) -> None:
+    for table, key in (("upload_errors", "uploads"), ("app_errors", "crashes")):
+        ids = [r["id"] for r in pending.get(key) or []]
+        for i in range(0, len(ids), 500):
+            chunk = ids[i:i + 500]
+            db.execute(f"UPDATE {table} SET alerted=1 WHERE id IN ({','.join('?' * len(chunk))})", tuple(chunk))

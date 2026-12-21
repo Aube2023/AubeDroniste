@@ -3,8 +3,8 @@
 {% block content %}
 <div style="margin-bottom: 24px;">
   <span class="eyebrow">Admin · Diagnostic</span>
-  <h1>Envois de fichiers ratés.</h1>
-  <p class="lead muted">Chaque photo, vidéo ou pièce jointe refusée par le serveur, et chaque envoi coupé dans le navigateur (connexion, délai, erreur), avec le motif exact.</p>
+  <h1>Diagnostic.</h1>
+  <p class="lead muted">Plantages du site et envois ratés : chaque photo, vidéo ou pièce jointe refusée par le serveur, et chaque envoi coupé dans le navigateur (connexion, délai, erreur), avec le motif exact.</p>
 </div>
 
 {% set p = summary.pilots %}
@@ -17,7 +17,21 @@
   <p class="muted small" style="margin-bottom: 0;">Fiches pilotes : {{ p.n or 0 }} · sans photo de profil : <strong>{{ p.no_avatar or 0 }}</strong> · sans couverture : <strong>{{ p.no_cover or 0 }}</strong> · sans réalisation : <strong>{{ p.no_portfolio or 0 }}</strong></p>
 </div>
 
+<div class="card">
+  <h2 style="margin-top: 0;">Plantages du site (erreur 500)</h2>
+  <p class="muted small">Regroupés par endroit du code. Chaque nouveau plantage part aussi par courriel (toutes les 15 min au plus).</p>
+  {% for c in crashes %}
+  <details style="margin: 10px 0;">
+    <summary><strong>{{ c.exc_type }}</strong> : {{ c.message[:160] }} · <span class="mono small">{{ c.method }} {{ c.path }}</span> · {{ c.count }} fois · {{ c.last_at[:16] }}{% if c.alerted %} · <span class="muted">signalé</span>{% endif %}</summary>
+    <pre class="mono small" style="white-space: pre-wrap; overflow-x: auto;">{{ c.trace }}</pre>
+  </details>
+  {% else %}
+  <p class="muted">Aucun plantage noté.</p>
+  {% endfor %}
+</div>
+
 <div class="card" style="overflow-x: auto;">
+  <h2 style="margin-top: 0;">Envois de fichiers ratés</h2>
   <table class="table small">
     <thead><tr><th>Date (UTC)</th><th>Compte</th><th>Où</th><th>Côté</th><th>Ce que la personne a vu</th><th>Navigateur</th></tr></thead>
     <tbody>

@@ -5289,7 +5289,8 @@ def admin_diagnostic():
     rows = diagnostic.recent(200)
     for r in rows:
         r["message"] = diagnostic.message(r, lang)
-    return render_template("admin_diagnostic.html", rows=rows, summary=diagnostic.summary(30), seo=_NOINDEX)
+    return render_template("admin_diagnostic.html", rows=rows, summary=diagnostic.summary(30),
+                           crashes=diagnostic.recent_crashes(50), seo=_NOINDEX)
 
 
 @app.route("/admin/signalements")
@@ -6375,6 +6376,22 @@ def _404(_e):
 def _403(_e):
     return render_template("error.html", seo=_NOINDEX, code=403,
                            message=i18n.t("fl.err_forbidden", getattr(g, "lang", i18n.DEFAULT))), 403
+
+
+@app.errorhandler(500)
+def _500(e):
+    """Plantage : la personne voit une page claire, l'equipe recoit le
+    diagnostic (diagnostic.record_crash, puis courriel groupe)."""
+    orig = getattr(e, "original_exception", None) or e
+    diagnostic.record_crash(
+        orig, method=request.method, path=request.full_path.rstrip("?"), endpoint=request.endpoint or "",
+        user_id=(g.user["id"] if getattr(g, "user", None) else None),
+        user_agent=request.headers.get("User-Agent", ""))
+    try:
+        return render_template("error.html", seo=_NOINDEX, code=500,
+                               message=i18n.t("fl.err_server", getattr(g, "lang", i18n.DEFAULT))), 500
+    except Exception:  # noqa: BLE001 - le gabarit lui-meme peut etre en cause
+        return ("Erreur du serveur. L'équipe a été prévenue. / Server error. The team has been notified.", 500)
 
 
 @app.errorhandler(413)

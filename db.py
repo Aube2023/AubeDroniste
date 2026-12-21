@@ -579,8 +579,9 @@ from mission_suivi import TABLES as _SUIVI_TABLES, COLUMNS as _SUIVI_COLUMNS  # 
 _ADD_TABLES.extend(_SUIVI_TABLES)
 _ADD_COLUMNS.extend(_SUIVI_COLUMNS)
 # Diagnostic des envois de fichiers rates (2026-12-21) : diagnostic.py.
-from diagnostic import TABLES as _DIAG_TABLES  # noqa: E402
+from diagnostic import TABLES as _DIAG_TABLES, COLUMNS as _DIAG_COLUMNS  # noqa: E402
 _ADD_TABLES.extend(_DIAG_TABLES)
+_ADD_COLUMNS.extend(_DIAG_COLUMNS)
 
 
 def run_migrations():

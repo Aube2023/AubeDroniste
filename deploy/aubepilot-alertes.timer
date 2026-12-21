@@ -1,0 +1,10 @@
+[Unit]
+Description=AubePilot - alerte de diagnostic, toutes les 15 minutes
+
+[Timer]
+OnCalendar=*:0/15
+Persistent=true
+Unit=aubepilot-alertes.service
+
+[Install]
+WantedBy=timers.target

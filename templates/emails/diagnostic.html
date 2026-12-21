@@ -1,0 +1,38 @@
+{% extends "emails/_layout.html" %}
+{% block subject %}{{ subject }}{% endblock %}
+{% block preview %}Ce qui a raté sur AubePilot depuis la dernière alerte.{% endblock %}
+
+{% block content %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td style="padding:36px 32px 16px;">
+  <div style="font:700 10px/1 'Courier New',Courier,monospace;letter-spacing:0.22em;color:#b87519;text-transform:uppercase;margin-bottom:12px;">Diagnostic</div>
+  <h1 style="font-family:Georgia,serif;font-size:24px;line-height:1.15;font-weight:600;color:#15181f;margin:0 0 14px;">{{ subject[12:] }}</h1>
+
+  {% if crashes %}
+  <h2 style="font-family:Georgia,serif;font-size:18px;color:#15181f;margin:22px 0 8px;">Plantages du site (erreur 500)</h2>
+  {% for c in crashes %}
+  <p style="font-family:Georgia,serif;font-size:15px;line-height:1.5;color:#15181f;margin:12px 0 4px;">
+    <strong>{{ c.exc_type }}</strong> : {{ c.message }}<br>
+    <span style="color:#6b6f7a;">{{ c.method }} {{ c.path }} · {{ c.count }} fois · {{ c.created_at[:16] }}{% if c.count > 1 %} → {{ c.last_at[:16] }}{% endif %} UTC{% if c.user_id %} · compte #{{ c.user_id }}{% endif %}</span>
+  </p>
+  <pre style="margin:4px 0 14px;padding:10px 12px;background:#fbfaf6;border-left:3px solid #b87519;font:400 11px/1.4 'Courier New',Courier,monospace;color:#15181f;white-space:pre-wrap;">{{ c.trace[-1800:] }}</pre>
+  {% endfor %}
+  {% endif %}
+
+  {% if uploads %}
+  <h2 style="font-family:Georgia,serif;font-size:18px;color:#15181f;margin:22px 0 8px;">Envois de fichiers ratés</h2>
+  {% for r in uploads %}
+  <p style="font-family:Georgia,serif;font-size:15px;line-height:1.5;color:#15181f;margin:10px 0;">
+    {{ r.message }}<br>
+    <span style="color:#6b6f7a;">{{ r.place }} · {{ 'navigateur' if r.side == 'browser' else 'serveur' }} · {{ r.created_at[:16] }} UTC · {% if r.user_id %}{{ r.full_name or r.username }} (#{{ r.user_id }}{% if r.country %}, {{ r.country }}{% endif %}){% else %}visiteur{% endif %}</span><br>
+    <span style="font:400 11px/1.4 'Courier New',Courier,monospace;color:#9a9da4;">{{ r.user_agent }}</span>
+  </p>
+  {% endfor %}
+  {% endif %}
+
+  <p style="margin:24px 0 0;">
+    <a href="{{ site_url }}/admin/diagnostic" style="display:inline-block;background:#b87519;color:#ffffff;padding:12px 22px;text-decoration:none;font:600 13px/1 'Helvetica Neue',Arial,sans-serif;">Ouvrir le diagnostic</a>
+  </p>
+</td></tr>
+</table>
+{% endblock %}

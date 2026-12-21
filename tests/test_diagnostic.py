@@ -78,3 +78,49 @@ def test_page_admin(make_user, auth_client):
     html = auth_client(a["id"]).get("/admin/diagnostic").data.decode()
     assert "toit.heic (30.0 Mo)" in html and "50 Mo" in html and "sans couverture" in html
     assert auth_client(p["id"]).get("/admin/diagnostic").status_code in (302, 403, 404)
+
+
+def test_plantage_note_et_regroupe(make_user, client, app_ctx, monkeypatch):
+    import app as appmod
+    import db
+
+    def boom():
+        raise ValueError("essai de plantage")
+    ep = appmod.app.url_map.bind("localhost").match("/nouveautes")[0]
+    monkeypatch.setitem(appmod.app.view_functions, ep, boom)
+    monkeypatch.setitem(appmod.app.config, "PROPAGATE_EXCEPTIONS", False)
+    for _ in range(3):
+        r = client.get("/nouveautes?x=1")
+        assert r.status_code == 500 and "L&#39;équipe a reçu le diagnostic" in r.data.decode()
+    rows = db.fetchall("SELECT * FROM app_errors WHERE exc_type='ValueError'")
+    assert len(rows) == 1 and rows[0]["count"] == 3 and rows[0]["path"] == "/nouveautes?x=1"
+    assert "essai de plantage" in rows[0]["trace"]
+
+
+def test_alerte_un_seul_courriel_groupe(make_user, app_ctx, monkeypatch):
+    import diagnostic
+    import mailer
+    import importlib.util, os
+    spec = importlib.util.spec_from_file_location(
+        "alerte", os.path.join(os.path.dirname(__file__), "..", "scripts", "alerte_diagnostic.py"))
+    alerte = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(alerte)
+    sent = []
+    monkeypatch.setattr(mailer, "send", lambda **kw: sent.append(kw) or True)
+    diagnostic.mark_alerted(diagnostic.pending_alerts())     # repartir de zero
+    assert alerte.main() == 0 and not sent                   # rien de nouveau : aucun courriel
+    u = make_user("diag_alerte", role="pilot")
+    diagnostic.record(u["id"], "portfolio", filename="vue.jpg", ext="jpg", size=9 * 1048576,
+                      reason="network", detail='{"pct": 40}', side="browser")
+    try:
+        raise KeyError("cle")
+    except KeyError as exc:
+        diagnostic.record_crash(exc, method="GET", path="/missions/9")
+    assert alerte.main() == 0 and len(sent) == 1
+    m = sent[0]
+    assert "1 plantage(s)" in m["subject"] and "1 envoi(s) raté(s)" in m["subject"]
+    assert "coupée" in m["context"]["uploads"][0]["message"]
+    html = mailer._build_message(to="x@y.z", subject=m["subject"], template="diagnostic",
+                                 context=dict(m["context"]), cfg=mailer._smtp_config(), reply_to="")
+    assert "/missions/9" in str(html) and "vue.jpg" in str(html)
+    assert alerte.main() == 0 and len(sent) == 1             # deja signale : pas de second courriel

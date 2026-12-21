@@ -1,0 +1,19 @@
+# Alerte de diagnostic : courriel groupé à l’équipe (scripts/alerte_diagnostic.py).
+# Installé dans /etc/systemd/system/ ; minuterie : aubepilot-alertes.timer.
+[Unit]
+Description=AubePilot - alerte de diagnostic (envois rates, plantages)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=aube
+WorkingDirectory=/srv/aubepilot
+EnvironmentFile=/etc/aubepilot.env
+Environment=HOME=/var/lib/aubepilot
+Environment=AUBEPILOT_DATA=/var/lib/aubepilot
+ExecStart=/srv/aubepilot/.venv/bin/python /srv/aubepilot/scripts/alerte_diagnostic.py
+ProtectSystem=strict
+ReadWritePaths=/var/lib/aubepilot /var/log/aubepilot
+PrivateTmp=yes
+NoNewPrivileges=yes
