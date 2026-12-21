@@ -1,0 +1,10 @@
+{% for b in blocks %}{{ b.title }}
+
+{{ b.body }}
+{% if quote %}
+> {{ quote }}
+{% endif %}
+{{ b.button }} : {{ site_url }}{{ link }}
+
+------------------------------------------------------------
+{% endfor %}AubePilot · {{ year }} · pilot.aubeetoilee.com

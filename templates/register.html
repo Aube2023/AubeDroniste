@@ -14,7 +14,7 @@
   <header class="wizard-head">
     <span class="eyebrow">{{ t('register.eyebrow') }}</span>
     <h1>{{ t('register.h1_simple') }}</h1>
-    <p class="lead muted">{{ t('register.lead_simple') }}</p>
+    <p class="lead muted">{{ t('join.pitch') if sel == 'pilot' else t('register.lead_simple') }}</p>
   </header>
 
   <form method="post" class="wizard" id="register-form" data-start-step="{{ start_step or 1 }}" novalidate>
@@ -160,7 +160,7 @@
       <button type="submit" class="cta" data-nav="submit">{{ t('register.create_account') }}</button>
     </div>
     <div class="form-foot">
-      <span class="small">{{ t('register.already_member') }} <a href="{{ url_for('login') }}">{{ t('register.login_link') }}</a></span>
+      <span class="small">{{ t('register.already_member') }} <a href="{{ url_for('login', next=mission_url) }}" id="login-link">{{ t('register.login_link') }}</a></span>
       <span class="small muted">{{ t('register.complete_later') }}</span>
     </div>
   </form>
@@ -170,6 +170,12 @@
 (function () {
   var form = document.getElementById('register-form');
   if (!form) return;
+  {% if mission_url %}
+  if (/^#point=-?\d+\.\d+,-?\d+\.\d+$/.test(location.hash)) {
+    form.action = location.href;
+    document.getElementById('login-link').hash = location.hash;
+  }
+  {% endif %}
   var steps = Array.prototype.slice.call(form.querySelectorAll('.wizard-step'));
   var pills = Array.prototype.slice.call(form.querySelectorAll('.wizard-pill'));
   var prev = form.querySelector('[data-nav="prev"]');

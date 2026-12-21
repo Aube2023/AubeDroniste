@@ -298,6 +298,17 @@ Le versement au Pilote (prix du Devis moins la commission, plus les taxes qu'il 
   <li>automatiquement, si le Client ne se manifeste pas, <strong>{{ auto_release_days }} jours</strong> après la livraison, c'est-à-dire après le paiement, après la date de fin de la Mission et après le dépôt du dernier livrable, la plus tardive de ces échéances faisant foi ;</li>
   <li>jamais tant qu'un litige ou une contestation bancaire est en cours.</li>
 </ul>
+<aside class="card small" id="versement-automatique">
+  <h3>En pratique, quand le Pilote est-il payé ?</h3>
+  <p>Le paiement du Client reste sur le compte Stripe de la Plateforme en attendant le versement.
+  La validation du Client déclenche le transfert vers le compte Stripe Connect du Pilote.
+  AubePilot garde sa commission. Le Pilote reçoit le reste du prix et la totalité des taxes
+  qu’il a facturées. Sa banque peut mettre plus de temps à créditer son compte.</p>
+  <p><strong>Sans réponse du Client, le versement se déclenche automatiquement</strong> lors du premier
+  traitement quotidien après {{ auto_release_days }} jours complets. Pour calculer le délai, on retient la plus tardive
+  des trois dates de paiement, de fin de Mission et de dernier dépôt dans la Réservation. Sans dépôt, pendant une demande de correction, un litige ou une contestation
+  bancaire, le versement automatique reste bloqué. Voir la <a href="#correction">procédure de correction</a>.</p>
+</aside>
 <p>
 Pour recevoir ses versements, le Pilote ouvre un compte de paiement auprès du prestataire de la
 Plateforme (Stripe Connect), soumis à ses propres conditions et à une vérification d'identité.
@@ -364,6 +375,28 @@ Le Pilote livre les livrables convenus dans le délai annoncé, au moyen de l'es
 la Réservation ou par tout autre moyen convenu. Le Client valide la Mission ou signale un problème
 depuis la Réservation.
 </p>
+<aside class="card small" id="correction">
+  <h3>Guide pratique · Demande de correction et nouvelle livraison</h3>
+  <ol>
+    <li><strong>Livraison.</strong> Les livrables sont les fichiers prévus au Devis, par exemple les photos,
+    la vidéo ou le plan. Dès que le Pilote les dépose avec succès dans la Réservation, AubePilot
+    enregistre la livraison et en avertit le Client. Le Pilote n’a aucune déclaration à faire.
+    Si les parties ont convenu d’un envoi externe, le Pilote peut déposer un PDF contenant le lien
+    d’accès. Un envoi externe seul ne déclenche pas le délai automatique.</li>
+    <li><strong>Vérification.</strong> Si le résultat correspond au Devis, le Client peut le valider
+    pour déclencher le versement. Si un élément manque ou doit être corrigé, il choisit
+    « Demander une correction » dans la Réservation, précise ce qui ne correspond pas au Devis
+    et envoie sa demande avant le versement. Le versement est alors suspendu. Un simple message
+    dans la conversation ne suspend pas le traitement automatique.</li>
+    <li><strong>Nouvelle livraison.</strong> Le Pilote dépose les fichiers corrigés au même endroit.
+    Les anciens fichiers restent accessibles. Le Client est averti et dispose à nouveau du délai
+    complet de {{ auto_release_days }} jours calculé selon l’<a href="#versement-automatique">article 13</a>.
+    Il peut valider, demander une correction ou signaler un problème. Sans réponse et en l’absence
+    de litige ou de contestation bancaire, le Pilote est payé automatiquement.</li>
+    <li><strong>Désaccord.</strong> Pour ouvrir un litige et demander l’intervention d’AubePilot,
+    le Client choisit « Signaler un problème » dans la Réservation.</li>
+  </ol>
+</aside>
 <p>
 Un litige (livrable non conforme, absence du Pilote, conditions météo, désaccord sur l'étendue de
 la prestation) gèle le Séquestre : ni versement, ni libération automatique tant qu'il n'est pas

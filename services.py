@@ -1380,6 +1380,7 @@ def transfer_contribution(contribution_id: int) -> Optional[str]:
         booking_id=contribution_id, pilot_amount=net, currency=c["currency"],
         pilot_account_id=pilot_acc, kind="contribution",
         source_payment_intent=c.get("stripe_payment_intent_id"),
+        commission=c["platform_fee"], record_commission=record_commission,
     )
     if not transfer_id:
         return None
@@ -1791,7 +1792,8 @@ def search_pilots(*, country: str = "", city: str = "", mission_type: str = "",
     radius = max(1, min(radius_km, MAX_SEARCH_RADIUS_KM))
     enriched = []
     for r in rows:
-        if lat is not None and lng is not None and r.get("lat") is not None:
+        if (lat is not None and lng is not None
+                and r.get("lat") is not None and r.get("lng") is not None):
             d = db.haversine_km(lat, lng, r["lat"], r["lng"])
             r["distance_km"] = round(d, 1)
             # NON-EXCLUSION par defaut : on calcule la distance (pour le tri)
@@ -1814,7 +1816,7 @@ def search_pilots(*, country: str = "", city: str = "", mission_type: str = "",
         r["specialties"] = _specialty_list(r.pop("specialty_codes", None))
         enriched.append(r)
     if lat is not None and lng is not None:
-        enriched.sort(key=lambda x: (x.get("distance_km") or 1e9, x.get("pilot_no") or 1e9))
+        enriched.sort(key=lambda x: (x["distance_km"] is None, x["distance_km"] or 0, x.get("pilot_no") or 1e9))
     return enriched[:limit]
 
 
@@ -1855,6 +1857,8 @@ def create_mission(client_user_id: int, **f) -> int:
     if (numeric["budget_min"] is not None and numeric["budget_max"] is not None
             and numeric["budget_min"] > numeric["budget_max"]):
         raise ValueError("le budget minimum dépasse le budget maximum")
+    if (numeric["lat"] is None) != (numeric["lng"] is None):
+        raise ValueError("latitude et longitude requises ensemble")
     if numeric["lat"] is not None and not -90 <= numeric["lat"] <= 90:
         raise ValueError("latitude invalide")
     if numeric["lng"] is not None and not -180 <= numeric["lng"] <= 180:
@@ -1865,8 +1869,9 @@ def create_mission(client_user_id: int, **f) -> int:
         "(client_user_id, title, description, mission_type, country, region, city, "
         " lat, lng, address, budget_min, budget_max, currency, duration_hours, "
         " start_date, end_date, is_urgent, requires_insurance, "
-        " requires_certifications, requires_capabilities) "
-        "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        " requires_certifications, requires_capabilities, from_package_id, "
+        " targeted_pilot_id, is_private) "
+        "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
         (
             client_user_id,
             title,
@@ -1888,6 +1893,9 @@ def create_mission(client_user_id: int, **f) -> int:
             1 if f.get("requires_insurance") else 0,
             _csv(f.get("requires_certifications") or []),
             _csv(f.get("requires_capabilities") or []),
+            f.get("from_package_id"),
+            f.get("targeted_pilot_id"),
+            int(bool(f.get("is_private"))),
         ),
     )
     return cur.lastrowid
@@ -2218,7 +2226,7 @@ def search_missions(*, country: str = "", city: str = "", mission_type: str = ""
         args.append(mission_type)
     if only_urgent:
         q.append("AND m.is_urgent=1")
-    q.append("ORDER BY m.is_urgent DESC, m.created_at DESC")
+    q.append("ORDER BY m.is_urgent DESC, m.created_at DESC, m.id DESC")
     if lat is None or lng is None:
         q.append("LIMIT ?")
         args.append(limit)
@@ -2226,7 +2234,8 @@ def search_missions(*, country: str = "", city: str = "", mission_type: str = ""
     radius = max(1, min(radius_km, MAX_SEARCH_RADIUS_KM))
     out = []
     for r in rows:
-        if lat is not None and lng is not None and r.get("lat") is not None:
+        if (lat is not None and lng is not None
+                and r.get("lat") is not None and r.get("lng") is not None):
             d = db.haversine_km(lat, lng, r["lat"], r["lng"])
             r["distance_km"] = round(d, 1)
             if strict_radius and d > radius:
@@ -2836,7 +2845,7 @@ def compute_cancellation_fee(booking: dict) -> dict:
     }
 
 
-_PAYMENT_ACTIONS = frozenset({"cancel_client", "cancel_pilot", "complete", "refund", "expire"})
+_PAYMENT_ACTIONS = frozenset({"cancel_client", "cancel_pilot", "complete", "refund", "expire", "checkout"})
 
 
 def _claim_payment_action(booking_id: int, action: str,
@@ -2928,7 +2937,7 @@ def cancel_booking_by_client(booking_id: int, by_user: int,
     #    cle d'idempotence distincte de la liberation.
     transfer_id = None
     if paid and calc["fee_amount"] > 0:
-        pilot_acc = get_pilot_stripe_account(booking["pilot_user_id"])
+        pilot_acc = booking.get("stripe_pilot_account") or get_pilot_stripe_account(booking["pilot_user_id"])
         if pilot_acc:
             try:
                 import payments
@@ -3477,7 +3486,7 @@ def can_message(mission_id: int, sender_user_id: int, peer_id: int) -> bool:
     pas d'autre moyen de se manifester. Le client lui repond dans ce fil, mais
     ne peut pas l'ouvrir lui-meme ; un tiers reste dehors."""
     mission = db.fetchone(
-        "SELECT client_user_id, status, is_private FROM missions WHERE id=?", (mission_id,)
+        "SELECT id, client_user_id, status, is_private, chosen_pilot_id FROM missions WHERE id=?", (mission_id,)
     )
     if not mission:
         return False
@@ -3489,11 +3498,16 @@ def can_message(mission_id: int, sender_user_id: int, peer_id: int) -> bool:
     if not others:
         return False  # client seul (lui-meme) : pas de fil
     pilot_id = others.pop()
+    # Mission fermee ou attribuee (2026-12-21) : plus personne ne recontacte le
+    # client, sauf le pilote choisi et un pilote qui a une reservation dessus.
+    import mission_suivi
+    if not mission_suivi.may_keep_thread(dict(mission), pilot_id):
+        return False
     if db.fetchone("SELECT 1 FROM bids WHERE mission_id=? AND pilot_user_id=?", (mission_id, pilot_id)):
         return True
     if mission["is_private"]:
         return False
-    # Fil deja ouvert par ce pilote : il continue, meme mission fermee.
+    # Fil deja ouvert par ce pilote : il continue tant que la mission est ouverte.
     if db.fetchone("SELECT 1 FROM messages WHERE mission_id=? AND sender_user_id=? AND recipient_user_id=?",
                    (mission_id, pilot_id, client_id)):
         return True
@@ -3980,22 +3994,63 @@ def add_deliverable(*, booking_id: int, uploaded_by_user_id: int,
                     label: str, original_filename: str,
                     stored_filename: str, mime_type: Optional[str],
                     size_bytes: int, kind: str = "file") -> int:
-    cur = db.execute(
-        "INSERT INTO booking_deliverables "
-        "(booking_id, uploaded_by_user_id, label, original_filename, "
-        " stored_filename, mime_type, size_bytes, kind) "
-        "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
-        (booking_id, uploaded_by_user_id, label.strip()[:200] or None,
-         original_filename[:255], stored_filename[:255],
-         mime_type, int(size_bytes), kind),
+    return add_deliverables(
+        booking_id=booking_id, uploaded_by_user_id=uploaded_by_user_id,
+        files=[dict(label=label, original_filename=original_filename, stored_filename=stored_filename,
+                    mime_type=mime_type, size_bytes=size_bytes, kind=kind)],
     )
-    db.execute(
-        "INSERT INTO audit_log (user_id, action, target, payload) "
-        "VALUES (?, 'upload_deliverable', ?, ?)",
-        (uploaded_by_user_id, f"booking:{booking_id}",
-         json.dumps({"filename": original_filename, "size": size_bytes})),
-    )
-    return cur.lastrowid or 0
+
+
+def add_deliverables(*, booking_id: int, uploaded_by_user_id: int, files: list,
+                     expected_delivery=None) -> int:
+    """Un dépôt = une seule version, identifiée par le dernier fichier du lot."""
+    if not files or any(f["size_bytes"] <= 0 for f in files):
+        return 0
+    with db.transaction() as conn:
+        # Sérialiser le dépôt avec une validation, une correction ou le versement.
+        conn.execute("BEGIN IMMEDIATE")
+        booking = conn.execute(
+            "SELECT b.*, u.lang AS client_lang FROM bookings b JOIN users u ON u.id=b.client_user_id "
+            "WHERE b.id=? AND b.pilot_user_id=? AND b.status IN ('funded','in_progress','completed') "
+            "AND b.payment_action IS NULL", (booking_id, uploaded_by_user_id),
+        ).fetchone()
+        if not booking:
+            return 0
+        if expected_delivery is not None and expected_delivery != (
+                booking["status"], booking["delivery_file_id"], booking["delivered_at"]):
+            return 0
+        for f in files:
+            cur = conn.execute(
+                "INSERT INTO booking_deliverables "
+                "(booking_id, uploaded_by_user_id, label, original_filename, "
+                " stored_filename, mime_type, size_bytes, kind) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                (booking_id, uploaded_by_user_id, f["label"].strip()[:200] or None,
+                 f["original_filename"][:255], f["stored_filename"][:255],
+                 f["mime_type"], f["size_bytes"], f["kind"]),
+            )
+            version = cur.lastrowid
+            conn.execute(
+                "INSERT INTO audit_log (user_id, action, target, payload) "
+                "VALUES (?, 'upload_deliverable', ?, ?)",
+                (uploaded_by_user_id, f"booking:{booking_id}",
+                 json.dumps({"filename": f["original_filename"], "size": f["size_bytes"]})),
+            )
+        if booking["status"] == "completed":
+            return version  # Ajout d’archives sans rouvrir la réservation.
+        conn.execute(
+            "UPDATE bookings SET delivered_at=datetime('now'), delivery_file_id=?, revision_note=NULL "
+            "WHERE id=?", (version, booking_id),
+        )
+
+    import config
+    try:
+        key = "bk.delivery_offline" if booking["settled_offline"] else "bk.delivery_notice"
+        send_message(mission_id=booking["mission_id"], sender_user_id=uploaded_by_user_id,
+                     recipient_user_id=booking["client_user_id"],
+                     body=i18n.t(key, booking["client_lang"] or "fr", days=config.AUTO_RELEASE_DAYS))
+    except Exception:
+        log.exception("Notification de livraison impossible, réservation %s", booking_id)
+    return version
 
 
 def list_deliverables(booking_id: int) -> list:
@@ -4027,8 +4082,13 @@ def delete_deliverable(deliverable_id: int, user_id: int) -> Optional[dict]:
     )
     if not d:
         return None
-    db.execute("DELETE FROM booking_deliverables WHERE id=?", (deliverable_id,))
-    return dict(d)
+    cur = db.execute(
+        "DELETE FROM booking_deliverables WHERE id=? AND EXISTS ("
+        "SELECT 1 FROM bookings b WHERE b.id=booking_deliverables.booking_id "
+        "AND b.status IN ('funded','in_progress') AND b.payment_action IS NULL "
+        "AND b.delivered_at IS NULL AND booking_deliverables.id>COALESCE(b.delivery_file_id,0))",
+        (deliverable_id,))
+    return dict(d) if cur.rowcount else None
 
 
 # ---------------------------------------------------------------------------
@@ -4665,20 +4725,14 @@ def _fuzz_coord(value: Optional[float], decimals: int) -> Optional[float]:
 
 
 def map_markers(*, country: str = "", mission_type: str = "", kind: str = "",
-                limit: int = 500) -> dict:
-    """Marqueurs cartographiques pilotes + missions, coords floutees.
-
-    Coordonnees pilote arrondies (~11 km) pour la confidentialite ; missions
-    a ~1 km. Seuls les enregistrements geolocalises sont renvoyes.
-    """
-    pilots = search_pilots(
-        country=country, mission_type=mission_type, kind=kind,
-        only_available=True, limit=limit,
-    )
-    missions = search_missions(
-        country=country, mission_type=mission_type,
-        status="open", limit=limit,
-    )
+                city: str = "", only_urgent: bool = False, lat=None, lng=None,
+                radius_km: int = DEFAULT_SEARCH_RADIUS_KM, strict_radius: bool = False,
+                pilot_filters=None, limit: int = 500) -> dict:
+    """Même zone et mêmes filtres que les listes, positions publiques arrondies."""
+    common = dict(country=country, city=city, mission_type=mission_type, lat=lat, lng=lng,
+                  radius_km=radius_km, strict_radius=strict_radius, limit=limit)
+    pilots = search_pilots(**common, kind=kind, **(pilot_filters or {}))
+    missions = search_missions(**common, status="open", only_urgent=only_urgent)
     p_out = []
     for p in pilots:
         if p.get("lat") is None or p.get("lng") is None:
@@ -4928,8 +4982,7 @@ def pilot_payment_state(profile: Optional[dict]) -> str:
                 (piece d'identite, selfie, adresse...) et n'envoie rien vers
                 sa banque : cas du 2026-10-16, transfert recu mais bloque ;
     - "ok"      versements actifs.
-    Seuls les versements comptent : un compte « recipient » (pilote hors du
-    pays de la plateforme) n'encaisse jamais lui-meme."""
+    Le pilote doit recevoir des transferts et pouvoir les verser à sa banque."""
     import config
     if not config.STRIPE_CONNECT_ENABLED or not profile:
         return "na"
@@ -4962,10 +5015,31 @@ def require_pilot_payment_ready(pilot_user_id: int, lang: str = "fr"):
         raise ValueError(i18n.t(f"pay.bid_locked_{state}", lang))
 
 
-def attach_payment_session(booking_id: int, session_id: str):
+def start_checkout(booking_id, account_id, **fields):
+    """Un seul Checkout par réservation, sérialisé avec les annulations."""
+    import payments
+    if not _claim_payment_action(booking_id, "checkout", ("pending_payment",)):
+        raise payments.PaymentUnavailableError("Paiement en cours.")
+    try:
+        booking = get_booking(booking_id)
+        if not account_id or (booking.get("stripe_pilot_account") or account_id) != account_id:
+            raise payments.PaymentUnavailableError("Compte pilote modifié.")
+        if booking["currency"].upper() in ("XOF", "TND"):
+            raise payments.PaymentUnavailableError("Devise sans prise en charge des centimes.")
+        session_id, url = payments.create_checkout_session(
+            booking_id=booking_id, amount=booking["agreed_price"], currency=booking["currency"],
+            previous_session=booking.get("stripe_session_id"), **fields)
+        attach_payment_session(booking_id, session_id, account_id)
+        return url
+    finally:
+        _clear_payment_action(booking_id, "checkout")
+
+
+def attach_payment_session(booking_id: int, session_id: str, account_id=None):
     db.execute(
-        "UPDATE bookings SET stripe_session_id=? WHERE id=?",
-        (session_id, booking_id),
+        "UPDATE bookings SET stripe_session_id=?, stripe_pilot_account=? "
+        "WHERE id=? AND status='pending_payment'",
+        (session_id, account_id, booking_id),
     )
 
 
@@ -5050,7 +5124,7 @@ def mark_booking_settled_offline(booking_id: int, by_user: int) -> bool:
     return True
 
 
-def confirm_completion(booking_id: int, by_user: int) -> bool:
+def confirm_completion(booking_id: int, by_user: int, *, version=None, auto_days=None) -> bool:
     """Le client confirme la livraison. Declenche le Transfer Stripe au pilote."""
     booking = get_booking(booking_id)
     if not booking or booking["client_user_id"] != by_user:
@@ -5058,7 +5132,17 @@ def confirm_completion(booking_id: int, by_user: int) -> bool:
     if booking["status"] not in ("funded", "in_progress"):
         return False
     action = "complete"
-    if not _claim_payment_action(booking_id, action, ("funded", "in_progress")):
+    # Clic du client, tâche quotidienne ou décision administrative.
+    condition, args = "", ()
+    if auto_days is not None:
+        condition, args = " AND " + _REVIEW_DUE, (f"-{int(auto_days)} days",)
+    elif version is not None:
+        condition, args = " AND delivered_at IS NOT NULL AND delivery_file_id=?", (version,)
+    cur = db.execute(
+        "UPDATE bookings SET payment_action='complete', payment_action_started_at=datetime('now') "
+        "WHERE id=? AND status IN ('funded','in_progress') AND payment_action IS NULL "
+        "AND stripe_transfer_id IS NULL" + condition, (booking_id, *args))
+    if not cur.rowcount:
         return False
 
     # Regle en direct : il n'y a aucun fonds a transferer, la mission se
@@ -5078,9 +5162,9 @@ def confirm_completion(booking_id: int, by_user: int) -> bool:
             update_mission_status(booking["mission_id"], "done", commit=False)
         return True
 
-    # Recupere l'account Stripe du pilote
-    pilot_acc = get_pilot_stripe_account(booking["pilot_user_id"])
-    if not pilot_acc:
+    # Ne jamais rediriger un paiement déjà encaissé vers un autre compte.
+    pilot_acc = booking.get("stripe_pilot_account") or get_pilot_stripe_account(booking["pilot_user_id"])
+    if not pilot_acc or not booking.get("stripe_payment_intent_id"):
         _clear_payment_action(booking_id, action)
         return False
 
@@ -5092,6 +5176,7 @@ def confirm_completion(booking_id: int, by_user: int) -> bool:
         currency=booking["currency"],
         pilot_account_id=pilot_acc,
         source_payment_intent=booking.get("stripe_payment_intent_id"),
+        commission=booking["platform_fee"], record_commission=record_commission,
     )
     # MONEY-SAFE : si le Transfer Stripe echoue (transfer_id None), on NE
     # marque PAS le booking 'completed'. Il reste 'funded'/'in_progress' et
@@ -5376,9 +5461,48 @@ def pst_exposure() -> list:
 _RESERVE_RATES_TO_CAD = {"CAD": 1.0, "EUR": 1.7, "USD": 1.5, "GBP": 2.0, "CHF": 1.8}
 
 
+def record_commission(transfer_id: str, currency: str, cents: int):
+    """Un seul crédit par transfert confirmé, jamais sur une annulation."""
+    db.execute("INSERT OR IGNORE INTO stripe_commissions(reference,currency,cents) VALUES (?,?,?)",
+               (transfer_id, currency, cents))
+
+
+def _commission_balance(currency):
+    row = db.fetchone("SELECT COALESCE(SUM(cents),0) AS cents FROM stripe_commissions WHERE currency=?",
+                      (currency,))
+    return max(0, row["cents"])
+
+
+def pay_commission(amount, currency, *, user_id=None):
+    """Réserver la commission avant l'appel réseau, y compris entre cron et admin."""
+    import payments
+    import uuid
+    cents = round(amount * 100)
+    ref = "commission-" + uuid.uuid4().hex
+    with db.transaction() as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        if cents <= 0 or cents > _commission_balance(currency):
+            return None
+        conn.execute("INSERT INTO stripe_commissions(reference,currency,cents) VALUES (?,?,?)",
+                     (ref, currency, -cents))
+    po = payments.create_platform_payout(amount, currency, note="Commission AubePilot",
+                                         idempotency_key=ref)
+    if not po:
+        # En cas de délai réseau, ne pas débiter une seconde fois le même crédit.
+        log.error("Retrait à rapprocher dans Stripe : %s", ref)
+        return None
+    with db.transaction() as conn:
+        conn.execute("UPDATE stripe_commissions SET payout_id=? WHERE reference=?", (po, ref))
+        conn.execute("INSERT INTO audit_log (user_id, action, target, payload) "
+                     "VALUES (?, 'stripe_payout', ?, ?)",
+                     (user_id, po, json.dumps({"amount": amount, "currency": currency,
+                                               "auto": user_id is None})))
+    return po
+
+
 def withdrawable(balance: dict, reserve: dict, buffer: float = 0.0) -> dict:
-    """Ce que la plateforme peut retirer sans toucher au sequestre, par devise
-    du solde : disponible - sequestre - marge. Les sequestres d'autres devises
+    """Plafonner le retrait aux commissions nettes et au solde disponible
+    après réservation et marge. Les séquestres d'autres devises
     sont convertis avec une marge. Jamais negatif."""
     out = {}
     for cur, b in (balance or {}).items():
@@ -5390,7 +5514,8 @@ def withdrawable(balance: dict, reserve: dict, buffer: float = 0.0) -> dict:
                 held += amount * _RESERVE_RATES_TO_CAD.get(rcur, 2.0)
             else:
                 held += amount * 2.0
-        out[cur] = round(max(0.0, float(b.get("available") or 0) - held), 2)
+        free = round(max(0.0, float(b.get("available") or 0) - held), 2)
+        out[cur] = min(free, _commission_balance(cur) / 100)
     return out
 
 
@@ -5408,8 +5533,8 @@ def payout_buffer() -> float:
 
 
 def auto_platform_payout() -> list:
-    """Cron de nuit : retire vers la banque de la plateforme, par devise, ce
-    qui n'est pas sous sequestre (cf. withdrawable, avec AUTO_PAYOUT_BUFFER)
+    """Cron de nuit : vire les commissions nettes, dans la limite du solde
+    disponible hors réservations et marge de sécurité (AUTO_PAYOUT_BUFFER)
     des que ca atteint AUTO_PAYOUT_MIN. Chaque retrait est trace dans
     audit_log. Ne fait rien si le calendrier Stripe n'est pas manuel : dans ce
     cas Stripe vire deja tout de lui-meme (et le sequestre avec, a corriger
@@ -5420,7 +5545,7 @@ def auto_platform_payout() -> list:
         return []
     d = payments.diagnostics()
     sched = d.get("payout_schedule") or {}
-    if not sched.get("manual"):
+    if d.get("account_mismatch") or not sched.get("manual"):
         log.warning("retrait automatique ignore : calendrier de versement Stripe « %s », "
                     "pas manuel (le sequestre part a la banque)", sched.get("interval"))
         return []
@@ -5428,12 +5553,8 @@ def auto_platform_payout() -> list:
     for cur, amount in withdrawable(d.get("balance") or {}, escrow_reserve(), payout_buffer()).items():
         if amount < AUTO_PAYOUT_MIN:
             continue
-        po = payments.create_platform_payout(amount, cur, note="Commission AubePilot (automatique)")
+        po = pay_commission(amount, cur)
         if po:
-            db.execute(
-                "INSERT INTO audit_log (user_id, action, target, payload) VALUES (NULL, 'stripe_payout', ?, ?)",
-                (po, json.dumps({"amount": amount, "currency": cur, "auto": True})),
-            )
             done.append((amount, cur, po))
     return done
 
@@ -5466,28 +5587,43 @@ def mark_booking_fully_refunded(payment_intent_id: str) -> bool:
     return True
 
 
+def request_revision(booking_id: int, client_id: int, version: int, note: str) -> bool:
+    """Retirer cette version de la file de paiement avant de notifier le pilote."""
+    note = (note or "").strip()[:1500]
+    if not note:
+        return False
+    cur = db.execute(
+        "UPDATE bookings SET delivered_at=NULL, revision_note=? "
+        "WHERE id=? AND client_user_id=? AND status IN ('funded','in_progress') "
+        "AND delivery_file_id=? AND delivered_at IS NOT NULL AND payment_action IS NULL",
+        (note, booking_id, client_id, version))
+    if not cur.rowcount:
+        return False
+    b = get_booking(booking_id)
+    send_message(mission_id=b["mission_id"], sender_user_id=client_id,
+                 recipient_user_id=b["pilot_user_id"], body=note)
+    return True
+
+
+# Même condition pour le balayage et la prise du verrou : une correction
+# ou un litige intervenu entre les deux doit empêcher le virement.
+_REVIEW_DUE = """
+    delivered_at IS NOT NULL AND paid_at IS NOT NULL
+    AND EXISTS (SELECT 1 FROM booking_deliverables d
+                WHERE d.booking_id=bookings.id AND d.id=bookings.delivery_file_id
+                AND d.uploaded_by_user_id=bookings.pilot_user_id AND d.size_bytes>0)
+    AND EXISTS (SELECT 1 FROM missions m WHERE m.id=bookings.mission_id
+                AND max(datetime(bookings.delivered_at), datetime(bookings.paid_at),
+                        coalesce(datetime(m.end_date),datetime(m.start_date),datetime(bookings.paid_at)))
+                    <= datetime('now', ?))
+"""
+
+
 def stale_funded_bookings(days: int) -> list:
-    """Bookings `funded` ou `in_progress` que le client n'a pas valides et
-    qu'on libere automatiquement au pilote (promesse de la FAQ : « 7 jours
-    apres la livraison »). Trois horloges, toutes ecoulees :
-      - N jours depuis le paiement ;
-      - N jours depuis la fin de mission (end_date, sinon start_date) quand
-        la mission en a une : jamais avant le vol ;
-      - N jours depuis le dernier livrable depose : le client a eu le temps
-        de regarder ce qu'il a recu.
-    Une date de mission illisible compte comme absente."""
-    rows = db.fetchall(
-        "SELECT b.id FROM bookings b JOIN missions m ON m.id = b.mission_id "
-        "WHERE b.status IN ('funded','in_progress') "
-        "AND b.paid_at IS NOT NULL "
-        "AND datetime(b.paid_at) < datetime('now', '-' || ? || ' days') "
-        "AND (datetime(COALESCE(m.end_date, m.start_date)) IS NULL "
-        "     OR datetime(COALESCE(m.end_date, m.start_date)) < datetime('now', '-' || ? || ' days')) "
-        "AND COALESCE((SELECT MAX(datetime(d.created_at)) FROM booking_deliverables d "
-        "              WHERE d.booking_id = b.id), '') < datetime('now', '-' || ? || ' days')",
-        (days, days, days),
-    )
-    return [r["id"] for r in rows]
+    """Aucune libération automatique sur la seule date de paiement."""
+    return [r["id"] for r in db.fetchall(
+        "SELECT id FROM bookings WHERE status IN ('funded','in_progress') "
+        "AND payment_action IS NULL AND " + _REVIEW_DUE, (f"-{int(days)} days",))]
 
 
 # ---------------------------------------------------------------------------

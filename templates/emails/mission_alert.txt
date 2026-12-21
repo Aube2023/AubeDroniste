@@ -9,7 +9,7 @@ Proposez votre devis avant les autres pilotes.
 
 Mission : {{ mission.title }}{% if mission.is_urgent %} (URGENT){% endif %}
 Type    : {{ mission_label(mission.mission_type) }}
-{% if mission.budget_min or mission.budget_max %}Budget  : {% if mission.budget_min and mission.budget_max %}{{ mission.budget_min|int }}-{{ mission.budget_max|int }}{% else %}{{ (mission.budget_min or mission.budget_max)|int }}{% endif %} {{ mission.currency }}
+{% if mission.budget_min or mission.budget_max %}Budget  : {{ mission|mission_budget }} {{ mission.currency }}
 {% endif %}
 Voir et proposer un devis : {{ site_url }}/missions/{{ mission.id }}
 

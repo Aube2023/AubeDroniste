@@ -126,21 +126,24 @@ def _require_stripe_or_fake():
 # Onboarding pilote (Stripe Connect Express)
 # ---------------------------------------------------------------------------
 
-def create_pilot_account(user: dict) -> Tuple[str, str]:
+def create_pilot_account(user: dict, *, save_account=None) -> Tuple[str, str]:
     """Cree un compte Connect Express et retourne (account_id, onboarding_url).
 
     En mode fake : retourne un id `acct_fake_<uid>` et une URL locale
     `/stripe/fake-onboarding/<uid>`.
     """
     s = _require_stripe_or_fake()
-    return_url = f"{SITE_URL}/stripe/return"
     if s is None:
-        return (f"acct_fake_{user['id']}", f"{SITE_URL}/stripe/fake-onboarding/{user['id']}")
+        account_id = f"acct_fake_{user['id']}"
+        if save_account:
+            save_account(user["id"], account_id)
+        return account_id, fresh_onboarding_link(account_id)
 
     country = _country_for_stripe(user.get("country") or "")
     if country is None:
         raise StripeCountryUnsupportedError(user.get("country") or "")
     kwargs = account_create_kwargs(user, country)
+    kwargs["idempotency_key"] = f"pilot-{user['id']}-{country}-express"
     try:
         account = s.Account.create(**kwargs)
     except Exception as exc:  # noqa: BLE001
@@ -148,15 +151,13 @@ def create_pilot_account(user: dict) -> Tuple[str, str]:
         # sous accord complet : on redemande avec les deux plutot que d'echouer.
         if "card_payments" not in str(exc):
             raise
+        kwargs["idempotency_key"] += "-cards"
         kwargs["capabilities"]["card_payments"] = {"requested": True}
         account = s.Account.create(**kwargs)
-    link = s.AccountLink.create(
-        account=account.id,
-        refresh_url=f"{SITE_URL}/espace/pilote/stripe",
-        return_url=return_url,
-        type="account_onboarding",
-    )
-    return account.id, link.url
+    # Un lien peut expirer ou échouer. Conserver le compte avant de le demander.
+    if save_account:
+        save_account(user["id"], account.id)
+    return account.id, fresh_onboarding_link(account.id)
 
 
 def account_create_kwargs(user: dict, country: str) -> dict:
@@ -202,9 +203,9 @@ def account_create_kwargs(user: dict, country: str) -> dict:
 
 def fresh_onboarding_link(account_id: str) -> str:
     """Recree un lien d'onboarding (les liens Stripe expirent vite)."""
-    if STRIPE_FAKE_MODE and account_id.startswith("acct_fake_"):
-        return f"{SITE_URL}/stripe/fake-onboarding/{account_id}"
     s = _require_stripe_or_fake()
+    if s is None and account_id.startswith("acct_fake_"):
+        return f"{SITE_URL}/stripe/fake-onboarding/{account_id}"
     assert s is not None
     link = s.AccountLink.create(
         account=account_id,
@@ -234,6 +235,24 @@ def express_dashboard_link(account_id: str) -> Optional[str]:
     return s.Account.create_login_link(account_id).url
 
 
+def pilot_status(account: dict) -> dict:
+    """Le pilote doit pouvoir recevoir un Transfer et un versement bancaire."""
+    transfers = (account.get("capabilities") or {}).get("transfers") == "active"
+    return {"charges_enabled": bool(account.get("charges_enabled")),
+            "payouts_enabled": bool(account.get("payouts_enabled") and transfers),
+            "details_submitted": bool(account.get("details_submitted"))}
+
+
+def check_platform(s):
+    """Ne pas encaisser si le solde risque de partir à la banque avant livraison."""
+    account = _plain(s.Account.retrieve())
+    schedule = account["settings"]["payouts"]["schedule"]
+    if (not account.get("charges_enabled") or schedule["interval"] != "manual"
+            or (STRIPE_ACCOUNT_ID and account.get("id") != STRIPE_ACCOUNT_ID)
+            or not webhook_secret()):
+        raise PaymentUnavailableError("Configuration de paiement incomplète.")
+
+
 def get_pilot_status(account_id: Optional[str]) -> dict:
     """Retourne {charges_enabled, payouts_enabled, details_submitted}."""
     if not account_id:
@@ -248,12 +267,7 @@ def get_pilot_status(account_id: Optional[str]) -> dict:
         return {"charges_enabled": False, "payouts_enabled": False,
                 "details_submitted": False}
     try:
-        acc = s.Account.retrieve(account_id)
-        return {
-            "charges_enabled":   bool(acc.charges_enabled),
-            "payouts_enabled":   bool(acc.payouts_enabled),
-            "details_submitted": bool(acc.details_submitted),
-        }
+        return pilot_status(_plain(s.Account.retrieve(account_id)))
     except Exception as exc:
         log.error("get_pilot_status(%s) -> %s", account_id, exc)
         return {"charges_enabled": False, "payouts_enabled": False,
@@ -266,7 +280,8 @@ def get_pilot_status(account_id: Optional[str]) -> dict:
 
 def create_checkout_session(*, booking_id: int, amount: float, currency: str,
                             mission_title: str, client_email: str,
-                            tax_lines: Optional[list] = None) -> Tuple[str, str]:
+                            tax_lines: Optional[list] = None,
+                            previous_session: Optional[str] = None) -> Tuple[str, str]:
     """Cree une Checkout Session Stripe (paiement carte hosted).
 
     `amount` = prix de la mission avant taxes ; `tax_lines` = [{name, amount}]
@@ -287,6 +302,13 @@ def create_checkout_session(*, booking_id: int, amount: float, currency: str,
         return (f"cs_fake_{booking_id}_{int(time.time())}",
                 f"{SITE_URL}/stripe/fake-checkout/{booking_id}")
 
+    check_platform(s)
+    if previous_session:
+        previous = s.checkout.Session.retrieve(previous_session)
+        if previous.status == "open" and previous.url:
+            return previous.id, previous.url
+        if previous.status != "expired":
+            raise PaymentUnavailableError("Le paiement est en cours de confirmation.")
     amount_cents = int(round(float(amount) * 100))
     line_items = [{
         "price_data": {
@@ -324,7 +346,7 @@ def create_checkout_session(*, booking_id: int, amount: float, currency: str,
         },
         success_url=success_url,
         cancel_url=cancel_url,
-        idempotency_key=f"booking-{booking_id}-checkout",
+        idempotency_key=f"booking-{booking_id}-checkout" + (f"-{previous_session}" if previous_session else ""),
     )
     log.info("checkout session %s pour booking=%s (%d cents %s)",
              session.id, booking_id, amount_cents, currency.upper())
@@ -341,6 +363,7 @@ def create_contribution_session(*, contribution_id: int, amount: float, currency
     if s is None:
         return (f"cs_fake_contrib_{contribution_id}_{int(time.time())}",
                 f"{SITE_URL}/stripe/fake-contribution/{contribution_id}")
+    check_platform(s)
     amount_cents = int(round(float(amount) * 100))
     kwargs = dict(
         mode="payment",
@@ -441,7 +464,8 @@ def charge_for_transfer(payment_intent_id: Optional[str]) -> Optional[dict]:
         charge = pi.get("latest_charge")
         if isinstance(charge, str):
             charge = _plain(s.Charge.retrieve(charge, expand=["balance_transaction"])) or {}
-        if not charge or charge.get("status") != "succeeded":
+        if (not charge or charge.get("status") != "succeeded"
+                or charge.get("disputed") or charge.get("refunded")):
             return None
         bt = charge.get("balance_transaction")
         if isinstance(bt, str):
@@ -451,6 +475,8 @@ def charge_for_transfer(payment_intent_id: Optional[str]) -> Optional[dict]:
             "charge": charge.get("id"),
             "currency": (bt.get("currency") or charge.get("currency") or "").lower(),
             "exchange_rate": bt.get("exchange_rate"),
+            "net": bt.get("net"), "fee": bt.get("fee"),
+            "amount_refunded": charge.get("amount_refunded", 0),
         }
     except Exception as exc:
         log.warning("charge_for_transfer(%s) -> %s", payment_intent_id, exc)
@@ -459,7 +485,8 @@ def charge_for_transfer(payment_intent_id: Optional[str]) -> Optional[dict]:
 
 def release_to_pilot(*, booking_id: int, pilot_amount: float, currency: str,
                      pilot_account_id: str, kind: str = "release",
-                     source_payment_intent: Optional[str] = None) -> Optional[str]:
+                     source_payment_intent: Optional[str] = None,
+                     commission: float = 0, record_commission=None) -> Optional[str]:
     """Transfert depuis le compte plateforme vers le compte pilote.
 
     Le `pilot_amount` est le brut DESTINE au pilote (i.e. agreed_price -
@@ -472,7 +499,7 @@ def release_to_pilot(*, booking_id: int, pilot_amount: float, currency: str,
     de suite et Stripe l'execute quand les fonds arrivent. Contraintes :
     devise = devise de reglement de la charge (on convertit au taux applique
     par Stripe si le devis etait dans une autre devise), montant <= charge.
-    Sans PaymentIntent connu (ancien dossier), on tente le transfert simple.
+    Aucun virement sans paiement source confirmé.
 
     IDEMPOTENCY : `booking-{id}-{kind}` empeche un double-versement au
     pilote si le client clique 2x sur 'Valider la mission' ou si l'auto-
@@ -498,30 +525,39 @@ def release_to_pilot(*, booking_id: int, pilot_amount: float, currency: str,
         "idempotency_key": f"booking-{booking_id}-{kind}",
     }
     src = charge_for_transfer(source_payment_intent)
-    if src and src.get("charge"):
-        kwargs["source_transaction"] = src["charge"]
-        if src["currency"] and src["currency"] != currency.lower():
-            rate = src.get("exchange_rate")
-            if not rate:
-                log.error("release_to_pilot(booking=%s) : devise %s reglee en %s sans taux, "
-                          "transfert refuse", booking_id, currency, src["currency"])
-                return None
-            kwargs["amount"] = int(round(amount_cents * float(rate)))
-            kwargs["currency"] = src["currency"]
-            kwargs["metadata"]["quoted"] = f"{amount_cents} {currency.lower()}"
-    else:
-        log.warning("release_to_pilot(booking=%s) : sans source_transaction "
-                    "(PaymentIntent %r) — depend du solde disponible", booking_id,
-                    source_payment_intent)
+    if not src or not src.get("charge") or (src["amount_refunded"] and kind != "cancel-compensation"):
+        log.warning("Transfert différé : paiement source non confirmé, dossier %s", booking_id)
+        return None
+    kwargs["source_transaction"] = src["charge"]
+    if src["currency"] and src["currency"] != currency.lower():
+        rate = src.get("exchange_rate")
+        if not rate:
+            log.error("release_to_pilot(booking=%s) : devise %s reglee en %s sans taux, "
+                      "transfert refuse", booking_id, currency, src["currency"])
+            return None
+        kwargs["amount"] = int(round(amount_cents * float(rate)))
+        kwargs["currency"] = src["currency"]
+        kwargs["metadata"]["quoted"] = f"{amount_cents} {currency.lower()}"
     try:
         tr = s.Transfer.create(**kwargs)
         log.info("transfer %s pour booking=%s (%d %s vers %s, source=%s)",
                  tr.id, booking_id, kwargs["amount"], kwargs["currency"].upper(),
                  pilot_account_id, kwargs.get("source_transaction"))
-        return tr.id
     except Exception as exc:
         log.error("release_to_pilot(booking=%s) -> %s", booking_id, exc)
         return None
+    # Comptabiliser uniquement la commission nette dans la devise de règlement.
+    # Le reliquat peut aussi contenir des taxes à remettre par la plateforme.
+    if record_commission and commission and src["fee"] is not None and src["net"] is not None:
+        gross = round(commission * 100 * (src["exchange_rate"] or 1))
+        earned = min(gross - src["fee"], src["net"] - kwargs["amount"])
+        if earned > 0:
+            try:
+                record_commission(tr.id, kwargs["currency"].upper(), earned)
+            except Exception:
+                # Le pilote est déjà payé. Ne surtout pas rejouer le transfert.
+                log.exception("Commission à rapprocher pour le transfert %s", tr.id)
+    return tr.id
 
 
 # ---------------------------------------------------------------------------
@@ -884,6 +920,8 @@ def ensure_stripe_configuration() -> dict:
     try:
         acc = _plain(s.Account.retrieve()) or {}
         sched = (((acc.get("settings") or {}).get("payouts") or {}).get("schedule") or {})
+        if STRIPE_ACCOUNT_ID and acc.get("id") != STRIPE_ACCOUNT_ID:
+            return dict.fromkeys(out, "refus: compte inattendu")
         if sched.get("interval") == "manual":
             out["payout_schedule"] = "deja"
         else:
@@ -955,7 +993,7 @@ def _ensure_webhook(s, hooks: list, *, url: str, events: tuple, known_secret: st
         return f"refus: {exc}"
 
 
-def create_platform_payout(amount: float, currency: str, note: str = "") -> Optional[str]:
+def create_platform_payout(amount: float, currency: str, note: str = "", *, idempotency_key: str) -> Optional[str]:
     """Retrait de la plateforme vers sa banque (calendrier de versement
     manuel). Retourne l'identifiant du Payout, None en cas de refus."""
     s = _stripe()
@@ -965,7 +1003,7 @@ def create_platform_payout(amount: float, currency: str, note: str = "") -> Opti
         po = s.Payout.create(
             amount=int(round(float(amount) * 100)), currency=currency.lower(),
             description=(note or "Commission AubePilot")[:100],
-            metadata={"source": "admin_stripe"},
+            metadata={"source": "admin_stripe"}, idempotency_key=idempotency_key,
         )
         log.info("payout %s : %.2f %s", po.id, amount, currency.upper())
         return po.id

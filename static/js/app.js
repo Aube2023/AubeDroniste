@@ -118,10 +118,10 @@ function refreshZonePill() {
 function autofillFromZone() {
   const zone = loadZone();
   if (!zone) return;
-  document.querySelectorAll('input[name="lat"]').forEach(function (el) {
+  document.querySelectorAll('form[method="get" i] input[name="lat"]').forEach(function (el) {
     if (!el.value) el.value = zone.lat.toFixed(5);
   });
-  document.querySelectorAll('input[name="lng"]').forEach(function (el) {
+  document.querySelectorAll('form[method="get" i] input[name="lng"]').forEach(function (el) {
     if (!el.value) el.value = zone.lng.toFixed(5);
   });
 }

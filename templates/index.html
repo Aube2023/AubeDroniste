@@ -15,8 +15,17 @@
   </div>
   {% endif %}
   <div class="hero-inner">
+    {% if not current_user %}
+    <h1>{{ t('join.title') }}</h1>
+    <p class="lead">{{ t('join.pitch') }}</p>
+    <div class="pilot-first">
+      <a href="{{ url_for('register', role='pilot', src='accueil') }}" class="cta">{{ t('join.cta') }} →</a>
+      <a href="#carte" class="hero-link">{{ t('tpl.voir_sur_la_carte') }} ↓</a>
+    </div>
+    {% else %}
     <h1>{{ t('home.h1_a') }}<br>{{ t('home.h1_b') }} <em>{{ t('home.h1_b_em') }}</em></h1>
     <p class="lead"><a class="hero-link" href="{{ url_for('pilots_search') }}">{{ t('home.lead_short') }}</a></p>
+    {% endif %}
     <form class="hero-search" method="get" action="{{ url_for('pilots_search') }}" aria-label="{{ t('home.search_title') }}">
       {% include "_mascotte.html" %}
       <label class="hero-field grow">
@@ -41,8 +50,8 @@
     </form>
     <div class="hero-actions">
       <button class="hero-link" type="button" data-action="near-me" data-url="{{ url_for('pilots_search') }}">{{ t('home.nearby.cta') }}</button>
-      <a href="{{ url_for('mission_create') if current_user else url_for('register') }}" class="hero-link">{{ t('home.cta_publish')|replace('→', '')|trim }} →</a>
-      <a href="{{ url_for('register') }}?role=pilot" class="hero-link">{{ t('home.cta_pilot')|replace('→', '')|trim }} →</a>
+      <a href="{{ url_for('mission_create') }}" class="hero-link">{{ t('home.cta_publish')|replace('→', '')|trim }} →</a>
+      {% if current_user %}<a href="{{ url_for('pilot_edit') }}" class="hero-link">{{ t('tpl.mon_profil_pilote') if current_user.role != 'client' else t('tpl.devenir_pilote') }} →</a>{% endif %}
       <a href="{{ url_for('opportunities') }}" class="hero-link">{{ t('opp.h1') }} →</a>
     </div>
   </div>
@@ -174,7 +183,7 @@
   <div class="ticker-track">
     {% for i in range(2) %}
       {% for m in latest_missions %}
-        <span class="item"><strong>{{ mission_label(m.mission_type) }}</strong> · {{ m.city or country_name(m.country) }} · {% if m.budget_max %}≈{{ m.budget_max|int }}{% endif %} {{ m.currency }}{% if m.is_urgent %} · ⚠ {{ t('common.urgent') }}{% endif %}</span>
+        <span class="item"><strong>{{ mission_label(m.mission_type) }}</strong> · {{ m.city or country_name(m.country) }} · {% if m.budget_max %}≈{{ m.budget_max|money }}{% endif %} {{ m.currency }}{% if m.is_urgent %} · ⚠ {{ t('common.urgent') }}{% endif %}</span>
       {% endfor %}
     {% endfor %}
   </div>
@@ -327,7 +336,7 @@
       <div class="coords">{{ country_name(m.country) }}{% if m.city %} · {{ m.city }}{% endif %}</div>
       <div class="footer">
         <span class="budget">
-          {% if m.budget_min and m.budget_max %}{{ m.budget_min|int }}–{{ m.budget_max|int }}{% elif m.budget_max or m.budget_min %}{{ (m.budget_max or m.budget_min)|int }}{% else %}{{ t('common.no_quote') }}{% endif %}
+          {{ m|mission_budget or t('common.no_quote') }}
           {{ m.currency if m.budget_min or m.budget_max else '' }}
         </span>
         <span>{{ m.created_at[:10] }}</span>
@@ -338,7 +347,7 @@
       <strong>{{ t('tpl.aucune_mission_ouverte') }}</strong>
       <p>{{ t('tpl.publiez_la_premiere_mission_et_recevez') }}</p>
       <div class="actions-row">
-        <a href="{{ url_for('mission_create') if current_user else url_for('register') }}" class="cta">{{ t('home.cta_publish') }}</a>
+        <a href="{{ url_for('mission_create') }}" class="cta">{{ t('home.cta_publish') }}</a>
       </div>
     </div>
     {% endfor %}

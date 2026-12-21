@@ -123,6 +123,8 @@
     <p class="thread-lock muted small">{{ t('block.you_blocked') }}</p>
     {% elif conv.blocked_me %}
     <p class="thread-lock muted small">{{ t('block.closed') }}</p>
+    {% elif conv.mission_closed %}
+    <p class="thread-lock muted small">{{ t('suivi.thread_closed') }}</p>
     {% else %}
     <form method="post" action="{% if is_contact %}{{ url_for('contact_message', client_id=conv.client_id, pilot_id=conv.pilot_id) }}{% else %}{{ url_for('mission_message', mission_id=conv.mission_id) }}{% endif %}" class="composer" id="composer" enctype="multipart/form-data">
       {{ csrf_input() }}

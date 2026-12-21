@@ -93,6 +93,15 @@
   </div>
 </div>
 
+{% if is_pilot %}
+<details class="disclosure">
+  <summary>{{ t('join.invite') }}</summary>
+  {% with share_url=canonical_base ~ url_for('register', role='pilot', src='invitation'), share_text=t('join.pitch') %}
+    {% include "_share.html" %}
+  {% endwith %}
+</details>
+{% endif %}
+
 {% if is_client and my_missions %}
 <section class="section" style="margin: 48px 0 32px;">
   <div class="row-between" style="align-items: end;">
@@ -132,7 +141,7 @@
       <h3>{{ m.title }}</h3>
       <div class="coords">{{ country_name(m.country) }}{% if m.city %} · {{ m.city }}{% endif %}</div>
       <div class="footer">
-        <span class="price">{% if m.budget_min or m.budget_max %}{{ (m.budget_max or m.budget_min)|int }} {{ m.currency }}{% else %}{{ t('tpl.sur_devis') }}{% endif %}</span>
+        <span class="price">{% if m.budget_min or m.budget_max %}{{ m|mission_budget }} {{ m.currency }}{% else %}{{ t('tpl.sur_devis') }}{% endif %}</span>
         <span>{{ m.created_at[:10] }}</span>
       </div>
     </a>
@@ -300,7 +309,7 @@
       <h3>{{ m.title }}</h3>
       <div class="coords">{{ country_name(m.country) }}{% if m.city %} · {{ m.city }}{% endif %}</div>
       <div class="footer">
-        <span class="price">{{ m.my_bid_price|int }} {{ m.currency }}</span>
+        <span class="price">{{ m.my_bid_price|money }} {{ m.currency }}</span>
         <span>{{ m.created_at[:10] }}</span>
       </div>
     </a>
@@ -325,7 +334,7 @@
         {% if current_user.id == b.client_user_id %}{{ t('tpl.avec') }} {{ b.pilot_name }}{% else %}{{ t('tpl.pour') }} {{ b.client_name }}{% endif %}
       </div>
       <div class="footer">
-        <span class="price">{{ b.agreed_price|int }} {{ b.currency }}</span>
+        <span class="price">{{ b.agreed_price|money }} {{ b.currency }}</span>
         <span>{{ t('tpl.reservation') }} #{{ b.id }}</span>
       </div>
     </a>

@@ -282,7 +282,7 @@ CONTRIBUTION_PRESETS = (20, 50, 100, 250)
 CANCELLATION_PILOT_FEE_CAP = 150.0   # plafond, en unites de la devise de la mission
 
 # Statuts
-MISSION_STATUS = ("open", "assigned", "in_progress", "done", "cancelled")
+MISSION_STATUS = ("open", "assigned", "in_progress", "done", "cancelled", "filled")
 BID_STATUS = ("pending", "accepted", "rejected", "withdrawn")
 BOOKING_STATUS = (
     "pending_payment",  # bid accepte, en attente paiement client

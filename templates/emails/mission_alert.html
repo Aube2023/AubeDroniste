@@ -28,7 +28,7 @@
     {% if mission.budget_min or mission.budget_max %}
     <tr><td style="padding:14px 18px;">
       <div style="font:500 10px/1 'Courier New',Courier,monospace;letter-spacing:0.18em;color:#9a9da4;text-transform:uppercase;margin-bottom:4px;">Budget indicatif</div>
-      <div style="font:700 18px/1 Georgia,serif;color:#1e6f5e;">{% if mission.budget_min and mission.budget_max %}{{ mission.budget_min|int }} &ndash; {{ mission.budget_max|int }}{% else %}{{ (mission.budget_min or mission.budget_max)|int }}{% endif %} {{ mission.currency }}</div>
+      <div style="font:700 18px/1 Georgia,serif;color:#1e6f5e;">{{ mission|mission_budget }} {{ mission.currency }}</div>
     </td></tr>
     {% endif %}
   </table>

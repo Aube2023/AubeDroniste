@@ -21,6 +21,7 @@
 {% set _center = map_center|default({}) %}
 {% set _height = map_height|default('440px') %}
 {% set _markers = map_markers|default(true) %}
+{% set _picker = map_picker|default(false) %}
 {% set _showcase = map_showcase|default(false) %}
 <link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre-gl-5.24.1/maplibre-gl.css') }}"
       integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
@@ -128,7 +129,18 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
 }
 </style>
 <div class="map-wrap card" style="padding:0;overflow:hidden;margin-bottom:24px;">
-  <div id="aube-map" style="height:{{ _height }};width:100%;background:var(--paper-3,#101014);" role="region" aria-label="{{ t('tpl.carte_interactive_des_pilotes_et_missions') }}"></div>
+  {% if _markers %}
+  <div class="map-tools">
+    <div class="map-switch" role="group" aria-label="{{ t('home.map.eyebrow') }}" hidden>
+      <button type="button" data-layer="all">{{ t('tpl.tous') }}</button>
+      <button type="button" data-layer="pilots"><span class="map-legend-icon" data-kind="pro"></span>{{ t('nav.pilots') }} <b></b></button>
+      <button type="button" data-layer="missions"><span class="map-legend-icon" data-kind="mission"></span>{{ t('nav.missions') }} <b></b></button>
+    </div>
+    {% if not current_user %}<a class="cta" id="map-join" href="{{ url_for('register', role='pilot', src='carte') }}">{{ t('join.cta') }}</a>{% endif %}
+    <a class="{{ 'ghost' if not current_user else 'cta' }}" id="map-publish" href="{{ url_for('mission_create') }}"><span aria-hidden="true">＋</span> {{ t('nav.publish') }}</a>
+  </div>
+  {% endif %}
+  <div id="aube-map" style="height:{{ _height }};width:100%;background:var(--paper-3,#101014);" role="region" aria-label="{{ t('tpl.vis_location_title') if _picker else t('tpl.carte_interactive_des_pilotes_et_missions') }}"></div>
   {% if _markers %}<div class="map-legend" style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding:10px 16px;font-size:.85rem;border-top:1px solid var(--rule,#222);">
     <span><span class="map-legend-icon" data-kind="pro" style="background:#3b82f6;"></span>{{ t('tpl.pilotes_pro') }}</span>
     <span><span class="map-legend-icon" data-kind="recreational" style="background:#14b8a6;"></span>{{ t('tpl.pilotes_recreatifs') }}</span>
@@ -144,7 +156,8 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
 {# MapLibre servi par notre serveur (fichiers identiques à unpkg, même empreinte SRI). #}
 <script src="{{ url_for('static', filename='vendor/maplibre-gl-5.24.1/maplibre-gl.js') }}"
         integrity="sha384-nXMl9YiLoSG5KBPTFgvxVuIqQQcqIvo0bFrvoEaGJC6r7IibIzF1S36Zbf/sKBtL" crossorigin="anonymous"></script>
-{% if not map_picker|default(false) %}<script src="{{ static_v('js/map-mascotte.js') }}" defer></script>{% endif %}
+{% if _markers %}<script src="{{ static_v('js/map-missions.js') }}"></script>{% endif %}
+{% if not _picker %}<script src="{{ static_v('js/map-mascotte.js') }}" defer></script>{% endif %}
 <script nonce="{{ csp_nonce }}">
 (function () {
   var el = document.getElementById('aube-map');
@@ -158,13 +171,24 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
   // carte plate sans relief, plus lisible ; les boutons Globe et 3D restent la.
   var SHOWCASE = {{ 'true' if _showcase else 'false' }};
   var MARKERS = {{ 'true' if _markers else 'false' }};   // false : carte nue (AubeBeacon dessine ses propres couches)
+  var PICKER = {{ _picker|tojson }};
   var params = new URLSearchParams(window.location.search);
   var qs = new URLSearchParams();
-  if (params.get('country')) qs.set('country', params.get('country'));
-  if (params.get('mission_type')) qs.set('mission_type', params.get('mission_type'));
-  if (params.get('kind')) qs.set('kind', params.get('kind'));
+  ['country', 'city', 'anywhere', 'mission_type', 'only_urgent', 'kind', 'q', 'capability',
+   'authority', 'min_rating', 'only_available', 'only_verified', 'only_insured'].forEach(function (key) {
+    if (params.get(key)) qs.set(key, params.get(key));
+  });
+  // Réutiliser le centre résolu, sans renvoyer l'adresse saisie.
+  if (CENTER) {
+    qs.set('lat', CENTER.lat); qs.set('lng', CENTER.lng);
+    qs.set('radius_km', CENTER.radius_km);
+    if (params.get('near_only')) qs.set('near_only', params.get('near_only'));
+  }
+  if (!SHOWCASE && FOCUS === 'pilots') qs.set('limit', '500');
   var KIND_COLOR = { pro: '#3b82f6', recreational: '#14b8a6', company: '#6366f1', school: '#22c55e', shop: '#ec4899', mission: '#f59e0b', area: '#7a5fc4' };
   var KIND_LABEL = L10N.kinds;
+  KIND_LABEL.mission = L10N.mission;
+  KIND_LABEL.area = {{ t('tpl.zone_recherchee')|tojson }};
 
   // Icones blanches dessinees en SVG (nettes a toute taille, pas d'emoji dont
   // le rendu varie selon la plateforme) : drone = pilote, chapeau de diplome =
@@ -236,7 +260,7 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
   // Boussole visible : elle montre l'inclinaison 3D et la remet a plat d'un clic.
   map.addControl(new maplibregl.NavigationControl({showCompass: true, visualizePitch: true}), 'top-right');
   map.addControl(new maplibregl.FullscreenControl(), 'top-right');
-  map.addControl(new maplibregl.GeolocateControl({positionOptions: {enableHighAccuracy: false}, trackUserLocation: false}), 'top-right');
+  if (!PICKER) map.addControl(new maplibregl.GeolocateControl({positionOptions: {enableHighAccuracy: false}, trackUserLocation: false}), 'top-right');
   map.addControl(new maplibregl.ScaleControl({maxWidth: 120, unit: 'metric'}), 'bottom-left');
   // Carte tres inclinee sur le relief : l'echelle n'a plus de sens (« NaN m ») : on la cache.
   map.on('moveend', function () {
@@ -264,7 +288,7 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
     if (_p3 !== null) FLAT = _p3 === '0';
     if (_pg !== null) GLOBE = _pg === '1';
   } catch (e) {}
-  if (LOST) { FLAT = true; GLOBE = false; }
+  if (LOST || PICKER) { FLAT = true; GLOBE = false; }
   // MapLibre ouvre les credits compacts au depart : sur telephone ils couvraient
   // le bas de la carte. On les replie (le bouton « i » les rouvre).
   if (PHONE) map.once('load', function () {
@@ -275,7 +299,7 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
   map.on('webglcontextlost', function () {
     var first = false;
     try { first = sessionStorage.getItem(LOST_KEY) !== '1'; sessionStorage.setItem(LOST_KEY, '1'); } catch (e) {}
-    if (first) location.reload();
+    if (first && !PICKER) location.reload();
   });
   // Noms de lieux dans la langue de la page (2026-12-12) : le fond OpenFreeMap
   // ecrit « nom latin + nom local » (Беларусь, ⵍⵎⵖⵔⵉⴱ...) ; on montre le nom
@@ -430,12 +454,12 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
   MiniToggle.prototype.onRemove = function () {
     if (this._c && this._c.parentNode) this._c.parentNode.removeChild(this._c);
   };
-  map.addControl(new MiniToggle('Globe', function () { return GLOBE; }, function () {
+  if (!PICKER) map.addControl(new MiniToggle('Globe', function () { return GLOBE; }, function () {
     GLOBE = !GLOBE;
     try { localStorage.setItem('aube_map_globe' + KEY, GLOBE ? '1' : '0'); } catch (e) {}
     setup3D();
   }), LAYER_POS);
-  map.addControl(new MiniToggle('3D', function () { return !FLAT; }, function () {
+  if (!PICKER) map.addControl(new MiniToggle('3D', function () { return !FLAT; }, function () {
     FLAT = !FLAT;
     try { localStorage.setItem('aube_map_3d' + KEY, FLAT ? '0' : '1'); } catch (e) {}
     setup3D();
@@ -619,7 +643,7 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
     return wrap;
   };
   MeteoToggle.prototype.onRemove = function () { if (this._c && this._c.parentNode) this._c.parentNode.removeChild(this._c); };
-  {% if meteo_enabled %}map.addControl(new MeteoToggle(), LAYER_POS);{% endif %}
+  {% if meteo_enabled and not _picker %}map.addControl(new MeteoToggle(), LAYER_POS);{% endif %}
 
   // ---- Trafic aerien ADS-B : situation reelle autour de la zone.
   // Relaye par notre serveur (adsb.lol, cache 10 s) ; sondage toutes les 15 s
@@ -779,7 +803,7 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
     return wrap;
   };
   AdsbToggle.prototype.onRemove = function () { if (this._c && this._c.parentNode) this._c.parentNode.removeChild(this._c); };
-  map.addControl(new AdsbToggle(), LAYER_POS);
+  if (!PICKER) map.addControl(new AdsbToggle(), LAYER_POS);
   map.on('moveend', function () { if (adsbOn) { clearTimeout(adsbMoveTimer); adsbMoveTimer = setTimeout(pollTraffic, 400); } });
   document.addEventListener('visibilitychange', function () { if (adsbOn && !document.hidden) pollTraffic(); });
   map.on('moveend', function () {
@@ -827,13 +851,15 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
       '<a class="aube-pop-cta" style="background:' + color + '" href="' + LANG_PREFIX + '/pilotes/' + p.id + '">' + L10N.viewProfile + '</a></div></div>';
   }
   function popupMission(m) {
-    var budget = (m.budget_min || m.budget_max) ? ((m.budget_min||'') + (m.budget_max?('–'+m.budget_max):'') + ' ' + (m.currency||'')) : '';
+    var range = Array.from(new Set([m.budget_min, m.budget_max].filter(Boolean)))
+      .map(function (amount) { return Number.isInteger(amount) ? amount : amount.toFixed(2); }).join('–');
+    var budget = range ? range + ' ' + (m.currency || '') : L10N.quote;
     var urgent = m.is_urgent ? '<span class="aube-pop-verif">🔥 ' + L10N.urgent + '</span>' : '';
     return '<div class="aube-pop">' + popHead('mission', urgent) +
       '<div class="aube-pop-body"><b>' + esc(m.title || L10N.mission) + '</b>' +
       '<div class="aube-pop-muted">' + esc([m.city, m.country].filter(Boolean).join(', ')) + '</div>' +
       (budget ? '<div class="aube-pop-muted">' + esc(budget) + '</div>' : '') +
-      '<a class="aube-pop-cta" style="background:#f59e0b" href="' + LANG_PREFIX + '/missions/' + m.id + '">' + L10N.viewMission + '</a></div></div>';
+      '<a class="aube-pop-cta" style="background:#9a4706" href="' + LANG_PREFIX + '/missions/' + m.id + '">' + L10N.viewMission + '</a></div></div>';
   }
 
   // Polygone GeoJSON approchant un cercle de `km` autour de [lng, lat].
@@ -933,7 +959,9 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
   var pilotPts = [];
   var lastSig = null;
   var allBounds = new maplibregl.LngLatBounds();
+  var missionLayer;
   function fitAll() {
+    if (missionLayer) return missionLayer.fit();
     if (!allBounds.isEmpty()) map.fitBounds(allBounds, {padding: 56, maxZoom: 9, duration: 600});
   }
   var fitBtn = document.getElementById('map-fit');
@@ -941,6 +969,7 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
 
   function addSingle(pt) {
     var d = pinEl(pt.p.kind, {verified: pt.p.verified, size: 30});
+    d.classList.add('pilot-pin');
     // Pas de météo sur un pilote (elle décrit son domicile, pas un chantier) ;
     // elle reste sur les missions, où elle donne les conditions de vol sur place.
     var pop = new maplibregl.Popup({offset: 46, maxWidth: '270px'}).setHTML(popupPilot(pt.p));
@@ -959,6 +988,7 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
     arr.forEach(function (pt) { lng += pt.lngLat[0]; lat += pt.lngLat[1]; });
     var center = [lng / arr.length, lat / arr.length];
     var d = clusterEl(arr.length);
+    d.classList.add('pilot-pin');
     var mk = new maplibregl.Marker({element: d, anchor: 'center'}).setLngLat(center).addTo(map);
     liveMarkers.push(mk);
     arr.forEach(function (pt) { markers[pt.p.id] = {type: 'cluster', marker: mk, el: d, lngLat: center, open: showList}; });
@@ -1070,6 +1100,7 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
     focus: function (id) {
       var pt = pointById[id];
       if (!pt) return false;
+      if (missionLayer) missionLayer.showPilots();
       el.scrollIntoView({behavior: 'smooth', block: 'center'});
       var m = markers[id];
       if (m && m.type === 'single') {
@@ -1146,34 +1177,21 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
     fetch('/api/map' + (qs.toString() ? ('?' + qs.toString()) : ''))
       .then(function (r) { return r.json(); })
       .then(function (data) {
-        var n = 0;
         (data.pilots || []).forEach(function (p) {
           if (p.lng == null || p.lat == null) return;
           var pt = {p: p, lngLat: [p.lng, p.lat]};
           pilotPts.push(pt);
           pointById[p.id] = pt;
           allBounds.extend(pt.lngLat);
-          if (!hasArea && FOCUS === 'pilots') bounds.extend(pt.lngLat);
-          n++;
         });
-        (data.missions || []).forEach(function (m) {
-          if (m.lng == null || m.lat == null) return;
-          var d = pinEl('mission', {size: 26});
-          var mpop = new maplibregl.Popup({offset: 42, maxWidth: '270px'}).setHTML(popupMission(m));
-          attachPopupMeteo(mpop, m.lat, m.lng);
-          new maplibregl.Marker({element: d, anchor: 'bottom'}).setLngLat([m.lng, m.lat]).setPopup(mpop).addTo(map);
-          d.addEventListener('mouseenter', function () { setScale(d, true); });
-          d.addEventListener('mouseleave', function () { setScale(d, false); });
-          allBounds.extend([m.lng, m.lat]);
-          if (!hasArea && FOCUS === 'missions') bounds.extend([m.lng, m.lat]);
-          n++;
+        missionLayer = window.aubeMissionLayer({
+          map: map, el: el, data: data, focus: FOCUS, center: CENTER, allBounds: allBounds,
+          labels: L10N, prefix: LANG_PREFIX, pin: pinEl, scale: setScale, head: popHead,
+          popup: popupMission, weather: attachPopupMeteo, escape: esc, reduced: REDUCED,
+          stopSpin: function () { spinning = false; },
+          pilots: {{ t('nav.pilots')|tojson }}, publish: {{ t('nav.publish')|tojson }}
         });
-        if (!hasArea) {
-          if (FOCUS !== 'pilots') (data.pilots||[]).forEach(function(p){ if(p.lng!=null) bounds.extend([p.lng,p.lat]); });
-          if (FOCUS !== 'missions') (data.missions||[]).forEach(function(m){ if(m.lng!=null) bounds.extend([m.lng,m.lat]); });
-        }
-        var lbl = document.getElementById('map-count');
-        if (lbl) lbl.textContent = L10N.points.replace('{n}', n);
+        if (!hasArea) bounds = missionLayer.bounds();
         // Vue du monde sans filtre de pays : la Terre entiere, centree sur les
         // points (effet « Earth ») ; sinon on cadre les points comme avant.
         if (SHOWCASE && GLOBE && !hasArea && !params.get('country') && !bounds.isEmpty()) {

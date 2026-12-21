@@ -162,7 +162,7 @@ def send(*, to: str, subject: str, template: str, context: dict,
 
 def send_welcome(user: dict) -> bool:
     return send(
-        to=user["email"],
+        to=_addr(user),
         subject=i18n.t("email.welcome.subject"),
         template="welcome",
         context={"user": user},
@@ -178,11 +178,44 @@ def _wants(user: dict, key: str) -> bool:
         return True
 
 
+def _addr(user: dict) -> str:
+    """Adresse des avis d'un compte : son adresse de notification confirmee
+    (Parametres, mission_suivi.py), sinon celle du compte."""
+    try:
+        import mission_suivi
+        return mission_suivi.notify_address(user)
+    except Exception:
+        return (user or {}).get("email") or ""
+
+
+def send_notice(user: dict, *, subject_key: str, title_key: str, body_key: str,
+                link: str, button_key: str = "messages.open", quote: str = "",
+                pref: str = "notify_messages", async_: bool = True, to: str = "", **kw) -> bool:
+    """Avis court d'une mission (fermeture, pilote choisi, question, reponse,
+    relance) : titre, paragraphe, citation facultative et bouton, dans la
+    langue du destinataire, sinon en francais et en anglais. `pref` = la
+    preference courriel qui le coupe (None : toujours envoye)."""
+    if pref and not _wants(user, pref):
+        return False
+    lang = _recipient_lang(user) if (user or {}).get("id") else None
+    langs = [lang] if lang else ["fr", "en"]
+    blocks = [{"lang": l, "dir": i18n.lang_dir(l),
+               "title": i18n.t(title_key, lang=l, **kw),
+               "body": i18n.t(body_key, lang=l, **kw),
+               "button": i18n.t(button_key, lang=l)} for l in langs]
+    subject = " / ".join(dict.fromkeys(i18n.t(subject_key, lang=l, **kw) for l in langs))
+    return send(
+        to=to or _addr(user), subject=subject, template="avis",
+        context={"blocks": blocks, "link": link, "quote": quote},
+        async_=async_,
+    )
+
+
 def send_new_bid(client: dict, mission: dict, bid: dict, pilot: dict) -> bool:
     if not _wants(client, "notify_bids"):
         return False
     return send(
-        to=client["email"],
+        to=_addr(client),
         subject=i18n.t("email.new_bid.subject", title=mission["title"]),
         template="new_bid",
         context={"client": client, "mission": mission, "bid": bid, "pilot": pilot},
@@ -191,7 +224,7 @@ def send_new_bid(client: dict, mission: dict, bid: dict, pilot: dict) -> bool:
 
 def send_bid_accepted(pilot: dict, mission: dict, booking: dict, client: dict) -> bool:
     return send(
-        to=pilot["email"],
+        to=_addr(pilot),
         subject=i18n.t("email.bid_accepted.subject", title=mission["title"]),
         template="bid_accepted",
         context={"pilot": pilot, "mission": mission, "booking": booking, "client": client},
@@ -241,7 +274,7 @@ def send_new_message(recipient: dict, sender: dict, mission: dict, body: str) ->
         return False
     lang = _recipient_lang(recipient)
     return send(
-        to=recipient["email"],
+        to=_addr(recipient),
         subject=i18n.t("email.new_message.subject", lang=lang, title=mission["title"]),
         template="new_message",
         context={"recipient": recipient, "sender": sender,
@@ -257,7 +290,7 @@ def send_new_contact_message(recipient: dict, sender: dict, body: str,
         return False
     lang = _recipient_lang(recipient)
     return send(
-        to=recipient["email"],
+        to=_addr(recipient),
         subject=i18n.t("contact.email_subject", lang=lang, name=sender["full_name"]),
         template="new_contact_message",
         context={"recipient": recipient, "sender": sender, "body": body,
@@ -271,7 +304,7 @@ def send_feed_comment(recipient: dict, sender: dict, post_id: int, body: str) ->
     if not _wants(recipient, "notify_messages"):
         return False
     return send(
-        to=recipient["email"],
+        to=_addr(recipient),
         subject=f"{sender.get('full_name') or sender.get('username')} a commenté votre publication · commented on your post",
         template="feed_comment",
         context={"recipient": recipient, "sender": sender, "post_id": post_id, "body": body[:600]},
@@ -283,7 +316,7 @@ def send_bid_rejected(pilot: dict, mission: dict, bid: dict,
     """Notifie le pilote que son devis a ete refuse par le client.
     Le pilote peut alors reviser et resoumettre une nouvelle version."""
     return send(
-        to=pilot["email"],
+        to=_addr(pilot),
         subject=f"Devis refuse / Bid declined, {mission['title']}",
         template="bid_rejected",
         context={"pilot": pilot, "mission": mission, "bid": bid,
@@ -297,7 +330,7 @@ def send_bid_revised(client: dict, mission: dict, bid: dict, pilot: dict) -> boo
     if not _wants(client, "notify_bids"):
         return False
     return send(
-        to=client["email"],
+        to=_addr(client),
         subject=f"Devis revise / Revised bid, {mission['title']}",
         template="bid_revised",
         context={"client": client, "mission": mission, "bid": bid,
@@ -310,7 +343,7 @@ def send_pilot_stripe_required(pilot: dict, mission: dict, booking: dict,
     """Relance le pilote dont le compte Stripe n'est pas finalise apres
     qu'un client a tente de payer la mission."""
     return send(
-        to=pilot["email"],
+        to=_addr(pilot),
         subject=f"Action requise / Action required, {mission['title']}",
         template="pilot_stripe_required",
         context={"pilot": pilot, "mission": mission, "booking": booking,
@@ -336,7 +369,7 @@ def send_mission_alerts(pilots: list, mission: dict, cap: int = 200) -> int:
             for p in pilots:
                 try:
                     send(
-                        to=p["email"],
+                        to=_addr(p),
                         subject=f"Nouvelle mission / New mission, {mission['title']}",
                         template="mission_alert",
                         context={"pilot": p, "mission": mission,
@@ -360,7 +393,7 @@ def send_mission_request(pilot: dict, mission: dict, package: Optional[dict] = N
     if not pilot or not pilot.get("email"):
         return False
     return send(
-        to=pilot["email"],
+        to=_addr(pilot),
         subject=f"Demande directe / Direct request, {mission['title']}",
         template="mission_request",
         context={"pilot": pilot, "mission": mission, "package": package},
@@ -378,7 +411,7 @@ def send_opportunity_digest(pilots: list, items: list, cap: int = 500) -> int:
     sent = 0
     for p in pilots:
         try:
-            if send(to=p["email"],
+            if send(to=_addr(p),
                     subject=f"Opportunités drone de la semaine / This week's drone tenders and jobs ({len(items)})",
                     template="opportunities_digest",
                     context={"pilot": p, "items": items, "count": len(items)},
@@ -442,7 +475,7 @@ def send_booking_cancelled_by_pilot(*, client: dict, pilot: dict, booking: dict,
     """Le pilote s'est desiste : previent le client (remboursement integral si
     paye, mission remise en ligne pour choisir un autre devis)."""
     return send(
-        to=client["email"],
+        to=_addr(client),
         subject=f"Pilote désisté / Pilot withdrew, {booking.get('mission_title') or 'AubePilot'}",
         template="booking_cancelled_by_pilot",
         context={"client": client, "pilot": pilot, "booking": booking,
@@ -453,7 +486,7 @@ def send_booking_cancelled_by_pilot(*, client: dict, pilot: dict, booking: dict,
 def send_payment_reminder(*, client: dict, pilot: dict, booking: dict, expire_days: int) -> bool:
     """Le client a accepte un devis mais n'a pas paye : une seule relance."""
     return send(
-        to=client["email"],
+        to=_addr(client),
         subject=f"Votre réservation attend le paiement / Your booking is awaiting payment, {booking.get('mission_title') or 'AubePilot'}",
         template="payment_reminder",
         context={"client": client, "pilot": pilot, "booking": booking, "expire_days": expire_days},
@@ -466,7 +499,7 @@ def send_booking_expired(*, client: dict, pilot: dict, booking: dict, days: int)
     for who, other, role in ((client, pilot, "client"), (pilot, client, "pilot")):
         if who.get("email"):
             ok = send(
-                to=who["email"],
+                to=_addr(who),
                 subject=f"Réservation expirée / Booking expired, {booking.get('mission_title') or 'AubePilot'}",
                 template="booking_expired",
                 context={"who": who, "other": other, "role": role, "booking": booking, "days": days},
@@ -477,7 +510,7 @@ def send_booking_expired(*, client: dict, pilot: dict, booking: dict, days: int)
 def send_booking_settled_offline(*, pilot: dict, booking: dict) -> bool:
     """Le client declare avoir regle en direct : le pilote doit le savoir."""
     return send(
-        to=pilot["email"],
+        to=_addr(pilot),
         subject="Règlement confirmé en direct / Direct payment confirmed — AubePilot",
         template="booking_settled_offline",
         context={"pilot": pilot, "booking": booking},
@@ -489,7 +522,7 @@ def send_insurance_reviewed(*, pilot: dict, decision: str, note: str = "",
     """Resultat de la revue de l'attestation RC pro (verifiee / refusee)."""
     ok = decision == "verified"
     return send(
-        to=pilot["email"],
+        to=_addr(pilot),
         subject=("Assurance vérifiée / Insurance verified — AubePilot" if ok
                  else "Attestation refusée / Certificate declined — AubePilot"),
         template="insurance_reviewed",
@@ -503,7 +536,7 @@ def send_certification_reviewed(*, pilot: dict, cert: dict, decision: str,
     """Resultat de la revue d'un justificatif de brevet (verifie / refuse)."""
     ok = decision == "verified"
     return send(
-        to=pilot["email"],
+        to=_addr(pilot),
         subject=(f"Brevet vérifié / Licence verified — {cert.get('title') or ''}" if ok
                  else f"Justificatif refusé / Document declined — {cert.get('title') or ''}"),
         template="certification_reviewed",
@@ -520,7 +553,7 @@ def send_expiry_reminder(*, pilot: dict, kind: str, title: str, expires_at: str,
     what_fr = "votre brevet" if kind == "cert" else "votre assurance RC pro"
     what_en = "your licence" if kind == "cert" else "your liability insurance"
     return send(
-        to=pilot["email"],
+        to=_addr(pilot),
         subject=(f"Échéance dans {step} jours : {what_fr} / "
                  f"{what_en.capitalize()} expires in {step} days — AubePilot"),
         template="expiry_reminder",

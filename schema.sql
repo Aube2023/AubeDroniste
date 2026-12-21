@@ -32,7 +32,10 @@ CREATE TABLE IF NOT EXISTS users (
     notify_news     INTEGER NOT NULL DEFAULT 0,     -- nouveautes plateforme
     deleted_at    TEXT,                             -- compte supprime (anonymise), connexion refusee
     created_at    TEXT NOT NULL DEFAULT (datetime('now')),
-    last_seen_at  TEXT
+    last_seen_at  TEXT,
+    notify_email         TEXT,                      -- adresse des avis, confirmee (mission_suivi.py)
+    notify_email_pending TEXT,
+    notify_email_token   TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_users_country ON users(country);
 
@@ -168,6 +171,13 @@ CREATE TABLE IF NOT EXISTS missions (
     targeted_pilot_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
     is_private      INTEGER NOT NULL DEFAULT 0,   -- demande reservee au pilote vise : invisible des autres
     from_contact    INTEGER NOT NULL DEFAULT 0,   -- creee par le pilote depuis un premier contact (direct_messages)
+    -- Suivi (mission_suivi.py, 2026-12-21)
+    closed_reason   TEXT,                         -- 'found' | 'cancelled' (fermee par le client)
+    closed_at       TEXT,
+    chosen_pilot_id INTEGER,                      -- pilote retenu a la fermeture (facultatif)
+    flight_requirements TEXT,                     -- exigences de vol (texte libre)
+    drone_provider  TEXT,                         -- 'pilot' | 'client' | NULL
+    travel_paid_by  TEXT,                         -- 'client' | 'pilot' | 'included' | NULL
     created_at      TEXT NOT NULL DEFAULT (datetime('now')),
     updated_at      TEXT NOT NULL DEFAULT (datetime('now'))
 );
@@ -240,6 +250,10 @@ CREATE TABLE IF NOT EXISTS bookings (
     scheduled_at    TEXT,
     status          TEXT NOT NULL DEFAULT 'pending_payment',
     completed_at    TEXT,
+    delivered_at     TEXT,    -- début du délai de validation, NULL si correction demandée
+    delivery_file_id INTEGER, -- dernier fichier de la version soumise
+    revision_note    TEXT,
+    stripe_pilot_account TEXT, -- destination figée à la création du paiement
     -- Stripe escrow trace
     stripe_payment_intent_id TEXT,
     stripe_session_id        TEXT,
@@ -774,4 +788,13 @@ CREATE TABLE IF NOT EXISTS beacon_read_tokens (
     token_hash    TEXT NOT NULL UNIQUE,   -- HMAC-SHA256 du jeton, jamais le jeton
     created_at    TEXT NOT NULL,
     last_used_at  TEXT                    -- dernière lecture (mis à jour au plus une fois par minute)
+);
+
+-- Crédits par transfert et débits par retrait.
+CREATE TABLE IF NOT EXISTS stripe_commissions (
+    reference TEXT PRIMARY KEY,
+    currency TEXT NOT NULL,
+    cents INTEGER NOT NULL,
+    payout_id TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );

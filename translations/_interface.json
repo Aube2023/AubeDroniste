@@ -74,6 +74,110 @@
   "de": "Das Hochladen von Videos ist derzeit ausgesetzt, weil auf unseren Servern Platz fehlt. Fotos sind weiterhin möglich.",
   "it": "Il caricamento dei video è sospeso per ora, per mancanza di spazio sui nostri server. Le foto restano disponibili."
  },
+ "bk.delivery_review": {
+  "fr": "Fichiers à vérifier",
+  "en": "Files ready for review"
+ },
+ "bk.delivery_step": {
+  "fr": "Le pilote est payé à votre validation ou après {days} jours sans réponse, sauf correction, litige ou contestation bancaire.",
+  "en": "The pilot is paid on approval or after {days} days without a response, unless changes are requested or a dispute is open."
+ },
+ "bk.delivery_pilot": {
+  "fr": "Déposez les fichiers dans cette réservation. Votre part de {amount} {currency} sera transférée à votre compte Stripe à la validation du client ou après {days} jours sans réponse. Le délai commence une fois la mission terminée, le paiement reçu et le dernier fichier déposé. Une demande de correction, un litige ou une contestation bancaire suspend le versement.",
+  "en": "Upload your files here. Your share of {amount} {currency} will be transferred to your Stripe account on approval or after {days} days without a response. The review period starts once the mission ends, payment is received and the last file is uploaded. A change request or dispute pauses the transfer."
+ },
+ "bk.delivery_notice": {
+  "fr": "Vos fichiers sont prêts. Validez pour déclencher le versement au pilote. Sans réponse, il sera lancé automatiquement après {days} jours à compter du dernier événement entre le paiement, la fin de mission et le dernier dépôt. Pour suspendre le versement, utilisez « Demander une correction » ou « Signaler un problème » dans la réservation.",
+  "en": "Your files are ready. Accept to release payment to the pilot. Without a response, payment is released automatically {days} days after the latest of payment, mission end or last upload. To pause payment, use “Request changes” or “Report a problem” in the booking."
+ },
+ "bk.delivery_offline": {
+  "fr": "Vos fichiers sont prêts. Cette réservation est réglée en direct, sans versement Stripe.",
+  "en": "Your files are ready. This booking was settled directly, without a Stripe transfer."
+ },
+ "bk.delivery_missing": {
+  "fr": "Retirez les fichiers vides avant de réessayer.",
+  "en": "Remove empty files before trying again."
+ },
+ "bk.delivery_rejected": {
+  "fr": "Aucun fichier de cet envoi n’a été déposé. Vérifiez les fichiers et réessayez.",
+  "en": "No files from this batch were delivered. Check your files and try again."
+ },
+ "bk.delivery_limit": {
+  "fr": "Envoi refusé. Choisissez au maximum 50 fichiers par envoi.",
+  "en": "Upload rejected. Select up to 50 files per upload."
+ },
+ "bk.delivery_retry": {
+  "fr": "La réservation a changé pendant l’envoi. Vérifiez son état avant de renvoyer les fichiers.",
+  "en": "The booking changed during upload. Check its status before uploading again."
+ },
+ "bk.delivery_locked": {
+  "fr": "Les fichiers livrés sont verrouillés et restent accessibles au client.",
+  "en": "Delivered files are locked and remain available to the client."
+ },
+ "bk.delivery_wait": {
+  "fr": "En attente des fichiers du pilote. Aucun versement automatique sans dépôt dans la réservation.",
+  "en": "Waiting for the pilot’s files. Payment cannot be released automatically without an upload in this booking."
+ },
+ "bk.delivery_help": {
+  "fr": "Déposez ici les fichiers prêts pour le client. Chaque envoi réussi enregistre automatiquement la livraison, verrouille les fichiers et avertit le client. Un nouveau dépôt, même après une correction, relance le délai de vérification.",
+  "en": "Upload client-ready files here. Each successful upload automatically registers delivery, locks the files and notifies the client. Each new upload, including a correction, restarts the review period."
+ },
+ "bk.delivery_sent": {
+  "fr": "Livraison envoyée le {date} UTC. Le client peut valider ou demander une correction.",
+  "en": "Submitted on {date} UTC. The client can accept or request changes."
+ },
+ "bk.delivery_revision": {
+  "fr": "Demander une correction",
+  "en": "Request changes"
+ },
+ "bk.delivery_changes": {
+  "fr": "Correction demandée · Versement suspendu",
+  "en": "Changes requested · Payment on hold"
+ },
+ "bk.delivery_note": {
+  "fr": "Que faut-il modifier ?",
+  "en": "What needs to change?"
+ },
+ "join.title": {
+  "fr": "Pilotes de drone, faites connaître votre travail.",
+  "en": "Drone pilots, show the world your work.",
+  "es": "Pilotos de drones, den a conocer su trabajo.",
+  "pt": "Pilotos de drones, mostrem o seu trabalho.",
+  "de": "Zeigt, was ihr als Drohnenpiloten könnt.",
+  "it": "Piloti di droni, fate conoscere il vostro lavoro."
+ },
+ "join.cta": {
+  "fr": "Créer ma fiche pilote",
+  "en": "Create my pilot profile",
+  "es": "Crear mi perfil de piloto",
+  "pt": "Criar meu perfil de piloto",
+  "de": "Pilotenprofil erstellen",
+  "it": "Crea il mio profilo pilota"
+ },
+ "join.pitch": {
+  "fr": "Créez votre fiche gratuite sur AubePilot, partagez vos réalisations et apparaissez sur la carte des pilotes de votre région.",
+  "en": "Create a free AubePilot profile, share your work and get on the map of drone pilots in your area.",
+  "es": "Crea tu perfil gratuito en AubePilot, comparte tu trabajo y aparece en el mapa de pilotos de tu zona.",
+  "pt": "Crie um perfil gratuito no AubePilot, compartilhe seu trabalho e apareça no mapa de pilotos da sua região.",
+  "de": "Erstelle dein kostenloses AubePilot-Profil, zeige deine Arbeit und erscheine auf der Pilotenkarte deiner Region.",
+  "it": "Crea il tuo profilo gratuito su AubePilot, condividi i tuoi lavori e appari sulla mappa dei piloti della tua zona."
+ },
+ "join.invite": {
+  "fr": "Inviter des pilotes à rejoindre AubePilot",
+  "en": "Invite pilots to join AubePilot",
+  "es": "Invitar a pilotos a AubePilot",
+  "pt": "Convidar pilotos para o AubePilot",
+  "de": "Piloten zu AubePilot einladen",
+  "it": "Invita piloti su AubePilot"
+ },
+ "map.pick_hint": {
+  "fr": "Touchez la carte ou déplacez le repère pour préciser le lieu. Sans repère, nous cherchons la ville. La carte publique affiche une position arrondie à environ 1 km.",
+  "en": "Tap the map or drag the pin to set the location. Without a pin, we look up the city. Public locations are rounded to about 1 km.",
+  "es": "Toca el mapa o mueve el marcador. Sin marcador, buscamos la ciudad. En el mapa público la posición se redondea a 1 km aproximadamente.",
+  "pt": "Toque no mapa ou mova o marcador. Sem marcador, buscamos a cidade. A posição pública é arredondada para cerca de 1 km.",
+  "de": "Tippe auf die Karte oder verschiebe den Pin. Ohne Pin suchen wir nach der Stadt. Die öffentliche Position wird auf etwa 1 km gerundet.",
+  "it": "Tocca la mappa o sposta il segnaposto. Senza segnaposto cerchiamo la città. La posizione pubblica viene arrotondata a circa 1 km."
+ },
  "bk.page_title": {
   "fr": "Réservation #{id} · AubePilot",
   "en": "Booking #{id} · AubePilot",
@@ -32862,5 +32966,380 @@
   "az": "Dünya şəbəkəsinə bax →",
   "uz": "Jahon tarmogʻini koʻrish →",
   "hy": "Տեսնել համաշխարհային ցանցը →"
+ },
+ "status.filled": {
+  "fr": "pourvue",
+  "en": "filled",
+  "es": "cubierta"
+ },
+ "suivi.seen_today": {
+  "fr": "Client vu aujourd'hui",
+  "en": "Client seen today",
+  "es": "Cliente visto hoy"
+ },
+ "suivi.seen_days": {
+  "fr": "Client vu il y a {n} j",
+  "en": "Client seen {n} d ago",
+  "es": "Cliente visto hace {n} d"
+ },
+ "suivi.responders": {
+  "fr": "Pilotes qui ont répondu : {n}",
+  "en": "Pilots who responded: {n}",
+  "es": "Pilotos que respondieron: {n}"
+ },
+ "suivi.closed_found_notice": {
+  "fr": "Le client a trouvé son pilote. Cette mission n'accepte plus de devis, de messages ni de questions.",
+  "en": "The client has found a pilot. This mission no longer accepts quotes, messages or questions.",
+  "es": "El cliente encontró a su piloto. Esta misión ya no acepta presupuestos, mensajes ni preguntas."
+ },
+ "suivi.closed_cancelled_notice": {
+  "fr": "Mission annulée par le client. Elle n'accepte plus de devis, de messages ni de questions.",
+  "en": "Mission cancelled by the client. It no longer accepts quotes, messages or questions.",
+  "es": "Misión cancelada por el cliente. Ya no acepta presupuestos, mensajes ni preguntas."
+ },
+ "suivi.thread_closed": {
+  "fr": "Cette mission est fermée : la conversation reste lisible, mais on ne peut plus y écrire.",
+  "en": "This mission is closed: the conversation can still be read, but no one can write in it.",
+  "es": "Esta misión está cerrada: la conversación sigue visible, pero ya no se puede escribir."
+ },
+ "suivi.close_summary": {
+  "fr": "Fermer la mission",
+  "en": "Close the mission",
+  "es": "Cerrar la misión"
+ },
+ "suivi.close_hint": {
+  "fr": "Une fois fermée, plus aucun pilote ne peut vous écrire ni envoyer de devis pour cette mission. Ceux qui avaient répondu sont prévenus.",
+  "en": "Once closed, no pilot can write to you or send a quote for this mission. Those who responded are notified.",
+  "es": "Una vez cerrada, ningún piloto puede escribirle ni enviar presupuestos para esta misión. Se avisa a quienes respondieron."
+ },
+ "suivi.chosen_label": {
+  "fr": "Pilote retenu (facultatif)",
+  "en": "Pilot chosen (optional)",
+  "es": "Piloto elegido (opcional)"
+ },
+ "suivi.chosen_none": {
+  "fr": "Pilote trouvé ailleurs, ou je préfère ne pas le dire",
+  "en": "Found elsewhere, or I'd rather not say",
+  "es": "Encontrado en otro lugar, o prefiero no decirlo"
+ },
+ "suivi.found_button": {
+  "fr": "J'ai trouvé mon pilote",
+  "en": "I found my pilot",
+  "es": "Encontré a mi piloto"
+ },
+ "suivi.chosen_shown": {
+  "fr": "Pilote retenu : {name}",
+  "en": "Pilot chosen: {name}",
+  "es": "Piloto elegido: {name}"
+ },
+ "suivi.reopen_button": {
+  "fr": "Rouvrir la mission",
+  "en": "Reopen the mission",
+  "es": "Reabrir la misión"
+ },
+ "suivi.fl_found": {
+  "fr": "Mission fermée. Les pilotes qui avaient répondu sont prévenus et ne peuvent plus vous écrire pour cette mission.",
+  "en": "Mission closed. The pilots who responded are notified and can no longer write to you about this mission.",
+  "es": "Misión cerrada. Se avisó a los pilotos que respondieron y ya no pueden escribirle sobre esta misión."
+ },
+ "suivi.fl_reopened": {
+  "fr": "Mission rouverte : les pilotes peuvent de nouveau répondre.",
+  "en": "Mission reopened: pilots can respond again.",
+  "es": "Misión reabierta: los pilotos pueden volver a responder."
+ },
+ "suivi.drone_provider": {
+  "fr": "Qui fournit le drone ?",
+  "en": "Who provides the drone?",
+  "es": "¿Quién aporta el dron?"
+ },
+ "suivi.drone_pilot": {
+  "fr": "Drone fourni par le pilote",
+  "en": "Drone provided by the pilot",
+  "es": "Dron aportado por el piloto"
+ },
+ "suivi.drone_client": {
+  "fr": "Drone fourni par le client",
+  "en": "Drone provided by the client",
+  "es": "Dron aportado por el cliente"
+ },
+ "suivi.travel_paid_by": {
+  "fr": "Qui paie le déplacement ?",
+  "en": "Who pays for travel?",
+  "es": "¿Quién paga el desplazamiento?"
+ },
+ "suivi.travel_client": {
+  "fr": "Déplacement payé par le client",
+  "en": "Travel paid by the client",
+  "es": "Desplazamiento pagado por el cliente"
+ },
+ "suivi.travel_pilot": {
+  "fr": "Déplacement à la charge du pilote",
+  "en": "Travel paid by the pilot",
+  "es": "Desplazamiento a cargo del piloto"
+ },
+ "suivi.travel_included": {
+  "fr": "Déplacement compris dans le prix",
+  "en": "Travel included in the price",
+  "es": "Desplazamiento incluido en el precio"
+ },
+ "suivi.not_specified": {
+  "fr": "Non précisé",
+  "en": "Not specified",
+  "es": "Sin especificar"
+ },
+ "suivi.flight_requirements": {
+  "fr": "Exigences de vol",
+  "en": "Flight requirements",
+  "es": "Requisitos de vuelo"
+ },
+ "suivi.flight_requirements_ph": {
+  "fr": "Ex. : altitude maximale, zone contrôlée, autorisation à demander, horaires permis, hauteur des bâtiments…",
+  "en": "E.g. maximum altitude, controlled airspace, authorization needed, permitted hours, building heights…",
+  "es": "Ej.: altitud máxima, espacio controlado, autorización necesaria, horarios permitidos, altura de los edificios…"
+ },
+ "suivi.q_eyebrow": {
+  "fr": "Questions publiques",
+  "en": "Public questions",
+  "es": "Preguntas públicas"
+ },
+ "suivi.q_title": {
+  "fr": "Questions sur la mission ({n})",
+  "en": "Questions about the mission ({n})",
+  "es": "Preguntas sobre la misión ({n})"
+ },
+ "suivi.q_hint": {
+  "fr": "Tout le monde voit les questions et les réponses du client : inutile de reposer la même. Pas de coordonnées ici.",
+  "en": "Everyone sees the questions and the client's answers, so there is no need to ask the same one twice. No contact details here.",
+  "es": "Todos ven las preguntas y las respuestas del cliente: no hace falta repetir la misma. Sin datos de contacto aquí."
+ },
+ "suivi.q_client_answer": {
+  "fr": "Réponse du client",
+  "en": "Client's answer",
+  "es": "Respuesta del cliente"
+ },
+ "suivi.answer_button": {
+  "fr": "Répondre",
+  "en": "Answer",
+  "es": "Responder"
+ },
+ "suivi.answer_edit": {
+  "fr": "Modifier la réponse",
+  "en": "Edit the answer",
+  "es": "Modificar la respuesta"
+ },
+ "suivi.ask_button": {
+  "fr": "Poser la question",
+  "en": "Ask the question",
+  "es": "Hacer la pregunta"
+ },
+ "suivi.ask_ph": {
+  "fr": "Votre question au client, visible de tous",
+  "en": "Your question to the client, visible to everyone",
+  "es": "Su pregunta al cliente, visible para todos"
+ },
+ "suivi.ask_login": {
+  "fr": "Connectez-vous pour poser une question",
+  "en": "Log in to ask a question",
+  "es": "Inicie sesión para hacer una pregunta"
+ },
+ "suivi.q_sent": {
+  "fr": "Question publiée. Le client est prévenu.",
+  "en": "Question posted. The client has been notified.",
+  "es": "Pregunta publicada. Se avisó al cliente."
+ },
+ "suivi.q_short": {
+  "fr": "Question trop courte.",
+  "en": "Question too short.",
+  "es": "Pregunta demasiado corta."
+ },
+ "suivi.q_too_many": {
+  "fr": "Vous avez déjà posé 5 questions sur cette mission.",
+  "en": "You have already asked 5 questions on this mission.",
+  "es": "Ya hizo 5 preguntas sobre esta misión."
+ },
+ "suivi.a_saved": {
+  "fr": "Réponse publiée. Le pilote est prévenu.",
+  "en": "Answer posted. The pilot has been notified.",
+  "es": "Respuesta publicada. Se avisó al piloto."
+ },
+ "suivi.see_mission": {
+  "fr": "Voir la mission",
+  "en": "See the mission",
+  "es": "Ver la misión"
+ },
+ "suivi.mail_chosen_subject": {
+  "fr": "Vous avez été choisi : {title}",
+  "en": "You were chosen: {title}",
+  "es": "Le eligieron: {title}"
+ },
+ "suivi.mail_chosen_title": {
+  "fr": "Le client vous a choisi",
+  "en": "The client chose you",
+  "es": "El cliente le eligió"
+ },
+ "suivi.mail_chosen_body": {
+  "fr": "Le client de la mission « {title} » a fermé sa mission et vous a retenu. Votre conversation avec lui reste ouverte.",
+  "en": "The client of the mission \"{title}\" closed the mission and chose you. Your conversation with them stays open.",
+  "es": "El cliente de la misión «{title}» cerró su misión y le eligió a usted. Su conversación sigue abierta."
+ },
+ "suivi.mail_filled_subject": {
+  "fr": "Mission pourvue : {title}",
+  "en": "Mission filled: {title}",
+  "es": "Misión cubierta: {title}"
+ },
+ "suivi.mail_filled_title": {
+  "fr": "Le client a trouvé son pilote",
+  "en": "The client found a pilot",
+  "es": "El cliente encontró a su piloto"
+ },
+ "suivi.mail_filled_body": {
+  "fr": "La mission « {title} » à laquelle vous aviez répondu est pourvue. Merci d'avoir répondu : d'autres missions vous attendent sur AubePilot.",
+  "en": "The mission \"{title}\" you responded to has been filled. Thank you for responding: other missions are waiting for you on AubePilot.",
+  "es": "La misión «{title}» a la que respondió ya está cubierta. Gracias por responder: otras misiones le esperan en AubePilot."
+ },
+ "suivi.mail_cancelled_subject": {
+  "fr": "Mission annulée : {title}",
+  "en": "Mission cancelled: {title}",
+  "es": "Misión cancelada: {title}"
+ },
+ "suivi.mail_cancelled_title": {
+  "fr": "Le client a annulé sa mission",
+  "en": "The client cancelled the mission",
+  "es": "El cliente canceló su misión"
+ },
+ "suivi.mail_cancelled_body": {
+  "fr": "La mission « {title} » à laquelle vous aviez répondu a été annulée par le client. Merci d'avoir répondu.",
+  "en": "The mission \"{title}\" you responded to was cancelled by the client. Thank you for responding.",
+  "es": "La misión «{title}» a la que respondió fue cancelada por el cliente. Gracias por responder."
+ },
+ "suivi.mail_q_subject": {
+  "fr": "Nouvelle question sur « {title} »",
+  "en": "New question on \"{title}\"",
+  "es": "Nueva pregunta sobre «{title}»"
+ },
+ "suivi.mail_q_title": {
+  "fr": "Un pilote a une question",
+  "en": "A pilot has a question",
+  "es": "Un piloto tiene una pregunta"
+ },
+ "suivi.mail_q_body": {
+  "fr": "Un pilote a posé une question publique sur votre mission « {title} ». Votre réponse sera visible de tous les pilotes.",
+  "en": "A pilot asked a public question on your mission \"{title}\". Your answer will be visible to all pilots.",
+  "es": "Un piloto hizo una pregunta pública sobre su misión «{title}». Su respuesta será visible para todos los pilotos."
+ },
+ "suivi.mail_a_subject": {
+  "fr": "Le client a répondu : {title}",
+  "en": "The client answered: {title}",
+  "es": "El cliente respondió: {title}"
+ },
+ "suivi.mail_a_title": {
+  "fr": "Réponse à votre question",
+  "en": "Answer to your question",
+  "es": "Respuesta a su pregunta"
+ },
+ "suivi.mail_a_body": {
+  "fr": "Le client de la mission « {title} » a répondu à votre question.",
+  "en": "The client of the mission \"{title}\" answered your question.",
+  "es": "El cliente de la misión «{title}» respondió a su pregunta."
+ },
+ "suivi.mail_remind_subject": {
+  "fr": "Des pilotes attendent votre réponse : {title}",
+  "en": "Pilots are waiting for your answer: {title}",
+  "es": "Hay pilotos esperando su respuesta: {title}"
+ },
+ "suivi.mail_remind_title": {
+  "fr": "Des pilotes attendent votre réponse",
+  "en": "Pilots are waiting for your answer",
+  "es": "Hay pilotos esperando su respuesta"
+ },
+ "suivi.mail_remind_body": {
+  "fr": "Pilotes qui attendent depuis plus de 48 h sur votre mission « {title} » : {n}. Répondez-leur, ou fermez la mission si vous avez trouvé votre pilote : ils seront prévenus.",
+  "en": "Pilots waiting more than 48 h on your mission \"{title}\": {n}. Answer them, or close the mission if you found your pilot: they will be notified.",
+  "es": "Pilotos que esperan desde hace más de 48 h en su misión «{title}»: {n}. Respóndales, o cierre la misión si encontró a su piloto: se les avisará."
+ },
+ "suivi.ne_eyebrow": {
+  "fr": "Adresse des avis",
+  "en": "Notification address",
+  "es": "Dirección de avisos"
+ },
+ "suivi.ne_title": {
+  "fr": "Recevoir les avis ailleurs",
+  "en": "Get notifications elsewhere",
+  "es": "Recibir los avisos en otra dirección"
+ },
+ "suivi.ne_hint": {
+  "fr": "Facultatif. Par défaut, les avis partent à {email}. Indiquez une autre adresse que vous lisez plus souvent : elle servira une fois confirmée par le lien que nous y envoyons.",
+  "en": "Optional. By default, notifications go to {email}. Enter another address you read more often: it is used once you confirm it with the link we send there.",
+  "es": "Opcional. Por defecto, los avisos van a {email}. Indique otra dirección que lea más a menudo: se usará una vez confirmada con el enlace que le enviamos."
+ },
+ "suivi.ne_current": {
+  "fr": "Avis envoyés à : {email}",
+  "en": "Notifications sent to: {email}",
+  "es": "Avisos enviados a: {email}"
+ },
+ "suivi.ne_pending": {
+  "fr": "En attente de confirmation : {email}",
+  "en": "Waiting for confirmation: {email}",
+  "es": "Pendiente de confirmación: {email}"
+ },
+ "suivi.ne_label": {
+  "fr": "Autre adresse",
+  "en": "Other address",
+  "es": "Otra dirección"
+ },
+ "suivi.ne_send": {
+  "fr": "Envoyer le lien de confirmation",
+  "en": "Send the confirmation link",
+  "es": "Enviar el enlace de confirmación"
+ },
+ "suivi.ne_clear": {
+  "fr": "Revenir à l'adresse du compte",
+  "en": "Use the account address again",
+  "es": "Volver a la dirección de la cuenta"
+ },
+ "suivi.ne_cleared": {
+  "fr": "Les avis partent de nouveau à l'adresse du compte.",
+  "en": "Notifications go to the account address again.",
+  "es": "Los avisos vuelven a la dirección de la cuenta."
+ },
+ "suivi.ne_invalid": {
+  "fr": "Adresse invalide.",
+  "en": "Invalid address.",
+  "es": "Dirección no válida."
+ },
+ "suivi.ne_sent": {
+  "fr": "Lien de confirmation envoyé à {email}.",
+  "en": "Confirmation link sent to {email}.",
+  "es": "Enlace de confirmación enviado a {email}."
+ },
+ "suivi.ne_confirmed": {
+  "fr": "Adresse confirmée : les avis y seront envoyés.",
+  "en": "Address confirmed: notifications will be sent there.",
+  "es": "Dirección confirmada: los avisos se enviarán allí."
+ },
+ "suivi.ne_bad_link": {
+  "fr": "Lien expiré ou déjà utilisé.",
+  "en": "Link expired or already used.",
+  "es": "Enlace caducado o ya utilizado."
+ },
+ "suivi.ne_mail_subject": {
+  "fr": "Confirmez votre adresse d'avis AubePilot",
+  "en": "Confirm your AubePilot notification address",
+  "es": "Confirme su dirección de avisos de AubePilot"
+ },
+ "suivi.ne_mail_title": {
+  "fr": "Confirmez cette adresse",
+  "en": "Confirm this address",
+  "es": "Confirme esta dirección"
+ },
+ "suivi.ne_mail_body": {
+  "fr": "Vous avez demandé à recevoir les avis AubePilot à {email}. Cliquez sur le bouton pour confirmer. Si ce n'est pas vous, ignorez ce courriel.",
+  "en": "You asked to receive AubePilot notifications at {email}. Click the button to confirm. If this was not you, ignore this email.",
+  "es": "Pidió recibir los avisos de AubePilot en {email}. Haga clic en el botón para confirmar. Si no fue usted, ignore este correo."
+ },
+ "suivi.ne_mail_button": {
+  "fr": "Confirmer l'adresse",
+  "en": "Confirm the address",
+  "es": "Confirmar la dirección"
  }
 }

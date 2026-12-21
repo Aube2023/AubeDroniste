@@ -106,6 +106,21 @@
       <button class="cta" type="submit">{{ t('tpl.enregistrer') }}</button>
     </form>
 
+    {# ================= Adresse des avis (facultative) ================= #}
+    <form method="post" action="{{ url_for('settings_notify_email') }}" class="card" id="adresse-avis">
+      {{ csrf_input() }}
+      <span class="eyebrow">{{ t('suivi.ne_eyebrow') }}</span>
+      <h2 style="font-size: 1.25rem; margin: 4px 0 12px;">{{ t('suivi.ne_title') }}</h2>
+      <p class="muted small">{{ t('suivi.ne_hint', email=user.email) }}</p>
+      {% if user.notify_email %}<p class="small">{{ t('suivi.ne_current', email=user.notify_email) }}</p>{% endif %}
+      {% if user.notify_email_pending %}<p class="small muted">{{ t('suivi.ne_pending', email=user.notify_email_pending) }}</p>{% endif %}
+      <label>{{ t('suivi.ne_label') }}<input name="notify_email" type="email" maxlength="254" autocomplete="email" value="{{ user.notify_email_pending or user.notify_email or '' }}"></label>
+      <div class="actions-row">
+        <button class="cta" type="submit">{{ t('suivi.ne_send') }}</button>
+        {% if user.notify_email or user.notify_email_pending %}<button class="ghost" type="submit" name="clear" value="1">{{ t('suivi.ne_clear') }}</button>{% endif %}
+      </div>
+    </form>
+
     {# ================= Mot de passe ================= #}
     <form method="post" action="{{ url_for('settings_password') }}" class="card" autocomplete="off">
       {{ csrf_input() }}

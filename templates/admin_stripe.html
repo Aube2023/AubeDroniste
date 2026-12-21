@@ -63,14 +63,13 @@
   {% if d.payout_schedule and not d.payout_schedule.manual %}
   <div class="alert alert-warn"><p style="margin:0;">
     Versement automatique <strong>{{ d.payout_schedule.interval }}</strong> (délai {{ d.payout_schedule.delay_days }} j) :
-    Stripe vide le solde vers la banque, séquestre compris. Un virement au pilote validé après ce délai échoue
-    faute de solde. Stripe refuse ce réglage par API sur son propre compte : à passer en <strong>manuel</strong>
+    Les nouveaux paiements sont bloqués pour protéger le solde des réservations. Passez le calendrier en <strong>manuel</strong>
     une fois, sur <a href="https://dashboard.stripe.com/settings/payouts" target="_blank" rel="noopener">dashboard.stripe.com/settings/payouts</a>
     → Calendrier des virements → Manuel. L'app retire ensuite la commission toute seule chaque nuit.
   </p></div>
   {% elif d.payout_schedule %}
   <p class="muted small">Calendrier de versement manuel : l'argent des clients reste chez Stripe jusqu'à la clôture de leur
-    réservation.{% if auto_payout.enabled %} Chaque nuit, l'app retire vers la banque ce qui n'est pas sous séquestre
+    réservation.{% if auto_payout.enabled %} Chaque nuit, l'application vire uniquement les commissions enregistrées après les transferts aux pilotes, déduction faite des frais Stripe
     (marge conservée {{ '%.0f' % auto_payout.buffer }}, minimum {{ '%.0f' % auto_payout.min }}) ; le bouton ci-dessous
     sert seulement à ne pas attendre.{% endif %}</p>
   {% endif %}

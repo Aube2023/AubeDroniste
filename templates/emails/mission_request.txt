@@ -10,7 +10,7 @@ La mission est publiee sur AubePilot et vous etes invite en priorite a envoyer v
 Mission : {{ mission.title }}{% if mission.is_urgent %} (URGENT){% endif %}
 Type    : {{ mission_label(mission.mission_type) }}
 {% if mission.city or mission.country %}Lieu    : {{ [mission.city, mission.country]|select|join(', ') }}
-{% endif %}{% if mission.budget_min or mission.budget_max %}Budget  : {% if mission.budget_min and mission.budget_max %}{{ mission.budget_min|int }}-{{ mission.budget_max|int }}{% else %}{{ (mission.budget_min or mission.budget_max)|int }}{% endif %} {{ mission.currency }}
+{% endif %}{% if mission.budget_min or mission.budget_max %}Budget  : {{ mission|mission_budget }} {{ mission.currency }}
 {% endif %}
 Voir la demande et proposer un devis : {{ site_url }}/missions/{{ mission.id }}
 

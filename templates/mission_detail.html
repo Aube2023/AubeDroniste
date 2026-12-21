@@ -17,13 +17,22 @@
     {{ country_name(mission.country) }}{% if mission.city %} · {{ mission.city }}{% endif %}
     <br>
     {{ t('md.posted_by', name=(mission.client_name if current_user and current_user.id == mission.client_user_id else mask_name(mission.client_name))) }} · {{ mission.created_at[:16] }}
+    <br>
+    <span class="mission-suivi">
+      {% if suivi.client_seen_days is not none %}{% if suivi.client_seen_days == 0 %}{{ t('suivi.seen_today') }}{% else %}{{ t('suivi.seen_days', n=suivi.client_seen_days) }}{% endif %} · {% endif %}{{ t('suivi.responders', n=suivi.pilots) }}
+    </span>
   </div>
+  {% if mission.status in ('filled', 'assigned', 'in_progress', 'done') %}
+  <p class="notice" style="margin: 12px 0;">{{ t('suivi.closed_found_notice') }}</p>
+  {% elif mission.status == 'cancelled' %}
+  <p class="notice" style="margin: 12px 0;">{{ t('suivi.closed_cancelled_notice') }}</p>
+  {% endif %}
   <p class="desc" lang="{{ mission.description_tr.lang }}" dir="auto">{{ mission.description_tr.text }}</p>
   {% if mission.title_tr.original or mission.description_tr.original %}{{ autotr_note({'original': mission.title ~ '\n\n' ~ mission.description, 'src': mission.description_tr.src}) }}{% endif %}
 
   <ul class="badges">
     {% if mission.budget_min or mission.budget_max %}
-      <li><strong>{% if mission.budget_min and mission.budget_max %}{{ mission.budget_min|int }}–{{ mission.budget_max|int }}{% else %}{{ (mission.budget_max or mission.budget_min)|int }}{% endif %}</strong>{{ mission.currency }}</li>
+      <li><strong>{{ mission|mission_budget }}</strong> {{ mission.currency }}</li>
     {% endif %}
     {% if mission.duration_hours %}<li>{{ t('md.estimated_hours', n=(mission.duration_hours|e))|safe }}</li>{% endif %}
     {% if mission.start_date %}<li>{{ t('md.start_date', date=mission.start_date|replace('T', ' ')) }}</li>{% endif %}
@@ -31,12 +40,44 @@
     {% if mission.requires_insurance %}<li>{{ t('md.insurance_required') }}</li>{% endif %}
     {% if mission.requires_capabilities %}{% for c in mission.requires_capabilities.split(',') if c.strip() %}<li>{{ cap_label(c.strip()) }}</li>{% endfor %}{% endif %}
     {% if mission.requires_certifications %}{% for c in mission.requires_certifications.split(',') if c.strip() %}<li>{{ auth_label(c.strip()) }}</li>{% endfor %}{% endif %}
+    {% if mission.drone_provider %}<li>{{ t('suivi.drone_' ~ mission.drone_provider) }}</li>{% endif %}
+    {% if mission.travel_paid_by %}<li>{{ t('suivi.travel_' ~ mission.travel_paid_by) }}</li>{% endif %}
   </ul>
+  {% if mission.flight_requirements %}
+  <div class="bid-block">
+    <div class="eyebrow">{{ t('suivi.flight_requirements') }}</div>
+    <p class="prewrap" dir="auto">{{ mission.flight_requirements }}</p>
+  </div>
+  {% endif %}
 
-  {% if current_user and current_user.id == mission.client_user_id and mission.status == 'open' %}
-  <form method="post" action="{{ url_for('mission_close', mission_id=mission.id) }}" data-confirm="{{ t('md.cancel_confirm') }}">
-        {{ csrf_input() }}
-    <button class="ghost danger" type="submit">{{ t('md.cancel_button') }}</button>
+  {% if is_client and mission.status == 'open' %}
+  <details class="disclosure mission-close" id="fermer">
+    <summary>{{ t('suivi.close_summary') }}</summary>
+    <p class="muted small">{{ t('suivi.close_hint') }}</p>
+    <form method="post" action="{{ url_for('mission_close', mission_id=mission.id) }}">
+      {{ csrf_input() }}
+      <input type="hidden" name="outcome" value="found">
+      {% if responders %}
+      <label>{{ t('suivi.chosen_label') }}
+        <select name="chosen_pilot_id">
+          <option value="">{{ t('suivi.chosen_none') }}</option>
+          {% for p in responders %}<option value="{{ p.id }}">{{ p.full_name or p.username }}</option>{% endfor %}
+        </select>
+      </label>
+      {% endif %}
+      <button class="cta" type="submit">{{ t('suivi.found_button') }}</button>
+    </form>
+    <form method="post" action="{{ url_for('mission_close', mission_id=mission.id) }}" data-confirm="{{ t('md.cancel_confirm') }}" style="margin-top: 10px;">
+      {{ csrf_input() }}
+      <input type="hidden" name="outcome" value="cancelled">
+      <button class="ghost danger" type="submit">{{ t('md.cancel_button') }}</button>
+    </form>
+  </details>
+  {% elif is_client and mission.status in ('filled', 'cancelled') %}
+  {% if chosen_pilot %}<p class="small">{{ t('suivi.chosen_shown', name=chosen_pilot.full_name) }}</p>{% endif %}
+  <form method="post" action="{{ url_for('mission_reopen', mission_id=mission.id) }}">
+    {{ csrf_input() }}
+    <button class="ghost" type="submit">{{ t('suivi.reopen_button') }}</button>
   </form>
   {% endif %}
 </div>
@@ -179,7 +220,7 @@
           </div>
         </div>
         <div class="bid-price">
-          <div class="price big">{{ b.price|int }} <span class="cur">{{ b.currency }}</span></div>
+          <div class="price big">{{ b.price|money }} <span class="cur">{{ b.currency }}</span></div>
           {% with bid=b %}{% include "_bid_taxes.html" %}{% endwith %}
           <span class="tag tag-{{ b.status }}">{{ status_label(b.status) }}</span>
         </div>
@@ -221,7 +262,7 @@
           <li>
             <div class="row-between">
               <span class="mono small">{{ t('md.revision_line', n=r.revision_no, date=r.created_at[:16]) }}</span>
-              <span>{{ r.price|int }} {{ r.currency }} · <span class="tag tag-{{ r.status }}">{{ status_label(r.status) }}</span></span>
+              <span>{{ r.price|money }} {{ r.currency }} · <span class="tag tag-{{ r.status }}">{{ status_label(r.status) }}</span></span>
             </div>
             {% if r.description %}<p class="prewrap" style="margin: 6px 0 0; font-size: .9em;">{{ r.description }}</p>{% endif %}
             {% if r.client_response %}<p style="margin: 6px 0 0; font-size: .9em; color: var(--ink-soft); font-style: italic;">{{ t('md.client_refusal_quote', text=r.client_response) }}</p>{% endif %}
@@ -301,7 +342,7 @@
           <span class="bid-name">{{ my_bid.pilot_name }}</span>
         </div>
         <div class="bid-price">
-          <div class="price big">{{ my_bid.price|int }} <span class="cur">{{ my_bid.currency }}</span></div>
+          <div class="price big">{{ my_bid.price|money }} <span class="cur">{{ my_bid.currency }}</span></div>
           {% with bid=my_bid %}{% include "_bid_taxes.html" %}{% endwith %}
           <span class="tag tag-{{ my_bid.status }}">{{ status_label(my_bid.status) }}</span>
         </div>
@@ -354,7 +395,7 @@
           <li>
             <div class="row-between">
               <span class="mono small">{{ t('md.revision_line', n=r.revision_no, date=r.created_at[:16]) }}</span>
-              <span>{{ r.price|int }} {{ r.currency }} · <span class="tag tag-{{ r.status }}">{{ status_label(r.status) }}</span></span>
+              <span>{{ r.price|money }} {{ r.currency }} · <span class="tag tag-{{ r.status }}">{{ status_label(r.status) }}</span></span>
             </div>
             {% if r.client_response %}<p style="margin: 6px 0 0; font-size: .9em; color: var(--ink-soft); font-style: italic;">{{ t('md.client_refusal_quote', text=r.client_response) }}</p>{% endif %}
           </li>
@@ -408,6 +449,48 @@
 
   {% endif %}
 </section>
+
+{% if not mission.is_private %}
+<section class="section" id="questions">
+  <span class="eyebrow">{{ t('suivi.q_eyebrow') }}</span>
+  <h2>{{ t('suivi.q_title', n=(questions|length)) }}</h2>
+  <p class="muted small">{{ t('suivi.q_hint') }}</p>
+  {% if questions %}
+  <ul class="stack-list">
+    {% for q in questions %}
+    <li>
+      <div class="who">{{ q.asker_name }} · {{ q.created_at[:10] }}</div>
+      <div class="body prewrap" dir="auto">{{ q.body }}</div>
+      {% if q.answer %}
+      <div class="alert alert-neutral" style="margin-top: 8px;">
+        <div class="eyebrow">{{ t('suivi.q_client_answer') }}</div>
+        <p class="prewrap" dir="auto" style="margin: 0;">{{ q.answer }}</p>
+      </div>
+      {% endif %}
+      {% if is_client %}
+      <form method="post" action="{{ url_for('mission_question_answer', mission_id=mission.id, question_id=q.id) }}" style="margin-top: 8px;">
+        {{ csrf_input() }}
+        <textarea name="answer" rows="2" maxlength="2000" required aria-label="{{ t('suivi.answer_button') }}">{{ q.answer or '' }}</textarea>
+        <button class="ghost" type="submit">{% if q.answer %}{{ t('suivi.answer_edit') }}{% else %}{{ t('suivi.answer_button') }}{% endif %}</button>
+      </form>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if mission.status == 'open' and not is_client %}
+    {% if current_user %}
+    <form method="post" action="{{ url_for('mission_question_ask', mission_id=mission.id) }}" style="margin-top: 12px;">
+      {{ csrf_input() }}
+      <textarea name="body" rows="2" minlength="5" maxlength="1000" required aria-label="{{ t('suivi.ask_button') }}" placeholder="{{ t('suivi.ask_ph') }}"></textarea>
+      <button class="ghost" type="submit">{{ t('suivi.ask_button') }}</button>
+    </form>
+    {% else %}
+    <p class="muted small"><a href="{{ url_for('login', next=request.path) }}">{{ t('suivi.ask_login') }}</a></p>
+    {% endif %}
+  {% endif %}
+</section>
+{% endif %}
 
 {% if not (current_user and current_user.id == mission.client_user_id) %}
 <div class="report-row">

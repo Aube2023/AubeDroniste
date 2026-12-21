@@ -150,7 +150,7 @@
   <ol class="pay-steps">
     <li><span>1</span> {{ t('bk.step_pay') }}</li>
     <li><span>2</span> {{ t('bk.step_deliver') }}</li>
-    <li><span>3</span> {% if booking.agreed_price %}{{ t('bk.step_validate_or_refund') }}{% else %}{{ t('bk.step_validate') }}{% endif %}</li>
+    <li><span>3</span> {{ t('bk.delivery_step', days=auto_release_days) }}</li>
   </ol>
 
   <div class="pay-recap">
@@ -206,16 +206,39 @@
 </div>
 {% endif %}
 
-{% if booking.status == 'funded' and is_client %}
+{% if booking.revision_note and booking.status in ('funded','in_progress') %}
+<div class="card">
+  <strong>{{ t('bk.delivery_changes') }}</strong>
+  <p class="prewrap">{{ booking.revision_note }}</p>
+</div>
+{% endif %}
+
+{% if booking.status in ('funded','in_progress') and is_client %}
 <div class="card" style="border-left: 3px solid var(--teal);">
-  <h2 style="font-size: 1.4rem; margin: 0 0 6px;">{{ t('bk.funded_client_title') }}</h2>
+  <h2 style="font-size: 1.4rem; margin: 0 0 6px;">{{ t('bk.delivery_review' if booking.delivered_at else 'bk.funded_client_title') }}</h2>
   <p class="muted">
-    {{ t('bk.funded_client_p', days=auto_release_days) }}
+    {% if booking.delivered_at and booking.settled_offline %}{{ t('bk.delivery_offline') }}
+    {% elif booking.delivered_at %}{{ t('bk.delivery_notice', days=auto_release_days) }}
+    {% elif not booking.settled_offline %}{{ t('bk.delivery_wait') }}{% endif %}
   </p>
+  {% if booking.delivered_at or booking.settled_offline %}
   <form method="post" action="{{ url_for('booking_confirm', booking_id=booking.id) }}" style="display: inline-block;" data-confirm="{{ t('bk.confirm_delivery_confirm') }}">
         {{ csrf_input() }}
+    <input type="hidden" name="version" value="{{ booking.delivery_file_id or '' }}">
     <button class="cta cta-big" type="submit">✓ {{ t('bk.confirm_delivery_button') }}</button>
   </form>
+  {% endif %}
+  {% if booking.delivered_at %}
+  <details style="margin: 14px 0">
+    <summary>{{ t('bk.delivery_revision') }}</summary>
+    <form method="post" action="{{ url_for('booking_revision', booking_id=booking.id) }}">
+      {{ csrf_input() }}
+      <input type="hidden" name="version" value="{{ booking.delivery_file_id }}">
+      <label>{{ t('bk.delivery_note') }}<textarea required name="note" maxlength="1500" rows="3"></textarea></label>
+      <button class="ghost" type="submit">{{ t('bk.delivery_revision') }}</button>
+    </form>
+  </details>
+  {% endif %}
   <form method="post" action="{{ url_for('booking_dispute_open', booking_id=booking.id) }}" style="display: inline-block;" data-confirm="{{ t('bk.dispute_confirm_mission') }}">
         {{ csrf_input() }}
     <input type="hidden" name="reason" value="">
@@ -224,11 +247,13 @@
 </div>
 {% endif %}
 
-{% if booking.status == 'funded' and is_pilot %}
+{% if booking.status in ('funded','in_progress') and is_pilot %}
 <div class="card" style="border-left: 3px solid var(--teal);">
   <h2 style="font-size: 1.3rem; margin: 0 0 6px;">{{ t('bk.funded_pilot_title') }} 🛫</h2>
   <p class="muted">
-    {{ t('bk.funded_pilot_p', amount=pilot_amount|money, currency=booking.currency) }}
+    {% if not booking.settled_offline %}
+    {{ t('bk.delivery_pilot', amount=pilot_amount|money, currency=booking.currency, days=auto_release_days) }}
+    {% endif %}
   </p>
   <form method="post" action="{{ url_for('booking_dispute_open', booking_id=booking.id) }}" style="display: inline-block;" data-confirm="{{ t('bk.dispute_confirm') }}">
         {{ csrf_input() }}
@@ -299,7 +324,7 @@
     {% endif %}
   </div>
   {% if deliverables_locked and deliverables %}
-  <p class="muted small">🔒 {{ t('bk.deliverables_locked') }} {% if is_pilot %}{{ t('bk.deliverables_can_add') }}{% endif %}</p>
+  <p class="muted small">🔒 {{ t('bk.deliverables_locked' if booking.status == 'completed' else 'bk.delivery_locked') }} {% if is_pilot and booking.status == 'completed' %}{{ t('bk.deliverables_can_add') }}{% endif %}</p>
   {% endif %}
   <p class="muted small">
     {% if is_pilot %}
@@ -309,7 +334,11 @@
     {% endif %}
   </p>
 
-  {% if is_pilot %}
+  {% if booking.delivered_at and booking.status in ('funded','in_progress') %}
+  <p class="notice">{{ t('bk.delivery_sent', date=booking.delivered_at[:16]) }}</p>
+  {% endif %}
+  {% if is_pilot and booking.status in ('funded','in_progress','completed') %}
+  {% if booking.status != 'completed' %}<p>{{ t('bk.delivery_help') }}</p>{% endif %}
   <form method="post" action="{{ url_for('booking_deliverable_upload', booking_id=booking.id) }}" enctype="multipart/form-data" style="margin-top: 14px;" {{ upload_attrs() }}>
         {{ csrf_input() }}
     {{ dropzone('file', multiple=True, hint=t('bk.upload_hint', mb=max_deliverable_mb)) }}
@@ -368,7 +397,7 @@
             {% endif %}
             {% endif %}
           {% endif %}
-          {% if is_pilot and not deliverables_locked %}
+          {% if is_pilot and not deliverables_locked and d.id > (booking.delivery_file_id or 0) %}
           <form method="post" action="{{ url_for('booking_deliverable_delete', booking_id=booking.id, deliv_id=d.id) }}" style="display: inline-block;" data-confirm="{{ t('bk.delete_deliverable_confirm') }}">
                 {{ csrf_input() }}
             <button class="ghost danger" type="submit">{{ t('bk.delete') }}</button>

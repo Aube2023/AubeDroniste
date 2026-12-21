@@ -421,13 +421,17 @@ def attach_user():
     g.user = load_user_from_request()
 
 
-def login_required(view):
+def login_required(view=None, *, return_to=None):
     from functools import wraps
+
+    if view is None:
+        return lambda fn: login_required(fn, return_to=return_to)
 
     @wraps(view)
     def wrapped(*args, **kwargs):
         if not getattr(g, "user", None):
-            return redirect(url_for("login", next=request.path))
+            dest = return_to() if return_to else request.path
+            return redirect(url_for("login", next=dest))
         return view(*args, **kwargs)
     return wrapped
 

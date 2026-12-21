@@ -10,7 +10,7 @@ import re
 import secrets
 import time
 from datetime import datetime, timezone
-from urllib.parse import quote, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, quote, urlsplit, urlunsplit
 
 from flask import has_request_context
 from markupsafe import Markup
@@ -101,6 +101,7 @@ from config import (
 )
 import aube_push
 import mailer
+import mission_suivi
 
 logging.basicConfig(
     level=logging.INFO,
@@ -234,7 +235,11 @@ def _capture_signup_source():
     src = clean_signup_source(request.args.get("src"))
     if src:
         from flask import session as flask_session
-        flask_session[SIGNUP_SRC_KEY] = src
+        # Conserver la campagne d'arrivée quand le visiteur suit un lien interne.
+        if src in {"carte", "accueil", "annuaire"}:
+            flask_session.setdefault(SIGNUP_SRC_KEY, src)
+        else:
+            flask_session[SIGNUP_SRC_KEY] = src
 
 
 # Cache-busting des assets statiques : ajoute ?v=<mtime> a chaque URL
@@ -295,6 +300,15 @@ def _money(value) -> str:
     except (TypeError, ValueError):
         return str(value)
     return str(int(v)) if v == int(v) else "%.2f" % v
+
+
+@app.template_filter("mission_budget")
+def _mission_budget(mission) -> str:
+    """Un seul montant pour un forfait, une fourchette si les bornes diffèrent."""
+    low, high = mission.get("budget_min"), mission.get("budget_max")
+    if low and high and low != high:
+        return f"{_money(low)}–{_money(high)}"
+    return _money(low or high) if low or high else ""
 
 
 @app.url_value_preprocessor
@@ -574,6 +588,7 @@ def _map_l10n() -> dict:
     t = lambda k, **kw: i18n.t(k, lang, **kw)
     return {
         "viewProfile": t("map.view_profile"), "viewMission": t("map.view_mission"),
+        "missions": t("nav.missions"), "quote": t("tpl.sur_devis"),
         "members": t("map.members"), "radius": t("map.radius"),
         "points": t("map.points", n="{n}"), "sat": t("map.satellite"), "plan": t("map.plan"),
         "toSat": t("map.to_satellite"), "toPlan": t("map.to_plan"), "mission": t("map.mission"),
@@ -830,12 +845,20 @@ def _resolve_near(country: str = "") -> dict:
     near = (request.args.get("near") or "").strip()[:geocode.MAX_QUERY_LEN]
     lat = _to_float(request.args.get("lat"))
     lng = _to_float(request.args.get("lng"))
+    if lat is None or lng is None or not (-90 <= lat <= 90 and -180 <= lng <= 180):
+        lat = lng = None
     radius_km = _to_int(request.args.get("radius_km"), DEFAULT_SEARCH_RADIUS_KM)
     radius_km = max(1, min(radius_km or DEFAULT_SEARCH_RADIUS_KM, SEARCH_RADIUS_CHOICES[-1]))
     out = {"near": near, "near_label": "", "near_error": False,
            "radius_km": radius_km,
            "near_only": _to_bool(request.args.get("near_only", "0"))}
-    if near and (lat is None or lng is None):
+    coords = re.fullmatch(r"(-?\d{1,2}(?:\.\d+)?),\s*(-?\d{1,3}(?:\.\d+)?)", near)
+    if lat is None and coords and abs(float(coords[1])) <= 90 and abs(float(coords[2])) <= 180:
+        lat, lng = float(coords[1]), float(coords[2])
+    if lat is not None:
+        out["near_label"] = f"{lat:.5f}, {lng:.5f}"
+        out["near"] = out["near_label"]
+    elif near:
         geo = geocode.lookup(near, country or "", getattr(g, "lang", i18n.DEFAULT))
         if geo:
             lat, lng = geo["lat"], geo["lng"]
@@ -1157,10 +1180,38 @@ def _legal_seo(title_key):
     return page
 
 
-def _register_page(step: int = 2):
+def _mission_target(args, *, posting=False):
+    """Ne transmettre que le forfait et le pilote, sans perdre une cible invalide."""
+    target = {}
+    for key, field in (("package", "from_package_id"), ("pilot", "targeted_pilot_id")):
+        name = field if posting else key
+        if name in args:
+            value = _to_int(args[name])
+            if value is None or not 0 < value < 2**63:
+                abort(404)
+            target[key] = value
+    return target
+
+
+def _mission_url():
+    return url_for("mission_create", **_mission_target(request.args))
+
+
+def _login_page(next_url):
+    dest = urlsplit(next_url)
+    signup = {}
+    if dest.path == url_for("mission_create"):
+        params = dict(parse_qsl(dest.query, keep_blank_values=True))
+        signup = dict(mission=1, **_mission_target(params))
+    return render_template("login.html", next_url=next_url, seo=_login_seo(), signup=signup)
+
+
+def _register_page(step: int = 2, *, preset=None):
     """Re-affiche l'inscription apres une erreur : valeurs saisies conservees
     et assistant rouvert a l'etape concernee (2 = identite, 3 = captcha)."""
-    return render_template("register.html", seo=_register_seo(), form=request.form, start_step=step)
+    return render_template("register.html", seo=_register_seo(),
+                           form=request.form if preset is None else preset, start_step=step,
+                           mission_url=_mission_url() if request.args.get("mission") == "1" else None)
 
 
 def _register_seo():
@@ -1845,13 +1896,29 @@ def api_country_breakdown():
 @app.route("/api/map")
 @security.rate_limit(per_minute=60, per_hour=600)
 def api_map():
-    # Marqueurs carte : pilotes (coords floutees ~11 km) + missions ouvertes.
+    country = "" if _to_bool(request.args.get("anywhere")) else request.args.get("country", "").strip()
+    geo = _resolve_near(country)
     return jsonify(services.map_markers(
-        country=request.args.get("country", "").strip(),
+        country=country, city=request.args.get("city", "").strip(),
         mission_type=request.args.get("mission_type", "").strip(),
         kind=_profile_kind(request.args.get("kind")),
+        only_urgent=_to_bool(request.args.get("only_urgent")),
+        lat=geo["lat"], lng=geo["lng"], radius_km=geo["radius_km"],
+        strict_radius=geo["near_only"], pilot_filters=_pilot_filters(),
         limit=_api_limit(500),
     ))
+
+
+def _pilot_filters():
+    return {
+        "capability": request.args.get("capability", "").strip(),
+        "min_rating": _to_float(request.args.get("min_rating"), 0) or 0,
+        "only_available": _to_bool(request.args.get("only_available", "1")),
+        "only_verified": _to_bool(request.args.get("only_verified", "0")),
+        "only_insured": _to_bool(request.args.get("only_insured", "0")),
+        "authority": request.args.get("authority", "").strip(),
+        "text": request.args.get("q", "").strip(),
+    }
 
 
 @app.route("/pilotes")
@@ -1865,14 +1932,8 @@ def pilots_search():
         "country": country,
         "city": request.args.get("city", "").strip(),
         "mission_type": request.args.get("mission_type", "").strip(),
-        "capability": request.args.get("capability", "").strip(),
-        "min_rating": _to_float(request.args.get("min_rating"), 0) or 0,
-        "only_available": _to_bool(request.args.get("only_available", "1")),
-        "only_verified": _to_bool(request.args.get("only_verified", "0")),
-        "only_insured": _to_bool(request.args.get("only_insured", "0")),
-        "authority": request.args.get("authority", "").strip(),
         "kind": _profile_kind(request.args.get("kind")),
-        "text": request.args.get("q", "").strip(),
+        **_pilot_filters(),
     }
     pilots = services.search_pilots(
         lat=geo["lat"], lng=geo["lng"], radius_km=geo["radius_km"],
@@ -2367,6 +2428,11 @@ def mission_detail(mission_id):
         bookings_by_bid=bookings_by_bid,
         bid_tax_note=_bid_tax_note(user, mission),
         seo=mission_seo,
+        suivi=mission_suivi.stats(mission),
+        questions=mission_suivi.questions(mission_id) if not mission.get("is_private") else [],
+        responders=mission_suivi.participants(mission_id) if is_client else [],
+        chosen_pilot=(db.fetchone("SELECT id, full_name FROM users WHERE id=?", (mission["chosen_pilot_id"],))
+                      if mission.get("chosen_pilot_id") else None),
     )
 
 
@@ -2404,6 +2470,8 @@ def _bid_tax_note(user, mission: dict, client: "dict | None" = None) -> str:
 @app.route("/inscription", methods=["GET", "POST"])
 @security.rate_limit(per_minute=6, per_hour=40, methods=("POST",))
 def register():
+    mission = request.args.get("mission") == "1"
+    target = _mission_target(request.args) if mission else {}
     if request.method == "POST":
         username = auth.normalize_username(request.form.get("username") or "")
         password = request.form.get("password") or ""
@@ -2591,9 +2659,9 @@ def register():
             flask_session["aubemail_recovery_codes"] = codes[:20]
             flask_session["aubemail_recovery_email"] = recovery_email or ""
             flask_session["aubemail_recovery_verify_sent"] = bool(prov.get("recovery_verify_sent"))
-            dest = url_for("aubemail_recovery_codes")
+            dest = url_for("aubemail_recovery_codes", mission=1 if mission else None, **target)
         else:
-            dest = url_for("dashboard")
+            dest = url_for("mission_create" if mission else "dashboard", **target)
         resp = make_response(redirect(dest))
         resp.set_cookie(SESSION_COOKIE_NAME, token, httponly=True, samesite="Lax",
                         secure=app.config.get("SESSION_COOKIE_SECURE", False),
@@ -2604,9 +2672,12 @@ def register():
     # le pays (la personne peut le changer). Code ISO2 inconnu : rien.
     preset = {}
     country = _country_from_iso(request.args.get("pays"))
+    if not country and request.args.get("country") in COUNTRIES:
+        country = request.args["country"]
     if country:
         preset["country"] = country
-    return render_template("register.html", seo=_register_seo(), form=preset)
+        preset["city"] = request.args.get("city", "").strip()[:100]
+    return _register_page(1, preset=preset)
 
 
 def _country_from_iso(code) -> str:
@@ -2628,11 +2699,12 @@ def aubemail_recovery_codes():
     codes = flask_session.pop("aubemail_recovery_codes", None) or []
     email = flask_session.pop("aubemail_recovery_email", "") or ""
     verify_sent = bool(flask_session.pop("aubemail_recovery_verify_sent", False))
+    dest = _mission_url() if request.args.get("mission") == "1" else url_for("dashboard")
     if not codes:
-        return redirect(url_for("dashboard"))
+        return redirect(dest)
     resp = make_response(render_template(
         "aubemail_recovery_codes.html", codes=codes, recovery_email=email,
-        verify_sent=verify_sent))
+        verify_sent=verify_sent, continue_url=dest))
     # Jamais en cache : ce sont des secrets a usage unique.
     resp.headers["Cache-Control"] = "no-store"
     return resp
@@ -2650,14 +2722,14 @@ def login():
         password = request.form.get("password") or ""
         if not auth.authenticate(username, password):
             flash(i18n.t("login.bad_credentials", g.lang), "error")
-            return render_template("login.html", next_url=next_url, seo=_login_seo())
+            return _login_page(next_url)
         # Si le compte AubeMail existe mais pas encore le profil AubePilot,
         # on le cree a la volee — cas d'un user qui se cree sur AubeMail
         # puis vient ici pour la 1ere fois.
         row = db.fetchone("SELECT id, deleted_at FROM users WHERE username=?", (username,))
         if row and row["deleted_at"]:
             flash(i18n.t("fl.account_deleted", getattr(g, "lang", i18n.DEFAULT)), "error")
-            return render_template("login.html", next_url=next_url, seo=_login_seo())
+            return _login_page(next_url)
         if not row:
             email = auth.normalize_email(username, None)
             cur = db.execute(
@@ -2683,7 +2755,7 @@ def login():
                         secure=app.config.get("SESSION_COOKIE_SECURE", False),
                         max_age=auth.session_cookie_max_age(remember))
         return resp
-    return render_template("login.html", next_url=next_url, seo=_login_seo())
+    return _login_page(next_url)
 
 
 @app.route("/deconnexion", methods=["POST", "GET"])
@@ -2857,6 +2929,47 @@ def settings_notifications():
     return redirect(url_for("settings"))
 
 
+@app.route("/espace/parametres/adresse-avis", methods=["POST"])
+@auth.login_required
+@security.rate_limit(per_minute=3, per_hour=10)
+def settings_notify_email():
+    """Adresse facultative ou envoyer les avis (autre que celle du compte),
+    active seulement apres le clic sur le lien envoye a cette adresse."""
+    lang = getattr(g, "lang", i18n.DEFAULT)
+    back = url_for("settings") + "#adresse-avis"
+    email = (request.form.get("notify_email") or "").strip()
+    if request.form.get("clear") or not email:
+        mission_suivi.clear_notify_email(g.user["id"])
+        flash(i18n.t("suivi.ne_cleared", lang), "info")
+        return redirect(back)
+    if email.lower() == (g.user.get("email") or "").lower():
+        mission_suivi.clear_notify_email(g.user["id"])
+        flash(i18n.t("suivi.ne_cleared", lang), "info")
+        return redirect(back)
+    try:
+        token = mission_suivi.request_notify_email(g.user["id"], email)
+    except ValueError:
+        flash(i18n.t("suivi.ne_invalid", lang), "error")
+        return redirect(back)
+    mailer.send_notice(dict(g.user), to=email, pref=None,
+                       subject_key="suivi.ne_mail_subject", title_key="suivi.ne_mail_title",
+                       body_key="suivi.ne_mail_body", button_key="suivi.ne_mail_button",
+                       link=f"/adresse-avis/{token}", email=email)
+    flash(i18n.t("suivi.ne_sent", lang, email=email), "success")
+    return redirect(back)
+
+
+@app.route("/adresse-avis/<token>")
+def notify_email_confirm(token):
+    uid = mission_suivi.confirm_notify_email(token)
+    lang = getattr(g, "lang", i18n.DEFAULT)
+    if uid:
+        flash(i18n.t("suivi.ne_confirmed", lang), "success")
+    else:
+        flash(i18n.t("suivi.ne_bad_link", lang), "error")
+    return redirect(url_for("settings") + "#adresse-avis" if getattr(g, "user", None) else url_for("index"))
+
+
 @app.route("/espace/parametres/mot-de-passe", methods=["POST"])
 @auth.login_required
 @security.rate_limit(per_minute=5, per_hour=20)
@@ -3015,7 +3128,7 @@ def pilot_edit():
     # Stripe a chaque ouverture (un appel, jusqu'a ce que tout soit vert).
     # Couvre le cas ou le webhook Connect n'est pas branche ou a ete manque.
     if (config.STRIPE_CONNECT_ENABLED and profile and profile.get("stripe_account_id")
-            and not (profile.get("stripe_charges_enabled") and profile.get("stripe_payouts_enabled"))):
+            and not profile.get("stripe_payouts_enabled")):
         try:
             if services.sync_pilot_stripe_status(user["id"]):
                 profile = services.get_pilot_profile(user["id"])
@@ -3449,15 +3562,13 @@ def admin_stripe_payout():
                                 services.payout_buffer()).get(cur, 0.0)
     amount = round(min(asked, cap), 2) if asked > 0 else cap
     if amount <= 0:
-        flash("Rien à retirer : tout le solde disponible est sous séquestre.", "info")
+        flash("Aucune commission disponible pour le moment.", "info")
         return redirect(url_for("admin_stripe"))
-    po = payments.create_platform_payout(amount, cur, note="Commission AubePilot")
+    po = None if d.get("account_mismatch") else services.pay_commission(amount, cur, user_id=g.user["id"])
     if po:
-        db.execute("INSERT INTO audit_log (user_id, action, target, payload) VALUES (?, 'stripe_payout', ?, ?)",
-                   (g.user["id"], po, json.dumps({"amount": amount, "currency": cur})))
         flash(f"Retrait de {amount:.2f} {cur} demandé ({po}). Arrivée en banque sous quelques jours.", "success")
     else:
-        flash("Stripe a refusé le retrait ; rien n'a bougé. Voir le journal.", "error")
+        flash("Retrait non confirmé. Vérifiez son état dans Stripe avant toute nouvelle tentative.", "error")
     return redirect(url_for("admin_stripe"))
 
 
@@ -4259,20 +4370,59 @@ def _pilot_unpayable(pilot_id) -> bool:
     return bool(prof) and not payments.country_is_payable(prof.get("country") or "")
 
 
+def _mission_location():
+    """Un point choisi prime. Sinon, chercher la ville, jamais l'adresse privée."""
+    lat, lng = request.form.get("lat"), request.form.get("lng")
+    city = request.form.get("city", "").strip()
+    if lat or lng or not city:
+        return lat, lng
+    country = request.form.get("country", "").strip()
+    region = request.form.get("region", "").strip()
+    query = ", ".join(filter(None, (city, region)))[:geocode.MAX_QUERY_LEN]
+    try:
+        point = geocode.lookup(query, country, getattr(g, "lang", i18n.DEFAULT))
+        # lookup peut réessayer sans pays. Éviter alors une ville homonyme.
+        if point and (not country or not point.get("country") or any(
+                point["country"].casefold() == i18n.country_name(country, lang).casefold()
+                for lang in i18n.SUPPORTED)):
+            return point["lat"], point["lng"]
+    except Exception:
+        log.warning("Localisation de mission indisponible")
+    return None, None
+
+
 @app.route("/missions/nouvelle", methods=["GET", "POST"])
-@auth.login_required
+@auth.login_required(return_to=_mission_url)
 def mission_create():
-    targeted = _to_int(request.form.get("targeted_pilot_id") if request.method == "POST" else request.args.get("pilot"))
-    if _pilot_unpayable(targeted):
+    posting = request.method == "POST"
+    target = _mission_target(request.args)
+    if posting:
+        submitted = _mission_target(request.form, posting=True)
+        if any(submitted.get(key) != value for key, value in target.items()):
+            abort(400)
+        target = submitted
+    pkg_arg = target.get("package")
+    pkg = services.get_pilot_package(pkg_arg) if pkg_arg else None
+    targeted_pilot_id = target.get("pilot")
+    if posting and request.form.get("visibility") == "private" and not (targeted_pilot_id or pkg_arg):
+        abort(400)
+    if pkg_arg:
+        if not pkg or not pkg["is_active"] or (targeted_pilot_id and targeted_pilot_id != pkg["pilot_user_id"]):
+            abort(404)
+        targeted_pilot_id = pkg["pilot_user_id"]
+    target_pilot = services.get_pilot_profile(targeted_pilot_id) if targeted_pilot_id else None
+    if targeted_pilot_id and (not target_pilot or target_pilot.get("deleted_at")
+                              or target_pilot["role"] not in ("pilot", "both")):
+        abort(404)
+    if _pilot_unpayable(targeted_pilot_id):
         flash(i18n.t("pay.pilot_country_off_msg", getattr(g, "lang", i18n.DEFAULT)), "info")
-        return redirect(url_for("pilot_message", user_id=targeted))
-    if request.method == "POST":
-        from_package_id = _to_int(request.form.get("from_package_id"))
-        targeted_pilot_id = _to_int(request.form.get("targeted_pilot_id"))
+        return redirect(url_for("pilot_message", user_id=targeted_pilot_id))
+    if posting:
         # Demande adressee a un pilote : privee par defaut (lui seul la voit),
         # sauf si le client choisit de l'ouvrir aussi aux autres pilotes.
         is_private = bool(targeted_pilot_id) and request.form.get("visibility") != "open"
         try:
+            lat, lng = _mission_location()
             mission_id = services.create_mission(
                 g.user["id"],
                 title=(request.form.get("title") or "").strip(),
@@ -4281,13 +4431,13 @@ def mission_create():
                 country=(request.form.get("country") or "").strip(),
                 region=(request.form.get("region") or "").strip(),
                 city=(request.form.get("city") or "").strip(),
-                lat=_to_float(request.form.get("lat")),
-                lng=_to_float(request.form.get("lng")),
+                lat=lat, lng=lng, from_package_id=pkg_arg,
+                targeted_pilot_id=targeted_pilot_id, is_private=is_private,
                 address=(request.form.get("address") or "").strip(),
-                budget_min=_to_float(request.form.get("budget_min")),
-                budget_max=_to_float(request.form.get("budget_max")),
+                budget_min=request.form.get("budget_min"),
+                budget_max=request.form.get("budget_max"),
                 currency=(request.form.get("currency") or DEFAULT_CURRENCY).upper(),
-                duration_hours=_to_float(request.form.get("duration_hours")),
+                duration_hours=request.form.get("duration_hours"),
                 start_date=(request.form.get("start_date") or "").strip() or None,
                 end_date=(request.form.get("end_date") or "").strip() or None,
                 is_urgent=_to_bool(request.form.get("is_urgent")),
@@ -4295,17 +4445,15 @@ def mission_create():
                 requires_certifications=request.form.getlist("requires_certifications"),
                 requires_capabilities=request.form.getlist("requires_capabilities"),
             )
-            # Tracabilite : mission issue d'un forfait + ciblee sur un pilote
-            if from_package_id or targeted_pilot_id:
-                db.execute(
-                    "UPDATE missions SET from_package_id=?, "
-                    "  targeted_pilot_id=?, is_private=? WHERE id=?",
-                    (from_package_id or None, targeted_pilot_id or None,
-                     1 if is_private else 0, mission_id),
-                )
-        except Exception as exc:  # garde large : on remonte un message clair a l'UI
+        except ValueError as exc:
             flash(i18n.t("fl.mission_invalid", getattr(g, "lang", i18n.DEFAULT), error=exc), "error")
-            return render_template("mission_create.html", form=request.form)
+            return render_template("mission_create.html", form=request.form,
+                                   target_pilot=target_pilot, prefill_package=pkg)
+        mission_suivi.set_details(
+            mission_id,
+            flight_requirements=request.form.get("flight_requirements") or "",
+            drone_provider=request.form.get("drone_provider") or "",
+            travel_paid_by=request.form.get("travel_paid_by") or "")
         # Pilote vise : courriel de demande directe, comme promis sur le
         # formulaire. Diffusion aux pilotes du rayon seulement si la mission
         # est ouverte (pas de pilote vise, ou client qui a choisi d'ouvrir).
@@ -4321,7 +4469,6 @@ def mission_create():
                     (targeted_pilot_id,))
                 if pilot and pilot["id"] != g.user["id"] \
                         and not services.is_blocked_between(g.user["id"], pilot["id"]):
-                    pkg = services.get_pilot_package(from_package_id) if from_package_id else None
                     mailer.send_mission_request(dict(pilot), full, pkg)
             if full and not is_private:
                 recipients = [r for r in services.pilots_for_mission_alert(
@@ -4335,56 +4482,150 @@ def mission_create():
             flash(i18n.t("fl.mission_published", getattr(g, "lang", i18n.DEFAULT)), "success")
             _ping_index([f"/missions/{mission_id}", "/missions"])
         return redirect(url_for("mission_detail", mission_id=mission_id))
-    target_pilot = None
-    pilot_arg = _to_int(request.args.get("pilot"))
-    if pilot_arg:
-        prof = services.get_pilot_profile(pilot_arg)
-        if prof and prof.get("role") in ("pilot", "both"):
-            target_pilot = prof
-    # Preremplissage depuis un forfait selectionne
-    prefill_package = None
-    form_prefill: dict = {}
-    pkg_arg = _to_int(request.args.get("package"))
-    if pkg_arg:
-        pkg = services.get_pilot_package(pkg_arg)
-        if pkg and pkg.get("is_active"):
-            prefill_package = pkg
-            if not target_pilot:
-                prof = services.get_pilot_profile(pkg["pilot_user_id"])
-                if prof:
-                    target_pilot = prof
-            form_prefill = {
-                "title": pkg["title"],
-                "description": pkg["description"]
-                    + (f"\n\nLivrables : {pkg['deliverables']}" if pkg.get("deliverables") else ""),
-                "mission_type": pkg.get("mission_type") or "autre",
-                "duration_hours": pkg.get("duration_hours") or "",
-                # Forfait « sur devis » (prix 0) : budget laisse vide.
-                "budget_min": int(pkg["price"]) if pkg["price"] else "",
-                "budget_max": int(pkg["price"]) if pkg["price"] else "",
-                "currency": pkg["currency"],
-                "requires_capabilities": (pkg.get("capabilities") or "").split(","),
-            }
+    form_prefill = {"currency": _currency_for_country(g.user.get("country"))}
+    if pkg:
+        form_prefill = {
+            "title": pkg["title"],
+            "description": pkg["description"]
+                + (f"\n\nLivrables : {pkg['deliverables']}" if pkg.get("deliverables") else ""),
+            "mission_type": pkg.get("mission_type") or "autre",
+            "duration_hours": pkg.get("duration_hours") or "",
+            # Forfait « sur devis » (prix 0) : budget laisse vide.
+            "budget_min": _money(pkg["price"]) if pkg["price"] else "",
+            "budget_max": _money(pkg["price"]) if pkg["price"] else "",
+            "currency": pkg["currency"],
+            "requires_capabilities": (pkg.get("capabilities") or "").split(","),
+        }
     return render_template(
         "mission_create.html",
         form=form_prefill,
         target_pilot=target_pilot,
-        prefill_package=prefill_package,
+        prefill_package=pkg,
     )
 
 
 @app.route("/missions/<int:mission_id>/cloturer", methods=["POST"])
 @auth.login_required
 def mission_close(mission_id):
+    """Le client ferme sa mission : « J'ai trouve mon pilote » (outcome=found,
+    pilote choisi facultatif) ou « Annuler » (outcome=cancelled, ancien
+    formulaire sans outcome). Plus personne ne peut ensuite lui ecrire sur
+    cette mission ; les pilotes qui avaient repondu sont prevenus."""
+    lang = getattr(g, "lang", i18n.DEFAULT)
     m = db.fetchone("SELECT client_user_id, status FROM missions WHERE id=?", (mission_id,))
     if not m or m["client_user_id"] != g.user["id"]:
         abort(403)
     if m["status"] != "open":
-        flash(i18n.t("fl.mission_close_only_open", getattr(g, "lang", i18n.DEFAULT)), "error")
+        flash(i18n.t("fl.mission_close_only_open", lang), "error")
         return redirect(url_for("mission_detail", mission_id=mission_id))
-    services.update_mission_status(mission_id, "cancelled")
-    flash(i18n.t("fl.mission_cancelled", getattr(g, "lang", i18n.DEFAULT)), "info")
+    outcome = request.form.get("outcome") or "cancelled"
+    chosen = _to_int(request.form.get("chosen_pilot_id")) or None
+    try:
+        mission = mission_suivi.close(mission_id, g.user["id"], outcome, chosen)
+    except ValueError:
+        flash(i18n.t("fl.failed", lang), "error")
+        return redirect(url_for("mission_detail", mission_id=mission_id))
+    _notify_mission_closed(mission, chosen_pilot_id=chosen,
+                           reason="found" if outcome == "found" else "cancelled")
+    flash(i18n.t("suivi.fl_found" if outcome == "found" else "fl.mission_cancelled", lang), "info")
     return redirect(url_for("mission_detail", mission_id=mission_id))
+
+
+@app.route("/missions/<int:mission_id>/rouvrir", methods=["POST"])
+@auth.login_required
+def mission_reopen(mission_id):
+    if mission_suivi.reopen(mission_id, g.user["id"]):
+        flash(i18n.t("suivi.fl_reopened", getattr(g, "lang", i18n.DEFAULT)), "success")
+    else:
+        flash(i18n.t("fl.failed", getattr(g, "lang", i18n.DEFAULT)), "error")
+    return redirect(url_for("mission_detail", mission_id=mission_id))
+
+
+def _notify_mission_closed(mission: dict, *, chosen_pilot_id=None, reason: str = "found",
+                           skip_pilot_id=None) -> int:
+    """Previent chaque pilote qui avait repondu : le pilote choisi recoit
+    « vous avez ete choisi », les autres « la mission est pourvue » (ou
+    annulee). Ne leve jamais."""
+    sent = 0
+    try:
+        link = f"/missions/{mission['id']}"
+        for p in mission_suivi.participants(mission["id"]):
+            if skip_pilot_id and p["id"] == skip_pilot_id:
+                continue   # deja prevenu autrement (devis accepte)
+            if chosen_pilot_id and p["id"] == chosen_pilot_id:
+                keys = ("suivi.mail_chosen_subject", "suivi.mail_chosen_title", "suivi.mail_chosen_body")
+            elif reason == "cancelled":
+                keys = ("suivi.mail_cancelled_subject", "suivi.mail_cancelled_title", "suivi.mail_cancelled_body")
+            else:
+                keys = ("suivi.mail_filled_subject", "suivi.mail_filled_title", "suivi.mail_filled_body")
+            if mailer.send_notice(p, subject_key=keys[0], title_key=keys[1], body_key=keys[2],
+                                  link=link, button_key="suivi.see_mission", title=mission["title"]):
+                sent += 1
+    except Exception as exc:  # un avis rate ne bloque pas la fermeture
+        log.warning("avis de fermeture de la mission %s : %s", mission.get("id"), exc)
+    return sent
+
+
+@app.route("/missions/<int:mission_id>/questions", methods=["POST"])
+@auth.login_required
+@security.rate_limit(per_minute=5, per_hour=30)
+def mission_question_ask(mission_id):
+    """Question publique d'un pilote sur une mission ouverte a tous : visible
+    de tous, le client y repond une fois pour tout le monde."""
+    lang = getattr(g, "lang", i18n.DEFAULT)
+    back = url_for("mission_detail", mission_id=mission_id) + "#questions"
+    m = db.fetchone("SELECT id, title, client_user_id FROM missions WHERE id=?", (mission_id,))
+    if not m:
+        abort(404)
+    if services.is_blocked_between(g.user["id"], m["client_user_id"]):
+        flash(i18n.t("block.closed", lang), "error")
+        return redirect(back)
+    body = (request.form.get("body") or "").strip()
+    ok, reason = services.message_passes_filter(body, False)
+    if not ok:
+        flash(reason or i18n.t("fl.message_blocked", lang), "error")
+        return redirect(back)
+    try:
+        mission_suivi.ask(mission_id, g.user["id"], body)
+    except ValueError as exc:
+        flash(i18n.t({"short": "suivi.q_short", "closed": "suivi.thread_closed",
+                      "too_many": "suivi.q_too_many"}.get(str(exc), "fl.failed"), lang), "error")
+        return redirect(back)
+    client = db.fetchone("SELECT id, email, full_name, username FROM users WHERE id=?", (m["client_user_id"],))
+    if client:
+        mailer.send_notice(dict(client), subject_key="suivi.mail_q_subject", title_key="suivi.mail_q_title",
+                           body_key="suivi.mail_q_body", link=f"/missions/{mission_id}#questions",
+                           button_key="suivi.answer_button", quote=body[:600], title=m["title"])
+    flash(i18n.t("suivi.q_sent", lang), "success")
+    return redirect(back)
+
+
+@app.route("/missions/<int:mission_id>/questions/<int:question_id>/repondre", methods=["POST"])
+@auth.login_required
+@security.rate_limit(per_minute=10, per_hour=100)
+def mission_question_answer(mission_id, question_id):
+    lang = getattr(g, "lang", i18n.DEFAULT)
+    back = url_for("mission_detail", mission_id=mission_id) + "#questions"
+    text = (request.form.get("answer") or "").strip()
+    ok, reason = services.message_passes_filter(text, False)
+    if not ok:
+        flash(reason or i18n.t("fl.message_blocked", lang), "error")
+        return redirect(back)
+    try:
+        q = mission_suivi.answer(question_id, g.user["id"], text)
+    except ValueError:
+        flash(i18n.t("fl.failed", lang), "error")
+        return redirect(back)
+    if not q or q["mission_id"] != mission_id:
+        abort(403)
+    asker = db.fetchone("SELECT id, email, full_name, username FROM users WHERE id=?", (q["asker_user_id"],))
+    m = db.fetchone("SELECT title FROM missions WHERE id=?", (mission_id,))
+    if asker and m:
+        mailer.send_notice(dict(asker), subject_key="suivi.mail_a_subject", title_key="suivi.mail_a_title",
+                           body_key="suivi.mail_a_body", link=f"/missions/{mission_id}#questions",
+                           button_key="suivi.see_mission", quote=text[:600], title=m["title"])
+    flash(i18n.t("suivi.a_saved", lang), "success")
+    return redirect(back)
 
 
 # ---------------------------------------------------------------------------
@@ -4450,6 +4691,11 @@ def bid_accept(mission_id, bid_id):
     except (LookupError, ValueError) as exc:
         flash(str(exc), "error")
         return redirect(url_for("mission_detail", mission_id=mission_id))
+    # Les autres pilotes qui avaient repondu savent que la mission est pourvue.
+    _bk = db.fetchone("SELECT pilot_user_id FROM bookings WHERE id=?", (booking_id,))
+    _m = db.fetchone("SELECT * FROM missions WHERE id=?", (mission_id,))
+    if _bk and _m:
+        _notify_mission_closed(dict(_m), reason="found", skip_pilot_id=_bk["pilot_user_id"])
     flash(i18n.t("fl.bid_accepted", getattr(g, "lang", i18n.DEFAULT)), "success")
     return redirect(url_for("booking_detail", booking_id=booking_id))
 
@@ -4496,7 +4742,7 @@ def booking_detail(booking_id):
         pilot_can_cancel=(not is_client_view) and cancellable,
         is_client_view=is_client_view,
         deliverables=services.list_deliverables(booking_id),
-        deliverables_locked=booking["status"] in DELIVERABLES_LOCKED,
+        deliverables_locked=bool(booking["delivery_file_id"]) or booking["status"] in DELIVERABLES_LOCKED,
         can_preview=lambda name: thumbs.is_raster(name) or videos.is_video(name),
         payment_expires_on=services.payment_expiry_date(booking),
         max_deliverable_mb=MAX_DELIVERABLE_MB,
@@ -4636,13 +4882,16 @@ def booking_deliverable_upload(booking_id):
         flash(i18n.t("fl.deliverables_after_funding", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(url_for("booking_detail", booking_id=booking_id))
 
-    files = [f for f in request.files.getlist("file") if f and f.filename][:50]
+    files = [f for f in request.files.getlist("file") if f and f.filename]
     back = url_for("booking_detail", booking_id=booking_id) + "#livrables"
+    if len(files) > 50:
+        flash(i18n.t("bk.delivery_limit", g.lang), "error")
+        return redirect(back)
     if not files:
         flash(i18n.t("fl.no_file_selected", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(back)
     label = (request.form.get("label") or "").strip()
-    added, refused = 0, []
+    batch, refused = [], []
     for f in files:
         ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
         if ext not in ALLOWED_DELIVERABLE_EXT:
@@ -4653,29 +4902,49 @@ def booking_deliverable_upload(booking_id):
         f.stream.seek(0, os.SEEK_END)
         size = f.stream.tell()
         f.stream.seek(0)
+        if not size:
+            refused.append(i18n.t("bk.delivery_missing", g.lang))
+            continue
         if size > MAX_DELIVERABLE_MB * 1024 * 1024:
             refused.append(i18n.t("fl.deliverable_too_big", getattr(g, "lang", i18n.DEFAULT),
                                   name=f.filename, mb=MAX_DELIVERABLE_MB))
             continue
         safe_base = "".join(c for c in f.filename if c.isalnum() or c in "._-")[:80] or "file"
-        stored = f"booking_{booking_id}/{int(time.time())}_{secrets.token_hex(3)}_{safe_base}"
-        os.makedirs(os.path.dirname(os.path.join(UPLOAD_DIR, stored)) or UPLOAD_DIR, exist_ok=True)
-        f.save(os.path.join(UPLOAD_DIR, stored))
-        services.add_deliverable(
-            booking_id=booking_id,
-            uploaded_by_user_id=g.user["id"],
+        stored = f"booking_{booking_id}/{int(time.time())}_{secrets.token_hex(12)}_{safe_base}"
+        batch.append(dict(
             label=label if len(files) == 1 else "",
-            original_filename=f.filename,
-            stored_filename=stored,
-            mime_type=(f.mimetype or "application/octet-stream"),
-            size_bytes=size,
-            kind=services.deliverable_kind_from_ext(ext),
-        )
-        if videos.is_video(stored):
-            videos.ensure_poster(stored)
-        added += 1
-    if added:
-        flash(i18n.t("fl.deliverables_uploaded", getattr(g, "lang", i18n.DEFAULT), n=added), "success")
+            original_filename=f.filename, stored_filename=stored,
+            mime_type=f.mimetype or "application/octet-stream",
+            size_bytes=size, kind=services.deliverable_kind_from_ext(ext),
+        ))
+    if batch and not refused:
+        saved = []
+        version = None
+        try:
+            for upload, item in zip(files, batch):
+                path = os.path.join(UPLOAD_DIR, item["stored_filename"])
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, "xb") as stream:
+                    saved.append(path)
+                    upload.save(stream)
+            version = services.add_deliverables(
+                booking_id=booking_id, uploaded_by_user_id=g.user["id"], files=batch,
+                expected_delivery=(booking["status"], booking["delivery_file_id"], booking["delivered_at"]),
+            )
+        finally:
+            if not version:
+                for path in saved:
+                    os.unlink(path)
+        if not version:
+            flash(i18n.t("bk.delivery_retry", g.lang), "error")
+            return redirect(back)
+        for item in batch:
+            stored = item["stored_filename"]
+            if videos.is_video(stored):
+                videos.ensure_poster(stored)
+        flash(i18n.t("fl.deliverables_uploaded", g.lang, n=len(batch)), "success")
+    if refused:
+        flash(i18n.t("bk.delivery_rejected", g.lang), "error")
     for msg in refused[:5]:
         flash(msg, "error")
     return redirect(back)
@@ -4954,7 +5223,14 @@ def messages_thread(mission_id, peer_id):
     """Une conversation (mission x interlocuteur), en bulles, avec la liste a
     cote sur grand ecran. Ouverte aussi depuis la mission ou la reservation."""
     user = g.user
-    if peer_id == user["id"] or not services.can_message(mission_id, user["id"], peer_id):
+    if peer_id == user["id"]:
+        abort(403)
+    can_write = services.can_message(mission_id, user["id"], peer_id)
+    # Mission fermee (2026-12-21) : l'historique reste lisible, sans reponse.
+    if not can_write and not db.fetchone(
+            "SELECT 1 FROM messages WHERE mission_id=? AND ((sender_user_id=? AND recipient_user_id=?) "
+            "OR (sender_user_id=? AND recipient_user_id=?)) LIMIT 1",
+            (mission_id, user["id"], peer_id, peer_id, user["id"])):
         abort(403)
     peer = db.fetchone("SELECT id, full_name, username, avatar_path FROM users WHERE id=?", (peer_id,))
     mission = services.get_mission(mission_id)
@@ -4976,6 +5252,7 @@ def messages_thread(mission_id, peer_id):
         "peer_funded": services.thread_is_funded(mission_id, user["id"], peer_id),
         "blocked_by_me": services.has_blocked(user["id"], peer_id),
         "blocked_me": services.has_blocked(peer_id, user["id"]),
+        "mission_closed": not can_write,
     }
     conv["contacts_ok"] = conv["funded"] or services.contacts_allowed(
         user["id"] if conv["peer_is_client"] else peer_id)
@@ -5088,6 +5365,10 @@ def mission_message(mission_id):
         # depose un devis dessus peuvent echanger (anti-spam / anti-tiers).
         if not (services.can_message(mission_id, g.user["id"], peer)
                 or services.can_write_first(mission_id, g.user["id"], peer)):
+            _st = db.fetchone("SELECT status FROM missions WHERE id=?", (mission_id,))
+            if _st and _st["status"] != "open":
+                flash(i18n.t("suivi.thread_closed", getattr(g, "lang", i18n.DEFAULT)), "error")
+                return redirect(url_for("mission_detail", mission_id=mission_id))
             abort(403)
         if services.is_blocked_between(g.user["id"], peer):
             flash(i18n.t("block.closed", getattr(g, "lang", i18n.DEFAULT)), "error")
@@ -5329,8 +5610,8 @@ def stripe_onboard():
     account_id = profile.get("stripe_account_id") if profile else None
     try:
         if not account_id:
-            account_id, url = payments.create_pilot_account(user)
-            services.set_pilot_stripe_account(user["id"], account_id)
+            account_id, url = payments.create_pilot_account(
+                user, save_account=services.set_pilot_stripe_account)
         else:
             url = payments.fresh_onboarding_link(account_id)
     except payments.StripeCountryUnsupportedError:
@@ -5386,7 +5667,7 @@ def stripe_return():
         services.update_pilot_stripe_status(
             user["id"], st["charges_enabled"], st["payouts_enabled"]
         )
-        if st["charges_enabled"]:
+        if st["payouts_enabled"]:
             flash(i18n.t("fl.stripe_activated", getattr(g, "lang", i18n.DEFAULT)), "success")
         else:
             flash(i18n.t("fl.stripe_pending", getattr(g, "lang", i18n.DEFAULT)), "info")
@@ -5443,11 +5724,12 @@ def booking_pay(booking_id):
                                     peer_id=booking["pilot_user_id"]))
         return redirect(url_for("booking_detail", booking_id=booking_id))
 
-    pilot_acc = services.get_pilot_stripe_account(booking["pilot_user_id"])
+    pilot_acc = pilot_profile.get("stripe_account_id")
+    if pilot_acc and not payments.is_fake():
+        services.sync_pilot_stripe_status(booking["pilot_user_id"])
     # Compte cree mais versements bloques par Stripe (verification en
     # attente) : on n'encaisse pas un argent qu'on ne pourrait pas verser.
-    if not pilot_acc or services.pilot_payment_state(
-            services.get_pilot_profile(booking["pilot_user_id"])) == "pending":
+    if services.pilot_payment_state(services.get_pilot_profile(booking["pilot_user_id"])) != "ok":
         flash(i18n.t("fl.pilot_stripe_incomplete", getattr(g, "lang", i18n.DEFAULT)), "error")
         try:
             import mailer
@@ -5480,18 +5762,13 @@ def booking_pay(booking_id):
                   "amount": l["amount"]}
                  for l in taxes.loads(booking.get("taxes"))]
     try:
-        session_id, url = payments.create_checkout_session(
-            booking_id=booking["id"],
-            amount=booking["agreed_price"],
-            currency=booking["currency"],
-            mission_title=booking.get("mission_title", "Mission AubePilot"),
-            client_email=g.user["email"],
-            tax_lines=tax_lines,
-        )
-    except payments.PaymentUnavailableError:
+        url = services.start_checkout(
+            booking_id, pilot_acc, mission_title=booking.get("mission_title", "Mission AubePilot"),
+            client_email=g.user["email"], tax_lines=tax_lines)
+    except Exception as exc:
+        log.warning("Checkout réservation %s indisponible (%s)", booking_id, type(exc).__name__)
         flash(i18n.t("fl.payment_unavailable", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(url_for("booking_detail", booking_id=booking_id))
-    services.attach_payment_session(booking_id, session_id)
     return redirect(url)
 
 
@@ -5619,7 +5896,8 @@ def campaign_contribute(user_id):
             return_path=url_for("pilot_detail", user_id=user_id),
             supporter_email=(u["email"] if u else (request.form.get("supporter_email") or None)),
         )
-    except payments.PaymentUnavailableError:
+    except Exception as exc:
+        log.warning("Checkout collecte indisponible (%s)", type(exc).__name__)
         flash(i18n.t("fl.payment_unavailable", getattr(g, "lang", i18n.DEFAULT)), "error")
         return redirect(url_for("pilot_detail", user_id=user_id) + "#soutenir")
     services.attach_contribution_session(cid, session_id)
@@ -5703,6 +5981,10 @@ def _stripe_webhook(secret):
     obj = (event.get("data") or {}).get("object") or {}
     meta = obj.get("metadata") or {}
 
+    if "livemode" in event and bool(event["livemode"]) != payments.is_live():
+        return ("mode ignored", 200)
+    if event.get("account") and etype != "account.updated":
+        return ("account ignored", 200)
     if etype == "checkout.session.completed":
         bid = meta.get("booking_id")
         contrib_id = meta.get("contribution_id")
@@ -5759,8 +6041,8 @@ def _stripe_webhook(secret):
 
     elif etype == "account.updated":
         acc_id = obj.get("id")
-        ce = bool(obj.get("charges_enabled"))
-        pe = bool(obj.get("payouts_enabled"))
+        status = payments.pilot_status(obj)
+        ce, pe = status["charges_enabled"], status["payouts_enabled"]
         if acc_id:
             row = db.fetchone(
                 "SELECT user_id FROM pilot_profiles WHERE stripe_account_id=?",
@@ -5787,10 +6069,26 @@ def _stripe_webhook(secret):
 # Confirmation client / dispute / refund
 # ---------------------------------------------------------------------------
 
+@app.post("/reservations/<int:booking_id>/correction")
+@auth.login_required
+def booking_revision(booking_id):
+    if not services.request_revision(booking_id, g.user["id"], request.form.get("version", type=int),
+                                     request.form.get("note", "")):
+        flash(i18n.t("fl.validate_failed", g.lang), "error")
+    return redirect(url_for("booking_detail", booking_id=booking_id))
+
+
 @app.route("/reservations/<int:booking_id>/valider", methods=["POST"])
 @auth.login_required
 def booking_confirm(booking_id):
-    if services.confirm_completion(booking_id, g.user["id"]):
+    version = request.form.get("version", type=int)
+    current = services.get_booking(booking_id)
+    if not current or current["client_user_id"] != g.user["id"]:
+        abort(403)
+    if not current["settled_offline"] and (not current["delivered_at"] or current["delivery_file_id"] != version):
+        flash(i18n.t("fl.validate_failed", g.lang), "error")
+        return redirect(url_for("booking_detail", booking_id=booking_id))
+    if services.confirm_completion(booking_id, g.user["id"], version=version):
         flash(i18n.t("fl.mission_validated", getattr(g, "lang", i18n.DEFAULT)), "success")
         return redirect(url_for("booking_detail", booking_id=booking_id))
     booking = services.get_booking(booking_id)

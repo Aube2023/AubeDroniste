@@ -8,7 +8,7 @@
   <h1>{{ t('tpl.missions_ouvertes') }}</h1>
   <p class="search-count">
     {% if n == 0 and not has_filters %}{{ t('search.missions_none') }}{% elif n == 1 %}{{ t('search.missions_one') }}{% else %}{{ t('search.missions_many', n=n) }}{% endif %}{% if params.near_label %}, {{ t('search.nearest_around', place=params.near_label) }}{% endif %}{% if n %}.{% endif %}
-    <a href="{{ url_for('mission_create') if current_user else url_for('register') }}">{{ t('nav.publish') }} →</a>
+    <a href="{{ url_for('mission_create') }}">{{ t('nav.publish') }} →</a>
   </p>
 </div>
 
@@ -63,25 +63,28 @@
 
 <div id="resultats" class="grid-cards">
   {% for m in shown %}
-  <a class="mission-card" href="{{ url_for('mission_detail', mission_id=m.id) }}">
+  <article class="mission-card">
     <div class="header">
       <span class="tag">{{ mission_label(m.mission_type) }}</span>
       {% if m.is_urgent %}<span class="tag tag-urgent">⚡ {{ t('common.urgent') }}</span>{% endif %}
       {% if m.distance_km is not none %}<span class="tag distance-chip">≈ {{ m.distance_km|round|int }} km</span>{% endif %}
     </div>
-    <h3><span lang="{{ m.title_tr.lang }}" dir="auto">{{ m.title_tr.text }}</span></h3>
+    <h3><a href="{{ url_for('mission_detail', mission_id=m.id) }}"><span lang="{{ m.title_tr.lang }}" dir="auto">{{ m.title_tr.text }}</span></a></h3>
     <div class="coords">
       {{ country_name(m.country) }}{% if m.city %} · {{ m.city }}{% endif %}
     </div>
     <div class="excerpt" lang="{{ m.description_tr.lang }}" dir="auto">{{ m.description_tr.text[:140] }}{% if m.description_tr.text|length > 140 %}…{% endif %}</div>
     <div class="footer">
       <span class="budget">
-        {% if m.budget_min and m.budget_max %}{{ m.budget_min|int }}–{{ m.budget_max|int }}{% elif m.budget_max or m.budget_min %}{{ (m.budget_max or m.budget_min)|int }}{% else %}{{ t('tpl.sur_devis') }}{% endif %}
+        {{ m|mission_budget or t('tpl.sur_devis') }}
         {{ m.currency if m.budget_min or m.budget_max else '' }}
       </span>
       <span>{{ m.created_at[:10] }}</span>
     </div>
-  </a>
+    {% if m.lat is not none and m.lng is not none %}
+    <button type="button" data-mission-map="{{ m.id }}" hidden>⌖ {{ t('tpl.voir_sur_la_carte') }}</button>
+    {% endif %}
+  </article>
   {% else %}
     <div class="empty-state">
       {% if has_filters or params.near_only %}
@@ -94,7 +97,7 @@
       <strong>{{ t('search.missions_none') }}</strong>
       <p>{{ t('tpl.vous_avez_un_besoin_publiez_le') }}</p>
       <div class="actions-row">
-        <a href="{{ url_for('mission_create') if current_user else url_for('register') }}" class="cta">{{ t('nav.publish') }}</a>
+        <a href="{{ url_for('mission_create') }}" class="cta">{{ t('nav.publish') }}</a>
         <a href="{{ url_for('pilots_search') }}" class="ghost">{{ t('nav.pilots') }} →</a>
         <a href="{{ url_for('opportunities') }}" class="ghost">{{ t('opp.nav') }} →</a>
         <a href="{{ url_for('jobs') }}" class="ghost">{{ t('opp.jobs_nav') }} →</a>

@@ -68,7 +68,7 @@ def main():
                 continue
             log.info("auto-release booking #%s (%s vers pilote %s)",
                      booking_id, booking["agreed_price"], booking["pilot_user_id"])
-            ok = services.confirm_completion(booking_id, booking["client_user_id"])
+            ok = services.confirm_completion(booking_id, booking["client_user_id"], auto_days=AUTO_RELEASE_DAYS)
             if not ok:
                 log.warning("auto-release échec pour booking #%s", booking_id)
 

@@ -130,6 +130,10 @@ def schema_ready(path: str = DB_PATH) -> bool:
 # Migrations additives idempotentes : ajoutent les colonnes manquantes sur une
 # base existante (CREATE TABLE IF NOT EXISTS ne modifie pas une table deja la).
 _ADD_COLUMNS = [
+    ("bookings", "delivered_at", "TEXT"),
+    ("bookings", "delivery_file_id", "INTEGER"),
+    ("bookings", "revision_note", "TEXT"),
+    ("bookings", "stripe_pilot_account", "TEXT"),
     # Fil : reaction choisie (like, bravo, love, insight, support ; feed.REACTIONS), 2026-12-12.
     ("feed_likes", "reaction", "TEXT NOT NULL DEFAULT 'like'"),
     ("pilot_profiles", "business_name", "TEXT"),
@@ -292,6 +296,13 @@ _ADD_INDEXES = [
 # Tables additives idempotentes (memes regles que les index : schema.sql ne
 # tourne que sur une base neuve, la prod passe par run_migrations()).
 _ADD_TABLES = [
+    """CREATE TABLE IF NOT EXISTS stripe_commissions (
+    reference TEXT PRIMARY KEY,
+    currency TEXT NOT NULL,
+    cents INTEGER NOT NULL,
+    payout_id TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+)""",
     # Rappels d'echeance deja envoyes (reference.py) : un courriel par
     # brevet/attestation, par date d'echeance et par palier (30 j, 7 j).
     """CREATE TABLE IF NOT EXISTS expiry_reminders (
@@ -563,6 +574,10 @@ _ADD_TABLES.extend(_BEACON_TABLES)
 # Fil des pilotes (/fil, 2026-11-20) : DDL dans feed.py.
 from feed import TABLES as _FEED_TABLES  # noqa: E402
 _ADD_TABLES.extend(_FEED_TABLES)
+# Suivi des missions (fermeture, questions publiques, relances, 2026-12-21) : mission_suivi.py.
+from mission_suivi import TABLES as _SUIVI_TABLES, COLUMNS as _SUIVI_COLUMNS  # noqa: E402
+_ADD_TABLES.extend(_SUIVI_TABLES)
+_ADD_COLUMNS.extend(_SUIVI_COLUMNS)
 
 
 def run_migrations():

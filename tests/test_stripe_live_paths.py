@@ -87,20 +87,20 @@ def test_virement_converti_dans_la_devise_de_reglement(monkeypatch):
     assert calls == []
 
 
-def test_virement_sans_paiement_connu_reste_possible(monkeypatch):
-    """Ancien dossier sans PaymentIntent : transfert simple, sans source."""
+def test_virement_refuse_sans_charge_confirmee(monkeypatch):
+    """En cas de doute, aucun débit du solde général."""
     import payments
     _live(monkeypatch, payments)
     calls = []
     monkeypatch.setattr(payments, "_stripe", lambda: _sdk_stub(calls, charge_status="pending"))
     payments.release_to_pilot(booking_id=9, pilot_amount=8.0, currency="CAD",
                               pilot_account_id="acct_p", source_payment_intent=None)
-    assert "source_transaction" not in calls[0]
+    assert not calls
     calls.clear()
     # Charge pas encore reussie : pas de source non plus (Stripe la refuserait)
     payments.release_to_pilot(booking_id=9, pilot_amount=8.0, currency="CAD",
                               pilot_account_id="acct_p", source_payment_intent="pi_9")
-    assert "source_transaction" not in calls[0]
+    assert not calls
 
 
 def test_contribution_de_collecte_passe_le_paiement_d_origine(monkeypatch):
@@ -192,18 +192,19 @@ def test_auto_liberation_attend_la_fin_de_mission_et_le_dernier_livrable(
     db.execute("UPDATE missions SET start_date=?, end_date=? WHERE id=?",
                ("2999-01-01T09:00", "2999-01-01T12:00", open_mission))
     assert funded_booking not in services.stale_funded_bookings(7)
-    # Mission terminee il y a 8 jours : liberable
+    # Mission passée sans livraison : le paiement seul ne suffit jamais.
     db.execute("UPDATE missions SET start_date=datetime('now','-9 days'), "
                "end_date=datetime('now','-8 days') WHERE id=?", (open_mission,))
-    assert funded_booking in services.stale_funded_bookings(7)
-    # Un livrable depose il y a 2 jours relance l'horloge
+    assert funded_booking not in services.stale_funded_bookings(7)
+    # Le dépôt lance le délai sans déclaration supplémentaire.
     services.add_deliverable(booking_id=funded_booking, uploaded_by_user_id=pilot_user["id"],
                              label="Photos", original_filename="p.zip", stored_filename="p.zip",
                              mime_type="application/zip", size_bytes=10)
+    assert services.get_booking(funded_booking)["delivered_at"]
     assert funded_booking not in services.stale_funded_bookings(7)
-    _age("booking_deliverables", "created_at", "booking_id=?", 8, (funded_booking,))
+    _age("bookings", "delivered_at", "id=?", 8, (funded_booking,))
     assert funded_booking in services.stale_funded_bookings(7)
-    # Sans aucune date de mission : le paiement seul fait foi (comme avant)
+    # Sans date de mission, vérifier les dates de livraison et de paiement.
     db.execute("UPDATE missions SET start_date=NULL, end_date=NULL WHERE id=?", (open_mission,))
     assert funded_booking in services.stale_funded_bookings(7)
     _age("bookings", "paid_at", "id=?", 3, (funded_booking,))
@@ -237,6 +238,7 @@ def test_sequestre_et_retrait(client, auth_client, make_user, app_ctx, funded_bo
     reserve = services.escrow_reserve()
     assert reserve.get(b["currency"].upper(), 0) >= float(b["agreed_price"])
 
+    services.record_commission("tr_admin", b["currency"].upper(), 5000)
     u = make_user("admin_retrait", role="both")
     db.execute("UPDATE users SET is_admin=1 WHERE id=?", (u["id"],))
     cur = b["currency"].upper()
@@ -252,7 +254,7 @@ def test_sequestre_et_retrait(client, auth_client, make_user, app_ctx, funded_bo
         "connect": True, "connected": [], "webhooks": [], "errors": []})
     payouts = []
     monkeypatch.setattr(payments, "create_platform_payout",
-                        lambda amount, currency, note="": payouts.append((amount, currency)) or "po_1")
+                        lambda amount, currency, **kwargs: payouts.append((amount, currency)) or "po_1")
     c = auth_client(u["id"])
     html = c.get("/admin/stripe").data.decode()
     assert "Sous séquestre" in html and "Manuel" in html and "50.00" in html
@@ -283,7 +285,8 @@ def test_retrait_automatique_respecte_sequestre_et_calendrier(app_ctx, funded_bo
     monkeypatch.setattr(payments, "is_fake", lambda: False)
     payouts = []
     monkeypatch.setattr(payments, "create_platform_payout",
-                        lambda amount, currency, note="": payouts.append((amount, currency)) or "po_auto")
+                        lambda amount, currency, **kwargs: payouts.append((amount, currency)) or "po_auto")
+    services.record_commission("tr_cron", cur, 12000)
     state = {"manual": False, "available": reserve + 50.0 + 120.0}
     monkeypatch.setattr(payments, "diagnostics", lambda: {
         "payout_schedule": {"interval": "manual" if state["manual"] else "daily", "manual": state["manual"]},
@@ -293,6 +296,8 @@ def test_retrait_automatique_respecte_sequestre_et_calendrier(app_ctx, funded_bo
     state["manual"] = True
     # disponible - sequestre - marge 50 = 120 -> retire 120
     assert services.auto_platform_payout() == [(120.0, cur, "po_auto")]
+    # Le solde Stripe reste élevé, mais la commission ne peut partir deux fois.
+    assert services.auto_platform_payout() == []
     # Sous le minimum : rien
     state["available"] = reserve + 50.0 + 5.0
     payouts.clear()

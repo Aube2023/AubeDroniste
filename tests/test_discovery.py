@@ -183,8 +183,13 @@ def test_geo_sort_happens_before_limit(app_ctx, make_user):
     close = make_user("geo_limit_close", role="pilot", lat=45.501, lng=-73.568)
     # Avant le correctif, ce pilote verifie gagnait le LIMIT SQL avant le tri distance.
     db.execute("UPDATE users SET is_verified=1 WHERE id=?", (far["id"],))
-    pilots = services.search_pilots(lat=45.50, lng=-73.57, limit=1)
+    # Les autres tests ont déjà créé des pilotes à distance nulle de ce
+    # centre dans la base partagée. Comparer uniquement nos deux profils.
+    pilots = services.search_pilots(text="geo_limit_", lat=45.50, lng=-73.57, limit=1)
     assert pilots[0]["id"] == close["id"]
+    here = make_user("geo_limit_here", role="pilot", lat=45.50, lng=-73.57)
+    pilots = services.search_pilots(text="geo_limit_", lat=45.50, lng=-73.57, limit=1)
+    assert pilots[0]["id"] == here["id"]
 
     services.create_mission(
         owner["id"], title="Urgente loin", description="x", mission_type="photo",

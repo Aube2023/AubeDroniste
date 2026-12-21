@@ -1,0 +1,19 @@
+# Relance des clients qui laissent des pilotes sans réponse depuis 48 h (scripts/relance_clients.py).
+# Installé dans /etc/systemd/system/ ; minuterie : aubepilot-relances.timer.
+[Unit]
+Description=AubePilot - relance des clients sans reponse
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=aube
+WorkingDirectory=/srv/aubepilot
+EnvironmentFile=/etc/aubepilot.env
+Environment=HOME=/var/lib/aubepilot
+Environment=AUBEPILOT_DATA=/var/lib/aubepilot
+ExecStart=/srv/aubepilot/.venv/bin/python /srv/aubepilot/scripts/relance_clients.py
+ProtectSystem=strict
+ReadWritePaths=/var/lib/aubepilot /var/log/aubepilot
+PrivateTmp=yes
+NoNewPrivileges=yes
