@@ -75,20 +75,26 @@ window.aubeMissionLayer = function (ui) {
       badge.textContent = items.length;
       pin._lift.appendChild(badge);
     }
-    new maplibregl.Marker({element: pin, anchor: 'bottom'}).setLngLat(point).addTo(map);
+    // Fiche attachee au repere par setPopup, comme les pilotes : MapLibre
+    // l'ouvre au clic. Un ecouteur « click » maison l'ouvrait puis la carte la
+    // refermait aussitot (closeOnClick), le repere semblait mort (2026-12-21).
+    const popup = items.length === 1 ? popupFor(items[0]) :
+      new maplibregl.Popup({offset: 42}).setHTML(ui.head('mission', items.length) +
+        '<div class="aube-pop-body"><ul class="aube-pop-list">' + items.map(m =>
+          '<li><a href="' + prefix + '/missions/' + m.id + '">' + (m.is_urgent ? '⚡ ' : '') +
+          esc(m.title) + '</a></li>').join('') + '</ul></div>');
+    popup.on('open', () => {
+      if (activePopup && activePopup !== popup) activePopup.remove();
+      activePopup = popup;
+    });
+    const marker = new maplibregl.Marker({element: pin, anchor: 'bottom'})
+      .setLngLat(point).setPopup(popup).addTo(map);
     pin.addEventListener('mouseenter', () => ui.scale(pin, true));
     pin.addEventListener('mouseleave', () => ui.scale(pin, false));
     pin.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pin.click(); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); marker.togglePopup(); }
     });
-    pin.addEventListener('click', () => {
-      if (items.length === 1) return show(popupFor(items[0]), point);
-      const list = items.map(m => '<li><a href="' + prefix + '/missions/' + m.id + '">' +
-        (m.is_urgent ? '⚡ ' : '') + esc(m.title) + '</a></li>').join('');
-      show(new maplibregl.Popup({offset: 42}).setHTML(ui.head('mission', items.length) +
-        '<div class="aube-pop-body"><ul class="aube-pop-list">' + list + '</ul></div>'), point);
-    });
-    items.forEach(m => byId.set(String(m.id), {m, point, pin}));
+    items.forEach(m => byId.set(String(m.id), {m, point, pin, marker}));
   });
 
   document.querySelectorAll('[data-mission-map]').forEach(btn => {
@@ -96,12 +102,12 @@ window.aubeMissionLayer = function (ui) {
     if (!entry) return;
     btn.hidden = false;
     btn.addEventListener('click', () => {
-      const {m, point} = entry;
+      const {point} = entry;
       ui.stopSpin();
       if (layer === 'pilots') select('missions', false);
       el.scrollIntoView({block: 'center', behavior: ui.reduced ? 'instant' : 'smooth'});
       map.easeTo({center: point, zoom: 11, duration: ui.reduced ? 0 : 500});
-      show(popupFor(m), point);
+      if (!entry.marker.getPopup().isOpen()) entry.marker.togglePopup();
     });
   });
 
