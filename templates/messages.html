@@ -130,7 +130,7 @@
       {{ csrf_input() }}
       <input type="hidden" name="peer_id" value="{{ conv.peer_id }}">
       <label class="composer-attach" title="{{ t('plus.attach') }}">
-        <input type="file" name="attachment" accept="image/*,.pdf,.kml,.kmz,.geojson,.gpx{% if conv.funded %},.dxf,.dwg,.zip,.docx,.xlsx,.csv,.txt{% endif %}">
+        <input type="file" name="attachment" accept="image/*,.heic,.heif,.pdf,.kml,.kmz,.geojson,.gpx{% if conv.funded %},.dxf,.dwg,.zip,.docx,.xlsx,.csv,.txt{% endif %}">
         <span aria-hidden="true">📎</span><span class="sr-only">{{ t('plus.attach') }}</span>
       </label>
       <textarea name="body" rows="1" maxlength="4000" placeholder="{{ t('messages.write_ph') }}" autocomplete="off"></textarea>

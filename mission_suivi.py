@@ -60,6 +60,8 @@ COLUMNS = [
     ("missions", "flight_requirements", "TEXT"),
     ("missions", "drone_provider", "TEXT"),
     ("missions", "travel_paid_by", "TEXT"),
+    # Nombre de pilotes recherches (equipe, plusieurs sites en meme temps).
+    ("missions", "pilots_needed", "INTEGER NOT NULL DEFAULT 1"),
     # Adresse de notification facultative : confirmee (notify_email) ou en attente.
     ("users", "notify_email", "TEXT"),
     ("users", "notify_email_pending", "TEXT"),
@@ -130,7 +132,9 @@ def stats(mission: dict) -> dict:
     depuis la derniere visite du client (None si inconnue), 'questions': n}."""
     seen = db.fetchone("SELECT last_seen_at FROM users WHERE id=?", (mission["client_user_id"],))
     nq = db.fetchone("SELECT COUNT(*) AS n FROM mission_questions WHERE mission_id=?", (mission["id"],))
+    acc = db.fetchone("SELECT COUNT(*) AS n FROM bids WHERE mission_id=? AND status='accepted'", (mission["id"],))
     return {
+        "accepted": acc["n"] if acc else 0,
         "pilots": len(participants(mission["id"])),
         "client_seen_days": days_since(seen["last_seen_at"] if seen else None),
         "questions": nq["n"] if nq else 0,
@@ -366,14 +370,21 @@ def notify_address(user: Optional[dict]) -> str:
 # Details de vol
 # ---------------------------------------------------------------------------
 
+PILOTS_NEEDED_MAX = 20
+
+
 def set_details(mission_id: int, *, flight_requirements: str = "", drone_provider: str = "",
-                travel_paid_by: str = "") -> None:
+                travel_paid_by: str = "", pilots_needed=1) -> None:
     """Exigences de vol (texte libre), qui fournit le drone, qui paie le
     deplacement. Une valeur hors liste est ignoree (NULL)."""
+    try:
+        needed = min(PILOTS_NEEDED_MAX, max(1, int(pilots_needed or 1)))
+    except (TypeError, ValueError):
+        needed = 1
     db.execute(
-        "UPDATE missions SET flight_requirements=?, drone_provider=?, travel_paid_by=? WHERE id=?",
+        "UPDATE missions SET flight_requirements=?, drone_provider=?, travel_paid_by=?, pilots_needed=? WHERE id=?",
         ((flight_requirements or "").strip()[:2000] or None,
          drone_provider if drone_provider in DRONE_PROVIDERS else None,
          travel_paid_by if travel_paid_by in TRAVEL_PAYERS else None,
-         mission_id),
+         needed, mission_id),
     )

@@ -449,7 +449,7 @@
     <input type="hidden" name="peer_id" value="{{ peer_id }}">
     <textarea name="body" rows="2" placeholder="{{ t('bk.message_placeholder') }}"></textarea>
     <label class="small">📎 {{ t('bk.attach_label') }}
-      <input type="file" name="attachment" accept="image/*,.pdf,.kml,.kmz,.geojson,.gpx{% if funded %},.dxf,.dwg,.zip,.docx,.xlsx,.csv,.txt{% endif %}">
+      <input type="file" name="attachment" accept="image/*,.heic,.heif,.pdf,.kml,.kmz,.geojson,.gpx{% if funded %},.dxf,.dwg,.zip,.docx,.xlsx,.csv,.txt{% endif %}">
     </label>
     <button class="cta" type="submit">{{ t('bk.send') }}</button>
   </form>

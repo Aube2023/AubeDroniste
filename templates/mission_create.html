@@ -186,6 +186,10 @@
           </select>
         </label>
       </div>
+      <label>{{ t('suivi.pilots_needed') }}
+        <input name="pilots_needed" type="number" min="1" max="20" step="1" value="{{ form.get('pilots_needed', 1) }}" style="max-width: 120px;">
+        <small class="muted">{{ t('suivi.pilots_needed_hint') }}</small>
+      </label>
       <label>{{ t('suivi.flight_requirements') }}
         <textarea name="flight_requirements" rows="3" maxlength="2000" placeholder="{{ t('suivi.flight_requirements_ph') }}">{{ form.get('flight_requirements','') }}</textarea>
       </label>

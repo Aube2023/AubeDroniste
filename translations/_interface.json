@@ -33341,5 +33341,35 @@
   "fr": "Confirmer l'adresse",
   "en": "Confirm the address",
   "es": "Confirmar la dirección"
+ },
+ "version.label": {
+  "fr": "Version {v}",
+  "en": "Version {v}",
+  "es": "Versión {v}"
+ },
+ "version.updated": {
+  "fr": "mise à jour le {date}",
+  "en": "updated on {date}",
+  "es": "actualizada el {date}"
+ },
+ "suivi.pilots_needed": {
+  "fr": "Nombre de pilotes recherchés",
+  "en": "Number of pilots needed",
+  "es": "Número de pilotos buscados"
+ },
+ "suivi.pilots_needed_hint": {
+  "fr": "Plus d'un pilote ? La mission reste ouverte jusqu'à ce que vous ayez accepté le nombre voulu.",
+  "en": "More than one pilot? The mission stays open until you have accepted that many.",
+  "es": "¿Más de un piloto? La misión sigue abierta hasta que acepte el número indicado."
+ },
+ "suivi.pilots_needed_badge": {
+  "fr": "{n} pilotes recherchés · {k} retenu(s)",
+  "en": "{n} pilots needed · {k} chosen",
+  "es": "{n} pilotos buscados · {k} elegido(s)"
+ },
+ "suivi.pilots_needed_tag": {
+  "fr": "{n} pilotes",
+  "en": "{n} pilots",
+  "es": "{n} pilotos"
  }
 }

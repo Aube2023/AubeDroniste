@@ -746,6 +746,7 @@ def _pilot_payout_context() -> dict:
 def _inject_helpers():
     from i18n import status_label
     return {
+        "site_version": content.VERSION,
         "mission_label": _mission_label,
         "profile_kinds": PROFILE_KINDS,
         "kind_label": lambda c, short=False: i18n.t(
@@ -1691,7 +1692,7 @@ def updates():
     """Ce qui a change pour les pilotes et les clients, mois par mois. Le
     contenu vit dans content.py (fr, en, es) ; jamais de cuisine interne."""
     lang = getattr(g, "lang", i18n.DEFAULT)
-    return render_template("updates.html", releases=content.updates(lang),
+    return render_template("updates.html", releases=content.updates(lang), version_date=content.VERSION_DATE,
                            seo=seo.updates_page(lang))
 
 
@@ -3137,7 +3138,7 @@ def pilot_edit():
     return render_template(
         "pilot_edit.html",
         profile=profile,
-        max_cover_mb=PHOTO_INPUT_MB,
+        max_cover_mb=PHOTO_INPUT_MB, photo_accept=PHOTO_ACCEPT,
         preset_covers=[(n, presets.cover_path(n)) for n in presets.COVERS],
         my_avatars=services.photo_history(user["id"], "avatar"),
         my_covers=services.photo_history(user["id"], "cover"),
@@ -3842,7 +3843,9 @@ def pilot_delete_drone(drone_id):
 # pilotes abandonnaient sans photo. On accepte donc jusqu'à PHOTO_INPUT_MB,
 # on redresse, on réduit (côté le plus long PHOTO_MAX_SIDE) et on enregistre
 # en JPEG (PNG si l'image a de la transparence, pour les logos).
-PHOTO_INPUT_MB = 25
+# 2026-12-21 : 50 Mo (photos de drone et d'appareil reflex). Ce qui est garde
+# sur le disque reste petit : l'image est reduite puis recompressee.
+PHOTO_INPUT_MB = 50
 PHOTO_MAX_SIDE = {"avatar": 1200, "cover": 2400}
 try:  # photos HEIC/HEIF (iPhone, certains Android) si la bibliothèque est là
     import pillow_heif  # type: ignore
@@ -3850,18 +3853,25 @@ try:  # photos HEIC/HEIF (iPhone, certains Android) si la bibliothèque est là
     PHOTO_EXT = set(ALLOWED_AVATAR_EXT) | {"heic", "heif"}
 except Exception:  # noqa: BLE001
     PHOTO_EXT = set(ALLOWED_AVATAR_EXT)
+# Types offerts par le selecteur de fichiers (sans HEIC, le Mac grise les photos d'iPhone).
+PHOTO_ACCEPT = ",".join(["image/jpeg", "image/png", "image/webp"]
+                        + (["image/heic", "image/heif", ".heic", ".heif"] if "heic" in PHOTO_EXT else []))
 
 
 def _store_photo(f, kind: str, user_id: int):
     """Enregistre la photo `f` (FileStorage) et renvoie (chemin relatif, None)
     ou (None, code d'erreur : 'format' | 'size')."""
     ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
-    if ext not in PHOTO_EXT:
-        return None, "format"
     f.stream.seek(0, os.SEEK_END)
     size = f.stream.tell()
     f.stream.seek(0)
+    # Refus notes dans le journal : avant le 2026-12-21 ils ne laissaient aucune
+    # trace et on ne savait pas pourquoi un pilote n'arrivait pas a mettre sa photo.
+    if ext not in PHOTO_EXT:
+        log.warning("photo %s refusee pour u%s : format .%s (%d Ko)", kind, user_id, ext, size // 1024)
+        return None, "format"
     if size > PHOTO_INPUT_MB * 1024 * 1024:
+        log.warning("photo %s refusee pour u%s : trop lourde (%d Mo)", kind, user_id, size // (1024 * 1024))
         return None, "size"
     stamp = int(time.time())
     try:
@@ -4453,7 +4463,8 @@ def mission_create():
             mission_id,
             flight_requirements=request.form.get("flight_requirements") or "",
             drone_provider=request.form.get("drone_provider") or "",
-            travel_paid_by=request.form.get("travel_paid_by") or "")
+            travel_paid_by=request.form.get("travel_paid_by") or "",
+            pilots_needed=request.form.get("pilots_needed") or 1)
         # Pilote vise : courriel de demande directe, comme promis sur le
         # formulaire. Diffusion aux pilotes du rayon seulement si la mission
         # est ouverte (pas de pilote vise, ou client qui a choisi d'ouvrir).
@@ -4694,7 +4705,7 @@ def bid_accept(mission_id, bid_id):
     # Les autres pilotes qui avaient repondu savent que la mission est pourvue.
     _bk = db.fetchone("SELECT pilot_user_id FROM bookings WHERE id=?", (booking_id,))
     _m = db.fetchone("SELECT * FROM missions WHERE id=?", (mission_id,))
-    if _bk and _m:
+    if _bk and _m and _m["status"] != "open":   # equipe complete (plusieurs pilotes : apres le dernier)
         _notify_mission_closed(dict(_m), reason="found", skip_pilot_id=_bk["pilot_user_id"])
     flash(i18n.t("fl.bid_accepted", getattr(g, "lang", i18n.DEFAULT)), "success")
     return redirect(url_for("booking_detail", booking_id=booking_id))
@@ -5266,9 +5277,15 @@ def messages_thread(mission_id, peer_id):
 # Pieces jointes de la messagerie : privees (hors /media), servies seulement
 # aux deux personnes du fil. Avant paiement, photos et PDF seulement.
 _MSG_ATT_MAX_MB = 25
-_MSG_ATT_EXT = {"jpg", "jpeg", "png", "webp", "heic", "pdf", "kml", "kmz", "geojson", "gpx",
+_MSG_ATT_EXT = {"jpg", "jpeg", "png", "webp", "heic", "heif", "pdf", "kml", "kmz", "geojson", "gpx",
                 "dxf", "dwg", "zip", "docx", "xlsx", "csv", "txt"}
-_MSG_ATT_EXT_PREPAY = {"jpg", "jpeg", "png", "webp", "heic", "pdf", "kml", "kmz", "geojson", "gpx"}
+_MSG_ATT_EXT_PREPAY = {"jpg", "jpeg", "png", "webp", "heic", "heif", "pdf", "kml", "kmz", "geojson", "gpx"}
+# Photos (2026-12-21) : jusqu'a 50 Mo comme les photos de profil, puis reduites
+# (cote le plus long 2560 px, JPEG) : lisibles partout, HEIC d'iPhone compris,
+# et le disque ne garde que quelques centaines de Ko.
+_MSG_IMG_EXT = {"jpg", "jpeg", "png", "webp", "heic", "heif"}
+_MSG_IMG_MAX_MB = 50
+_MSG_IMG_SIDE = 2560
 
 
 def _save_message_attachment(user_id, f, funded):
@@ -5284,12 +5301,38 @@ def _save_message_attachment(user_id, f, funded):
     f.stream.seek(0, os.SEEK_END)
     size = f.stream.tell()
     f.stream.seek(0)
-    if size > _MSG_ATT_MAX_MB * 1024 * 1024:
-        return None, i18n.t("fl.attachment_too_big", getattr(g, "lang", i18n.DEFAULT), mb=_MSG_ATT_MAX_MB)
+    is_img = ext in _MSG_IMG_EXT
+    limit = _MSG_IMG_MAX_MB if is_img else _MSG_ATT_MAX_MB
+    if size > limit * 1024 * 1024:
+        log.warning("piece jointe refusee pour u%s : .%s de %d Mo", user_id, ext, size // (1024 * 1024))
+        return None, i18n.t("fl.attachment_too_big", getattr(g, "lang", i18n.DEFAULT), mb=limit)
     safe_base = "".join(c for c in f.filename if c.isalnum() or c in "._-")[:80] or "fichier"
     folder = f"msg_u{user_id}"
     os.makedirs(os.path.join(UPLOAD_DIR, folder), exist_ok=True)
     stored = f"{folder}/{int(time.time())}_{secrets.token_hex(4)}_{safe_base}"
+    if is_img:
+        try:
+            from PIL import Image, ImageOps
+            with Image.open(f.stream) as im:
+                im = ImageOps.exif_transpose(im)
+                im.thumbnail((_MSG_IMG_SIDE, _MSG_IMG_SIDE))
+                alpha = im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info)
+                stored = stored.rsplit(".", 1)[0] + (".png" if alpha else ".jpg")
+                out = os.path.join(UPLOAD_DIR, stored)
+                if alpha:
+                    im.convert("RGBA").save(out, "PNG", optimize=True)
+                else:
+                    im.convert("RGB").save(out, "JPEG", quality=85, optimize=True, progressive=True)
+            name = f.filename[:200]
+            if not name.lower().endswith(stored[-4:]):
+                name = name.rsplit(".", 1)[0][:195] + stored[-4:]
+            return {"path": stored, "name": name, "mime": "image/png" if alpha else "image/jpeg",
+                    "size": os.path.getsize(out)}, None
+        except Exception:  # noqa: BLE001 - image illisible : gardee telle quelle si petite
+            log.warning("piece jointe image illisible pour u%s (.%s)", user_id, ext, exc_info=True)
+            f.stream.seek(0)
+            if size > _MSG_ATT_MAX_MB * 1024 * 1024:
+                return None, i18n.t("fl.attachment_too_big", getattr(g, "lang", i18n.DEFAULT), mb=_MSG_ATT_MAX_MB)
     f.save(os.path.join(UPLOAD_DIR, stored))
     return {"path": stored, "name": f.filename[:200], "mime": f.mimetype or "application/octet-stream",
             "size": size}, None

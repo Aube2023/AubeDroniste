@@ -92,8 +92,48 @@ def faq_categories(lang: str = "fr") -> list:
 
 UPDATES_LANGS = ("fr", "en", "es")
 
+# Version du site affichee dans le pied de page et en tete de /nouveautes :
+# la date de la derniere mise a jour visible. A changer avec chaque nouvelle
+# entree ci-dessous.
+VERSION = "2026.12.21"
+VERSION_DATE = "2026-12-21"
+
 _UPDATES = [
     ("2026-12", {"fr": "Décembre 2026", "en": "December 2026", "es": "Diciembre de 2026"}, [
+        {"fr": "Le client peut fermer sa mission d'un clic : « J'ai trouvé mon pilote » ou « Annuler ». Les pilotes "
+               "qui avaient répondu sont prévenus, et plus personne ne peut lui écrire ni lui envoyer de devis pour "
+               "cette mission. Il peut la rouvrir à tout moment.",
+         "en": "Clients can close their mission in one click: \"I found my pilot\" or \"Cancel\". The pilots who "
+               "responded are notified, and no one can write or send a quote for that mission anymore. It can be "
+               "reopened at any time.",
+         "es": "El cliente puede cerrar su misión con un clic: «Encontré a mi piloto» o «Cancelar». Se avisa a los "
+               "pilotos que respondieron y ya nadie puede escribirle ni enviarle presupuestos para esa misión. "
+               "Puede reabrirla cuando quiera."},
+        {"fr": "Une mission peut chercher plusieurs pilotes : le client indique combien, et la mission reste ouverte "
+               "jusqu'à ce que l'équipe soit complète.",
+         "en": "A mission can look for several pilots: the client says how many, and the mission stays open until "
+               "the team is complete.",
+         "es": "Una misión puede buscar varios pilotos: el cliente indica cuántos y la misión sigue abierta hasta "
+               "completar el equipo."},
+        {"fr": "Questions publiques sur chaque mission : un pilote pose sa question, le client répond une fois pour "
+               "tout le monde. La page montre aussi quand le client est venu pour la dernière fois et combien de "
+               "pilotes ont répondu.",
+         "en": "Public questions on every mission: a pilot asks, the client answers once for everyone. The page also "
+               "shows when the client last visited and how many pilots responded.",
+         "es": "Preguntas públicas en cada misión: un piloto pregunta y el cliente responde una sola vez para todos. "
+               "La página muestra también cuándo vino el cliente por última vez y cuántos pilotos respondieron."},
+        {"fr": "Nouveaux détails sur la mission : qui fournit le drone, qui paie le déplacement et les exigences de "
+               "vol. Un client qui laisse des pilotes sans réponse reçoit un rappel.",
+         "en": "New mission details: who provides the drone, who pays for travel and the flight requirements. A client "
+               "who leaves pilots without an answer gets a reminder.",
+         "es": "Nuevos detalles de la misión: quién aporta el dron, quién paga el desplazamiento y los requisitos de "
+               "vuelo. El cliente que deja pilotos sin respuesta recibe un recordatorio."},
+        {"fr": "Photos de profil et de couverture : jusqu'à 50 Mo, et les photos HEIC des iPhone sont acceptées. "
+               "Les avis peuvent aussi partir à une autre adresse courriel que celle du compte (Paramètres).",
+         "en": "Profile and cover photos: up to 50 MB, and iPhone HEIC photos are accepted. Notifications can also go "
+               "to another email address than the account's (Settings).",
+         "es": "Fotos de perfil y de portada: hasta 50 MB, y se aceptan las fotos HEIC de iPhone. Los avisos también "
+               "pueden ir a otra dirección de correo distinta de la de la cuenta (Ajustes)."},
         {"fr": "Vingt nouvelles langues : serbe, malais, catalan, albanais, macédonien, islandais, afrikaans, "
                "géorgien, kazakh, télougou, marathi, pendjabi, tadjik, ouzbek, kirghize, turkmène, pachto, azéri, "
                "mongol et arménien. Le site se lit maintenant en 64 langues.",

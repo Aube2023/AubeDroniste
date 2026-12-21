@@ -250,7 +250,7 @@
     </div>
     <div class="dim">{{ now().year }}, {{ t('footer.cities') }}</div>
     <address class="dim footer-address" style="font-style: normal;">{{ t('footer.address', address=company_name ~ ', ' ~ company_address) }}</address>
-    <div class="dim">🚁 {{ '{:,}'.format(site_visits).replace(',', ' ') }} {{ t('footer.visits') }}</div>
+    <div class="dim">🚁 {{ '{:,}'.format(site_visits).replace(',', ' ') }} {{ t('footer.visits') }} · <a class="footer-version" href="{{ url_for('updates') }}">{{ t('version.label', v=site_version) }}</a></div>
   </div>
 </footer>
 

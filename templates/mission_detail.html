@@ -40,6 +40,7 @@
     {% if mission.requires_insurance %}<li>{{ t('md.insurance_required') }}</li>{% endif %}
     {% if mission.requires_capabilities %}{% for c in mission.requires_capabilities.split(',') if c.strip() %}<li>{{ cap_label(c.strip()) }}</li>{% endfor %}{% endif %}
     {% if mission.requires_certifications %}{% for c in mission.requires_certifications.split(',') if c.strip() %}<li>{{ auth_label(c.strip()) }}</li>{% endfor %}{% endif %}
+    {% if (mission.pilots_needed or 1) > 1 %}<li><strong>{{ t('suivi.pilots_needed_badge', n=mission.pilots_needed, k=suivi.accepted) }}</strong></li>{% endif %}
     {% if mission.drone_provider %}<li>{{ t('suivi.drone_' ~ mission.drone_provider) }}</li>{% endif %}
     {% if mission.travel_paid_by %}<li>{{ t('suivi.travel_' ~ mission.travel_paid_by) }}</li>{% endif %}
   </ul>

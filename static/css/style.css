@@ -3771,3 +3771,7 @@ html[data-fx="off"] .map-mascotte { display: none; }
 .net-filters button{padding:7px 14px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:600 .85rem/1 var(--sans);cursor:pointer}
 .net-filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .net-filters .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;vertical-align:0}
+
+/* Version du site (pied de page, tete de /nouveautes), 2026-12-21 */
+.footer-version { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.version-badge { display: inline-block; margin-top: 10px; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 999px; font-size: .9rem; }

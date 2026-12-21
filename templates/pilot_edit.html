@@ -61,7 +61,7 @@
     <h3 class="photo-group-title">{{ t('preset.add_photo') }}</h3>
     <form method="post" action="{{ url_for('pilot_upload_avatar') }}" enctype="multipart/form-data" {{ upload_attrs() }}>
       {{ csrf_input() }}
-      {{ dropzone('avatar', accept='image/jpeg,image/png,image/webp', hint=t('tpl.photo_locale_jpg_png_webp_max')) }}
+      {{ dropzone('avatar', accept=photo_accept, hint=t('tpl.photo_locale_jpg_png_webp_max')) }}
       <button class="ghost" type="submit">{{ t('tpl.televerser') }}</button>
     </form>
   </div>
@@ -89,7 +89,7 @@
     <h3 class="photo-group-title">{{ t('preset.add_photo') }}</h3>
     <form method="post" action="{{ url_for('pilot_upload_cover') }}" enctype="multipart/form-data" {{ upload_attrs() }}>
       {{ csrf_input() }}
-      {{ dropzone('cover', accept='image/jpeg,image/png,image/webp', hint=t('tpl.couverture_format', mb=max_cover_mb)) }}
+      {{ dropzone('cover', accept=photo_accept, hint=t('tpl.couverture_format', mb=max_cover_mb)) }}
       <button class="ghost" type="submit">{{ t('tpl.televerser') }}</button>
     </form>
   </div>

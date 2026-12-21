@@ -16,6 +16,7 @@ reportlab>=4.0
 
 # Miniatures WebP des photos de /media (thumbs.py) ; deja tire par reportlab
 Pillow>=10.0
+pillow-heif>=0.18     # photos HEIC/HEIF des iPhone (profil, couverture)
 
 # Production-only (decommenter / installer separement)
 # gunicorn>=21.0

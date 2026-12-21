@@ -178,6 +178,7 @@ CREATE TABLE IF NOT EXISTS missions (
     flight_requirements TEXT,                     -- exigences de vol (texte libre)
     drone_provider  TEXT,                         -- 'pilot' | 'client' | NULL
     travel_paid_by  TEXT,                         -- 'client' | 'pilot' | 'included' | NULL
+    pilots_needed   INTEGER NOT NULL DEFAULT 1,   -- nombre de pilotes recherches
     created_at      TEXT NOT NULL DEFAULT (datetime('now')),
     updated_at      TEXT NOT NULL DEFAULT (datetime('now'))
 );

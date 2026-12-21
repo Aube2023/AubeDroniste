@@ -2644,11 +2644,18 @@ def accept_bid(mission_id: int, bid_id: int, client_user_id: int, lang: str = "f
     # Tout-ou-rien : verrou conditionnel + creation booking + cloture des
     # autres devis dans UNE transaction. Si le verrou echoue (rowcount=0),
     # une autre acceptation a deja eu lieu -> rollback complet + ValueError.
+    # Plusieurs pilotes recherches (missions.pilots_needed, 2026-12-21) : la
+    # mission reste ouverte tant qu'il manque des pilotes ; les autres devis
+    # restent en attente jusqu'au dernier pilote retenu.
+    needed = max(1, int(mission["pilots_needed"] or 1)) if "pilots_needed" in mission.keys() else 1
     with db.transaction():
+        accepted_before = db.fetchone(
+            "SELECT COUNT(*) AS n FROM bids WHERE mission_id=? AND status='accepted'", (mission_id,))["n"]
+        full = accepted_before + 1 >= needed
         cur_lock = db.execute(
-            "UPDATE missions SET status='assigned', updated_at=datetime('now') "
+            "UPDATE missions SET status=?, updated_at=datetime('now') "
             "WHERE id=? AND client_user_id=? AND status='open'",
-            (mission_id, client_user_id), commit=False,
+            ("assigned" if full else "open", mission_id, client_user_id), commit=False,
         )
         if cur_lock.rowcount == 0:
             raise ValueError("mission deja attribuee (race detectee)")
@@ -2667,10 +2674,11 @@ def accept_bid(mission_id: int, bid_id: int, client_user_id: int, lang: str = "f
         booking_id = cur.lastrowid
         db.execute("UPDATE bids SET status='accepted' WHERE id=?", (bid_id,),
                    commit=False)
-        db.execute(
-            "UPDATE bids SET status='rejected' WHERE mission_id=? AND id<>?",
-            (mission_id, bid_id), commit=False,
-        )
+        if full:
+            db.execute(
+                "UPDATE bids SET status='rejected' WHERE mission_id=? AND id<>? AND status='pending'",
+                (mission_id, bid_id), commit=False,
+            )
         db.execute(
             "INSERT INTO audit_log (user_id, action, target, payload) "
             "VALUES (?, 'accept_bid', ?, ?)",

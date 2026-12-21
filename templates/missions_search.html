@@ -67,6 +67,7 @@
     <div class="header">
       <span class="tag">{{ mission_label(m.mission_type) }}</span>
       {% if m.is_urgent %}<span class="tag tag-urgent">⚡ {{ t('common.urgent') }}</span>{% endif %}
+      {% if (m.pilots_needed or 1) > 1 %}<span class="tag">{{ t('suivi.pilots_needed_tag', n=m.pilots_needed) }}</span>{% endif %}
       {% if m.distance_km is not none %}<span class="tag distance-chip">≈ {{ m.distance_km|round|int }} km</span>{% endif %}
     </div>
     <h3><a href="{{ url_for('mission_detail', mission_id=m.id) }}"><span lang="{{ m.title_tr.lang }}" dir="auto">{{ m.title_tr.text }}</span></a></h3>

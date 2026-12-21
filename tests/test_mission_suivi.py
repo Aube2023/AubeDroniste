@@ -204,3 +204,36 @@ def test_details_de_vol(auth_client, app_ctx, client_user):
     html = c.get(f"/missions/{m['id']}").data.decode()
     assert "Drone fourni par le pilote" in html and "Déplacement compris dans le prix" in html
     assert "près d&#39;un héliport" in html or "près d'un héliport" in html
+
+
+def test_plusieurs_pilotes(auth_client, app_ctx, client_user, make_user, monkeypatch, sent):
+    """Mission qui cherche 2 pilotes : elle reste ouverte après le 1er devis
+    accepté, les autres devis restent en attente, puis elle se ferme au 2e."""
+    import db
+    import mission_suivi
+    import services
+    mid = services.create_mission(client_user["id"], title="Relevé de deux sites", description="Deux parcs en même temps",
+                                  mission_type="immobilier", country="France", city="Paris")
+    mission_suivi.set_details(mid, pilots_needed=2)
+    bids = []
+    for i in range(3):
+        p = make_user(f"equipe{i}", role="both")
+        services.set_pilot_stripe_account(p["id"], f"acct_fake_eq{p['id']}", charges_enabled=True, payouts_enabled=True)
+        bids.append(services.place_bid(mid, p["id"], price=800, description="Relevé complet avec livrables et rapport"))
+    services.accept_bid(mid, bids[0], client_user["id"])
+    assert db.fetchone("SELECT status FROM missions WHERE id=?", (mid,))["status"] == "open"
+    assert [r["status"] for r in db.fetchall("SELECT status FROM bids WHERE mission_id=? ORDER BY id", (mid,))] == \
+        ["accepted", "pending", "pending"]
+    html = auth_client(client_user["id"]).get(f"/missions/{mid}").data.decode()
+    assert "2 pilotes recherchés · 1 retenu(s)" in html
+    services.accept_bid(mid, bids[1], client_user["id"])
+    assert db.fetchone("SELECT status FROM missions WHERE id=?", (mid,))["status"] == "assigned"
+    assert [r["status"] for r in db.fetchall("SELECT status FROM bids WHERE mission_id=? ORDER BY id", (mid,))] == \
+        ["accepted", "accepted", "rejected"]
+
+
+def test_version_affichee(client):
+    import content
+    html = client.get("/nouveautes").data.decode()
+    assert f"Version {content.VERSION}" in html and "plusieurs pilotes" in html
+    assert f"Version {content.VERSION}" in client.get("/").data.decode()
