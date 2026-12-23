@@ -95,11 +95,20 @@ UPDATES_LANGS = ("fr", "en", "es")
 # Version du site affichee dans le pied de page et en tete de /nouveautes :
 # la date de la derniere mise a jour visible. A changer avec chaque nouvelle
 # entree ci-dessous.
-VERSION = "2026.12.21.2"
-VERSION_DATE = "2026-12-21"
+VERSION = "2026.12.23"
+VERSION_DATE = "2026-12-23"
 
 _UPDATES = [
     ("2026-12", {"fr": "Décembre 2026", "en": "December 2026", "es": "Diciembre de 2026"}, [
+        {"fr": "Comparer des pilotes : touchez « Comparer » sur les cartes, puis voyez jusqu'à quatre pilotes côte à "
+               "côte (brevets et assurance vérifiés ou seulement déclarés, avis, tarifs, matériel). Le lien se partage. "
+               "La liste des pilotes se trie aussi : vérifiés d'abord, meilleures notes ou connectés récemment.",
+         "en": "Compare pilots: tap \"Compare\" on the cards, then see up to four pilots side by side (certificates and "
+               "insurance verified or only declared, reviews, rates, equipment). The link can be shared. The pilot list "
+               "can also be sorted: verified first, top rated or recently active.",
+         "es": "Comparar pilotos: toque «Comparar» en las tarjetas y vea hasta cuatro pilotos lado a lado (licencias y "
+               "seguro verificados o solo declarados, opiniones, tarifas, equipo). El enlace se puede compartir. La "
+               "lista de pilotos también se ordena: verificados primero, mejor valorados o conectados recientemente."},
         {"fr": "Ajouter des photos à ses réalisations va plus vite : les photos sont allégées avant l'envoi, ce qui "
                "passe même sur une connexion lente. Si un fichier est refusé, le message donne son nom, son poids, "
                "la raison exacte (format, taille, image abîmée, connexion coupée) et quoi faire.",

@@ -297,6 +297,8 @@
 <script src="{{ url_for('static', filename='js/upload.js') }}" defer></script>
 <script src="{{ url_for('static', filename='js/phone.js') }}"></script>
 <script src="{{ url_for('static', filename='js/mascotte.js') }}" defer></script>
+<span id="compare-cfg" hidden data-url="{{ url_for('pilots_compare') }}" data-page="{{ '1' if request.endpoint == 'pilots_compare' else '' }}" data-title="{{ t('cmp.title') }}" data-add="{{ t('cmp.add') }}" data-max="{{ t('cmp.max') }}" data-remove="{{ t('plus.remove') }}"></span>
+<script src="{{ static_v('js/compare.js') }}" defer></script>
 {% if animations_enabled %}<script src="{{ url_for('static', filename='js/card-fx.js') }}" defer></script><script src="{{ url_for('static', filename='js/card-drone.js') }}" defer></script>{% endif %}
 <script nonce="{{ csp_nonce }}">
   // PWA : offline de secours + cache statiques (voir static/sw.js).

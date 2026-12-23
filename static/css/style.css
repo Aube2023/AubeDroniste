@@ -3775,3 +3775,55 @@ html[data-fx="off"] .map-mascotte { display: none; }
 /* Version du site (pied de page, tete de /nouveautes), 2026-12-21 */
 .footer-version { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .version-badge { display: inline-block; margin-top: 10px; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 999px; font-size: .9rem; }
+
+/* ============ Comparer des pilotes + tri de l'annuaire (2026-12-23) ============ */
+.cmp-btn {
+  position: relative; z-index: 2; cursor: pointer;
+  padding: 7px 10px; border: 1px solid var(--rule); border-radius: 999px;
+  background: var(--paper); color: var(--ink-soft); font: 600 12px/1 var(--sans);
+}
+.cmp-btn:hover, .cmp-btn.on { border-color: var(--amber); color: var(--amber); }
+.pilot-card .foot { gap: 8px; }
+.cmp-bar {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 59;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 14px; background: var(--paper); border-top: 1px solid var(--rule);
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, .14);
+}
+.cmp-bar[hidden] { display: none; }
+.cmp-bar .cta { margin: 0; }
+.cmp-chip {
+  max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer;
+  padding: 8px 12px; border: 1px solid var(--rule); border-radius: 999px;
+  background: var(--paper-2); color: var(--ink); font: 500 13px/1 var(--sans);
+}
+.has-cmp-bar body { padding-bottom: 72px; }
+.cmp-live {
+  position: fixed; inset-inline: 0; bottom: 130px; z-index: 61; margin: auto; width: fit-content; max-width: 90vw;
+  padding: 10px 16px; border-radius: 10px; background: var(--ink); color: var(--paper); opacity: 0; pointer-events: none;
+}
+.cmp-live.show { opacity: 1; }
+.cmp-scroll { overflow-x: auto; margin: 14px 0; border: 1px solid var(--rule); border-radius: 14px; }
+.cmp-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+.cmp-table th, .cmp-table td {
+  padding: 12px 14px; text-align: start; vertical-align: top; min-width: 170px;
+  border-bottom: 1px solid var(--rule-soft); background: var(--paper); color: var(--ink);
+}
+.cmp-table tr > :first-child {
+  position: sticky; inset-inline-start: 0; z-index: 1; min-width: 130px; max-width: 170px;
+  background: var(--paper-2); color: var(--ink-soft); font-weight: 600;
+}
+.cmp-table tbody tr:last-child > * { border-bottom: 0; }
+.cmp-name { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 700; }
+.cmp-name img { border-radius: 50%; object-fit: cover; flex: none; }
+.cmp-remove { display: block; margin-top: 8px; font-size: 12px; font-weight: 500; color: var(--ink-dim); }
+.cmp-ok { color: var(--teal); font-weight: 600; }
+.cmp:has(.cmp-diff:checked) .cmp-same { display: none; }
+@media (max-width: 760px) {
+  .cmp-bar { bottom: calc(60px + env(safe-area-inset-bottom)); padding: 8px 10px 14px; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; }
+  .cmp-bar .cta { order: -1; flex: none; }
+  .cmp-chip { flex: none; }
+  .cmp-chip { max-width: 120px; }
+  .cmp-table th, .cmp-table td { min-width: 150px; padding: 10px; }
+  .cmp-table tr > :first-child { min-width: 104px; max-width: 104px; font-size: 12px; overflow-wrap: anywhere; }
+}

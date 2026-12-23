@@ -1671,13 +1671,61 @@ def _specialty_list(codes: Optional[str]) -> list:
     return sorted(found, key=_MISSION_ORDER.__getitem__)
 
 
+# Tris proposes dans l'annuaire. Pas de tri par prix : les tarifs sont dans des
+# devises differentes, l'ordre serait faux. Python trie de facon stable : a
+# egalite, l'ordre habituel (distance, sinon numero de profil) est garde.
+PILOT_SORTS = {
+    "trust": lambda p: -(2 * bool(p["is_verified"] or p["certs_verified"]) + bool(p["insured_verified"])),
+    "rating": lambda p: (-p["rating"]["avg"], -p["rating"]["count"]),
+    "active": lambda p: {"today": 0, "week": 1, "month": 2, "older": 3}.get(activity_bucket(p["last_seen_at"]), 4),
+}
+
+
+def compare_pilots(ids: list) -> tuple:
+    """(pilotes, lignes identiques) pour /pilotes/comparer. Des faits publics de
+    la fiche ; « verifie » et « declare » restent toujours distincts."""
+    pilots = []
+    for uid in ids:
+        p = get_pilot_profile(uid)
+        if not p or p.get("deleted_at") or p.get("role") not in ("pilot", "both"):
+            continue
+        ins = insurance_state(p)
+        certs = {}
+        for c in p["certifications"]:
+            if c.get("is_expired"):
+                continue
+            certs[c["authority"]] = certs.get(c["authority"], False) or bool(c.get("is_verified"))
+        p.update(
+            kind=p.get("kind") or "pro",
+            active=activity_bucket(p.get("last_seen_at")),
+            completed=pilot_completed_count(uid),
+            insured="verified" if ins["is_valid"] else "declared" if ins["declared"] else "",
+            cert_facts=[{"authority": a, "ok": ok} for a, ok in sorted(certs.items(), key=lambda x: (not x[1], x[0]))],
+            specialties=_specialty_list(",".join(p["specialties"])),
+            fleet=[" ".join(x for x in (d.get("brand"), d.get("model")) if x) for d in p["drones"]][:6],
+            pays_online=pilot_payment_state(p) == "ok",
+        )
+        pilots.append(p)
+    facts = {
+        "place": lambda p: (p["country"], p["city"]), "available": lambda p: bool(p["is_available"]),
+        "active": lambda p: p["active"], "rating": lambda p: (p["rating"]["avg"], p["rating"]["count"]),
+        "completed": lambda p: p["completed"], "certs": lambda p: p["cert_facts"],
+        "insurance": lambda p: p["insured"], "rate": lambda p: p["hourly_rate"] and (p["hourly_rate"], p["p_currency"]),
+        "day": lambda p: p["daily_rate"] and (p["daily_rate"], p["p_currency"]),
+        "payment": lambda p: p["pays_online"], "specialties": lambda p: p["specialties"],
+        "fleet": lambda p: p["fleet"], "radius": lambda p: p["travel_radius_km"], "languages": lambda p: p["languages"],
+    }
+    same = {k for k, f in facts.items() if len(pilots) > 1 and all((f(p) or None) == (f(pilots[0]) or None) for p in pilots)}
+    return pilots, same
+
+
 def search_pilots(*, country: str = "", city: str = "", mission_type: str = "",
                   capability: str = "", text: str = "", lat: Optional[float] = None,
                   lng: Optional[float] = None, radius_km: int = DEFAULT_SEARCH_RADIUS_KM,
                   min_rating: float = 0, only_available: bool = True,
                   only_verified: bool = False, only_insured: bool = False,
                   authority: str = "", kind: str = "", deliverable: str = "",
-                  strict_radius: bool = False, limit: int = 50) -> list:
+                  strict_radius: bool = False, limit: int = 50, sort: str = "") -> list:
     """Annuaire pilotes.
 
     Filtres « confiance » (facon annuaire pro) :
@@ -1819,6 +1867,8 @@ def search_pilots(*, country: str = "", city: str = "", mission_type: str = "",
         enriched.append(r)
     if lat is not None and lng is not None:
         enriched.sort(key=lambda x: (x["distance_km"] is None, x["distance_km"] or 0, x.get("pilot_no") or 1e9))
+    if sort in PILOT_SORTS:
+        enriched.sort(key=PILOT_SORTS[sort])
     return enriched[:limit]
 
 

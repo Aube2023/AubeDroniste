@@ -261,7 +261,7 @@ _static_ver_cache: dict = {}
 # (donc absentes d'ici : une seule URL, pas d'alternates). Publier du francais
 # sous /ru/faq en le declarant russe tromperait les moteurs.
 LANG_ENDPOINTS = {
-    "index": None, "pilots_search": None, "pilot_detail": None,
+    "index": None, "pilots_search": None, "pilots_compare": None, "pilot_detail": None,
     "missions_search": None, "mission_detail": None, "schools": None, "gallery": None,
     "before_you_fly": None,
     "opportunities": None, "jobs": None,
@@ -1935,6 +1935,7 @@ def pilots_search():
         "city": request.args.get("city", "").strip(),
         "mission_type": request.args.get("mission_type", "").strip(),
         "kind": _profile_kind(request.args.get("kind")),
+        "sort": request.args.get("sort", "") if request.args.get("sort") in services.PILOT_SORTS else "",
         **_pilot_filters(),
     }
     pilots = services.search_pilots(
@@ -1951,6 +1952,26 @@ def pilots_search():
                             filtered=bool(request.args)),
         hub=_directory_hub(),
     )
+
+
+COMPARE_MAX = 4
+
+
+@app.route("/pilotes/comparer")
+def pilots_compare():
+    """Jusqu'a 4 pilotes cote a cote (?ids=3,8). Numeros inconnus, comptes
+    supprimes et doublons sont ignores : un vieux lien partage reste valide."""
+    ids = []
+    for raw in request.args.get("ids", "")[:200].split(","):
+        if raw.isascii() and raw.isdigit() and len(raw) < 10 and int(raw) not in ids:
+            ids.append(int(raw))
+    pilots, same_rows = services.compare_pilots(ids[:COMPARE_MAX])
+    kept = [p["id"] for p in pilots]
+    lang = getattr(g, "lang", i18n.DEFAULT)
+    return render_template(
+        "pilots_compare.html", pilots=pilots, same_rows=same_rows,
+        others={i: ",".join(str(k) for k in kept if k != i) for i in kept},
+        seo=seo.query_variant(seo.simple_page(lang, title_key="cmp.title", description_key="cmp.intro")))
 
 
 # ---------------------------------------------------------------------------

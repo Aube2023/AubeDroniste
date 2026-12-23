@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{# Comparer jusqu'a 4 pilotes cote a cote : des faits seulement, et la difference
+   entre ce qui est verifie par l'equipe et ce qui est declare. Aucun « score ». #}
+{% block content %}
+<div class="search-head centered">
+  <h1>{{ t('cmp.title') }}</h1>
+  <p class="lead muted">{{ t('cmp.intro') }}</p>
+</div>
+{% if not pilots %}
+<div class="empty-state">
+  <strong>{{ t('cmp.empty') }}</strong>
+  <div class="actions-row"><a href="{{ url_for('pilots_search') }}" class="cta">{{ t('tpl.trouver_un_pilote') }}</a></div>
+</div>
+{% else %}
+{% macro vide() %}<span class="muted">{{ t('suivi.not_specified') }}</span>{% endmacro %}
+{% macro row(key, label) %}
+<tr{% if key in same_rows %} class="cmp-same"{% endif %}>
+  <th scope="row">{{ label }}</th>
+  {% for p in pilots %}<td>{{ caller(p) }}</td>{% endfor %}
+</tr>
+{% endmacro %}
+<div class="cmp">
+  {% if pilots|length > 1 %}<label class="chip-check"><input type="checkbox" class="cmp-diff"> {{ t('cmp.diff') }}</label>{% endif %}
+  <div class="cmp-scroll" tabindex="0" role="region" aria-label="{{ t('cmp.title') }}">
+  <table class="cmp-table">
+    <thead><tr>
+      <td></td>
+      {% for p in pilots %}
+      <th scope="col">
+        <a href="{{ url_for('pilot_detail', user_id=p.id) }}" class="cmp-name">
+          {% if p.avatar_path %}<img src="{{ thumb(p.avatar_path, 160) }}" alt="" width="56" height="56" loading="lazy">{% endif %}
+          <span>{{ public_name(p) }}</span>
+        </a>
+        {% if p.is_verified %}<span class="badge verified">{{ t('tpl.verifie') }}</span>{% endif %}
+        <a class="cmp-remove" href="{{ url_for('pilots_compare', ids=others[p.id]) if others[p.id] else url_for('pilots_compare') }}" data-compare-remove="{{ p.id }}">✕ {{ t('plus.remove') }}</a>
+      </th>
+      {% endfor %}
+    </tr></thead>
+    <tbody>
+      {% call(p) row('place', t('tpl.localisation')) %}{{ country_flag(p.country) or '' }} {{ country_name(p.country) }}{% if p.city %} · {{ p.city }}{% endif %}{% endcall %}
+      {% call(p) row('available', t('tpl.disponible')) %}{% if p.is_available %}<span class="cmp-ok">✓ {{ t('tpl.disponible') }}</span>{% else %}{{ vide() }}{% endif %}{% endcall %}
+      {% call(p) row('active', t('cmp.active')) %}{% if p.active %}{{ t('trust.active_' ~ p.active) }}{% else %}{{ vide() }}{% endif %}{% endcall %}
+      {% call(p) row('rating', t('tpl.avis_des_clients')) %}{% if p.rating.count %}<strong>★ {{ '%.1f' % p.rating.avg }}</strong> · {{ p.rating.count }} {{ t('tpl.avis') }}{% else %}<span class="muted">{{ t('tpl.nouveau') }}</span>{% endif %}{% endcall %}
+      {% call(p) row('completed', t('cmp.missions')) %}{{ p.completed }}{% endcall %}
+      {% call(p) row('certs', t('tpl.brevets')) %}{% for c in p.cert_facts %}<div>{% if c.ok %}<span class="cmp-ok">✓ {{ auth_chip(c.authority) }}</span>{% else %}{{ auth_chip(c.authority) }} <small class="muted">({{ t('cmp.declared') }})</small>{% endif %}</div>{% else %}{{ vide() }}{% endfor %}{% endcall %}
+      {% call(p) row('insurance', t('partners.kind.insurance')) %}{% if p.insured == 'verified' %}<span class="cmp-ok">✓ {{ t('tpl.assurance_verifiee') }}</span>{% elif p.insured == 'declared' %}<span class="muted">{{ t('cmp.declared') }}</span>{% else %}{{ vide() }}{% endif %}{% endcall %}
+      {% call(p) row('rate', t('tpl.tarif_horaire')) %}{% if p.hourly_rate %}{{ p.hourly_rate|money }} {{ p.p_currency }}/h{% else %}{{ t('tpl.sur_devis_2') }}{% endif %}{% endcall %}
+      {% call(p) row('day', t('tpl.tarif_journee')) %}{% if p.daily_rate %}{{ p.daily_rate|money }} {{ p.p_currency }}{% else %}{{ t('tpl.sur_devis_2') }}{% endif %}{% endcall %}
+      {% call(p) row('payment', t('bk.payment')) %}{% if p.pays_online %}<span class="cmp-ok">✓ {{ t('bk.secure_stripe') }}</span>{% else %}<span class="muted">{{ t('cmp.pay_no') }}</span>{% endif %}{% endcall %}
+      {% call(p) row('specialties', t('tpl.specialites')) %}{% for s in p.specialties %}<div>{{ mission_label(s) }}</div>{% else %}{{ vide() }}{% endfor %}{% endcall %}
+      {% call(p) row('fleet', t('plus.tab_fleet')) %}{% for d in p.fleet %}<div>{{ d }}</div>{% else %}{{ vide() }}{% endfor %}{% endcall %}
+      {% call(p) row('radius', t('tpl.rayon_de_deplacement_km')) %}{% if p.travel_radius_km %}{{ p.travel_radius_km }} km{% else %}{{ vide() }}{% endif %}{% endcall %}
+      {% call(p) row('languages', t('tpl.langues_parlees')) %}{% if p.languages %}{{ p.languages.replace(',', ' · ') }}{% else %}{{ vide() }}{% endif %}{% endcall %}
+      <tr class="cmp-actions"><td></td>
+        {% for p in pilots %}<td><a class="cta" href="{{ url_for('pilot_detail', user_id=p.id) if p.kind == 'shop' else url_for('pilot_message', user_id=p.id) }}">{{ t('contact.view_profile') if p.kind == 'shop' else t('contact.cta') }}</a></td>{% endfor %}
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small muted">{{ t('cmp.note') }}</p>
+  <div class="actions-row"><a href="{{ url_for('pilots_search') }}" class="ghost">{{ t('tpl.trouver_un_pilote') }}</a></div>
+</div>
+{% endif %}
+{% endblock %}
