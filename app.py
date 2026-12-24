@@ -406,29 +406,61 @@ def _in_app() -> bool:
 
 @app.after_request
 def _count_visit(resp):
-    # Compteur de visites public, SANS AUCUN COOKIE : on incremente a l'arrivee
-    # sur l'accueil (dans n'importe quelle langue). Rien n'est depose chez le
+    # Pages servies, SANS AUCUN COOKIE : robot, ou « non confirmee » tant que la
+    # page n'a pas renvoye son jeton (visit_beacon). Rien n'est depose chez le
     # visiteur, rien ne l'identifie.
     try:
         if not (request.method == "GET" and resp.status_code == 200
                 and "text/html" in resp.headers.get("Content-Type", "")):
             return resp
         bot = _is_bot()
-        if i18n.split_prefix(request.path)[1] == "/" and not bot:
-            services.bump_visits()
         # Provenance : pays resolu a la volee, jamais l'IP (voir geoip.py) ;
         # page vue et domaine d'origine (jamais le chemin du referent).
         if request.endpoint in LANG_ENDPOINTS:
             country = geoip.country_code(security.client_ip())
             services.bump_country_visit(country, is_bot=bot)
-            services.bump_page_visit(request.path, is_bot=bot, referrer=request.referrer,
-                                     own_host=request.host)
+            services.bump_page_visit(request.path, is_bot=bot)
             # Vues de fiche : comptees par /pilotes/<id>/vue, que la page
             # appelle elle-meme apres 2 s d'affichage (static/js/view-beacon.js).
             # Un collecteur qui imite Chrome sans executer la page n'y arrive pas.
     except Exception:
         pass
     return resp
+
+
+_VISIT_SALT = "page-visit-v1"
+_VISIT_MIN_SECONDS = 1
+
+
+def _visit_token():
+    """Jeton signe glisse dans chaque page publique : son chemin et le domaine
+    d'arrivee. La page le renvoie une fois affichee. None hors comptage."""
+    if request.method != "GET" or request.endpoint not in LANG_ENDPOINTS or _is_bot():
+        return None
+    from itsdangerous import URLSafeTimedSerializer
+    return URLSafeTimedSerializer(config.SECRET_KEY, salt=_VISIT_SALT).dumps(
+        {"p": request.path[:120], "r": services.referrer_host(request.referrer, request.host)})
+
+
+@app.route("/visite", methods=["POST"])
+@security.rate_limit(per_minute=60, per_hour=600)
+def visit_beacon():
+    """La page a ete affichee (static/js/visit-beacon.js) : elle compte comme
+    vue par un visiteur. Ni cookie, ni adresse, ni identifiant conserve."""
+    from itsdangerous import BadSignature, URLSafeTimedSerializer
+    try:
+        data, ts = URLSafeTimedSerializer(config.SECRET_KEY, salt=_VISIT_SALT).loads(
+            request.form.get("t") or "", max_age=6 * 3600, return_timestamp=True)
+    except BadSignature:                                  # expire compris
+        return ("", 204)
+    if bots.signal_reason(request.headers) or \
+            (datetime.now(timezone.utc) - ts).total_seconds() < _VISIT_MIN_SECONDS:
+        return ("", 204)
+    if services.confirm_visit(ts.strftime("%Y-%m-%d"), data["p"],
+                              geoip.country_code(security.client_ip()), data.get("r")) \
+            and i18n.split_prefix(data["p"])[1] == "/":
+        services.bump_visits()                            # compteur public : l'accueil
+    return ("", 204)
 
 
 def _visits_display() -> int:
@@ -460,6 +492,7 @@ def _inject_globals():
         "unread_messages": (services.unread_count(g.user["id"]) if getattr(g, "user", None) else 0),
         "feed_unread": (feed.unread_count(g.user["id"]) if getattr(g, "user", None) else 0),
         "site_visits": _visits_display(),
+        "visit_token": _visit_token,
         "mission_types": MISSION_TYPES,
         "drone_categories": [(c, _drone_label(c)) for c, _ in DRONE_CATEGORIES],
         "drone_capabilities": DRONE_CAPABILITIES,
@@ -2194,7 +2227,7 @@ def pilot_view_beacon(user_id):
             request.form.get("t") or "", max_age=1800, return_timestamp=True)
     except (BadSignature, SignatureExpired):
         return ("", 204)
-    if data.get("p") != user_id or _is_bot():
+    if data.get("p") != user_id or bots.signal_reason(request.headers):
         return ("", 204)
     age = (datetime.now(timezone.utc) - ts).total_seconds()
     me = getattr(g, "user", None)
@@ -3604,7 +3637,7 @@ def admin_visits():
     uniques : rien ne permet de les distinguer, et c'est voulu."""
     days = _to_int(request.args.get("jours"), 30) or 30
     days = min(max(days, 1), 365)
-    kind = "bot" if request.args.get("robots") == "1" else "human"
+    kind = {"1": "bot", "doute": "unsure"}.get(request.args.get("robots"), "human")
     lang = getattr(g, "lang", i18n.DEFAULT)
     rows = services.visits_by_country(days, kind=kind)
     for r in rows:
@@ -3625,6 +3658,7 @@ def admin_visits():
         country_name=lambda code: i18n.country_name(geoip.country_fr(code), lang),
         flag=geoip.flag,
         geoip_ok=geoip.available(),
+        confirmed_since=db.get_setting("visits_confirmed_since"),
         seo=_NOINDEX,
     )
 
@@ -3642,7 +3676,7 @@ def admin_visits_csv():
     w.writerow(["jour", "pays", "nom", "type", "pages_vues"])
     for r in services.visits_export_rows(days):
         w.writerow([r["day"], r["country"], geoip.country_fr(r["country"]) if r["country"] != "??" else "Non localisé",
-                    "visiteur" if r["kind"] == "human" else "robot", r["views"]])
+                    {"human": "visiteur", "unsure": "non confirme"}.get(r["kind"], "robot"), r["views"]])
     resp = make_response("\ufeff" + out.getvalue())          # BOM : Excel lit l'UTF-8
     resp.headers["Content-Type"] = "text/csv; charset=utf-8"
     resp.headers["Content-Disposition"] = f'attachment; filename="aubepilot-visites-{days}j.csv"'

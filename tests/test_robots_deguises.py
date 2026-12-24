@@ -72,7 +72,8 @@ def test_le_collecteur_ne_compte_ni_visiteur_ni_arrivee_google(client, app_ctx, 
     ref_apres = {r["host"]: r["views"] for r in services.visits_by_referrer(1)["rows"]}
     assert ref_apres.get("google.com", 0) == ref_avant.get("google.com", 0)
     # un vrai navigateur venu de Google, lui, compte
-    assert anon.get("/pilotes", headers=dict(browser_headers, Referer="https://www.google.com/")).status_code == 200
+    from tests.conftest import visit_page
+    assert visit_page(anon, "/pilotes", dict(browser_headers, Referer="https://www.google.com/"))
     assert services.visits_totals(1)["human"] == avant["human"] + 1
     ref_fin = {r["host"]: r["views"] for r in services.visits_by_referrer(1)["rows"]}
     assert ref_fin.get("google.com", 0) == ref_avant.get("google.com", 0) + 1

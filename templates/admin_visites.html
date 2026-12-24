@@ -12,12 +12,14 @@
     serveur puis oublié ; seul le compteur reste.
   </p>
   <p class="muted small" style="max-width: 72ch;">
-    D'où viennent ces chiffres : le serveur lui-même compte chaque page HTML qu'il sert (aucun
-    script de mesure, aucun service tiers). Les <strong>robots</strong> sont comptés à part : ceux
-    qui se nomment (Googlebot, GPTBot, Semrush…) et ceux qui se font passer pour Chrome mais
-    n'envoient pas ce qu'un vrai navigateur envoie toujours avec une page (langue, type de contenu
-    demandé, en-têtes de navigation). Avant le 14 septembre 2026, ces derniers passaient pour des
-    visiteurs : les journées précédentes sont gonflées.
+    D'où viennent ces chiffres : une page compte comme vue par un <strong>visiteur</strong> quand le
+    navigateur l'a vraiment affichée au moins une seconde et demie. Les <strong>robots</strong> se
+    nomment (Googlebot, GPTBot…) ou se trahissent par leurs en-têtes. Le reste est
+    <strong>non confirmé</strong> : la page a été demandée par ce qui ressemble à un navigateur, mais
+    rien ne montre qu'elle a été affichée. Ce sont surtout des robots déguisés, avec quelques
+    personnes qui repartent aussitôt ou bloquent les scripts.
+    {% if confirmed_since %}Ce comptage a commencé le <strong>{{ confirmed_since }}</strong> : les pages
+    d'avant, appelées « visiteurs » à l'époque, sont rangées dans « non confirmées ».{% endif %}
   </p>
 </div>
 
@@ -31,11 +33,13 @@
 
 <nav class="faq-nav" aria-label="Période">
   {% for d in [7, 30, 90, 365] %}
-  <a href="{{ url_for('admin_visits', jours=d, robots=('1' if kind == 'bot' else none)) }}"
+  <a href="{{ url_for('admin_visits', jours=d, robots={'bot': '1', 'unsure': 'doute'}.get(kind)) }}"
      {% if days == d %}style="border-color: var(--amber); color: var(--amber);"{% endif %}>{{ d }} jours</a>
   {% endfor %}
   <a href="{{ url_for('admin_visits', jours=days) }}"
      {% if kind == 'human' %}style="border-color: var(--amber); color: var(--amber);"{% endif %}>Visiteurs · {{ totals.human }}</a>
+  <a href="{{ url_for('admin_visits', jours=days, robots='doute') }}"
+     {% if kind == 'unsure' %}style="border-color: var(--amber); color: var(--amber);"{% endif %}>Non confirmées · {{ totals.unsure }}</a>
   <a href="{{ url_for('admin_visits', jours=days, robots=1) }}"
      {% if kind == 'bot' %}style="border-color: var(--amber); color: var(--amber);"{% endif %}>Robots · {{ totals.bot }}</a>
 </nav>
@@ -44,7 +48,7 @@
 <div class="stat-rail" style="margin: 22px 0;">
   <div>
     <span class="v">{{ rows|sum(attribute='views') }}</span>
-    <span class="k">{{ 'Pages vues' if kind == 'human' else 'Pages vues (robots)' }}</span>
+    <span class="k">{{ {'human': 'Pages vues', 'unsure': 'Pages non confirmées'}.get(kind, 'Pages vues (robots)') }}</span>
   </div>
   <div>
     <span class="v">{{ rows|length }}</span>
@@ -68,6 +72,7 @@
     <tr>
       <th style="text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--rule);">Jour</th>
       <th style="text-align: end; padding: 8px 10px; border-bottom: 1px solid var(--rule);">Visiteurs</th>
+      <th style="text-align: end; padding: 8px 10px; border-bottom: 1px solid var(--rule);">Non confirmées</th>
       <th style="text-align: end; padding: 8px 10px; border-bottom: 1px solid var(--rule);">Robots</th>
       <th style="text-align: end; padding: 8px 10px; border-bottom: 1px solid var(--rule);">Pays</th>
       <th style="text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--rule);">Premier pays</th>
@@ -80,6 +85,7 @@
     <tr>
       <td class="mono" style="padding: 7px 10px; border-bottom: 1px solid var(--rule);">{{ d.day }}</td>
       <td class="mono" style="padding: 7px 10px; text-align: end; border-bottom: 1px solid var(--rule);"><strong>{{ d.human }}</strong></td>
+      <td class="mono muted" style="padding: 7px 10px; text-align: end; border-bottom: 1px solid var(--rule);">{{ d.unsure }}</td>
       <td class="mono muted" style="padding: 7px 10px; text-align: end; border-bottom: 1px solid var(--rule);">{{ d.bot }}</td>
       <td class="mono" style="padding: 7px 10px; text-align: end; border-bottom: 1px solid var(--rule);">{{ d.countries }}</td>
       <td style="padding: 7px 10px; border-bottom: 1px solid var(--rule);">{% if d.top_country %}<span aria-hidden="true">{{ flag(d.top_country) }}</span> {{ country_name(d.top_country) }} <span class="muted mono small">{{ d.top_views }}</span>{% else %}—{% endif %}</td>
@@ -185,7 +191,7 @@
 {% if pages %}
 <h2 style="margin-top: 36px; font-size: 1.1rem;">Pages les plus vues</h2>
 <p class="muted small" style="margin: 4px 0 12px;">
-  Chemin sans paramètres, {{ 'visiteurs humains' if kind == 'human' else 'robots' }}. Les pages par langue
+  Chemin sans paramètres, {{ {'human': 'visiteurs', 'unsure': 'pages non confirmées'}.get(kind, 'robots') }}. Les pages par langue
   (<code>/en/…</code>, <code>/ur/…</code>) sont comptées séparément : c'est ce qui dit quelle langue attire.
 </p>
 <table class="table-simple" style="width: 100%; border-collapse: collapse;">

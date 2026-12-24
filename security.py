@@ -32,6 +32,7 @@ log = logging.getLogger("aubepilot.security")
 CSRF_EXEMPT_ROUTES = {
     "stripe_webhook",          # Stripe signe la requete differemment
     "stripe_webhook_connect",  # idem, evenements des comptes pilotes
+    "visit_beacon",            # idem, pages vues du site
     "pilot_view_beacon",       # compteur de vues : jeton signe, aucun effet sur un compte
 }
 

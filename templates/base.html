@@ -324,6 +324,8 @@
 <script src="{{ url_for('static', filename='js/upload.js') }}" defer></script>
 <script src="{{ url_for('static', filename='js/phone.js') }}"></script>
 <script src="{{ url_for('static', filename='js/mascotte.js') }}" defer></script>
+{% set _vt = visit_token() %}{% if _vt %}<span hidden data-visit-beacon data-url="{{ url_for('visit_beacon') }}" data-token="{{ _vt }}"></span>
+<script src="{{ static_v('js/visit-beacon.js') }}" defer></script>{% endif %}
 <span id="compare-cfg" hidden data-url="{{ url_for('pilots_compare') }}" data-page="{{ '1' if request.endpoint == 'pilots_compare' else '' }}" data-title="{{ t('cmp.title') }}" data-add="{{ t('cmp.add') }}" data-max="{{ t('cmp.max') }}" data-remove="{{ t('plus.remove') }}"></span>
 <script src="{{ static_v('js/compare.js') }}" defer></script>
 {% if animations_enabled %}<script src="{{ url_for('static', filename='js/card-fx.js') }}" defer></script><script src="{{ url_for('static', filename='js/card-drone.js') }}" defer></script>{% endif %}

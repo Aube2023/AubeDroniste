@@ -349,7 +349,8 @@ def test_geoip_degrade_proprement():
 def test_comptage_par_pays_sans_ip(client, app_ctx):
     import db, services
     before = {r["country"]: r["views"] for r in services.visits_by_country(1)}
-    client.get("/")
+    from tests.conftest import visit_page
+    assert visit_page(client, "/")
     after = {r["country"]: r["views"] for r in services.visits_by_country(1)}
     # une page vue de plus, non localisee en test (pas de base GeoIP)
     assert after.get("??", 0) == before.get("??", 0) + 1

@@ -402,7 +402,7 @@ _ADD_TABLES = [
     """CREATE TABLE IF NOT EXISTS visit_countries (
     day     TEXT NOT NULL,                  -- 'AAAA-MM-JJ' (UTC)
     country TEXT NOT NULL,                  -- code ISO2, '??' si non localise
-    kind    TEXT NOT NULL DEFAULT 'human',  -- human | bot
+    kind    TEXT NOT NULL DEFAULT 'human',  -- human | unsure | bot (services.VISIT_KINDS)
     views   INTEGER NOT NULL DEFAULT 0,     -- pages vues (pas de visiteurs uniques :
                                             -- rien ne permet de les distinguer)
     PRIMARY KEY (day, country, kind)
@@ -414,7 +414,7 @@ _ADD_TABLES = [
     """CREATE TABLE IF NOT EXISTS visit_pages (
     day     TEXT NOT NULL,
     path    TEXT NOT NULL,                  -- chemin sans parametres, 120 car. max
-    kind    TEXT NOT NULL DEFAULT 'human',  -- human | bot
+    kind    TEXT NOT NULL DEFAULT 'human',  -- human | unsure | bot (services.VISIT_KINDS)
     views   INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (day, path, kind)
 )""",
@@ -584,6 +584,21 @@ _ADD_TABLES.extend(_DIAG_TABLES)
 _ADD_COLUMNS.extend(_DIAG_COLUMNS)
 
 
+def _reclass_unconfirmed_visits(c) -> None:
+    """Une seule fois (2026-12-24) : jusque-la « human » voulait dire « en-tetes
+    credibles », sans preuve d'affichage. Ces lignes deviennent « unsure », et
+    les arrivees « direct », gonflees par le collecteur, « ~direct » (masquees).
+    Aucun nombre n'est perdu. Retour arriere : l'UPDATE inverse, pour les jours
+    anterieurs a la date gardee dans app_settings."""
+    key = "visits_confirmed_since"
+    if c.execute("SELECT 1 FROM app_settings WHERE key=?", (key,)).fetchone():
+        return
+    c.execute("UPDATE visit_pages SET kind='unsure' WHERE kind='human'")
+    c.execute("UPDATE visit_countries SET kind='unsure' WHERE kind='human'")
+    c.execute("UPDATE visit_referrers SET host='~direct' WHERE host='direct'")
+    c.execute("INSERT INTO app_settings (key, value, updated_at) VALUES (?, date('now'), datetime('now'))", (key,))
+
+
 def run_migrations():
     """Applique les migrations additives manquantes (colonnes + index).
     Sûr et idempotent : a lancer a chaque demarrage.
@@ -625,6 +640,7 @@ def run_migrations():
         c.execute("CREATE INDEX IF NOT EXISTS idx_cert_review ON pilot_certifications(review_status)")
         for stmt in _POST_SQL:
             c.execute(stmt)
+        _reclass_unconfirmed_visits(c)
         if _column_exists(c, "users", "member_no"):
             try:
                 c.execute("ALTER TABLE users DROP COLUMN member_no")

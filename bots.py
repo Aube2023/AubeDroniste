@@ -19,6 +19,15 @@ comme referent, jamais l'URL intermediaire), et des Client Hints qui ne
 racontent pas la meme histoire que le User-Agent (version, plateforme,
 mobile) parce que l'agent est tire au sort a chaque requete.
 
+Depuis le 24 decembre 2026 ce tri ne suffit plus a faire un visiteur : un
+collecteur passant par des dizaines de milliers d'adresses envoie des en-tetes
+parfaits. Une page qui passe `reason` est « non confirmee » ; elle devient une
+page vue par un visiteur quand le navigateur l'a affichee et renvoie son jeton
+(static/js/visit-beacon.js). Ce signal n'est PAS une demande de page : il se
+juge avec `signal_reason`, jamais avec `reason` (Accept « */* », mode no-cors :
+`reason` le refuserait toujours, c'est ce qui a mis les vues de fiche a zero
+du 7 au 24 decembre 2026).
+
 Rien n'est conserve : la fonction rend un verdict, le compteur s'incremente,
 les en-tetes sont oublies. Pas de cookie, pas d'adresse IP, pas d'empreinte.
 """
@@ -30,7 +39,8 @@ from urllib.parse import urlsplit
 UA_MARKERS = ("bot", "crawler", "spider", "slurp", "curl", "wget", "python-requests",
               "headlesschrome", "monitor", "preview", "scan", "http-client",
               "facebookexternalhit", "aubestatus", "go-http", "okhttp", "java/",
-              "libwww", "httpx", "aiohttp", "scrapy", "node-fetch", "axios")
+              "libwww", "httpx", "aiohttp", "scrapy", "node-fetch", "axios",
+              "meta-external", "externalagent", "externalfetcher")
 
 # Chromium qui n'envoient pas (ou pas surement) les Client Hints : WebView
 # Android (« wv »), notre application, navigateurs a noyau modifie.
@@ -109,8 +119,13 @@ def reason(headers: Mapping[str, str]) -> Optional[str]:
     ch_ua = headers.get("Sec-CH-UA") or ""
     if chrome >= 89 and not ch_ua and not any(m in low for m in _NO_CLIENT_HINTS):
         return "no-client-hints"
+    return _hints_mismatch(headers, ua)
 
-    # Client Hints et User-Agent doivent raconter la meme histoire.
+
+def _hints_mismatch(headers: Mapping[str, str], ua: str) -> Optional[str]:
+    """Client Hints et User-Agent doivent raconter la meme histoire."""
+    chrome = _major(_CHROME, ua)
+    ch_ua = headers.get("Sec-CH-UA") or ""
     if chrome and ch_ua:
         versions = {int(v) for v in _CH_VERSIONS.findall(ch_ua)}
         if versions and chrome not in versions:
@@ -123,6 +138,20 @@ def reason(headers: Mapping[str, str]) -> Optional[str]:
     if mobile == "?1" and "Mobile" not in ua and "Android" not in ua:
         return "mobile-mismatch"
     return None
+
+
+def signal_reason(headers: Mapping[str, str]) -> Optional[str]:
+    """Pourquoi un signal envoye par la page (navigator.sendBeacon) ne compte
+    pas, ou None. On ne regarde que l'identite du navigateur : les en-tetes
+    propres a une demande de page n'ont pas de sens ici."""
+    ua = (headers.get("User-Agent") or "").strip()
+    if not ua:
+        return "no-ua"
+    if any(m in ua.lower() for m in UA_MARKERS):
+        return "ua"
+    if (headers.get("Sec-Fetch-Site") or "same-origin").lower() != "same-origin":
+        return "not-same-origin"
+    return _hints_mismatch(headers, ua)
 
 
 def is_bot(headers: Mapping[str, str]) -> bool:

@@ -232,6 +232,27 @@ def funded_booking(app_ctx, open_mission, pending_bid, client_user, pilot_user):
     return booking_id
 
 
+# Ce que Chrome envoie avec navigator.sendBeacon : PAS les en-tetes d'une page.
+# Les essais passaient avec ceux d'une page, et les vues de fiche sont restees a
+# zero en production du 7 au 24 decembre 2026 sans qu'un seul test ne tombe.
+BEACON_HEADERS = {"Accept": "*/*", "Sec-Fetch-Mode": "no-cors", "Sec-Fetch-Dest": "empty",
+                  "Sec-Fetch-Site": "same-origin", "Origin": "http://localhost.localdomain"}
+
+
+def visit_page(client, path, headers=None):
+    """Page ouverte par un visiteur : demandee, affichee, puis confirmee par
+    visit-beacon.js. Renvoie False si la page ne porte pas de jeton."""
+    import re
+    import app as appmod
+    appmod._VISIT_MIN_SECONDS = 0
+    html = client.get(path, headers=headers or {}).get_data(as_text=True)
+    m = re.search(r'data-visit-beacon data-url="([^"]+)" data-token="([^"]+)"', html)
+    if not m:
+        return False
+    client.post(m.group(1), data={"t": m.group(2)}, headers=dict(headers or {}, **BEACON_HEADERS))
+    return True
+
+
 def view_profile(client, path, headers=None):
     """Vue de fiche telle qu'un navigateur la fait depuis le 2026-12-06 : la
     page, puis le signal envoye par view-beacon.js avec le jeton de la page et
@@ -244,5 +265,6 @@ def view_profile(client, path, headers=None):
     if not m:
         return False
     ref = (headers or {}).get("Referer", "")
-    client.post(m.group(1), data={"t": m.group(2), "r": ref}, headers=headers or {})
+    client.post(m.group(1), data={"t": m.group(2), "r": ref},
+                headers=dict(headers or {}, **BEACON_HEADERS))
     return True

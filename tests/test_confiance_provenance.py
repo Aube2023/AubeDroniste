@@ -81,12 +81,13 @@ def test_vues_de_fiche_hors_robots_et_hors_pilote(client, auth_client, make_user
 
 def test_provenance_pages_et_sites_origine(client, auth_client, make_user, app_ctx):
     import db, services
+    from tests.conftest import visit_page
     anon = client.application.test_client()
-    anon.get("/pilotes", headers={"Referer": "https://www.google.ca/search?q=pilote+drone+laval"})
-    anon.get("/pilotes", headers={"Referer": "https://www.linkedin.com/feed/update/123"})
-    anon.get("/pilotes")                                                          # direct
-    anon.get("/pilotes", headers={"Referer": "http://localhost.localdomain/"})     # interne : pas une arrivee
-    anon.get("/pilotes", headers={"Referer": "https://www.google.com/",
+    visit_page(anon, "/pilotes", headers={"Referer": "https://www.google.ca/search?q=pilote+drone+laval"})
+    visit_page(anon, "/pilotes", headers={"Referer": "https://www.linkedin.com/feed/update/123"})
+    visit_page(anon, "/pilotes")                                                          # direct
+    visit_page(anon, "/pilotes", headers={"Referer": "http://localhost.localdomain/"})     # interne : pas une arrivee
+    visit_page(anon, "/pilotes", headers={"Referer": "https://www.google.com/",
                                   "User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1)"})
     pages = {r["path"]: r["views"] for r in services.visits_by_page(1, limit=100)}
     assert pages.get("/pilotes", 0) >= 4
@@ -110,6 +111,7 @@ def test_provenance_pages_et_sites_origine(client, auth_client, make_user, app_c
 
 def test_compteur_public_ignore_les_comptes_supprimes(app_ctx, make_user):
     import db, services
+    from tests.conftest import visit_page
     before = services.public_stats()["pilots"]
     u = make_user("stat_del", role="pilot")
     assert services.public_stats()["pilots"] == before + 1
@@ -119,9 +121,10 @@ def test_compteur_public_ignore_les_comptes_supprimes(app_ctx, make_user):
 
 def test_jour_par_jour_et_export_csv(client, auth_client, make_user, app_ctx):
     import db, services
+    from tests.conftest import visit_page
     anon = client.application.test_client()
-    anon.get("/pilotes", headers={"Referer": "https://www.google.com/"})
-    anon.get("/", headers={"User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1)"})
+    visit_page(anon, "/pilotes", headers={"Referer": "https://www.google.com/"})
+    visit_page(anon, "/", headers={"User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1)"})
     rows = services.visits_daily_detail(7)
     assert rows and rows[0]["human"] >= 1 and rows[0]["bot"] >= 1 and rows[0]["search"] >= 1
     u = make_user("admin_jpj", role="both")

@@ -190,12 +190,42 @@ def get_visits() -> int:
 # meme personne, et c'est voulu. Aucune IP n'entre en base.
 # ---------------------------------------------------------------------------
 
+# Trois sortes de pages vues : « bot » (se nomme ou se trahit), « unsure »
+# (en-tetes credibles, mais la page n'a pas confirme son affichage) et « human »
+# (affichage confirme par visit-beacon.js). Voir confirm_visit.
+VISIT_KINDS = ("human", "unsure", "bot")
+
+
+def confirm_visit(day: str, path: str, country: Optional[str], referrer: Optional[str] = None) -> bool:
+    """La page a ete affichee : une page vue passe de « unsure » a « human ».
+    False si aucune page non confirmee n'attend ce jour-la pour ce chemin : un
+    jeton rejoue ne peut donc jamais compter plus de pages que le serveur n'en
+    a servi. `referrer` : domaine d'arrivee deja reduit, None si interne."""
+    code = (country or "??").upper()[:2]
+    p = (path or "/")[:120]
+    with db.transaction():
+        cur = db.execute("UPDATE visit_pages SET views = views - 1 "
+                         "WHERE day=? AND path=? AND kind='unsure' AND views > 0", (day, p), commit=False)
+        if cur.rowcount != 1:
+            return False
+        db.execute("INSERT INTO visit_pages(day, path, kind, views) VALUES(?, ?, 'human', 1) "
+                   "ON CONFLICT(day, path, kind) DO UPDATE SET views = views + 1", (day, p), commit=False)
+        db.execute("UPDATE visit_countries SET views = views - 1 "
+                   "WHERE day=? AND country=? AND kind='unsure' AND views > 0", (day, code), commit=False)
+        db.execute("INSERT INTO visit_countries(day, country, kind, views) VALUES(?, ?, 'human', 1) "
+                   "ON CONFLICT(day, country, kind) DO UPDATE SET views = views + 1", (day, code), commit=False)
+        if referrer:
+            db.execute("INSERT INTO visit_referrers(day, host, views) VALUES(?, ?, 1) "
+                       "ON CONFLICT(day, host) DO UPDATE SET views = views + 1", (day, referrer), commit=False)
+    return True
+
+
 def bump_country_visit(country: Optional[str], *, is_bot: bool = False) -> None:
     db.execute(
         "INSERT INTO visit_countries(day, country, kind, views) "
         "VALUES(date('now'), ?, ?, 1) "
         "ON CONFLICT(day, country, kind) DO UPDATE SET views = views + 1",
-        ((country or "??").upper()[:2], "bot" if is_bot else "human"),
+        ((country or "??").upper()[:2], "bot" if is_bot else "unsure"),
     )
 
 
@@ -326,24 +356,15 @@ def source_label(source: str, lang: str) -> str:
     return source
 
 
-def bump_page_visit(path: str, *, is_bot: bool = False, referrer: Optional[str] = None,
-                    own_host: str = "") -> None:
-    """Une page vue de plus pour ce chemin ; et, pour un humain qui ARRIVE
-    (referent externe ou absent), un point pour le site d'origine."""
+def bump_page_visit(path: str, *, is_bot: bool = False) -> None:
+    """Une page servie de plus pour ce chemin. Le visiteur et son site
+    d'origine ne sont comptes qu'a la confirmation (confirm_visit)."""
     p = (path or "/").split("?", 1)[0][:120]
-    kind = "bot" if is_bot else "human"
+    kind = "bot" if is_bot else "unsure"
     db.execute(
         "INSERT INTO visit_pages(day, path, kind, views) VALUES(date('now'), ?, ?, 1) "
         "ON CONFLICT(day, path, kind) DO UPDATE SET views = views + 1", (p, kind),
     )
-    if is_bot:
-        return
-    host = referrer_host(referrer, own_host)
-    if host:
-        db.execute(
-            "INSERT INTO visit_referrers(day, host, views) VALUES(date('now'), ?, 1) "
-            "ON CONFLICT(day, host) DO UPDATE SET views = views + 1", (host,),
-        )
 
 
 def visits_by_page(days: int = 30, *, kind: str = "human", limit: int = 25) -> list:
@@ -364,7 +385,7 @@ def visits_by_referrer(days: int = 30, *, limit: int = 25) -> dict:
     """{rows: [{host, family, views, share}], families: {search, social, site, direct}}."""
     rows = db.fetchall(
         "SELECT host, SUM(views) AS views FROM visit_referrers WHERE day >= date('now', ?) "
-        "GROUP BY host ORDER BY views DESC, host",
+        "AND host NOT LIKE '~%' GROUP BY host ORDER BY views DESC, host",
         (f"-{max(1, int(days))} days",),
     )
     out = [{"host": r["host"], "views": int(r["views"]), "family": referrer_family(r["host"])} for r in rows]
@@ -607,7 +628,7 @@ def visits_daily_detail(days: int = 30) -> list:
     for r in db.fetchall(
         "SELECT day, kind, SUM(views) AS views, COUNT(DISTINCT country) AS countries "
         "FROM visit_countries WHERE day >= date('now', ?) GROUP BY day, kind", (since,)):
-        d = by_day.setdefault(r["day"], {"day": r["day"], "human": 0, "bot": 0, "countries": 0,
+        d = by_day.setdefault(r["day"], {"day": r["day"], "human": 0, "unsure": 0, "bot": 0, "countries": 0,
                                          "top_country": None, "top_views": 0, "search": 0, "social": 0})
         d[r["kind"]] = int(r["views"])
         if r["kind"] == "human":
@@ -657,7 +678,7 @@ def visits_totals(days: int = 30) -> dict:
         (f"-{max(1, int(days))} days",),
     )
     by = {r["kind"]: int(r["views"]) for r in rows}
-    return {"human": by.get("human", 0), "bot": by.get("bot", 0)}
+    return {k: by.get(k, 0) for k in VISIT_KINDS}
 
 
 def get_pilot_profile(user_id: int) -> Optional[dict]:
