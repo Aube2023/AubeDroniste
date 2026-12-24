@@ -1,0 +1,120 @@
+<fr-CA>
+• Nouvel onglet Messages avec le nombre de messages non lus
+• Onglets affichés dans la langue choisie sur le site
+• Les PDF et les pièces jointes s'ouvrent directement depuis l'application
+• Le bouton retour fonctionne correctement
+• Les autorisations sont demandées seulement au moment utile
+• Affichage corrigé sur téléphone
+</fr-CA>
+<fr-FR>
+• Nouvel onglet Messages avec le nombre de messages non lus
+• Onglets affichés dans la langue choisie sur le site
+• Les PDF et les pièces jointes s'ouvrent directement depuis l'application
+• Le bouton retour fonctionne correctement
+• Les autorisations sont demandées seulement au moment utile
+• Affichage corrigé sur téléphone
+</fr-FR>
+<es-419>
+• Nueva pestaña Mensajes con el número de mensajes sin leer
+• Las pestañas aparecen en el idioma elegido en el sitio
+• Los PDF y archivos adjuntos se abren directamente desde la aplicación
+• El botón Atrás funciona correctamente
+• Los permisos se piden solo cuando hacen falta
+• Correcciones de visualización en teléfonos
+</es-419>
+<es-ES>
+• Nueva pestaña Mensajes con el número de mensajes sin leer
+• Las pestañas aparecen en el idioma elegido en el sitio
+• Los PDF y archivos adjuntos se abren directamente desde la aplicación
+• El botón Atrás funciona correctamente
+• Los permisos se piden solo cuando hacen falta
+• Correcciones de visualización en teléfonos
+</es-ES>
+<es-US>
+• Nueva pestaña Mensajes con el número de mensajes sin leer
+• Las pestañas aparecen en el idioma elegido en el sitio
+• Los PDF y archivos adjuntos se abren directamente desde la aplicación
+• El botón Atrás funciona correctamente
+• Los permisos se piden solo cuando hacen falta
+• Correcciones de visualización en teléfonos
+</es-US>
+<pt-BR>
+• Nova aba Mensagens com o número de mensagens não lidas
+• As abas aparecem no idioma escolhido no site
+• PDFs e anexos abrem diretamente pelo aplicativo
+• O botão Voltar funciona corretamente
+• As permissões são pedidas somente quando necessário
+• Correções de exibição em celulares
+</pt-BR>
+<de-DE>
+• Neuer Tab „Nachrichten“ mit Anzahl ungelesener Nachrichten
+• Tabs erscheinen in der auf der Website gewählten Sprache
+• PDFs und Anhänge öffnen sich direkt aus der App
+• Die Zurück-Taste funktioniert richtig
+• Berechtigungen werden nur bei Bedarf angefragt
+• Anzeigefehler auf Smartphones behoben
+</de-DE>
+<it-IT>
+• Nuova scheda Messaggi con il numero di messaggi non letti
+• Le schede seguono la lingua scelta sul sito
+• PDF e allegati si aprono direttamente dall'app
+• Il pulsante Indietro funziona correttamente
+• Le autorizzazioni vengono chieste solo quando servono
+• Correzioni di visualizzazione sui telefoni
+</it-IT>
+<en-US>
+• New Messages tab with an unread count
+• Tabs now follow the language you chose on the site
+• PDFs and attachments open directly from the app
+• The back button works properly
+• Permissions are requested only when needed
+• Display fixes on phones
+</en-US>
+<en-GB>
+• New Messages tab with an unread count
+• Tabs now follow the language you chose on the site
+• PDFs and attachments open directly from the app
+• The back button works properly
+• Permissions are requested only when needed
+• Display fixes on phones
+</en-GB>
+<en-IN>
+• New Messages tab with an unread count
+• Tabs now follow the language you chose on the site
+• PDFs and attachments open directly from the app
+• The back button works properly
+• Permissions are requested only when needed
+• Display fixes on phones
+</en-IN>
+<en-CA>
+• New Messages tab with an unread count
+• Tabs now follow the language you chose on the site
+• PDFs and attachments open directly from the app
+• The back button works properly
+• Permissions are requested only when needed
+• Display fixes on phones
+</en-CA>
+<en-AU>
+• New Messages tab with an unread count
+• Tabs now follow the language you chose on the site
+• PDFs and attachments open directly from the app
+• The back button works properly
+• Permissions are requested only when needed
+• Display fixes on phones
+</en-AU>
+<en-SG>
+• New Messages tab with an unread count
+• Tabs now follow the language you chose on the site
+• PDFs and attachments open directly from the app
+• The back button works properly
+• Permissions are requested only when needed
+• Display fixes on phones
+</en-SG>
+<en-ZA>
+• New Messages tab with an unread count
+• Tabs now follow the language you chose on the site
+• PDFs and attachments open directly from the app
+• The back button works properly
+• Permissions are requested only when needed
+• Display fixes on phones
+</en-ZA>

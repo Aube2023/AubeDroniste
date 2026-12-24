@@ -41,7 +41,10 @@ ANDROID_CERT_SHA256 = [
         "66:B8:84:07:3B:08:3D:C5:3A:D2:80:09:1F:B4:05:80:43:8F:E9:72:A9:8E:"
         "B0:3F:52:0F:A6:A4:3E:52:0C:2D,"
         "D4:F7:87:FE:6B:A8:3D:76:04:A1:9E:FF:EF:27:24:E4:73:8E:BE:ED:"
-        "F8:E8:85:93:97:DC:9C:D4:10:15:5C:CC",
+        "F8:E8:85:93:97:DC:9C:D4:10:15:5C:CC,"
+        # Cle de signature de Google Play (l'app installee depuis Play)
+        "3E:66:A3:50:DA:AD:A4:6A:98:1E:F2:29:E0:84:85:A8:26:18:0F:3A:"
+        "03:42:B1:57:52:4C:18:6D:C1:61:51:EF",
     ).split(",") if f.strip()
 ]
 

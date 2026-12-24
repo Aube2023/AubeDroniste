@@ -42,3 +42,13 @@ def test_apple_app_site_association_declare_app_ios(client):
     assert comps[-1] == {"/": "*"}
     excluded = {c["/"] for c in comps if c.get("exclude")}
     assert {"/static/*", "/media/*"} <= excluded
+
+
+def test_assetlinks_contient_la_cle_de_google_play(client):
+    """L'app installée depuis Play est signée par Google : sans cette empreinte,
+    les liens pilot.aubeetoilee.com ne s'ouvrent pas dans l'application."""
+    r = client.get("/.well-known/assetlinks.json")
+    empreintes = r.get_json()[0]["target"]["sha256_cert_fingerprints"]
+    assert len(empreintes) == 3
+    assert ("3E:66:A3:50:DA:AD:A4:6A:98:1E:F2:29:E0:84:85:A8:26:18:0F:3A:"
+            "03:42:B1:57:52:4C:18:6D:C1:61:51:EF") in empreintes
