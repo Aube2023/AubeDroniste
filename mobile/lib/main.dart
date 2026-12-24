@@ -1,13 +1,15 @@
 // AubePilot mobile — vraie app hybride connectee a pilot.aubeetoilee.com.
 //
 // Ce qui en fait une vraie app (et pas un simple site dans un cadre) :
-//  - barre de navigation NATIVE en bas (Accueil / Missions / Pilotes / Espace)
+//  - barre de navigation NATIVE en bas (Accueil / Missions / Pilotes /
+//    Messages / Espace), dans la langue du site
 //  - le header et le footer du site sont masques dans l'app : seul le
 //    contenu utile s'affiche, la navigation se fait par les onglets natifs
 //  - re-toucher l'onglet actif recharge la page (equivalent du « rafraichir »)
 //  - ecran hors-ligne natif avec bouton Reessayer
 //  - liens externes / mailto / tel ouverts dans l'app adequate
-//  - PDF (devis) ouverts dans le navigateur (la WebView ne telecharge pas)
+//  - PDF, livrables et pieces jointes ouverts ou enregistres avec la session
+//    (MainActivity.kt) : le navigateur, lui, demandait de se reconnecter
 //  - upload de fichiers (brevet, logo, avatar) via le selecteur natif
 //  - deep links : les liens pilot.aubeetoilee.com ouvrent l'app sur la bonne page
 //  - alert() / confirm() / prompt() de la page en boites natives
@@ -16,6 +18,7 @@
 // Meme code pour Android et iOS ; les ecarts propres a WKWebView (agent,
 // geste de retour, PDF, erreurs d'annulation) sont signales sur place.
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io' show Directory, File, Platform;
 
 import 'package:app_links/app_links.dart';
@@ -34,7 +37,7 @@ const String kSiteHost = 'pilot.aubeetoilee.com';
 
 /// Version annoncee dans l'agent (`AubePilotMobile/<version>`) : la garder
 /// alignee sur pubspec.yaml.
-const String kAppVersion = '1.6.0';
+const String kAppVersion = '1.7.0';
 
 /// Canal natif (MainActivity.kt, AppDelegate.swift) : garde la session entre
 /// deux lancements. Le cookie de session est HttpOnly (invisible du JS) et la
@@ -61,20 +64,76 @@ class AppTab {
   final String path;
 }
 
+/// Libelles de depart ; le site envoie ensuite les siens, dans sa langue.
 const List<AppTab> kTabs = [
   AppTab('Accueil', Icons.home_outlined, Icons.home_rounded, '/'),
   AppTab('Missions', Icons.flag_outlined, Icons.flag_rounded, '/missions'),
   AppTab('Pilotes', Icons.groups_outlined, Icons.groups_rounded, '/pilotes'),
-  AppTab('Mon espace', Icons.person_outline_rounded, Icons.person_rounded,
+  AppTab('Messages', Icons.chat_bubble_outline_rounded,
+      Icons.chat_bubble_rounded, '/messages'),
+  AppTab('Espace', Icons.person_outline_rounded, Icons.person_rounded,
       '/espace'),
 ];
 
-/// CSS injecte dans chaque page : masque le footer et les liens de
-/// navigation du header (la navigation passe par les onglets natifs), mais
-/// GARDE le logo + le selecteur de langue + le bouton de theme.
+/// Ce que la page annonce a l'application (base.html, bloc app-cfg) des
+/// qu'elle est lisible : onglets traduits, messages non lus, theme, textes.
+class SiteConfig {
+  const SiteConfig({
+    required this.labels,
+    required this.paths,
+    this.unread = 0,
+    this.dark = false,
+    this.cancel,
+    this.offlineTitle,
+    this.offlineText,
+    this.retry,
+  });
+
+  final List<String> labels;
+  final List<String> paths;
+  final int unread;
+  final bool dark;
+  final String? cancel;
+  final String? offlineTitle;
+  final String? offlineText;
+  final String? retry;
+
+  /// null si le message n'a pas la forme attendue : le canal est visible de
+  /// toute page affichee (Stripe compris), rien n'est cru sur parole. Les
+  /// chemins restent des chemins du site. Fonction PURE (testable).
+  static SiteConfig? parse(String message) {
+    try {
+      final m = jsonDecode(message) as Map<String, dynamic>;
+      final tabs = (m['tabs'] as List).cast<Map<String, dynamic>>();
+      final paths = [for (final t in tabs) t['path'] as String];
+      final labels = [for (final t in tabs) t['label'] as String];
+      if (tabs.length != kTabs.length ||
+          labels.any((l) => l.trim().isEmpty) ||
+          paths.any((p) => !p.startsWith('/') || p.startsWith('//'))) {
+        return null;
+      }
+      return SiteConfig(
+        labels: labels,
+        paths: paths,
+        unread: (m['unread'] as num?)?.toInt() ?? 0,
+        dark: m['theme'] == 'dark',
+        cancel: m['cancel'] as String?,
+        offlineTitle: m['offline_title'] as String?,
+        offlineText: m['offline_text'] as String?,
+        retry: m['retry'] as String?,
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+}
+
+/// Filet pour une page servie sans le mode app (vieux cache) : le site
+/// s'occupe du reste (html.in-app dans style.css).
 const String kAppModeJs = '''
 (function () {
-  if (document.getElementById('aubepilot-app-css')) return;
+  if (document.documentElement.classList.contains('in-app') ||
+      document.getElementById('aubepilot-app-css')) return;
   var s = document.createElement('style');
   s.id = 'aubepilot-app-css';
   s.textContent =
@@ -94,30 +153,53 @@ const String kAppModeJs = '''
 /// Index de l'onglet natif correspondant a un chemin d'URL, ou null si aucun
 /// onglet ne doit changer (page transverse, ex /cgu). Fonction PURE (testable).
 int? tabIndexForPath(String path) {
+  // /en/missions, /zh-hant/pilotes : meme onglet que la page francaise.
+  path = path.replaceFirst(RegExp(r'^/[a-z]{2}(-[a-z]{4})?(?=/|$)'), '');
+  if (path.isEmpty) path = '/';
   for (var i = kTabs.length - 1; i >= 0; i--) {
     final p = kTabs[i].path;
     if (p == '/' ? path == '/' : path == p || path.startsWith('$p/')) {
       return i;
     }
   }
-  // Espaces authentifies / parcours -> onglet "Mon espace".
-  if (path.startsWith('/espace') ||
-      path.startsWith('/connexion') ||
+  // Espaces authentifies / parcours -> onglet "Espace".
+  if (path.startsWith('/connexion') ||
       path.startsWith('/inscription') ||
       path.startsWith('/reservations') ||
       path.startsWith('/profil')) {
-    return 3;
+    return kTabs.length - 1;
   }
   return null;
 }
 
+/// Selecteur a ouvrir pour l'attribut accept d'un champ de fichier. Un champ
+/// qui accepte AUSSI des documents (messages, livrables : « image/*,.pdf »)
+/// ouvre tous les fichiers ; avant, il n'offrait que la galerie et un PDF ne
+/// pouvait pas etre joint. Fonction PURE (testable).
+FileType fileTypeFor(List<String> accept) {
+  final types = accept
+      .expand((t) => t.split(','))
+      .map((t) => t.trim().toLowerCase())
+      .where((t) => t.isNotEmpty)
+      .toList();
+  bool image(String t) =>
+      t.startsWith('image/') ||
+      const {'.png', '.jpg', '.jpeg', '.webp', '.heic', '.heif', '.gif'}
+          .contains(t);
+  bool video(String t) =>
+      t.startsWith('video/') || const {'.mp4', '.mov', '.m4v'}.contains(t);
+  if (types.isEmpty) return FileType.any;
+  if (types.every(image)) return FileType.image;
+  if (types.every((t) => image(t) || video(t))) return FileType.media;
+  return FileType.any;
+}
+
 /// Decide si une URL doit s'ouvrir HORS WebView (app externe / navigateur) :
-/// schemes non-web (mailto/tel), domaines tiers (hors site et hors Stripe), et
-/// telechargements que la WebView Android ne gere pas. [inlineDocuments] : la
-/// WebView sait afficher PDF et documents (iOS) — ils restent dans l'app, avec
-/// la session, au lieu d'ouvrir Safari sur la page de connexion. Les
-/// telechargements (/download) sortent toujours. Fonction PURE (testable).
-bool shouldOpenExternally(Uri uri, {bool inlineDocuments = false}) {
+/// schemes non-web (mailto/tel) et domaines tiers (hors site et hors Stripe).
+/// Les fichiers du site restent ici : sur Android, le natif les telecharge
+/// avec la session (MainActivity.kt) ; sur iOS ([ios]) la WebView les affiche,
+/// sauf les telechargements (/download) qui sortent. Fonction PURE (testable).
+bool shouldOpenExternally(Uri uri, {bool ios = false}) {
   if (uri.scheme != 'http' && uri.scheme != 'https') return true;
   final h = uri.host;
   // Egalite stricte ou vrai sous-domaine : un simple endsWith('stripe.com')
@@ -126,15 +208,7 @@ bool shouldOpenExternally(Uri uri, {bool inlineDocuments = false}) {
       host == domain || host.endsWith('.$domain');
   final isPayment = isDomain(h, 'stripe.com') || isDomain(h, 'stripe.network');
   if (h != kSiteHost && !isPayment) return true;
-  final path = uri.path.toLowerCase();
-  if (path.endsWith('/download')) return true;
-  if (inlineDocuments) return false;
-  if (path.endsWith('.pdf') ||
-      path.endsWith('/document') ||
-      path.startsWith('/media/')) {
-    return true;
-  }
-  return false;
+  return ios && uri.path.toLowerCase().endsWith('/download');
 }
 
 /// Erreurs de chargement qui ne sont PAS une panne de reseau : WKWebView
@@ -155,27 +229,6 @@ String appUserAgent({required bool ios, String? webViewAgent}) {
   final mark = 'AubePilotMobile/$kAppVersion (${ios ? 'iOS' : 'Android'})';
   final base = (webViewAgent ?? '').trim();
   return ios && base.isNotEmpty ? '$base $mark' : mark;
-}
-
-/// « Annuler » dans les 31 langues du site (cle common.cancel de i18n.py et
-/// translations/*.json) : le bouton suit la langue de la page, comme le
-/// message de la boite. « OK » se comprend partout.
-const Map<String, String> kCancelLabels = {
-  'fr': 'Annuler', 'en': 'Cancel', 'es': 'Cancelar', 'ru': 'Отмена',
-  'hi': 'रद्द करें', 'uk': 'Скасувати', 'tr': 'İptal', 'ur': 'منسوخ کریں',
-  'bn': 'বাতিল করুন', 'ar': 'إلغاء', 'pt': 'Cancelar', 'de': 'Abbrechen',
-  'vi': 'Hủy', 'id': 'Batal', 'zh': '取消', 'ja': 'キャンセル',
-  'it': 'Annulla', 'sw': 'Ghairi', 'tl': 'Kanselahin', 'fa': 'انصراف',
-  'ko': '취소', 'pl': 'Anuluj', 'am': 'ሰርዝ', 'ne': 'रद्द गर्नुहोस्',
-  'th': 'ยกเลิก', 'ta': 'ரத்துசெய்', 'he': 'ביטול', 'ha': 'Soke',
-  'nl': 'Annuleren', 'el': 'Ακύρωση', 'ro': 'Anulează',
-};
-
-/// Libelle « Annuler » pour l'attribut lang de la page (« pt-BR » -> pt),
-/// francais par defaut comme le site. Fonction PURE (testable).
-String cancelLabelFor(String? lang) {
-  final code = (lang ?? '').trim().toLowerCase().split(RegExp('[-_]')).first;
-  return kCancelLabels[code] ?? kCancelLabels['fr']!;
 }
 
 /// Boite native pour alert() (OK seul) et confirm() (Annuler / OK) de la
@@ -250,23 +303,17 @@ Future<void> main() async {
     systemNavigationBarColor: kPaper,
     systemNavigationBarIconBrightness: Brightness.dark,
   ));
-  // Android : demande les permissions au demarrage (silencieux si deja
-  // accorde). iOS : pas de demande a froid (refusee par l'App Review) ; la
-  // WebView demande la position quand la page s'en sert, et l'appareil photo
-  // passe par le selecteur de fichiers du systeme.
-  if (Platform.isAndroid) unawaited(_requestPermissions());
+  // Aucune permission demandee au demarrage : la position et l'appareil photo
+  // le sont quand la page s'en sert (voir initState).
   runApp(const AubePilotApp());
 }
 
-Future<void> _requestPermissions() async {
+/// Demande une permission Android au moment ou la page en a besoin.
+Future<bool> _ask(Permission permission) async {
   try {
-    await [
-      Permission.locationWhenInUse,
-      Permission.notification,
-      Permission.camera,
-    ].request();
+    return (await permission.request()).isGranted;
   } catch (_) {
-    // pas critique au demarrage
+    return false;
   }
 }
 
@@ -305,7 +352,10 @@ class _WebHomeState extends State<WebHome> {
   bool _offline = false;
   int _tabIndex = 0;
   bool _dark = false; // suit le theme du site (bouton sombre/clair)
-  String? _pageLang; // attribut lang de la page (boutons des boites)
+  SiteConfig? _site; // onglets et textes dans la langue de la page
+  late final Future<void> _delegateReady;
+
+  String get _cancelLabel => _site?.cancel ?? 'Annuler';
 
   @override
   void initState() {
@@ -324,7 +374,9 @@ class _WebHomeState extends State<WebHome> {
     _controller = WebViewController.fromPlatformCreationParams(params)
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(kPaper)
-      ..setNavigationDelegate(NavigationDelegate(
+      ..addJavaScriptChannel('AubeApp',
+          onMessageReceived: (m) => _onSiteReady(m.message));
+    _delegateReady = _controller.setNavigationDelegate(NavigationDelegate(
         onNavigationRequest: _onNavigationRequest,
         onPageStarted: (url) {
           // Masque le chrome web le plus tot possible (evite le flash du
@@ -332,16 +384,19 @@ class _WebHomeState extends State<WebHome> {
           unawaited(_controller.runJavaScript(kAppModeJs).catchError((_) {}));
           setState(() {
             _loading = true;
+            _progress = 0;
             _offline = false;
             _syncTab(url);
           });
         },
-        onProgress: (p) => setState(() => _progress = p),
+        onProgress: (p) {
+          // Seule la barre de chargement s'en sert.
+          if (_loading && p != _progress) setState(() => _progress = p);
+          if (_firstLoad) unawaited(_revealWhenReadable());
+        },
         onPageFinished: (url) {
           unawaited(_controller.runJavaScript(kAppModeJs).catchError((_) {}));
           unawaited(_persistSession());
-          unawaited(_syncTheme());
-          unawaited(_syncLang());
           if (kDebugMode) {
             final js = _captureSetup().js;
             if (js != null && js.isNotEmpty) {
@@ -371,12 +426,25 @@ class _WebHomeState extends State<WebHome> {
     if (platform is AndroidWebViewController) {
       platform.setMediaPlaybackRequiresUserGesture(false);
       platform.setGeolocationPermissionsPromptCallbacks(
-        onShowPrompt: (request) async =>
-            const GeolocationPermissionsResponse(allow: true, retain: true),
+        onShowPrompt: (request) async {
+          final ok = Uri.tryParse(request.origin)?.host == kSiteHost &&
+              await _ask(Permission.locationWhenInUse);
+          // retain seulement si accepte : un refus pourra etre change.
+          return GeolocationPermissionsResponse(allow: ok, retain: ok);
+        },
         onHidePrompt: () {},
       );
       platform.setOnPlatformPermissionRequest((request) {
-        request.grant();
+        // Seul usage : photo de la piece d'identite chez Stripe.
+        final camera = request.types
+            .every((t) => t == WebViewPermissionResourceType.camera);
+        unawaited(() async {
+          if (camera && await _ask(Permission.camera)) {
+            await request.grant();
+          } else {
+            await request.deny();
+          }
+        }());
       });
       // <input type="file"> (brevet, logo, avatar) -> selecteur natif
       platform.setOnShowFileSelector(_onShowFileSelector);
@@ -399,11 +467,11 @@ class _WebHomeState extends State<WebHome> {
     unawaited(_controller.setOnJavaScriptConfirmDialog((request) async =>
         mounted &&
         await showJsDialog(context, request.message,
-            cancelLabel: cancelLabelFor(_pageLang))));
+            cancelLabel: _cancelLabel)));
     unawaited(_controller.setOnJavaScriptTextInputDialog((request) async =>
         mounted
             ? await showJsPrompt(context, request.message, request.defaultText,
-                cancelLabel: cancelLabelFor(_pageLang))
+                cancelLabel: _cancelLabel)
             : ''));
 
     _bootstrap();
@@ -420,6 +488,19 @@ class _WebHomeState extends State<WebHome> {
       await kSessionChannel.invokeMethod('restoreSession');
     } catch (_) {
       // canal absent (autre plateforme / vieux binaire) : sans gravite
+    }
+    if (Platform.isAndroid) {
+      // Fichiers du site (devis, livrables, pieces jointes) : le natif prend
+      // la place de l'ecouteur du plugin, qui relancait la page sans fin.
+      kSessionChannel.setMethodCallHandler((call) async {
+        if (call.method == 'fileHandled') _onFileHandled();
+      });
+      try {
+        await _delegateReady;
+        await kSessionChannel.invokeMethod('attachDownloads',
+            (_controller.platform as AndroidWebViewController)
+                .webViewIdentifier);
+      } catch (_) {}
     }
     String? webViewAgent;
     if (Platform.isIOS) {
@@ -472,7 +553,7 @@ class _WebHomeState extends State<WebHome> {
     // Schemes non-web, domaines tiers et telechargements -> app externe.
     // (Stripe Checkout reste DANS la WebView : il y fonctionne bien et garde
     // le parcours de paiement fluide.)
-    if (shouldOpenExternally(uri, inlineDocuments: Platform.isIOS)) {
+    if (shouldOpenExternally(uri, ios: Platform.isIOS)) {
       unawaited(launchUrl(uri, mode: LaunchMode.externalApplication)
           .catchError((_) => false));
       return NavigationDecision.prevent;
@@ -509,13 +590,9 @@ class _WebHomeState extends State<WebHome> {
 
   Future<List<String>> _onShowFileSelector(FileSelectorParams params) async {
     try {
-      // Respecte l'attribut accept de l'<input> : si la page demande une
-      // image (avatar, logo, photo de brevet), on ouvre directement la
-      // galerie d'images plutot que tous les fichiers.
-      final wantsImage = params.acceptTypes.any((t) => t.contains('image'));
       final result = await FilePicker.platform.pickFiles(
         allowMultiple: params.mode == FileSelectorMode.openMultiple,
-        type: wantsImage ? FileType.image : FileType.any,
+        type: fileTypeFor(params.acceptTypes),
       );
       if (result == null) return <String>[];
       return result.paths
@@ -527,81 +604,90 @@ class _WebHomeState extends State<WebHome> {
     }
   }
 
-  /// Aligne la barre d'onglets native sur le theme du site. Sonde aussi
-  /// quelques secondes apres le chargement pour suivre le bouton de theme.
-  Future<void> _syncTheme() async {
-    for (var i = 0; i < 8; i++) {
-      try {
-        final result = await _controller.runJavaScriptReturningResult(
-            "document.documentElement.getAttribute('data-theme')||'light'");
-        final dark = result.toString().contains('dark');
-        if (mounted && dark != _dark) {
-          setState(() => _dark = dark);
-          SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-            statusBarColor: Colors.transparent,
-            statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
-            statusBarBrightness: dark ? Brightness.dark : Brightness.light,
-            systemNavigationBarColor: dark ? kInk : kPaper,
-            systemNavigationBarIconBrightness:
-                dark ? Brightness.light : Brightness.dark,
-          ));
-        }
-      } catch (_) {}
-      await Future.delayed(const Duration(seconds: 2));
-      if (!mounted) return;
+  /// La page est lisible : on retire le splash sans attendre la carte ni les
+  /// images, et on prend ses onglets, son theme et ses messages non lus.
+  void _onSiteReady(String message) {
+    final site = SiteConfig.parse(message);
+    if (site == null || !mounted) return;
+    if (site.dark != _dark) {
+      final dark = site.dark;
+      SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
+        statusBarBrightness: dark ? Brightness.dark : Brightness.light,
+        systemNavigationBarColor: dark ? kInk : kPaper,
+        systemNavigationBarIconBrightness:
+            dark ? Brightness.light : Brightness.dark,
+      ));
     }
+    setState(() {
+      _site = site;
+      _dark = site.dark;
+      _firstLoad = false;
+    });
   }
 
-  /// Retient la langue de la page : le bouton Annuler des boites natives la
-  /// suit (le message, lui, vient deja traduit du site).
-  Future<void> _syncLang() async {
+  /// Meme but sans le canal (page qui n'annonce rien) : le texte est la, on
+  /// montre la page ; images et carte finissent de se charger sous les yeux.
+  Future<void> _revealWhenReadable() async {
     try {
-      final result = await _controller
-          .runJavaScriptReturningResult('document.documentElement.lang');
-      _pageLang = result.toString().replaceAll('"', '');
+      final ready = await _controller.runJavaScriptReturningResult(
+          "location.protocol==='https:'&&document.readyState!=='loading'");
+      if (ready.toString() == 'true' && mounted && _firstLoad) {
+        setState(() => _firstLoad = false);
+      }
     } catch (_) {}
+  }
+
+  /// Un lien vers un fichier n'affiche pas de page : on arrete la barre de
+  /// chargement ; si l'app s'est ouverte sur ce fichier, on montre l'accueil.
+  void _onFileHandled() {
+    if (!mounted) return;
+    if (_firstLoad) {
+      unawaited(_controller.loadRequest(Uri.parse(kSiteUrl)));
+    } else {
+      setState(() => _loading = false);
+    }
   }
 
   /// Met en surbrillance l'onglet correspondant a la page affichee
   /// (y compris quand on y arrive par un lien interne ou un deep link).
   void _syncTab(String url) {
-    final path = Uri.tryParse(url)?.path ?? '/';
-    for (var i = kTabs.length - 1; i >= 0; i--) {
-      final p = kTabs[i].path;
-      if (p == '/' ? path == '/' : path == p || path.startsWith('$p/')) {
-        _tabIndex = i;
+    final uri = Uri.tryParse(url);
+    if (uri == null || uri.host != kSiteHost) return;
+    _tabIndex = tabIndexForPath(uri.path) ?? _tabIndex;
+  }
+
+  Future<void> _onTabTap(int index) async {
+    // Chemin donne par le site : deja dans la bonne langue, donc sans
+    // redirection a chaque onglet.
+    final target =
+        Uri.parse('$kSiteUrl${_site?.paths[index] ?? kTabs[index].path}');
+    if (index == _tabIndex && !_offline) {
+      final here = Uri.tryParse(await _controller.currentUrl() ?? '');
+      if (here?.path == target.path) {
+        unawaited(_controller.reload()); // deja a la racine = rafraichir
         return;
       }
     }
-    // /espace/pilote, /reservations, /connexion... -> on garde l'onglet actuel
-    if (path.startsWith('/espace') ||
-        path.startsWith('/connexion') ||
-        path.startsWith('/inscription') ||
-        path.startsWith('/reservations') ||
-        path.startsWith('/profil')) {
-      _tabIndex = 3;
-    }
-  }
-
-  void _onTabTap(int index) {
-    if (index == _tabIndex && !_offline) {
-      _controller.reload(); // re-toucher l'onglet actif = rafraichir
-      return;
-    }
+    if (!mounted) return;
     setState(() {
       _tabIndex = index;
       _offline = false;
       _loading = true;
+      _progress = 0;
     });
-    _controller.loadRequest(Uri.parse('$kSiteUrl${kTabs[index].path}'));
+    unawaited(_controller.loadRequest(target));
   }
 
-  Future<bool> _onBack() async {
+  /// Bouton retour : page precedente, sinon on quitte. (maybePop repassait
+  /// par PopScope, qui le refusait : l'app ne se fermait jamais.)
+  Future<void> _onBack() async {
     if (await _controller.canGoBack()) {
       await _controller.goBack();
-      return false;
+    } else {
+      await SystemNavigator.pop();
     }
-    return true;
   }
 
   void _retry() {
@@ -610,6 +696,13 @@ class _WebHomeState extends State<WebHome> {
       _loading = true;
     });
     _controller.reload();
+  }
+
+  /// Pastille des messages non lus sur l'onglet Messages.
+  Widget _badge(int index, Widget icon) {
+    final n = _site?.unread ?? 0;
+    if (kTabs[index].path != '/messages' || n == 0) return icon;
+    return Badge(label: Text(n > 99 ? '99+' : '$n'), child: icon);
   }
 
   @override
@@ -623,12 +716,8 @@ class _WebHomeState extends State<WebHome> {
     final topPadding = MediaQuery.of(context).padding.top;
     return PopScope(
       canPop: false,
-      onPopInvokedWithResult: (didPop, _) async {
-        if (didPop) return;
-        final allowPop = await _onBack();
-        if (allowPop && context.mounted) {
-          Navigator.of(context).maybePop();
-        }
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) unawaited(_onBack());
       },
       child: Scaffold(
         backgroundColor: _dark ? kInk : kPaper,
@@ -651,7 +740,14 @@ class _WebHomeState extends State<WebHome> {
                 ),
               ),
             if (_firstLoad && !_offline) const SplashScreen(),
-            if (_offline) OfflineScreen(onRetry: _retry),
+            if (_offline)
+              OfflineScreen(
+                onRetry: _retry,
+                dark: _dark,
+                title: _site?.offlineTitle,
+                text: _site?.offlineText,
+                retry: _site?.retry,
+              ),
           ],
         ),
         bottomNavigationBar: _firstLoad
@@ -674,12 +770,14 @@ class _WebHomeState extends State<WebHome> {
                   labelBehavior:
                       NavigationDestinationLabelBehavior.alwaysShow,
                   destinations: [
-                    for (final tab in kTabs)
+                    for (final (i, tab) in kTabs.indexed)
                       NavigationDestination(
-                        icon: Icon(tab.icon),
-                        selectedIcon: Icon(tab.activeIcon,
-                            color: _dark ? kPaper : kIndigo),
-                        label: tab.label,
+                        icon: _badge(i, Icon(tab.icon)),
+                        selectedIcon: _badge(
+                            i,
+                            Icon(tab.activeIcon,
+                                color: _dark ? kPaper : kIndigo)),
+                        label: _site?.labels[i] ?? tab.label,
                       ),
                   ],
                 ),
@@ -744,49 +842,66 @@ class SplashScreen extends StatelessWidget {
 
 /// Ecran natif affiche quand le site est injoignable (avion, zone blanche…).
 class OfflineScreen extends StatelessWidget {
-  const OfflineScreen({super.key, required this.onRetry});
+  const OfflineScreen({
+    super.key,
+    required this.onRetry,
+    this.dark = false,
+    String? title,
+    String? text,
+    String? retry,
+  })  : title = title ?? 'Connexion impossible',
+        text = text ??
+            'Vérifiez votre connexion internet,\npuis réessayez.',
+        retry = retry ?? 'Réessayer';
 
   final VoidCallback onRetry;
+  final bool dark;
+  final String title;
+  final String text;
+  final String retry;
 
   @override
   Widget build(BuildContext context) {
+    final paper = dark ? kInk : kPaper;
+    final ink = dark ? kPaper : kInk;
     return Container(
-      color: kPaper,
+      color: paper,
       alignment: Alignment.center,
       padding: const EdgeInsets.all(32),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(Icons.cloud_off_rounded,
-              size: 56, color: kInk.withValues(alpha: 0.35)),
+              size: 56, color: ink.withValues(alpha: 0.35)),
           const SizedBox(height: 20),
-          const Text(
-            'Connexion impossible',
+          Text(
+            title,
+            textAlign: TextAlign.center,
             style: TextStyle(
-              color: kInk,
+              color: ink,
               fontSize: 20,
               fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 8),
           Text(
-            'Vérifiez votre connexion internet,\npuis réessayez.',
+            text,
             textAlign: TextAlign.center,
-            style: TextStyle(color: kInk.withValues(alpha: 0.6), height: 1.4),
+            style: TextStyle(color: ink.withValues(alpha: 0.6), height: 1.4),
           ),
           const SizedBox(height: 24),
           FilledButton(
             onPressed: onRetry,
             style: FilledButton.styleFrom(
-              backgroundColor: kInk,
-              foregroundColor: kPaper,
+              backgroundColor: ink,
+              foregroundColor: paper,
               padding:
                   const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(999),
               ),
             ),
-            child: const Text('Réessayer'),
+            child: Text(retry),
           ),
         ],
       ),

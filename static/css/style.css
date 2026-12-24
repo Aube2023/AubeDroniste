@@ -2451,7 +2451,12 @@ a, button { touch-action: manipulation; }
 /* Dans l'application mobile (html.in-app, WebView Flutter) : la barre
    d'onglets est native, sous la WebView. Ni barre web, ni pied de page, ni
    marge reservee en bas ; le haut ne garde que logo, langue et thème. */
-html.in-app footer.footer, html.in-app .mobile-tabs { display: none !important; }
+html.in-app .mobile-tabs { display: none !important; }
+/* Pied de page reduit aux liens : sans lui, emplois, appels d'offres, aide,
+   contact et confidentialite n'avaient aucun bouton dans l'application (les
+   versions 1.6 et avant le masquent elles-memes). */
+html.in-app .footer { padding-bottom: 16px; }
+html.in-app .footer-brand, html.in-app .footer-in-tabs, html.in-app .footer-line { display: none; }
 html.in-app .page { padding-bottom: 24px !important; }
 html.in-app .topnav > a:not(.account-chip):not(.zone-pill), html.in-app .topnav form { display: none !important; }
 
@@ -2505,7 +2510,10 @@ html.in-app .topnav > a:not(.account-chip):not(.zone-pill), html.in-app .topnav 
     gap: 10px;
     padding: 10px 14px;
     padding-top: max(10px, env(safe-area-inset-top));
+    flex-wrap: wrap;
   }
+  /* « Ce site existe aussi en… » : sa propre rangee, sinon il ecrase le logo. */
+  .topbar .lang-suggest { flex: 1 0 100%; margin: 0 -14px -10px; padding: 8px 14px; border-top: 1px solid var(--rule); border-bottom: 0; }
   .topnav { gap: 10px; }
   .topnav > a:hover::after { display: none; }
   /* on ne garde que : pastille compte, zone, langues, thème, déconnexion */
@@ -3634,7 +3642,7 @@ html[data-fx="off"] .pilot-card.tilt::after { display: none; }
 .search-form, .hero-inner { isolation: isolate; }
 /* place pour la tête au-dessus de la barre : il ne cache ni les onglets ni « Spécialités » */
 .search-form:has(.mascotte) { margin-top: 96px; }
-.hero-search:has(.mascotte) { margin-top: 74px; }
+.hero-search:has(.mascotte), .hero-band.hero-compact .hero-search:has(.mascotte) { margin-top: 74px; }
 .mascotte {
   position: absolute; inset-inline-end: 46px; bottom: calc(100% - 14px);
   width: 114px; height: 103px; z-index: -1; pointer-events: none;
@@ -3689,7 +3697,7 @@ html[data-fx="off"] .pilot-card.tilt::after { display: none; }
   .mascotte { transform: scale(.78); transform-origin: 100% 100%; inset-inline-end: 18px; }
   .mascotte-mains { transform: scale(.78); transform-origin: 100% 0; inset-inline-end: 18px; }
   .search-form:has(.mascotte) { margin-top: 78px; }
-  .hero-search:has(.mascotte) { margin-top: 62px; }
+  .hero-search:has(.mascotte), .hero-band.hero-compact .hero-search:has(.mascotte) { margin-top: 84px; }
   .mascotte .m-drone { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3827,3 +3835,5 @@ html[data-fx="off"] .map-mascotte { display: none; }
   .cmp-table th, .cmp-table td { min-width: 150px; padding: 10px; }
   .cmp-table tr > :first-child { min-width: 104px; max-width: 104px; font-size: 12px; overflow-wrap: anywhere; }
 }
+/* Dans l'application, les onglets sont sous la page : la barre de comparaison touche le bas. */
+html.in-app .cmp-bar { bottom: 0; }

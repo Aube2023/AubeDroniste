@@ -293,6 +293,33 @@
 </nav>
 {% endif %}
 
+{% if in_app %}
+{# L'application mobile (1.7.0+) lit ici ses onglets natifs, dans la langue de la page, avec les
+   messages non lus ; elle l'apprend des que la page est lisible, sans attendre images et carte. #}
+<script type="application/json" id="app-cfg">{{ {
+  'tabs': [
+    {'path': url_for('index'), 'label': t('nav.home')},
+    {'path': url_for('missions_search'), 'label': t('nav.missions')},
+    {'path': url_for('pilots_search'), 'label': t('nav.pilots')},
+    {'path': url_for('messages_inbox'), 'label': t('nav.messages')},
+    {'path': url_for('dashboard'), 'label': t('nav.dashboard')}],
+  'unread': (unread_messages or 0), 'cancel': t('common.cancel'),
+  'offline_title': t('pg.offline_h1'), 'offline_text': t('pg.offline_p'), 'retry': t('pg.offline_retry')
+}|tojson }}</script>
+<script nonce="{{ csp_nonce }}">
+(function () {
+  if (!window.AubeApp) return;  // versions 1.6 et avant : pas de canal
+  var html = document.documentElement, cfg = JSON.parse(document.getElementById('app-cfg').textContent);
+  function dire() {
+    cfg.theme = html.getAttribute('data-theme') || 'light';
+    window.AubeApp.postMessage(JSON.stringify(cfg));
+  }
+  dire();
+  new MutationObserver(dire).observe(html, { attributes: true, attributeFilter: ['data-theme'] });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) dire(); });
+})();
+</script>
+{% endif %}
 <script src="{{ url_for('static', filename='js/app.js') }}"></script>
 <script src="{{ url_for('static', filename='js/upload.js') }}" defer></script>
 <script src="{{ url_for('static', filename='js/phone.js') }}"></script>

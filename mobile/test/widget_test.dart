@@ -77,7 +77,7 @@ void main() {
     bool? result;
     await tester.pumpWidget(_app((context) async {
       result = await showJsDialog(context, 'Open a dispute?',
-          cancelLabel: cancelLabelFor('en'));
+          cancelLabel: 'Cancel');
     }));
     await tester.tap(find.text('go'));
     await tester.pumpAndSettle();

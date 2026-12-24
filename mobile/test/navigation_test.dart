@@ -1,6 +1,9 @@
 // Tests unitaires des fonctions PURES de routage (sans WebView ni device) :
 //  - tabIndexForPath : quel onglet natif surligner pour un chemin donne
 //  - shouldOpenExternally : quelle URL sort de la WebView (app/navigateur)
+import 'dart:convert';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:aubepilot/main.dart';
@@ -14,14 +17,21 @@ void main() {
     test('pilotes', () => expect(tabIndexForPath('/pilotes'), 2));
     test('detail pilote -> onglet pilotes',
         () => expect(tabIndexForPath('/pilotes/7'), 2));
-    test('espace', () => expect(tabIndexForPath('/espace'), 3));
+    test('espace', () => expect(tabIndexForPath('/espace'), 4));
     test('espace pilote -> espace',
-        () => expect(tabIndexForPath('/espace/pilote'), 3));
+        () => expect(tabIndexForPath('/espace/pilote'), 4));
     test('reservations -> espace',
-        () => expect(tabIndexForPath('/reservations/5'), 3));
-    test('connexion -> espace', () => expect(tabIndexForPath('/connexion'), 3));
+        () => expect(tabIndexForPath('/reservations/5'), 4));
+    test('connexion -> espace', () => expect(tabIndexForPath('/connexion'), 4));
     test('inscription -> espace',
-        () => expect(tabIndexForPath('/inscription'), 3));
+        () => expect(tabIndexForPath('/inscription'), 4));
+    test('messages', () => expect(tabIndexForPath('/messages/3/9'), 3));
+    test('pages en anglais, chinois traditionnel', () {
+      expect(tabIndexForPath('/en'), 0);
+      expect(tabIndexForPath('/en/missions/12'), 1);
+      expect(tabIndexForPath('/zh-hant/pilotes'), 2);
+      expect(tabIndexForPath('/ar/connexion'), 4);
+    });
     test('page transverse -> null (garde l onglet courant)',
         () => expect(tabIndexForPath('/cgu'), isNull));
   });
@@ -34,17 +44,16 @@ void main() {
         () => expect(shouldOpenExternally(u('mailto:a@b.com')), isTrue));
     test('tel -> externe',
         () => expect(shouldOpenExternally(u('tel:+33600000000')), isTrue));
-    test('pdf (devis) -> externe',
-        () => expect(shouldOpenExternally(u('$site/reservations/1/devis.pdf')),
-            isTrue));
-    test('media -> externe',
-        () => expect(shouldOpenExternally(u('$site/media/x.jpg')), isTrue));
-    test('document (brevet) -> externe',
-        () => expect(
-            shouldOpenExternally(u('$site/pilotes/1/brevets/2/document')),
-            isTrue));
-    test('download -> externe',
-        () => expect(shouldOpenExternally(u('$site/x/download')), isTrue));
+    test('fichiers du site -> INTERNE (le natif a la session)', () {
+      for (final p in [
+        '/reservations/1/devis.pdf',
+        '/media/x.jpg',
+        '/pilotes/1/brevets/2/document',
+        '/reservations/1/livrables/2/download',
+      ]) {
+        expect(shouldOpenExternally(u('$site$p')), isFalse, reason: p);
+      }
+    });
     test('Stripe checkout -> INTERNE (reste dans la WebView)',
         () => expect(
             shouldOpenExternally(u('https://checkout.stripe.com/pay/x')),
@@ -73,7 +82,7 @@ void main() {
   group('shouldOpenExternally sur iOS (documents dans la WebView)', () {
     Uri u(String s) => Uri.parse(s);
     const site = 'https://pilot.aubeetoilee.com';
-    bool ios(String s) => shouldOpenExternally(u(s), inlineDocuments: true);
+    bool ios(String s) => shouldOpenExternally(u(s), ios: true);
 
     test('pdf (devis) -> INTERNE, garde la session',
         () => expect(ios('$site/reservations/1/devis.pdf'), isFalse));
@@ -120,16 +129,47 @@ void main() {
             isTrue));
   });
 
-  group('cancelLabelFor', () {
-    test('francais', () => expect(cancelLabelFor('fr'), 'Annuler'));
-    test('anglais', () => expect(cancelLabelFor('en'), 'Cancel'));
-    test('variante regionale pt-BR -> pt',
-        () => expect(cancelLabelFor('pt-BR'), 'Cancelar'));
-    test('zh_Hans -> zh', () => expect(cancelLabelFor('zh_Hans'), '取消'));
-    test('langue inconnue -> francais',
-        () => expect(cancelLabelFor('xx'), 'Annuler'));
-    test('absente -> francais', () => expect(cancelLabelFor(null), 'Annuler'));
-    test('les 31 langues du site sont couvertes',
-        () => expect(kCancelLabels.length, 31));
+  group('SiteConfig.parse', () {
+    Map<String, dynamic> cfg() => {
+          'tabs': [
+            for (final t in kTabs) {'path': '/en${t.path}', 'label': t.label}
+          ],
+          'unread': 4,
+          'theme': 'dark',
+          'cancel': 'Cancel',
+        };
+    test('message du site', () {
+      final s = SiteConfig.parse(jsonEncode(cfg()))!;
+      expect(s.paths[1], '/en/missions');
+      expect(s.unread, 4);
+      expect(s.dark, isTrue);
+      expect(s.cancel, 'Cancel');
+    });
+    test('chemin vers un autre site refuse', () {
+      for (final p in ['//evil.com', 'https://evil.com', '@evil.com']) {
+        final c = cfg();
+        (c['tabs'] as List)[0]['path'] = p;
+        expect(SiteConfig.parse(jsonEncode(c)), isNull, reason: p);
+      }
+    });
+    test('message illisible ou incomplet refuse', () {
+      expect(SiteConfig.parse('pas du json'), isNull);
+      expect(SiteConfig.parse('{"tabs":[]}'), isNull);
+      expect(SiteConfig.parse('[]'), isNull);
+    });
+  });
+
+  group('fileTypeFor', () {
+    test('photo seule -> galerie', () {
+      expect(fileTypeFor(['image/png', 'image/jpeg']), FileType.image);
+      expect(fileTypeFor(['.png,.jpg', '.webp']), FileType.image);
+    });
+    test('photo ou video -> galerie complete',
+        () => expect(fileTypeFor(['image/*', '.heic', 'video/mp4']),
+            FileType.media));
+    test('messages (image/*,.pdf) -> tous les fichiers',
+        () => expect(fileTypeFor(['image/*', '.pdf', '.kml']), FileType.any));
+    test('rien de precise -> tous les fichiers',
+        () => expect(fileTypeFor(['']), FileType.any));
   });
 }

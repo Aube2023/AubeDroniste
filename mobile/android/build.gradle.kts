@@ -15,6 +15,15 @@ subprojects {
     val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
+// Certains greffons (file_picker) fixent compileSdk en dur, alors que leurs
+// dependances AndroidX (AGP 9, Flutter 3.50) exigent 36 ou plus.
+subprojects {
+    afterEvaluate {
+        extensions.findByType(com.android.build.gradle.LibraryExtension::class.java)?.let { lib ->
+            if ((lib.compileSdk ?: 0) < 36) lib.compileSdk = 36
+        }
+    }
+}
 subprojects {
     project.evaluationDependsOn(":app")
 }

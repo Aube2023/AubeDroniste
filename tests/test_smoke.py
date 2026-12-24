@@ -208,6 +208,14 @@ def test_application_mobile_sans_barre_web(client):
     assert 'class="mobile-tabs"' in normal and 'class="in-app"' not in normal
     app = client.get("/", headers={"User-Agent": "AubePilotMobile/1.4 (Android)"}).data.decode()
     assert 'class="mobile-tabs"' not in app and '<html lang="fr" dir="ltr" data-lang-prefix="" class="in-app"' in app
+    # L'application lit ses onglets dans la page (memes chemins, meme langue) ;
+    # un visiteur du site ne recoit pas ce bloc.
+    import json
+    import re
+    def onglets(html):
+        return json.loads(re.search(r'id="app-cfg">(.*?)</script>', html, re.S).group(1))["tabs"]
+    assert 'id="app-cfg"' not in normal
+    assert [o["path"] for o in onglets(app)] == ["/", "/missions", "/pilotes", "/messages", "/espace"]
     client.get("/lang/fr")
 
 
