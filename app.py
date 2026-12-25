@@ -816,6 +816,8 @@ def _inject_helpers():
         "tax_lines": taxes.loads,
         "tax_label": _tax_label,
         "is_canada": taxes.is_canada,
+        "vat_country": taxes.vat_country,
+        "vat_rates": taxes.VAT_RATES,
         "tax_rates": lambda lines: taxes.rates_label(
             lines, _tax_label, comma=getattr(g, "lang", i18n.DEFAULT) == "fr"),
         "booking_total": services.booking_total,
@@ -2483,6 +2485,7 @@ def mission_detail(mission_id):
         french_only=french_only,
         bookings_by_bid=bookings_by_bid,
         bid_tax_note=_bid_tax_note(user, mission),
+        vat_choice=_vat_choice(user, mission),
         seo=mission_seo,
         suivi=mission_suivi.stats(mission),
         questions=mission_suivi.questions(mission_id) if not mission.get("is_private") else [],
@@ -2490,6 +2493,36 @@ def mission_detail(mission_id):
         chosen_pilot=(db.fetchone("SELECT id, full_name FROM users WHERE id=?", (mission["chosen_pilot_id"],))
                       if mission.get("chosen_pilot_id") else None),
     )
+
+
+def _own_vat_choice():
+    """Choix du pilote sur le devis : ajouter sa TVA (True), non (False),
+    pas de question posee (None)."""
+    return {"add": True, "none": False}.get(request.form.get("own_vat"))
+
+
+def _vat_choice(user, mission: dict, client: "dict | None" = None, place_unknown: bool = False):
+    """Menu « ajouter ma TVA ? » du formulaire de devis d'un pilote inscrit
+    hors du Canada : {label, add}. None quand la question ne se pose pas.
+    `place_unknown` : le lieu se choisit dans le meme formulaire."""
+    if not user or user.get("role") not in ("pilot", "both"):
+        return None
+    party = services.pilot_tax_party(user["id"])
+    line = taxes.own_vat_line(party)
+    if not line or (not place_unknown and (not mission.get("country") or taxes.is_canada(mission["country"]))):
+        return None
+    if client is None and mission.get("client_user_id"):
+        client = services.pilot_tax_party(mission["client_user_id"])
+    add = taxes.vat_default(party, mission, client)
+    if request.method == "POST":
+        add = _own_vat_choice() if _own_vat_choice() is not None else add
+    elif mission.get("id"):
+        mine = db.fetchone("SELECT taxes FROM bids WHERE mission_id=? AND pilot_user_id=?",
+                           (mission["id"], user["id"]))
+        if mine:
+            add = any(l.get("code") in ("VAT", "SALES") for l in taxes.loads(mine["taxes"]))
+    return {"label": taxes.rates_label([line], _tax_label, comma=getattr(g, "lang", i18n.DEFAULT) == "fr"),
+            "add": add}
 
 
 def _bid_tax_note(user, mission: dict, client: "dict | None" = None) -> str:
@@ -2513,6 +2546,8 @@ def _bid_tax_note(user, mission: dict, client: "dict | None" = None) -> str:
         elif own:
             notes.append(i18n.t("tax.bid_added", lang, taxes=taxes.rates_label(
                 own, _tax_label, comma=lang == "fr")))
+    elif taxes.vat_country(user.get("country")) and not taxes.own_vat_line(party):
+        notes.append(i18n.t("tax.vat_missing", lang))
     if collected:
         notes.append(i18n.t("tax.bid_pst", lang, taxes=taxes.rates_label(
             collected, _tax_label, comma=lang == "fr")))
@@ -3219,6 +3254,21 @@ def pilot_taxes():
     if user["role"] not in ("pilot", "both"):
         abort(403)
     lang = getattr(g, "lang", i18n.DEFAULT)
+    abroad = taxes.vat_country(user.get("country"))
+    if abroad:
+        try:
+            number = taxes.normalize_vat(request.form.get("vat_number"), abroad)
+            rate = taxes.normalize_vat_rate(request.form.get("vat_rate"), abroad) if number else None
+        except ValueError as exc:
+            flash(i18n.t(f"tax.err_{exc}", lang), "error")
+            return redirect(url_for("pilot_edit") + "#taxes")
+        services.set_pilot_vat(user["id"], number, rate, abroad)
+        db.execute(
+            "INSERT INTO audit_log (user_id, action, target, payload) VALUES (?, 'pilot_tax_numbers', ?, ?)",
+            (user["id"], f"user:{user['id']}", json.dumps({"vat": number, "rate": rate, "country": abroad})),
+        )
+        flash(i18n.t("tax.saved", lang), "success")
+        return redirect(url_for("pilot_edit") + "#taxes")
     try:
         gst = taxes.normalize_gst(request.form.get("gst_number"))
         qst = taxes.normalize_qst(request.form.get("qst_number"))
@@ -4785,6 +4835,7 @@ def bid_place(mission_id):
             deliverables=(request.form.get("deliverables") or "").strip()[:2000],
             terms=(request.form.get("terms") or "").strip()[:2000],
             lang=getattr(g, "lang", i18n.DEFAULT),
+            own_vat=_own_vat_choice(),
         )
     except (LookupError, ValueError) as exc:
         flash(str(exc), "error")
@@ -5735,6 +5786,7 @@ def contact_quote(client_id, pilot_id):
             "description": (form.get("description") or "").strip()[:5000],
             "deliverables": (form.get("deliverables") or "").strip()[:2000],
             "terms": (form.get("terms") or "").strip()[:2000],
+            "own_vat": _own_vat_choice(),
         }
         try:
             mission_id = services.propose_quote_from_contact(client_id, pilot_id, mission=mission,
@@ -5751,6 +5803,7 @@ def contact_quote(client_id, pilot_id):
         # Lieu pas encore choisi : estimation d'apres le client, recalculee au depot.
         bid_tax_note=_bid_tax_note(user, {"country": client["country"], "city": client["city"]},
                                    client={"country": client["country"], "city": client["city"]}),
+        vat_choice=_vat_choice(user, {"country": client["country"]}, client=dict(client), place_unknown=True),
     )
 
 

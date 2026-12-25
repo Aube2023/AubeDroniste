@@ -195,8 +195,10 @@ def test_le_pilote_enregistre_ses_numeros(auth_client, make_user):
                follow_redirects=True)
     assert "Numéro de TPS/TVH invalide" in unescape(r.data.decode())
     assert services.get_pilot_profile(p["id"])["gst_number"] == QC_GST      # inchange
-    # un pilote hors du Canada ne voit pas la rubrique
-    far = make_user("tax_far", role="pilot", country="France", city="Lyon")
+    # ni TPS/TVQ hors du Canada, ni rubrique dans un pays sans paiement
+    fr = make_user("tax_far_fr", role="pilot", country="France", city="Lyon")
+    assert 'name="gst_number"' not in auth_client(fr["id"]).get("/espace/pilote").data.decode()
+    far = make_user("tax_far", role="pilot", country="Chili", city="Santiago")
     assert 'id="taxes"' not in auth_client(far["id"]).get("/espace/pilote").data.decode()
 
 

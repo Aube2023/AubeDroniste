@@ -76,6 +76,9 @@ CREATE TABLE IF NOT EXISTS pilot_profiles (
     -- Taxes de vente (taxes.py) : pilote inscrit aux fichiers. Vides = petit
     -- fournisseur, aucune taxe ajoutee a ses devis.
     gst_number        TEXT,                        -- TPS/TVH « 123456789 RT0001 »
+    vat_number        TEXT,                        -- TVA hors Canada « FR12345678901 » (taxes.py, 4.)
+    vat_rate          REAL,
+    vat_country       TEXT,                        -- ISO2 du pays du numero
     qst_number        TEXT,                        -- TVQ « 1234567890 TQ0001 »
     pilot_no          INTEGER UNIQUE,              -- numero public du profil : 1, 2, 3... dans l'ordre de creation
     updated_at        TEXT NOT NULL DEFAULT (datetime('now'))

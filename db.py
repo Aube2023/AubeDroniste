@@ -198,6 +198,10 @@ _ADD_COLUMNS = [
     # taxes ajoutees au devis puis a la reservation (JSON + total), part de
     # taxes comprise dans la commission.
     ("pilot_profiles", "gst_number", "TEXT"),
+    # TVA ou taxe de vente d'un pilote hors du Canada (taxes.py, 4., 2026-12-24).
+    ("pilot_profiles", "vat_number", "TEXT"),
+    ("pilot_profiles", "vat_rate", "REAL"),
+    ("pilot_profiles", "vat_country", "TEXT"),
     ("pilot_profiles", "qst_number", "TEXT"),
     ("bids", "taxes", "TEXT"),
     ("bids", "tax_amount", "REAL NOT NULL DEFAULT 0"),

@@ -106,7 +106,8 @@ def devis_pdf(booking: dict, mission_type_label: str = "") -> bytes:
     # le numero sous lequel il les percoit.
     tax_lines = taxes.loads(booking.get("taxes"))
     total = round(price + sum(float(l["amount"]) for l in tax_lines), 2)
-    tax_name = {"GST": "TPS", "HST": "TVH", "QST": "TVQ", "PST": "TVP", "RST": "TVD"}
+    tax_name = {"GST": "TPS", "HST": "TVH", "QST": "TVQ", "PST": "TVP", "RST": "TVD",
+                "VAT": "TVA", "SALES": "Taxe de vente"}
     ref = booking.get("id")
     date = (booking.get("created_at") or "")[:10]
 

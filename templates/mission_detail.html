@@ -131,6 +131,14 @@
       </label>
       <label>{{ t('md.eta_label') }}<input name="eta_hours" type="number" step="0.5" value="{{ my_bid.eta_hours if my_bid and my_bid.eta_hours else '' }}"></label>
     </div>
+    {% if vat_choice %}
+    <label>{{ t('tax.vat_choice') }}
+      <select name="own_vat">
+        <option value="add"{% if vat_choice.add %} selected{% endif %}>{{ t('tax.vat_add', taxes=vat_choice.label) }}</option>
+        <option value="none"{% if not vat_choice.add %} selected{% endif %}>{{ t('tax.vat_none') }}</option>
+      </select>
+    </label>
+    {% endif %}
     {% if bid_tax_note %}<p class="muted small" style="margin: -4px 0 12px;">{{ bid_tax_note }} <a href="{{ url_for('pilot_edit') }}#taxes">{{ t('tax.section_title') }} →</a></p>{% endif %}
 
     <label>{{ t('md.description_label') }} <span class="muted small">{{ t('md.description_hint') }}</span>

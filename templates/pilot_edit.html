@@ -202,6 +202,27 @@
     <button class="cta" type="submit">{{ t('tax.save') }}</button>
   </form>
 </section>
+{% elif vat_country(profile.country) %}
+{# Pilote payable hors du Canada : TVA, ou taxe de vente aux Etats-Unis. #}
+{% set _vc = vat_country(profile.country) %}
+{% set _mine = profile.vat_country == _vc %}
+<section class="card" id="taxes">
+  <span class="eyebrow">{{ t('tpl.encaissement') }}</span>
+  <h2 style="font-size: 1.3rem; margin: 0 0 6px;">{{ t('tax.vat_title') }}</h2>
+  <p class="muted">{{ t('tax.vat_p') }}</p>
+  <form method="post" action="{{ url_for('pilot_taxes') }}">
+    {{ csrf_input() }}
+    <div class="grid-2">
+      <label>{{ t('tax.vat_number') }}
+        <input name="vat_number" maxlength="24" autocomplete="off" value="{{ (profile.vat_number or '') if _mine else '' }}">
+      </label>
+      <label>{{ t('tax.vat_rate') }}
+        <input name="vat_rate" maxlength="8" inputmode="decimal" autocomplete="off" value="{{ '%g'|format((profile.vat_rate if _mine else none) or vat_rates.get(_vc)) if ((profile.vat_rate if _mine else none) or vat_rates.get(_vc)) else '' }}">
+      </label>
+    </div>
+    <button class="cta" type="submit">{{ t('tax.save') }}</button>
+  </form>
+</section>
 {% endif %}
 
 </div>{# /t-paiement #}

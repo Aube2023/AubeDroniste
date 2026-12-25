@@ -79,7 +79,15 @@
         </label>
         <label>{{ t('tpl.duree_estimee_h') }}<input name="duration_hours" id="f-duration" type="number" step="0.5" value="{{ form.get('duration_hours','') }}"></label>
       </div>
-      {% if bid_tax_note %}<p class="muted small">{{ bid_tax_note }} <a href="{{ url_for('pilot_edit') }}#taxes">{{ t('tax.section_title') }} →</a></p>{% endif %}
+      {% if vat_choice %}
+    <label>{{ t('tax.vat_choice') }}
+      <select name="own_vat">
+        <option value="add"{% if vat_choice.add %} selected{% endif %}>{{ t('tax.vat_add', taxes=vat_choice.label) }}</option>
+        <option value="none"{% if not vat_choice.add %} selected{% endif %}>{{ t('tax.vat_none') }}</option>
+      </select>
+    </label>
+    {% endif %}
+    {% if bid_tax_note %}<p class="muted small">{{ bid_tax_note }} <a href="{{ url_for('pilot_edit') }}#taxes">{{ t('tax.section_title') }} →</a></p>{% endif %}
       <label>{{ t('contact.quote_desc') }}
         <textarea name="description" id="f-desc" rows="4" required minlength="30">{{ form.get('description','') }}</textarea>
       </label>

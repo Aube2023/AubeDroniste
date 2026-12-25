@@ -693,7 +693,7 @@ def get_pilot_profile(user_id: int) -> Optional[dict]:
         "p.portfolio_url, p.accepts_urgent, p.updated_at AS pilot_updated_at, "
         "COALESCE(p.stripe_charges_enabled, 0) AS stripe_charges_enabled, "
         "COALESCE(p.stripe_payouts_enabled, 0) AS stripe_payouts_enabled, p.stripe_account_id, "
-        "p.gst_number, p.qst_number "
+        "p.gst_number, p.qst_number, p.vat_number, p.vat_rate, p.vat_country "
         "FROM users u LEFT JOIN pilot_profiles p ON p.user_id = u.id "
         "WHERE u.id=?",
         (user_id,),
@@ -2383,7 +2383,8 @@ def require_min_quote(price, currency: str, lang: str = "fr"):
 def place_bid(mission_id: int, pilot_user_id: int, *, price: float,
               currency: str = DEFAULT_CURRENCY, eta_hours: Optional[float] = None,
               message: str = "", description: str = "",
-              deliverables: str = "", terms: str = "", lang: str = "fr") -> int:
+              deliverables: str = "", terms: str = "", lang: str = "fr",
+              own_vat: Optional[bool] = None) -> int:
     """Cree ou revise un devis pour une mission.
 
     - Premier devis : INSERT avec revision_no=1, statut 'pending'.
@@ -2410,7 +2411,7 @@ def place_bid(mission_id: int, pilot_user_id: int, *, price: float,
     # devis : ce que le client voit est ce qu'il paiera (cf. taxes.py).
     import taxes
     tx = taxes.mission_taxes(price, pilot_tax_party(pilot_user_id), dict(mission),
-                             pilot_tax_party(mission["client_user_id"]))
+                             pilot_tax_party(mission["client_user_id"]), own_vat=own_vat)
     tax_json, tax_amount = taxes.dumps(tx["lines"]), tx["total"]
     existing = db.fetchone(
         "SELECT id, revision_no, price, currency, eta_hours, message, "
@@ -2636,7 +2637,8 @@ def pilot_tax_party(pilot_user_id: int) -> dict:
     fixe le lieu de fourniture) : pays, ville, coordonnees, numeros de
     TPS/TVH et de TVQ."""
     row = db.fetchone(
-        "SELECT u.country, u.city, u.lat, u.lng, p.gst_number, p.qst_number "
+        "SELECT u.country, u.city, u.lat, u.lng, p.gst_number, p.qst_number, "
+        "       p.vat_number, p.vat_rate, p.vat_country "
         "FROM users u LEFT JOIN pilot_profiles p ON p.user_id=u.id WHERE u.id=?",
         (pilot_user_id,),
     )
@@ -2651,6 +2653,17 @@ def set_pilot_tax_numbers(user_id: int, gst_number: str, qst_number: str):
         "UPDATE pilot_profiles SET gst_number=?, qst_number=?, updated_at=datetime('now') "
         "WHERE user_id=?",
         (gst_number or None, qst_number or None, user_id),
+    )
+
+
+def set_pilot_vat(user_id: int, number: str, rate: Optional[float], country: str):
+    """TVA (ou taxe de vente) d'un pilote hors du Canada, deja normalisee
+    (taxes.normalize_vat) ; numero vide = non inscrit."""
+    db.execute("INSERT OR IGNORE INTO pilot_profiles (user_id) VALUES (?)", (user_id,))
+    db.execute(
+        "UPDATE pilot_profiles SET vat_number=?, vat_rate=?, vat_country=?, updated_at=datetime('now') "
+        "WHERE user_id=?",
+        (number or None, rate if number else None, country if number else None, user_id),
     )
 
 
@@ -3936,7 +3949,7 @@ def propose_quote_from_contact(client_id: int, pilot_id: int, *, mission: dict,
         eta_hours=bid.get("eta_hours"), message=(bid.get("message") or "").strip(),
         description=(bid.get("description") or "").strip(),
         deliverables=(bid.get("deliverables") or "").strip(),
-        terms=(bid.get("terms") or "").strip(), lang=lang,
+        terms=(bid.get("terms") or "").strip(), lang=lang, own_vat=bid.get("own_vat"),
     )
     import i18n
     note = i18n.t("contact.quote_posted", lang, title=mission.get("title") or "",

@@ -1,4 +1,4 @@
-"""Taxes de vente canadiennes sur AubePilot : TPS, TVH, TVQ, TVP.
+"""Taxes de vente sur AubePilot : TPS, TVH, TVQ, TVP ; TVA a l'etranger (4.).
 
 Deux fournitures distinctes, deux regles, plus la TVP percue par la
 plateforme (3.) :
@@ -57,9 +57,20 @@ sur le prix avant TPS).
    la TVP de 7 % pour un pilote etabli en C.-B. une fois la plateforme
    inscrite (PST 142 ; seuil de 10 000 $), comprise dans la commission.
 
+4. A L'ETRANGER (2026-12-24), un pilote inscrit a la TVA (ou a la taxe de
+   vente de son Etat americain) indique son numero et son taux : sa taxe
+   s'ajoute au devis et lui est reversee en entier, comme la TPS d'un pilote
+   canadien. Le taux normal de son pays est propose (VAT_RATES), modifiable
+   (Canaries, regime particulier) ; aux Etats-Unis il n'y a pas de taux
+   national, le pilote l'indique. Seulement pour une mission hors du Canada.
+   AubePilot ignore si le client est une entreprise : le choix d'ajouter la
+   taxe ou non (autoliquidation, client professionnel etranger) revient au
+   pilote, sur chaque devis (own_vat) ; vat_default propose la reponse la plus
+   courante. Sans numero, aucune taxe.
+
 Les lignes de taxes sont stockees en JSON sur le devis et la reservation
 (bids.taxes, bookings.taxes, bookings.fee_taxes) : [{code, rate, amount,
-number[, by]}], code dans GST | HST | QST | PST | RST ; by="platform" pour
+number[, by]}], code dans GST | HST | QST | PST | RST | VAT | SALES ; by="platform" pour
 une taxe percue et remise par L'Aube Etoilee. Ce qui a ete affiche au client
 est ce qui est encaisse, meme si le pilote change ses numeros ensuite.
 """
@@ -282,6 +293,108 @@ def normalize_qst(raw) -> str:
 
 
 # ---------------------------------------------------------------------------
+# TVA et taxe de vente hors du Canada
+# ---------------------------------------------------------------------------
+
+# Taux normaux, releves le 2026-12-24 : UE, europa.eu « VAT rules and rates » ;
+# gov.uk ; estv.admin.ch (le Liechtenstein suit la Suisse) ; skatteetaten.no.
+# A relire chaque janvier. Gibraltar et Etats-Unis : pas de taux propose.
+VAT_RATES = {
+    "AT": 20.0, "BE": 21.0, "BG": 20.0, "CY": 19.0, "CZ": 21.0, "DE": 19.0, "DK": 25.0,
+    "EE": 24.0, "GR": 24.0, "ES": 21.0, "FI": 25.5, "FR": 20.0, "HR": 25.0, "HU": 27.0,
+    "IE": 23.0, "IT": 22.0, "LT": 21.0, "LU": 17.0, "LV": 21.0, "MT": 18.0, "NL": 21.0,
+    "PL": 23.0, "PT": 23.0, "RO": 21.0, "SE": 25.0, "SI": 22.0, "SK": 23.0,
+    "GB": 20.0, "CH": 8.1, "LI": 8.1, "NO": 25.0,
+}
+VAT_MAX_RATE = 30.0
+_VAT_PREFIX = {"GR": "EL"}
+# Forme du numero sans son prefixe. On controle la forme, pas l'existence :
+# le pilote repond de son numero (CGU art. 13).
+_VAT_FORMATS = {
+    "AT": r"U\d{8}", "BE": r"[01]\d{9}", "BG": r"\d{9,10}", "CY": r"\d{8}[A-Z]", "CZ": r"\d{8,10}",
+    "DE": r"\d{9}", "DK": r"\d{8}", "EE": r"\d{9}", "GR": r"\d{9}", "ES": r"[A-Z0-9]\d{7}[A-Z0-9]",
+    "FI": r"\d{8}", "FR": r"[A-Z0-9]{2}\d{9}", "HR": r"\d{11}", "HU": r"\d{8}",
+    "IE": r"\d[A-Z0-9+*]\d{5}[A-Z]{1,2}", "IT": r"\d{11}", "LT": r"\d{9}(?:\d{3})?", "LU": r"\d{8}",
+    "LV": r"\d{11}", "MT": r"\d{8}", "NL": r"\d{9}B\d{2}", "PL": r"\d{10}", "PT": r"\d{9}",
+    "RO": r"\d{2,10}", "SE": r"\d{12}", "SI": r"\d{8}", "SK": r"\d{10}", "GB": r"\d{9}(?:\d{3})?",
+    "CH": r"E\d{9}", "LI": r"\d{5}", "NO": r"\d{9}",
+}
+
+
+def vat_country(country) -> Optional[str]:
+    """Code ISO2 du pays ou un pilote peut etre paye par AubePilot et ajouter
+    sa taxe ; None au Canada (TPS/TVQ) et dans les pays sans devis payable."""
+    if is_canada(country):
+        return None
+    import payments
+    return payments._country_for_stripe(country)
+
+
+def vat_code(code: str) -> str:
+    return "SALES" if code == "US" else "VAT"
+
+
+def normalize_vat(raw, code: str) -> str:
+    """Numero de TVA avec le prefixe du pays (« FR12345678901 ») ; permis de
+    taxe de vente tel quel aux Etats-Unis. Vide -> "". ValueError("vat")."""
+    s = re.sub(r"[\s\-./]", "", str(raw or "")).upper()
+    if not s:
+        return ""
+    rx = _VAT_FORMATS.get(code)
+    if not rx:
+        if re.fullmatch(r"[A-Z0-9]{4,20}", s) and any(ch.isdigit() for ch in s):
+            return s
+        raise ValueError("vat")
+    prefix = _VAT_PREFIX.get(code, code)
+    if code in ("CH", "LI", "NO"):
+        s = re.sub(r"(MWST|TVA|IVA|MVA)$", "", s)
+    if s.startswith(prefix):
+        s = s[len(prefix):]
+    elif any(s.startswith(_VAT_PREFIX.get(c, c)) and re.fullmatch(f, s[2:]) for c, f in _VAT_FORMATS.items()):
+        raise ValueError("vat")              # numero complet d'un autre pays
+    if not re.fullmatch(rx, s):
+        raise ValueError("vat")
+    return prefix + s
+
+
+def normalize_vat_rate(raw, code: str) -> float:
+    """Taux saisi (« 20 », « 8,1 % ») ; vide -> taux normal du pays.
+    ValueError("rate") s'il est absent aux Etats-Unis ou hors bornes."""
+    s = re.sub(r"[\s%]", "", str(raw or "")).replace(",", ".")
+    if not s:
+        if code in VAT_RATES:
+            return VAT_RATES[code]
+        raise ValueError("rate")
+    if not re.fullmatch(r"\d{1,2}(\.\d{1,4})?", s) or not 0 < float(s) <= VAT_MAX_RATE:
+        raise ValueError("rate")
+    return float(s)
+
+
+def own_vat_line(pilot: Optional[dict]) -> Optional[dict]:
+    """{code, rate, number} de la taxe d'un pilote inscrit hors du Canada,
+    None sinon. Un numero saisi pour un autre pays que l'actuel ne vaut plus."""
+    pilot = pilot or {}
+    if not pilot.get("vat_number") or not pilot.get("vat_rate"):
+        return None
+    code = vat_country(pilot.get("country"))
+    if not code or code != pilot.get("vat_country"):
+        return None
+    return {"code": vat_code(code), "rate": float(pilot["vat_rate"]), "number": pilot["vat_number"]}
+
+
+def vat_default(pilot: dict, mission: dict, client: Optional[dict] = None) -> bool:
+    """Faut-il proposer d'ajouter la taxe du pilote ? Service lie a un
+    immeuble : si le bien est dans son pays (directive 2006/112/CE art. 47).
+    Autre service : si le client y est etabli, ou, son pays inconnu, si la
+    mission y a lieu. Ce n'est qu'une proposition, le pilote tranche."""
+    home = vat_country((pilot or {}).get("country"))
+    place = (mission or {}).get("country")
+    if (mission or {}).get("mission_type") not in REAL_PROPERTY_TYPES:
+        place = (client or {}).get("country") or place
+    return bool(home) and vat_country(place) == home
+
+
+# ---------------------------------------------------------------------------
 # Calcul
 # ---------------------------------------------------------------------------
 
@@ -320,7 +433,8 @@ def mission_pst_due(province: Optional[str], mission_type) -> bool:
     return province in PST_MISSION_PROVINCES and (mission_type or "") in PST_TAXABLE_TYPES
 
 
-def mission_taxes(price, pilot: dict, mission: dict, client: Optional[dict] = None) -> dict:
+def mission_taxes(price, pilot: dict, mission: dict, client: Optional[dict] = None,
+                  own_vat: Optional[bool] = None) -> dict:
     """Taxes ajoutees au prix du pilote pour cette mission.
 
     {"province", "lines": [{code, rate, amount, number[, by]}], "total"} :
@@ -328,12 +442,18 @@ def mission_taxes(price, pilot: dict, mission: dict, client: Optional[dict] = No
     percoit elle-meme (by="platform") : TPS/TVH et TVQ dont elle est reputee
     fournisseur (platform_deemed), TVP ou elle est inscrite. Province :
     supply_province ; a defaut, le Quebec si le pilote est inscrit a la TVQ.
-    Mission hors du Canada : aucune ligne."""
+    Mission hors du Canada : la TVA d'un pilote etranger inscrit, s'il
+    l'ajoute (own_vat ; None : vat_default), sinon aucune ligne."""
     from config import PLATFORM_GST_NUMBER, PLATFORM_QST_NUMBER
     gst = (pilot or {}).get("gst_number") or ""
     qst = (pilot or {}).get("qst_number") or ""
     price = float(price or 0)
     mission = mission or {}
+    if price > 0 and mission.get("country") and not is_canada(mission["country"]):
+        line = own_vat_line(pilot)
+        if line and (vat_default(pilot, mission, client) if own_vat is None else own_vat):
+            amount = _part(price, line["rate"])
+            return {"province": None, "lines": [dict(line, amount=amount)], "total": amount}
     if price <= 0 or not is_canada(mission.get("country")):
         return {"province": None, "lines": [], "total": 0.0}
     prov = supply_province(mission, client, pilot) or ("QC" if qst else None)
