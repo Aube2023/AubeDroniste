@@ -44,7 +44,7 @@
 </details>
 
 {# only_available est coché par défaut : ce n'est pas un filtre « actif » #}
-{% set has_filters = params.near or params.text or params.country or params.city or params.mission_type or params.capability or params.authority or params.min_rating or params.only_verified or params.only_insured or params.near_only %}
+{% set has_filters = params.near or params.text or params.country or params.city or params.mission_type or params.capability or params.authority or params.min_rating or params.only_verified or params.only_insured or params.near_only or params.sort %}
 <form method="get" class="search-form centered">
   {% if params.kind %}<input type="hidden" name="kind" value="{{ params.kind }}">{% endif %}
   <div class="search-bar">
@@ -78,42 +78,6 @@
     <label class="chip-check"><input type="checkbox" name="only_insured" value="1" {% if params.only_insured %}checked{% endif %}> {{ t('tpl.assurance_verifiee_2') }}</label>
     <label class="chip-check"><input type="checkbox" name="only_available" value="1" {% if params.only_available %}checked{% endif %}> {{ t('tpl.disponibles') }}</label>
     <label class="chip-check"><input type="checkbox" name="near_only" value="1" {% if params.near_only %}checked{% endif %}> ⌖ {{ t('search.near_only') }}</label>
-    <label class="chip-check">{{ t('sort.label') }}
-      <select name="sort" data-autosubmit>
-        <option value="">{{ t('sort.default') }}</option>
-        {% for s in ('trust', 'rating', 'active') %}<option value="{{ s }}" {% if params.sort == s %}selected{% endif %}>{{ t('sort.' ~ s) }}</option>{% endfor %}
-      </select>
-    </label>
-    <details class="search-more" {% if params.text or params.country or params.city or params.capability or params.authority or params.min_rating %}open{% endif %}>
-      <summary class="chip-check">{{ t('search.more_pilots') }}</summary>
-      <div class="grid-3" style="margin-top: 12px;">
-        <label>{{ t('tpl.nom_ou_mot_cle') }}
-          <input name="q" value="{{ params.text }}" type="search" placeholder="{{ t('tpl.nom_ville_specialite') }}">
-        </label>
-        <label>{{ t('home.search_country') }}
-          <select name="country">
-            <option value="">{{ t('home.search_country_any') }}</option>
-            <optgroup label="{{ t('country.common') }}">{% for c, label in country_options(featured_countries) %}<option value="{{ c }}" {% if params.country==c %}selected{% endif %}>{{ label }}</option>{% endfor %}</optgroup><optgroup label="{{ t('country.all') }}">{% for c, label in country_options(countries|reject('in', featured_countries)) %}<option value="{{ c }}" {% if params.country==c %}selected{% endif %}>{{ label }}</option>{% endfor %}</optgroup>
-          </select>
-        </label>
-        <label>{{ t('register.city') }}<input name="city" value="{{ params.city }}" placeholder="{{ t('register.city_ph') }}"></label>
-        <label>{{ t('tpl.capacite_drone') }}
-          <select name="capability">
-            <option value="">{{ t('tpl.toutes_2') }}</option>
-            {% for gname, codes in drone_capability_groups %}<optgroup label="{{ gname }}">{% for cap in codes %}<option value="{{ cap }}" {% if params.capability==cap %}selected{% endif %}>{{ cap_label(cap) }}</option>{% endfor %}</optgroup>{% endfor %}
-          </select>
-        </label>
-        <label>{{ t('tpl.autorite_de_certification') }}
-          <select name="authority">
-            <option value="">{{ t('tpl.toutes_2') }}</option>
-            {% for gname, codes in licence_authority_groups %}<optgroup label="{{ gname }}">{% for code in codes %}<option value="{{ code }}" {% if params.authority==code %}selected{% endif %}>{{ auth_label(code) }}</option>{% endfor %}</optgroup>{% endfor %}
-          </select>
-        </label>
-        <label>{{ t('tpl.note_minimale') }}
-          <input name="min_rating" type="number" min="0" max="5" step="0.1" value="{{ params.min_rating or '' }}">
-        </label>
-      </div>
-    </details>
     {% if has_filters %}<a href="{{ url_for('pilots_search', kind=params.kind) if params.kind else url_for('pilots_search') }}" class="chip-check chip-reset">✕ {{ t('search.reset') }}</a>{% endif %}
   </div>
 </form>

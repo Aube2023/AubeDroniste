@@ -54,5 +54,11 @@ def test_tri_annuaire(client, make_user):
     assert ordre("trust") == [ids[2], ids[0], ids[1]]
     assert ordre("active")[0] == ids[1]
     html = client.get("/pilotes?city=Triville&only_available=0&sort=trust").data.decode()
-    assert '<option value="trust" selected>' in html
+    # Le menu « Trier par » et « Plus de filtres » ont été retirés de la page
+    # (demande de Nicolas, 2026-12-25) ; un ancien lien trié ou filtré marche encore.
+    cartes = html.split('id="resultats"')[1]
+    assert sorted(ids, key=lambda i: cartes.index(f'/pilotes/{i}"')) == ordre("trust")
+    for champ in ("sort", "q", "country", "city", "capability", "authority", "min_rating"):
+        assert f'name="{champ}"' not in html, champ
+    assert 'class="search-more"' not in html and 'name="only_verified"' in html
     assert client.get("/pilotes?sort=%3Cscript%3E").status_code == 200

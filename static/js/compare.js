@@ -1,15 +1,12 @@
 /* Comparer des pilotes : bouton « Comparer » sur chaque carte et sur la fiche,
    barre en bas de page avec la selection (4 au plus), gardee sur l'appareil
    (localStorage). La page /pilotes/comparer lit les numeros dans son adresse,
-   donc le lien se partage. Sert aussi l'envoi automatique du menu « Trier par ». */
+   donc le lien se partage. */
 (function () {
   "use strict";
   var KEY = "aube-compare", MAX = 4;
   var cfg = document.getElementById("compare-cfg");
 
-  document.addEventListener("change", function (e) {
-    if (e.target.matches && e.target.matches("select[data-autosubmit]")) e.target.form.submit();
-  });
   if (!cfg) return;
   var L = cfg.dataset, list = [];
 
