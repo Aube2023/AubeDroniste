@@ -1,6 +1,7 @@
 """Accueil (bandeau sobre, recherche en une ligne), pied de page en colonnes
 avec l'adresse de support, conditions d'utilisation alignées sur la
 configuration, litige tranché en faveur du pilote."""
+import re
 
 
 def test_accueil_bandeau_et_recherche(client):
@@ -20,9 +21,26 @@ def test_pied_de_page_colonnes_et_courriel(client):
     html = client.get("/faq").data.decode()
     assert 'class="footer-grid"' in html
     assert 'href="mailto:support@aubemail.com" class="footer-mail"' in html
-    assert "Le réseau" in html and "Entreprise" in html
-    # Sans réseaux sociaux configurés, pas de colonne vide « Suivez-nous »
+    pied = html.split('<footer class="footer">')[1].split("</footer>")[0]
+    assert re.findall(r"<h2[^>]*>([^<]+)</h2>", pied) == ["Trouver un pilote", "Je suis pilote", "Aide"]
+    # Aucun lien interne en double, ni perdu au passage au rangement par personne
+    liens = [h for h in re.findall(r'<a href="(/[^"]*)"', pied) if h not in ("/", "/nouveautes")]
+    assert len(liens) == len(set(liens))
+    for chemin in ("/pilotes", "/missions", "/missions/nouvelle", "/realisations", "/pays", "/opportunites", "/emplois",
+                   "/faq", "/contact", "/confidentialite", "/cgu", "/mentions-legales", "/ecoles", "/inscription?role=pilot"):
+        assert chemin in liens, chemin
+    # Sans réseaux sociaux configurés, pas de rangée vide « Suivez-nous »
     assert "Suivez-nous" not in html or 'rel="me noopener"' in html
+
+
+def test_pied_de_page_compte_et_reseaux(client, auth_client, make_user, monkeypatch):
+    import app as app_module
+    monkeypatch.setattr(app_module, "SOCIAL_LINKS", [("LinkedIn", "https://ex.test/in"), ("Autre", "https://ex.test/a")])
+    pied = client.get("/faq").data.decode().split('<footer class="footer">')[1]
+    assert 'aria-label="LinkedIn"><svg' in pied and 'class="has-text">Autre</a>' in pied
+    # Un compte connecté n'est pas invité à « devenir pilote »
+    pied = auth_client(make_user("pied1", role="pilot")["id"]).get("/faq").data.decode().split('<footer class="footer">')[1]
+    assert "role=pilot" not in pied and "Je suis pilote" in pied
 
 
 def test_cgu_reprennent_la_configuration(client):

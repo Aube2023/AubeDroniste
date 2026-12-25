@@ -197,6 +197,14 @@
   {% block content %}{% endblock %}
 </main>
 
+{# Pied de page rangé par personne (2026-12-25) : je cherche un pilote, je suis
+   pilote, j'ai besoin d'aide. Réseaux en icônes, légal et adresse en bas. #}
+{% set social_icons = {
+  'LinkedIn': '<path d="M5.2 8.9h3.1V19H5.2zM6.75 4a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10.3 8.9h3v1.4c.46-.8 1.48-1.64 3-1.64 3.17 0 3.75 2.08 3.75 4.79V19h-3.12v-4.9c0-1.17-.02-2.67-1.63-2.67-1.63 0-1.88 1.27-1.88 2.59V19H10.3z"/>',
+  'Instagram': '<g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="4.6"/><circle cx="12" cy="12" r="3.7"/></g><circle cx="16.7" cy="7.3" r="1.1"/>',
+  'Facebook': '<path d="M13.7 20v-7.2h2.4l.4-2.9h-2.8V8.1c0-.84.24-1.4 1.44-1.4h1.5V4.1A20 20 0 0 0 14.45 4c-2.2 0-3.7 1.34-3.7 3.8v2.1H8.3v2.9h2.45V20z"/>',
+  'YouTube': '<path fill-rule="evenodd" d="M21.2 8.1a2.3 2.3 0 0 0-1.6-1.6C18.2 6.1 12 6.1 12 6.1s-6.2 0-7.6.4a2.3 2.3 0 0 0-1.6 1.6A24 24 0 0 0 2.4 12c0 1.3.1 2.7.4 3.9a2.3 2.3 0 0 0 1.6 1.6c1.4.4 7.6.4 7.6.4s6.2 0 7.6-.4a2.3 2.3 0 0 0 1.6-1.6c.3-1.2.4-2.6.4-3.9s-.1-2.7-.4-3.9zM10 14.7V9.3l4.7 2.7z"/>'
+} %}
 <footer class="footer">
   <div class="footer-grid">
     <div class="footer-brand">
@@ -206,51 +214,52 @@
       </a>
       <p>{{ t('footer.pitch') }}</p>
       <a href="mailto:support@aubemail.com" class="footer-mail">support@aubemail.com</a>
+      {% if social_links %}
+      <nav class="footer-social" aria-label="{{ t('footer.follow') }}">
+        {% for name, url in social_links %}<a href="{{ url }}" rel="me noopener" target="_blank" title="{{ name }}"{% if name in social_icons %} aria-label="{{ name }}"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">{{ social_icons[name]|safe }}</svg>{% else %} class="has-text">{{ name }}{% endif %}</a>{% endfor %}
+      </nav>
+      {% endif %}
     </div>
-    <nav aria-label="{{ t('footer.nav_label') }}">
-      <h2>{{ t('footer.nav_label') }}</h2>
-      <a href="{{ url_for('index') }}" class="footer-in-tabs">{{ t('nav.home') }}</a>
+    <nav class="footer-col" aria-labelledby="pied-client">
+      <h2 id="pied-client">{{ t('tpl.trouver_un_pilote') }}</h2>
       <a href="{{ url_for('pilots_search') }}" class="footer-in-tabs">{{ t('nav.pilots') }}</a>
-      <a href="{{ url_for('missions_search') }}" class="footer-in-tabs">{{ t('nav.missions') }}</a>
-      <a href="{{ url_for('register') }}?role=pilot">{{ t('footer.become_pilot') }}</a>
-      <a href="{{ url_for('schools') }}">{{ t('footer.schools') }}</a>
-      <a href="{{ url_for('countries_page') }}">{{ t('countries.nav') }}</a>
+      <a href="{{ url_for('mission_create') }}" class="footer-in-tabs">{{ t('nav.publish') }}</a>
       <a href="{{ url_for('gallery') }}">{{ t('gallery.nav') }}</a>
+      <a href="{{ url_for('countries_page') }}">{{ t('countries.nav') }}</a>
+    </nav>
+    <nav class="footer-col" aria-labelledby="pied-pilote">
+      <h2 id="pied-pilote">{{ t('home.join.pilot.h') }}</h2>
+      {% if not current_user %}<a href="{{ url_for('register') }}?role=pilot">{{ t('footer.become_pilot') }}</a>{% endif %}
+      <a href="{{ url_for('missions_search') }}" class="footer-in-tabs">{{ t('nav.missions') }}</a>
       <a href="{{ url_for('opportunities') }}">{{ t('opp.nav') }}</a>
       <a href="{{ url_for('jobs') }}">{{ t('opp.jobs_nav') }}</a>
-    </nav>
-    <nav aria-label="{{ t('footer.company') }}">
-      <h2>{{ t('footer.company') }}</h2>
-      <a href="{{ url_for('index') }}#comment-ca-marche">{{ t('footer.how') }}</a>
-      <a href="{{ url_for('updates') }}">{{ t('footer.updates') }}</a>
-      <a href="{{ url_for('faq') }}">{{ t('footer.faq') }}</a>
       <a href="{{ url_for('before_you_fly') }}">{{ t('fly.nav') }}</a>
-      {% if partners_visible %}<a href="{{ url_for('partners') }}">{{ t('partners.nav') }}</a>{% endif %}
+      <a href="{{ url_for('schools') }}">{{ t('footer.schools') }}</a>
+    </nav>
+    <nav class="footer-col footer-help" aria-labelledby="pied-aide">
+      <h2 id="pied-aide">{{ t('footer.help') }}</h2>
+      <a href="{{ url_for('index') }}#comment-ca-marche">{{ t('footer.how') }}</a>
+      <a href="{{ url_for('faq') }}">{{ t('footer.faq') }}</a>
       <a href="{{ url_for('contact_form') }}">{{ t('footer.contact') }}</a>
       <a href="{{ url_for('feedback_page', page=request.path) }}">{{ t('fb.nav') }}</a>
+      <a href="{{ url_for('updates') }}">{{ t('footer.updates') }}</a>
+      {% if partners_visible %}<a href="{{ url_for('partners') }}">{{ t('partners.nav') }}</a>{% endif %}
     </nav>
-    {% if social_links %}
-    <nav aria-label="{{ t('footer.follow') }}">
-      <h2>{{ t('footer.follow') }}</h2>
-      {% for name, url in social_links %}<a href="{{ url }}" rel="me noopener" target="_blank">{{ name }}</a>{% endfor %}
-    </nav>
-    {% endif %}
   </div>
-  <nav class="footer-legal" aria-label="{{ t('footer.legal') }}">
-    <a href="{{ url_for('page_privacy') }}" class="muted">{{ t('footer.privacy') }}</a>
-    <a href="{{ url_for('page_legal') }}" class="muted">{{ t('footer.legal') }}</a>
-    <a href="{{ url_for('page_terms') }}" class="muted">{{ t('footer.terms') }}</a>
-    <a href="mailto:support@aubemail.com" class="muted">{{ t('footer.rprp') }}</a>
-    {% if animations_enabled %}<label class="muted fx-pick">{{ t('fx.label') }}
+  <div class="footer-end">
+    <nav class="footer-legal" aria-label="{{ t('footer.legal') }}">
+      <a href="{{ url_for('page_terms') }}">{{ t('footer.terms') }}</a>
+      <a href="{{ url_for('page_privacy') }}">{{ t('footer.privacy') }}</a>
+      <a href="{{ url_for('page_legal') }}">{{ t('footer.legal') }}</a>
+      <a href="mailto:support@aubemail.com">{{ t('footer.rprp') }}</a>
+    </nav>
+    {% if animations_enabled %}<label class="fx-pick">{{ t('fx.label') }}
       <select data-action="pick-fx">{% for m in ('drone', 'radar', 'holo', 'trajet', 'none') %}<option value="{{ m }}">{{ t('fx.' ~ m) }}</option>{% endfor %}</select></label>{% endif %}
-  </nav>
-  <div class="footer-line">
-    <div>
-      <strong>AubePilot</strong> · {{ t('footer.tagline') }}
+    <div class="footer-line">
+      <p>© {{ now().year }} AubePilot. {{ t('footer.tagline').split('·')[0]|trim }}. {{ t('footer.cities') }}.</p>
+      <address>{{ t('footer.address', address=company_name ~ ', ' ~ company_address) }}</address>
     </div>
-    <div class="dim">{{ now().year }}, {{ t('footer.cities') }}</div>
-    <address class="dim footer-address" style="font-style: normal;">{{ t('footer.address', address=company_name ~ ', ' ~ company_address) }}</address>
-    <div class="dim">🚁 {{ '{:,}'.format(site_visits).replace(',', ' ') }} {{ t('footer.visits') }} · <a class="footer-version" href="{{ url_for('updates') }}">{{ t('version.label', v=site_version) }}</a></div>
+    <p class="footer-count">{{ '{:,}'.format(site_visits).replace(',', '\u00a0') }} {{ t('footer.visits') }} · <a class="footer-version" href="{{ url_for('updates') }}">{{ t('version.label', v=site_version) }}</a></p>
   </div>
 </footer>
 

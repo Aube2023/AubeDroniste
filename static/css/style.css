@@ -1078,58 +1078,65 @@ img.avatar { object-fit: cover; }
 
 .footer {
   border-top: 1px solid var(--rule);
-  margin-top: 80px;
-  padding: 0;
+  background: var(--paper-2);
+  margin-top: 24px;
 }
 
-/* Colonnes : marque + pitch + courriel, puis Le réseau / Entreprise / Suivez-nous */
+/* Marque et réseaux, puis une colonne par personne : client, pilote, aide */
 .footer-grid {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 44px 32px 28px;
+  padding: 48px 32px 36px;
   display: grid; gap: 32px 40px;
-  grid-template-columns: minmax(240px, 1.4fr) repeat(auto-fit, minmax(150px, 1fr));
-  border-bottom: 1px solid var(--rule);
+  grid-template-columns: minmax(250px, 1.5fr) repeat(3, minmax(0, 1fr));
 }
 .footer-brand .brand { font-size: 1.15rem; }
-.footer-brand p { margin: 14px 0 12px; max-width: 38ch; color: var(--ink-soft); line-height: 1.55; }
-.footer-mail { font-family: var(--mono); font-size: .9rem; color: var(--ink); }
+.footer-brand p { margin: 14px 0 12px; max-width: 34ch; color: var(--ink-soft); line-height: 1.55; }
+.footer-mail { font-size: .95rem; font-weight: 600; color: var(--ink); }
 .footer-mail:hover { color: var(--amber); }
-.footer-grid nav { display: flex; flex-direction: column; gap: 9px; }
-.footer-grid nav h2 {
-  margin: 4px 0 6px;
-  font: 600 11px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase;
-  color: var(--ink-dim);
+.footer-social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.footer-social a {
+  display: grid; place-items: center; min-width: 40px; height: 40px;
+  border: 1px solid var(--rule); border-radius: 12px;
+  background: var(--paper); color: var(--ink-soft);
+  transition: color .15s, border-color .15s;
 }
-.footer-grid nav a { color: var(--ink-soft); font-size: .93rem; }
-.footer-grid nav a:hover { color: var(--amber); }
-@media (max-width: 720px) {
-  .footer-grid { grid-template-columns: 1fr 1fr; padding: 32px 20px 20px; }
+.footer-social a.has-text { padding: 0 14px; font-size: .9rem; }
+.footer-social a:hover { color: var(--amber); border-color: var(--amber); }
+.footer-col { display: flex; flex-direction: column; align-items: flex-start; }
+.footer-col h2 { margin: 6px 0 10px; font: 700 .98rem/1.3 var(--display); letter-spacing: 0; color: var(--ink); }
+.footer-col a { padding: 5px 0; color: var(--ink-soft); font-size: .93rem; line-height: 1.4; }
+.footer-col a:hover { color: var(--amber); text-decoration: underline; text-underline-offset: 3px; }
+
+.footer-end {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px 32px 32px;
+  display: grid; grid-template-columns: 1fr auto; gap: 12px 32px; align-items: center;
+  border-top: 1px solid var(--rule);
+  font-size: .84rem; line-height: 1.6; color: var(--ink-dim);
+}
+.footer-legal { display: flex; flex-wrap: wrap; gap: 2px 22px; }
+.footer-legal a { padding: 4px 0; color: var(--ink-soft); }
+.footer-legal a:hover, .footer-end .footer-version:hover { color: var(--amber); }
+.footer-end .fx-pick { margin: 0; justify-self: end; font: inherit; color: inherit; }
+.footer-end .fx-pick select { width: auto; margin: 0; padding: 4px 8px; }
+.footer-line { grid-column: 1; }
+.footer-line p, .footer-line address, .footer-count { margin: 0; font-style: normal; }
+.footer-count { grid-column: 2; align-self: end; text-align: end; }
+
+@media (max-width: 900px) {
+  .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .footer-brand { grid-column: 1 / -1; }
+  .footer-brand p { max-width: 60ch; }
 }
-
-.footer-legal {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 14px 32px 2px;
-  display: flex; flex-wrap: wrap; gap: 10px 22px;
-  font-size: .85rem;
-}
-
-.footer-line {
-  padding: 24px 32px 36px;
-  display: grid; gap: 8px; grid-template-columns: 1fr auto;
-  font: 500 12px/1.6 var(--mono);
-  letter-spacing: .08em;
-  color: var(--ink-dim);
-  text-transform: uppercase;
-  max-width: 1240px;
-  margin: 0 auto;
-}
-.footer-line a { color: var(--ink-soft); }
-.footer-line a:hover { color: var(--amber); }
-@media (max-width: 720px) {
-  .footer-line { grid-template-columns: 1fr; }
+@media (max-width: 640px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; padding: 32px 20px 24px; gap: 24px; }
+  .footer-help { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; justify-items: start; }
+  .footer-help h2 { grid-column: 1 / -1; }
+  .footer-end { grid-template-columns: 1fr; padding: 16px 20px 24px; }
+  .footer-end > * { grid-column: 1; justify-self: start; text-align: start; }
+  .footer-end .fx-pick { display: none; }
 }
 
 /* ============ Erreur ============ */
@@ -2456,7 +2463,8 @@ html.in-app .mobile-tabs { display: none !important; }
    contact et confidentialite n'avaient aucun bouton dans l'application (les
    versions 1.6 et avant le masquent elles-memes). */
 html.in-app .footer { padding-bottom: 16px; }
-html.in-app .footer-brand, html.in-app .footer-in-tabs, html.in-app .footer-line { display: none; }
+html.in-app .footer-brand > :not(.footer-social), html.in-app .footer-in-tabs, html.in-app .footer-line, html.in-app .footer-count { display: none; }
+html.in-app .footer-social { margin-top: 0; }
 html.in-app .page { padding-bottom: 24px !important; }
 html.in-app .topnav > a:not(.account-chip):not(.zone-pill), html.in-app .topnav form { display: none !important; }
 
@@ -2558,19 +2566,18 @@ html.in-app .topnav > a:not(.account-chip):not(.zone-pill), html.in-app .topnav 
   .mobile-tabs .tab-fab svg { width: 20px; height: 20px; }
   .mobile-tabs .tab-publish.on .tab-fab { background: var(--amber-soft); }
 
-  /* Dégage l'espace derrière la barre d'onglets */
-  .page { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  /* La barre d'onglets est dégagée par le pied de page, qui finit toujours la page */
+  .page { padding-bottom: 48px; }
   /* Les liens déjà dans la barre d'onglets ne se répètent pas dans le pied de page */
   .footer-in-tabs { display: none; }
-  .footer { padding-bottom: calc(64px + env(safe-area-inset-bottom)); margin-top: 48px; }
+  .footer { padding-bottom: calc(64px + env(safe-area-inset-bottom)); margin-top: 0; }
 
   /* iOS zoome dans les champs < 16px : on force 16px sur mobile */
   input, select, textarea { font-size: 16px !important; }
 }
 
 @media (max-width: 600px) {
-  .page { padding: 24px 18px calc(96px + env(safe-area-inset-bottom)); }
-  .footer-legal, .footer-line { padding-inline-start: 18px; padding-inline-end: 18px; }
+  .page { padding: 24px 18px 48px; }
   .mission-brief { padding: 24px 18px; }
 }
 
@@ -2770,10 +2777,6 @@ html.in-app .topnav > a:not(.account-chip):not(.zone-pill), html.in-app .topnav 
 
 /* --- formulaire contact : pot de miel invisible --- */
 .hp-field { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
-
-/* --- pied de page : liens réseau + sociaux --- */
-.footer-links { padding-top: 22px; }
-.footer-social { display: inline-flex; gap: 14px; margin-inline-start: auto; }
 
 /* --- back-office : aperçu intégré d'un justificatif (PDF / image) --- */
 .doc-preview {
@@ -3284,7 +3287,7 @@ html[data-theme="light"] .fxd-holo { mix-blend-mode: multiply; background: radia
   cursor: pointer; transition: border-color .15s, background .15s, color .15s; }
 .fx-bar button:hover { border-color: var(--amber); color: var(--ink); }
 .fx-bar button[aria-pressed="true"] { background: var(--amber); border-color: var(--amber); color: #fff; }
-@media (hover: none), (pointer: coarse) { .fx-bar { display: none; } }
+@media (hover: none), (pointer: coarse) { .fx-bar, .footer-end .fx-pick { display: none; } }
 
 /* ============ Fil des pilotes (/fil, 2026-11-20) ============ */
 .feed-wrap { max-width: 680px; margin: 0 auto; }
