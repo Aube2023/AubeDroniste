@@ -1,12 +1,13 @@
 /* Le Hangar (templates/hangar.html) : scène 3D et panneau des postes. */
 .hgr { width: min(1560px, 100vw - 40px); margin-inline: calc(50% - min(780px, 50vw - 20px)); }
-.hgr-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 18px; }
+/* Haut du hangar centré, comme Mon espace et Mon profil pilote (2026-12-27). */
+.hgr-head { text-align: center; margin-bottom: 18px; }
 .hgr-head h1 { margin: 6px 0 0; font-size: clamp(1.7rem, 3vw, 2.5rem); letter-spacing: -.02em; line-height: 1.1; overflow-wrap: anywhere; }
-.hgr-head p { margin: 0; max-width: 46ch; font-size: .95rem; }
+.hgr-head p { margin: 8px auto 0; max-width: 62ch; font-size: .95rem; }
 @media (hover: none) { .hgr-fin { display: none; } }   /* téléphone : ni pavé tactile ni molette */
-.hgr-gift { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin: 0 0 14px; padding: 10px 16px; border-radius: 12px; background: rgba(var(--amber-rgb), .09); font-size: .95rem; }
+.hgr-gift { display: flex; align-items: center; justify-content: center; text-align: center; flex-wrap: wrap; gap: 6px 12px; margin: 0 0 14px; padding: 10px 16px; border-radius: 12px; background: rgba(var(--amber-rgb), .09); font-size: .95rem; }
 .hgr-gift svg { flex: none; }
-.hgr-gift span { flex: 1 1 260px; }
+.hgr-gift span { flex: 0 1 auto; }
 .hgr-gift a { font-weight: 600; }
 .hgr-free { display: inline-block; vertical-align: middle; margin-inline-start: 6px; padding: 4px 9px; border-radius: 999px; font: 600 12px/1 var(--display); letter-spacing: 0; color: var(--teal); background: color-mix(in srgb, var(--teal) 13%, transparent); }
 .hgr-free.is-locked { color: var(--ink-soft); background: var(--paper-3); }
@@ -97,8 +98,6 @@
 
 @media (max-width: 900px) {
   .hgr { width: auto; margin-inline: 0; }
-  .hgr-head { display: block; }
-  .hgr-head p { margin-top: 8px; }
   .hgr-body { display: block; height: auto; }
   .hgr-stage { height: min(58vh, 460px); margin-inline: -16px; border-radius: 0; }
   .hgr-side { margin-top: 12px; }
