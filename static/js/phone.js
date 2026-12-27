@@ -4,28 +4,78 @@
 // jour (« +33 06 12 34 56 78 »). Réutilisable : inscription, profil, réglages.
 (function () {
   // [ indicatif, drapeau, nom FR ] — pays du réseau d'abord, puis le monde.
+  // Le nom FR est la valeur du champ « pays » (config.COUNTRIES) : c'est lui
+  // qui cale l'indicatif sur le pays choisi. Tous les pays doivent y être
+  // (tests/test_phone_indicatifs.py), sinon une personne ne trouve pas le sien.
   var INDICATIFS = [
-    ['+1','🇨🇦','Canada'], ['+33','🇫🇷','France'], ['+32','🇧🇪','Belgique'],
-    ['+41','🇨🇭','Suisse'], ['+352','🇱🇺','Luxembourg'], ['+212','🇲🇦','Maroc'],
-    ['+213','🇩🇿','Algérie'], ['+216','🇹🇳','Tunisie'], ['+1','🇺🇸','États-Unis'],
-    ['+221','🇸🇳','Sénégal'], ['+225','🇨🇮','Côte d’Ivoire'], ['+237','🇨🇲','Cameroun'],
-    ['+241','🇬🇦','Gabon'], ['+243','🇨🇩','Congo (RDC)'], ['+44','🇬🇧','Royaume-Uni'],
-    ['+353','🇮🇪','Irlande'], ['+34','🇪🇸','Espagne'], ['+351','🇵🇹','Portugal'],
-    ['+39','🇮🇹','Italie'], ['+49','🇩🇪','Allemagne'], ['+31','🇳🇱','Pays-Bas'],
-    ['+43','🇦🇹','Autriche'], ['+45','🇩🇰','Danemark'], ['+46','🇸🇪','Suède'],
-    ['+47','🇳🇴','Norvège'], ['+358','🇫🇮','Finlande'], ['+48','🇵🇱','Pologne'],
-    ['+30','🇬🇷','Grèce'], ['+420','🇨🇿','Tchéquie'], ['+36','🇭🇺','Hongrie'],
-    ['+40','🇷🇴','Roumanie'], ['+380','🇺🇦','Ukraine'], ['+7','🇷🇺','Russie'],
-    ['+90','🇹🇷','Turquie'], ['+972','🇮🇱','Israël'], ['+971','🇦🇪','Émirats arabes unis'],
+    ['+1','🇨🇦','Canada'], ['+33','🇫🇷','France'], ['+32','🇧🇪','Belgique'], ['+41','🇨🇭','Suisse'],
+    ['+352','🇱🇺','Luxembourg'], ['+212','🇲🇦','Maroc'], ['+213','🇩🇿','Algérie'],
+    ['+216','🇹🇳','Tunisie'], ['+1','🇺🇸','États-Unis'], ['+221','🇸🇳','Sénégal'],
+    ['+225','🇨🇮',"Côte d'Ivoire"], ['+237','🇨🇲','Cameroun'], ['+241','🇬🇦','Gabon'],
+    ['+243','🇨🇩','Congo (RDC)'], ['+44','🇬🇧','Royaume-Uni'], ['+353','🇮🇪','Irlande'],
+    ['+34','🇪🇸','Espagne'], ['+351','🇵🇹','Portugal'], ['+39','🇮🇹','Italie'],
+    ['+49','🇩🇪','Allemagne'], ['+31','🇳🇱','Pays-Bas'], ['+43','🇦🇹','Autriche'],
+    ['+45','🇩🇰','Danemark'], ['+46','🇸🇪','Suède'], ['+47','🇳🇴','Norvège'],
+    ['+358','🇫🇮','Finlande'], ['+48','🇵🇱','Pologne'], ['+30','🇬🇷','Grèce'],
+    ['+420','🇨🇿','République tchèque'], ['+36','🇭🇺','Hongrie'], ['+40','🇷🇴','Roumanie'],
+    ['+380','🇺🇦','Ukraine'], ['+7','🇷🇺','Russie'], ['+90','🇹🇷','Turquie'],
+    ['+972','🇮🇱','Israël'], ['+971','🇦🇪','Émirats arabes unis'],
     ['+966','🇸🇦','Arabie saoudite'], ['+974','🇶🇦','Qatar'], ['+965','🇰🇼','Koweït'],
     ['+961','🇱🇧','Liban'], ['+20','🇪🇬','Égypte'], ['+27','🇿🇦','Afrique du Sud'],
-    ['+234','🇳🇬','Nigéria'], ['+254','🇰🇪','Kenya'], ['+91','🇮🇳','Inde'],
+    ['+234','🇳🇬','Nigeria'], ['+254','🇰🇪','Kenya'], ['+91','🇮🇳','Inde'],
     ['+92','🇵🇰','Pakistan'], ['+86','🇨🇳','Chine'], ['+81','🇯🇵','Japon'],
-    ['+82','🇰🇷','Corée du Sud'], ['+84','🇻🇳','Vietnam'], ['+66','🇹🇭','Thaïlande'],
+    ['+82','🇰🇷','Corée du Sud'], ['+84','🇻🇳','Viêt Nam'], ['+66','🇹🇭','Thaïlande'],
     ['+62','🇮🇩','Indonésie'], ['+63','🇵🇭','Philippines'], ['+60','🇲🇾','Malaisie'],
     ['+65','🇸🇬','Singapour'], ['+61','🇦🇺','Australie'], ['+64','🇳🇿','Nouvelle-Zélande'],
     ['+52','🇲🇽','Mexique'], ['+55','🇧🇷','Brésil'], ['+54','🇦🇷','Argentine'],
-    ['+56','🇨🇱','Chili'], ['+57','🇨🇴','Colombie'], ['+51','🇵🇪','Pérou']
+    ['+56','🇨🇱','Chili'], ['+57','🇨🇴','Colombie'], ['+51','🇵🇪','Pérou'],
+    // Puis tous les autres pays de config.COUNTRIES, par ordre alphabétique.
+    ['+93','🇦🇫','Afghanistan'], ['+355','🇦🇱','Albanie'], ['+376','🇦🇩','Andorre'], ['+244','🇦🇴','Angola'],
+    ['+1','🇦🇬','Antigua-et-Barbuda'], ['+374','🇦🇲','Arménie'], ['+994','🇦🇿','Azerbaïdjan'],
+    ['+1','🇧🇸','Bahamas'], ['+973','🇧🇭','Bahreïn'], ['+880','🇧🇩','Bangladesh'],
+    ['+1','🇧🇧','Barbade'], ['+501','🇧🇿','Belize'], ['+229','🇧🇯','Bénin'],
+    ['+975','🇧🇹','Bhoutan'], ['+375','🇧🇾','Biélorussie'], ['+95','🇲🇲','Birmanie'],
+    ['+591','🇧🇴','Bolivie'], ['+387','🇧🇦','Bosnie-Herzégovine'], ['+267','🇧🇼','Botswana'],
+    ['+673','🇧🇳','Brunei'], ['+359','🇧🇬','Bulgarie'], ['+226','🇧🇫','Burkina Faso'],
+    ['+257','🇧🇮','Burundi'], ['+855','🇰🇭','Cambodge'], ['+238','🇨🇻','Cap-Vert'],
+    ['+357','🇨🇾','Chypre'], ['+269','🇰🇲','Comores'], ['+242','🇨🇬','Congo'],
+    ['+850','🇰🇵','Corée du Nord'], ['+506','🇨🇷','Costa Rica'], ['+385','🇭🇷','Croatie'],
+    ['+53','🇨🇺','Cuba'], ['+253','🇩🇯','Djibouti'], ['+1','🇩🇲','Dominique'],
+    ['+593','🇪🇨','Équateur'], ['+291','🇪🇷','Érythrée'], ['+372','🇪🇪','Estonie'],
+    ['+268','🇸🇿','Eswatini'], ['+251','🇪🇹','Éthiopie'], ['+679','🇫🇯','Fidji'],
+    ['+220','🇬🇲','Gambie'], ['+995','🇬🇪','Géorgie'], ['+233','🇬🇭','Ghana'],
+    ['+1','🇬🇩','Grenade'], ['+502','🇬🇹','Guatemala'], ['+224','🇬🇳','Guinée'],
+    ['+240','🇬🇶','Guinée équatoriale'], ['+245','🇬🇼','Guinée-Bissau'], ['+592','🇬🇾','Guyana'],
+    ['+509','🇭🇹','Haïti'], ['+504','🇭🇳','Honduras'], ['+692','🇲🇭','Îles Marshall'],
+    ['+677','🇸🇧','Îles Salomon'], ['+964','🇮🇶','Irak'], ['+98','🇮🇷','Iran'],
+    ['+354','🇮🇸','Islande'], ['+1','🇯🇲','Jamaïque'], ['+962','🇯🇴','Jordanie'],
+    ['+7','🇰🇿','Kazakhstan'], ['+996','🇰🇬','Kirghizistan'], ['+686','🇰🇮','Kiribati'],
+    ['+856','🇱🇦','Laos'], ['+266','🇱🇸','Lesotho'], ['+371','🇱🇻','Lettonie'],
+    ['+231','🇱🇷','Liberia'], ['+218','🇱🇾','Libye'], ['+423','🇱🇮','Liechtenstein'],
+    ['+370','🇱🇹','Lituanie'], ['+389','🇲🇰','Macédoine du Nord'], ['+261','🇲🇬','Madagascar'],
+    ['+265','🇲🇼','Malawi'], ['+960','🇲🇻','Maldives'], ['+223','🇲🇱','Mali'],
+    ['+356','🇲🇹','Malte'], ['+230','🇲🇺','Maurice'], ['+222','🇲🇷','Mauritanie'],
+    ['+691','🇫🇲','Micronésie'], ['+373','🇲🇩','Moldavie'], ['+377','🇲🇨','Monaco'],
+    ['+976','🇲🇳','Mongolie'], ['+382','🇲🇪','Monténégro'], ['+258','🇲🇿','Mozambique'],
+    ['+264','🇳🇦','Namibie'], ['+674','🇳🇷','Nauru'], ['+977','🇳🇵','Népal'],
+    ['+505','🇳🇮','Nicaragua'], ['+227','🇳🇪','Niger'], ['+968','🇴🇲','Oman'],
+    ['+256','🇺🇬','Ouganda'], ['+998','🇺🇿','Ouzbékistan'], ['+680','🇵🇼','Palaos'],
+    ['+970','🇵🇸','Palestine'], ['+507','🇵🇦','Panama'],
+    ['+675','🇵🇬','Papouasie-Nouvelle-Guinée'], ['+595','🇵🇾','Paraguay'],
+    ['+236','🇨🇫','République centrafricaine'], ['+1','🇩🇴','République dominicaine'],
+    ['+250','🇷🇼','Rwanda'], ['+1','🇰🇳','Saint-Christophe-et-Niévès'],
+    ['+378','🇸🇲','Saint-Marin'], ['+1','🇻🇨','Saint-Vincent-et-les-Grenadines'],
+    ['+1','🇱🇨','Sainte-Lucie'], ['+503','🇸🇻','Salvador'], ['+685','🇼🇸','Samoa'],
+    ['+239','🇸🇹','São Tomé-et-Principe'], ['+381','🇷🇸','Serbie'], ['+248','🇸🇨','Seychelles'],
+    ['+232','🇸🇱','Sierra Leone'], ['+421','🇸🇰','Slovaquie'], ['+386','🇸🇮','Slovénie'],
+    ['+252','🇸🇴','Somalie'], ['+249','🇸🇩','Soudan'], ['+211','🇸🇸','Soudan du Sud'],
+    ['+94','🇱🇰','Sri Lanka'], ['+597','🇸🇷','Suriname'], ['+963','🇸🇾','Syrie'],
+    ['+992','🇹🇯','Tadjikistan'], ['+255','🇹🇿','Tanzanie'], ['+235','🇹🇩','Tchad'],
+    ['+670','🇹🇱','Timor oriental'], ['+228','🇹🇬','Togo'], ['+676','🇹🇴','Tonga'],
+    ['+1','🇹🇹','Trinité-et-Tobago'], ['+993','🇹🇲','Turkménistan'], ['+688','🇹🇻','Tuvalu'],
+    ['+598','🇺🇾','Uruguay'], ['+678','🇻🇺','Vanuatu'], ['+39','🇻🇦','Vatican'],
+    ['+58','🇻🇪','Venezuela'], ['+967','🇾🇪','Yémen'], ['+260','🇿🇲','Zambie'],
+    ['+263','🇿🇼','Zimbabwe']
   ];
   // Regroupement des chiffres par pays (le reste : paires de 2, norme
   // Europe / Maghreb). Ex. Canada 3-3-4, France 2-2-2-2-2.
@@ -71,11 +121,24 @@
     numero.setAttribute('inputmode', 'tel');
     numero.setAttribute('autocomplete', 'tel-national');
 
+    // Champ « pays » du même formulaire : il cale l'indicatif et, si c'est une
+    // liste, donne le nom du pays dans la langue de la page (sinon le nom FR).
+    var sel = wrap.getAttribute('data-country');
+    var portee = (wrap.closest && wrap.closest('form')) || document;
+    var champPays = sel ? portee.querySelector(sel) : null;
+    var noms = {};
+    if (champPays && champPays.options) {
+      for (var k = 0; k < champPays.options.length; k++) {
+        var o = champPays.options[k];
+        if (o.value) noms[o.value] = o.textContent.trim();
+      }
+    }
+
     var parPays = {};
     INDICATIFS.forEach(function (e, i) {
       var opt = document.createElement('option');
       opt.value = e[0];
-      opt.textContent = e[1] + ' ' + e[0] + ' · ' + e[2];
+      opt.textContent = e[1] + ' ' + e[0] + ' · ' + (noms[e[2]] || e[2]);
       selCode.appendChild(opt);
       if (parPays[e[2].toLowerCase()] == null) parPays[e[2].toLowerCase()] = i;
     });
@@ -131,8 +194,6 @@
 
     // Cale l'indicatif sur le pays saisi (uniquement pour un champ vide, ex.
     // inscription) tant que l'usager n'a pas choisi lui-même l'indicatif.
-    var sel = wrap.getAttribute('data-country');
-    var champPays = sel ? document.querySelector(sel) : null;
     if (champPays) {
       function synchroniserPays() {
         if (codeManuel) return;

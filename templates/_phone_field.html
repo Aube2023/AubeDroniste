@@ -4,6 +4,6 @@
    Paramètres (via {% with %}) :
      phone_value : valeur existante (édition), optionnel.
    La synchro indicatif <- pays (data-country) ne joue que sur un champ vide. #}
-<div class="js-phone phone-field" data-country="input[name=country]">
+<div class="js-phone phone-field" data-country="[name=country]">
   <input type="hidden" name="phone" value="{{ phone_value or '' }}">
 </div>

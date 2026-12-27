@@ -95,11 +95,18 @@ UPDATES_LANGS = ("fr", "en", "es")
 # Version du site affichee dans le pied de page et en tete de /nouveautes :
 # la date de la derniere mise a jour visible. A changer avec chaque nouvelle
 # entree ci-dessous.
-VERSION = "2026.12.23"
-VERSION_DATE = "2026-12-23"
+VERSION = "2026.12.27"
+VERSION_DATE = "2026-12-27"
 
 _UPDATES = [
     ("2026-12", {"fr": "Décembre 2026", "en": "December 2026", "es": "Diciembre de 2026"}, [
+        {"fr": "Inscription depuis n'importe quel pays : le choix de l'indicatif téléphonique compte maintenant "
+               "les 195 pays (le Niger, le Tchad, le Mali… y manquaient) et se cale sur le pays choisi. Le site est "
+               "aussi entièrement traduit en haoussa.",
+         "en": "Sign up from any country: the phone code list now has all 195 countries (Niger, Chad, Mali… were "
+               "missing) and follows the country you choose. The site is also fully translated into Hausa.",
+         "es": "Inscripción desde cualquier país: la lista de prefijos telefónicos tiene ahora los 195 países (faltaban "
+               "Níger, Chad, Malí…) y se ajusta al país elegido. El sitio también está traducido por completo al hausa."},
         {"fr": "Comparer des pilotes : touchez « Comparer » sur les cartes, puis voyez jusqu'à quatre pilotes côte à "
                "côte (brevets et assurance vérifiés ou seulement déclarés, avis, tarifs, matériel). Le lien se partage. "
                "La liste des pilotes se trie aussi : vérifiés d'abord, meilleures notes ou connectés récemment.",
