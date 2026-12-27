@@ -136,17 +136,31 @@
       </div>
 
       <div class="hgr-panel" id="profil" role="tabpanel" aria-labelledby="hgr-tab-profil">
-        <h2>{{ scene.who }}</h2>
-        {% if scene.headline %}<p>{{ scene.headline }}</p>{% elif owner %}<p class="muted">{{ t('hgr.profile_none') }}</p>{% endif %}
+        {# Carte du profil : photo, nom, accroche, puis ce qu'il y a dans le hangar (2026-12-27). #}
+        <div class="hgr-who">
+          <span class="hgr-avatar" aria-hidden="true">{% if scene.avatar %}<img src="{{ scene.avatar }}" alt="" width="64" height="64">{% else %}{{ (scene.who or '?')[:1] | upper }}{% endif %}</span>
+          <div>
+            <h2>{{ scene.who }}</h2>
+            {% if scene.headline %}<p>{{ scene.headline }}</p>{% elif owner %}<p class="muted">{{ t('hgr.profile_none') }}</p>{% endif %}
+          </div>
+        </div>
+        <div class="hgr-stats">
+          <a href="#drones" data-view="drones"><strong>{{ (pilot.drones or []) | length }}</strong><span>{{ t('hgr.st_drones') }}</span></a>
+          <a href="#projets" data-view="projets"><strong>{{ projets | length }}</strong><span>{{ t('hgr.st_projets') }}</span></a>
+          {% if owner %}<a href="#vitrine" data-view="vitrine"><strong class="{{ 'is-open' if decor.is_public else 'is-closed' }}">{{ t('hgr.sign_open') if decor.is_public else t('hgr.sign_closed') }}</strong><span>{{ t('hgr.st_vitrine') }}</span></a>{% endif %}
+        </div>
         {% if owner %}
-        <p class="hgr-score"><progress max="100" value="{{ score }}"></progress> {{ t('hgr.profile_score', n=score) }}</p>
-        <div class="hgr-actions">
+        <div class="hgr-score">
+          <span>{{ t('hgr.profile_score', n=score) }}</span>
+          <progress max="100" value="{{ score }}"></progress>
+        </div>
+        <div class="hgr-actions hgr-actions-grid">
           <a class="cta" href="{{ url_for('pilot_edit') }}">{{ t('hgr.profile_edit') }}</a>
           <a class="ghost" href="{{ url_for('pilot_portfolio') }}">{{ t('hgr.profile_work') }}</a>
           <a class="ghost" href="{{ url_for('pilot_reference') }}">{{ t('ref.nav') }}</a>
         </div>
         {% else %}
-        <div class="hgr-actions">
+        <div class="hgr-actions hgr-actions-grid">
           {% if can_message %}<a class="cta" href="{{ url_for('pilot_message', user_id=pilot.id) }}">{{ t('hgr.profile_write') }}</a>{% endif %}
           <a class="ghost" href="{{ url_for('pilot_detail', user_id=pilot.id) }}">{{ t('hgr.profile_see') }}</a>
         </div>

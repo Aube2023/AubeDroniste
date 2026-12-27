@@ -50,8 +50,9 @@
 
 .hgr-side { display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--rule); border-radius: 16px; background: var(--paper); overflow: hidden; }
 [data-theme="dark"] .hgr-side { background: var(--paper-2); }
-.hgr-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 12px; border-bottom: 1px solid var(--rule); }
-.hgr-tabs a { padding: 8px 11px; border-radius: 8px; font: 600 13.5px/1 var(--display); color: var(--ink-soft); text-decoration: none; }
+/* Onglets : chaque ligne remplit la largeur (2 lignes de 5 en français), plus d'escalier. */
+.hgr-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 10px; border-bottom: 1px solid var(--rule); background: var(--paper-2); }
+.hgr-tabs a { flex: 1 1 auto; padding: 9px 8px; border-radius: 8px; font: 600 13px/1.1 var(--display); color: var(--ink-soft); text-decoration: none; text-align: center; white-space: nowrap; }
 .hgr-tabs a:hover { background: var(--paper-3); color: var(--ink); }
 .hgr-tabs a[aria-selected="true"] { background: var(--amber); color: var(--cta-fg); }
 .hgr-panel { padding: 20px; overflow-y: auto; }
@@ -64,8 +65,29 @@
 .hgr-panel p { margin: 0 0 14px; }
 .hgr-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
 .hgr-actions .cta, .hgr-actions .ghost { padding: 11px 15px; font-size: 14px; }
-.hgr-score { font-size: .92rem; color: var(--ink-soft); }
-.hgr-score progress { display: block; width: 100%; height: 8px; margin-bottom: 6px; accent-color: var(--teal); }
+/* Profil : photo + nom, chiffres du hangar, fiche complète, boutons alignés. */
+.hgr-who { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.hgr-who h2 { margin: 0 0 3px; }
+.hgr-who p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
+.hgr-avatar { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: linear-gradient(135deg, var(--amber), var(--gold)); color: var(--cta-fg); font: 700 1.5rem/1 var(--display); box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--rule); }
+.hgr-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.hgr-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; margin: 0 0 16px; }
+.hgr-stats a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px; border: 1px solid var(--rule); border-radius: 12px; color: var(--ink); text-decoration: none; text-align: center; }
+.hgr-stats a:hover { background: var(--paper-3); border-color: var(--ink-faint, var(--rule)); }
+.hgr-stats strong { font: 700 1.35rem/1 var(--display); }
+.hgr-stats strong.is-open, .hgr-stats strong.is-closed { font-size: .95rem; line-height: 1.45rem; }
+.hgr-stats strong.is-open { color: var(--teal); }
+.hgr-stats strong.is-closed { color: var(--ink-soft); }
+.hgr-stats span { font-size: .8rem; color: var(--ink-soft); }
+.hgr-score { margin: 0 0 6px; font-size: .9rem; color: var(--ink-soft); }
+.hgr-score span { display: block; margin-bottom: 6px; }
+.hgr-score progress { display: block; width: 100%; height: 8px; border: 0; border-radius: 99px; overflow: hidden; background: var(--paper-3); accent-color: var(--teal); -webkit-appearance: none; appearance: none; }
+.hgr-score progress::-webkit-progress-bar { background: var(--paper-3); border-radius: 99px; }
+.hgr-score progress::-webkit-progress-value { background: var(--teal); border-radius: 99px; }
+.hgr-score progress::-moz-progress-bar { background: var(--teal); border-radius: 99px; }
+.hgr-actions-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.hgr-actions-grid > :first-child { grid-column: 1 / -1; }
+.hgr-actions-grid > a { text-align: center; justify-content: center; }
 
 .hgr-list { list-style: none; margin: 0 0 16px; padding: 0; }
 .hgr-item { padding: 12px 0; border-bottom: 1px solid var(--rule-soft); scroll-margin: 12px; }
@@ -101,7 +123,7 @@
   .hgr-body { display: block; height: auto; }
   .hgr-stage { height: min(58vh, 460px); margin-inline: -16px; border-radius: 0; }
   .hgr-side { margin-top: 12px; }
-  .hgr-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .hgr-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .hgr-tabs a { flex: none; padding: 11px 12px; }
   .hgr-tags button { font-size: 12px; padding: 6px 10px; }
   .hgr-tags small { display: none; }
