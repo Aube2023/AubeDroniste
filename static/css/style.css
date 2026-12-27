@@ -2001,6 +2001,10 @@ body:has(.fond-aube) .wizard { box-shadow: 0 18px 50px rgba(20, 22, 40, .14); }
 .cockpit-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; margin-top: 14px; }
 .cockpit-links a { padding: 9px 14px; border-radius: 10px; font-weight: 500; font-size: .95rem; color: var(--ink-soft); text-decoration: none; }
 .cockpit-links a:hover { background: var(--paper-3); color: var(--ink); }
+/* Haut de « Mon profil pilote » : titre et liens centrés. */
+.page-head-centre { text-align: center; margin-bottom: 18px; }
+.page-head-centre h1 { margin: 0 0 12px; }
+.page-head-centre .actions-row { justify-content: center; }
 .cockpit-banner ~ .cockpit-grid .cockpit-tile { border-radius: 16px; }
 @media (max-width: 560px) {
   .cockpit-actions { display: grid; justify-content: stretch; }
