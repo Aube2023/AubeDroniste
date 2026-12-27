@@ -73,12 +73,11 @@
   <p class="muted small">{{ t('hgr.' ~ poste ~ '_login') }}</p>
   {% elif owner %}
   <p>{{ t('hgr.of_' ~ poste) }}</p>
-  {{ verifier() }}
-  <p><a href="{{ url }}" target="_blank" rel="noopener">{{ t('hgr.crew_open') | replace('AubeCrew', nom) }}</a></p>
+  {{ verifier() }}{# l'accès à AubeSite vient avec la vérification (Nicolas, 2026-12-27) #}
   {% endif %}
   {% if faits %}<ul class="hgr-list">{% for i in faits %}{{ projet(i) }}{% endfor %}</ul>
   {% elif not owner %}<p class="muted">{{ t('hgr.' ~ poste ~ '_none') }}</p>{% endif %}
-  {% if owner %}
+  {% if owner and pret %}
   <details class="hgr-new">
     <summary>{{ t('hgr.' ~ poste ~ '_store') }}</summary>
     <p class="muted small">{{ t('hgr.' ~ poste ~ '_hint') }}</p>
@@ -237,7 +236,7 @@
         <p>{{ t('hgr.of_intro') }}</p>
         {{ offres(t('hgr.all_title'), [
           (t('hgr.tab'), t('hgr.of_hangar'), ''), (t('hgr.of_fiche_name'), t('hgr.of_fiche'), url_for('pilot_detail', user_id=pilot.id))]) }}
-        {{ offres(t('hgr.vf_title'), [('AubeSite Pro', t('hgr.of_site'), aubesite_url)]) }}
+        {{ offres(t('hgr.vf_title'), [('AubeSite Pro', t('hgr.of_site'), aubesite_url if gifts == 'open' else '')]) }}
         {% if gifts != 'open' %}{{ verifier() }}{% endif %}
         <h3>{{ t('hgr.soon') }}</h3>
         <p class="muted small hgr-rest">{{ (['AubeApp', 'AubeCrew'] + (tools | map(attribute=1) | list)) | join(' · ') }}</p>

@@ -121,8 +121,9 @@ def test_poste_site_web(client, auth_client, pilote):
     html = client.get(f"/pilotes/{uid}/hangar").get_data(as_text=True)
     assert 'id="site"' in html and 'href="https://site.aubeetoilee.com/s/ana"' in html
     prive = auth_client(uid).get("/espace/hangar").get_data(as_text=True)
-    # AubeSite est ouvert ; AubeApp arrive : pas de lien vers lui (décision du 2026-12-27).
-    assert f'href="{config.AUBESITE_URL}"' in prive and f'href="{config.AUBEAPP_URL}"' not in prive
+    # AubeApp arrive : pas de lien ; AubeSite seulement une fois le compte vérifié (2026-12-27).
+    assert f'href="{config.AUBESITE_URL}"' not in prive and f'href="{config.AUBEAPP_URL}"' not in prive
+    assert "Ranger une application" not in prive and "Ranger un site" in prive
 
 
 def test_cadeaux_seulement_si_verifie(client, auth_client, pilote):
@@ -131,7 +132,7 @@ def test_cadeaux_seulement_si_verifie(client, auth_client, pilote):
     html = page()
     assert "Faire vérifier mon compte" in html and "Créer mon application gratuite" not in html
     assert _data(html)["gratuits"]["site"] == "après vérification" and _data(html)["gratuits"]["apps"] == "Bientôt disponible"
-    assert f'href="{config.AUBESITE_URL}"' in html          # AubeSite s'ouvre même avant la vérification
+    assert f'href="{config.AUBESITE_URL}"' not in html      # l'accès à AubeSite vient avec la vérification
     cert = db.execute("INSERT INTO pilot_certifications (pilot_user_id, authority, title, document_path, review_status) "
                       "VALUES (?, 'TC_AVANCE', 'Avancé', 'x.pdf', 'pending')", (uid,)).lastrowid
     html = page()
@@ -139,6 +140,7 @@ def test_cadeaux_seulement_si_verifie(client, auth_client, pilote):
     services.review_certification(cert, None, "verified")
     html = page()
     assert "Créer mon site" in html and "Pro offert" in html and "Créer mon application" not in html
+    assert html.count(f'href="{config.AUBESITE_URL}"') == 2             # poste Site web et liste « Offert »
     assert "même adresse courriel" in html                   # le forfait Pro se donne par l'adresse
     assert "Faire vérifier mon compte" not in html and _data(html)["gratuits"]["apps"] == "Bientôt disponible"
     hangar.set_public(uid, True)
