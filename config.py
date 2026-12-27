@@ -163,6 +163,21 @@ AUBEPHOTOS_INTERNAL_URL = os.environ.get("AUBEPHOTOS_INTERNAL_URL", AUBEPHOTOS_U
 AUBE_INTERNAL_SECRET = os.environ.get("AUBE_INTERNAL_SECRET", "")
 # AubeCrew = gestion de flotte / equipage / logbook pour les pilotes
 AUBECREW_URL = os.environ.get("AUBECREW_URL", "https://crew.aubeetoilee.com")
+# Le Hangar (hangar.py) : fermé partout tant que Nicolas ne l'a pas ouvert.
+HANGAR_ENABLED = os.environ.get("AUBEPILOT_HANGAR", "0").strip().lower() in ("1", "true", "yes", "on")
+AUBEAPP_URL = os.environ.get("AUBEAPP_URL", "https://app.aubeetoilee.com")
+AUBESITE_URL = os.environ.get("AUBESITE_URL", "https://site.aubeetoilee.com")
+AUBEDESIGN_URL = os.environ.get("AUBEDESIGN_URL", "https://design.aubeetoilee.com")
+# Outils du pilote montrés dans le hangar, dans l'ordre du travail : (code du texte
+# hgr.tool_*, nom, adresse). Seulement ceux où tout compte peut entrer : AubeCockpit
+# et AubePcb sont réservés à une liste de comptes.
+HANGAR_TOOLS = (
+    ("design", "AubeDesign", AUBEDESIGN_URL),
+    ("fusion", "AubeFusion", os.environ.get("AUBEFUSION_URL", "https://fusion.aubeetoilee.com")),
+    ("sig", "AubeSIG", os.environ.get("AUBESIG_URL", "https://sig.aubeetoilee.com")),
+    ("inspect", "AubeInspect", os.environ.get("AUBEINSPECT_URL", "https://inspect.aubeetoilee.com")),
+    ("training", "AubeTraining", os.environ.get("AUBETRAINING_URL", "https://training.aubeetoilee.com")),
+)
 # AubeMail = identite centrale de l'ecosysteme. L'avatar y est unifie :
 # API publique GET {AUBEMAIL_URL}/aubemail/api/avatar/<username> -> {avatar_url}.
 # AubePilot affiche cette photo (source de verite) plutot qu'une copie locale.

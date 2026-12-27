@@ -131,10 +131,10 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
 <div class="map-wrap card" style="padding:0;overflow:hidden;margin-bottom:24px;">
   {% if _markers %}
   {# Page Missions : carte des missions seules, sans bascule ni boutons (2026-12-21, « faire simple »). #}
-  <div class="map-tools" {% if _focus == 'missions' %}hidden{% endif %}>
+  <div class="map-tools" {% if _focus == 'missions' or map_simple|default(false) %}hidden{% endif %}>
     <div class="map-switch" role="group" aria-label="{{ t('home.map.eyebrow') }}" hidden>
       <button type="button" data-layer="all">{{ t('tpl.tous') }}</button>
-      <button type="button" data-layer="pilots"><span class="map-legend-icon" data-kind="pro"></span>{{ t('nav.pilots') }} <b></b></button>
+      <button type="button" data-layer="pilots"><span class="map-legend-icon" data-kind="pro"></span>{{ t('nav.pilots') }}</button>
       <button type="button" data-layer="missions"><span class="map-legend-icon" data-kind="mission"></span>{{ t('nav.missions') }} <b></b></button>
     </div>
     {% if not current_user %}<a class="cta" id="map-join" href="{{ url_for('register', role='pilot', src='carte') }}">{{ t('join.cta') }}</a>{% endif %}
@@ -142,12 +142,14 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
   </div>
   {% endif %}
   <div id="aube-map" style="height:{{ _height }};width:100%;background:var(--paper-3,#101014);" role="region" aria-label="{{ t('tpl.vis_location_title') if _picker else t('tpl.carte_interactive_des_pilotes_et_missions') }}"></div>
+  {# Page Pilotes : seulement les catégories présentes dans la recherche. #}
+  {% set _leg = kind_counts if map_simple|default(false) and kind_counts is defined else none %}
   {% if _markers %}<div class="map-legend" style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding:10px 16px;font-size:.85rem;border-top:1px solid var(--rule,#222);">
-    <span><span class="map-legend-icon" data-kind="pro" style="background:#3b82f6;"></span>{{ t('tpl.pilotes_pro') }}</span>
-    <span><span class="map-legend-icon" data-kind="recreational" style="background:#14b8a6;"></span>{{ t('tpl.pilotes_recreatifs') }}</span>
-    <span><span class="map-legend-icon" data-kind="school" style="background:#22c55e;"></span>{{ t('tpl.ecoles') }}</span>
-    <span><span class="map-legend-icon" data-kind="company" style="background:#6366f1;"></span>{{ t('tpl.entreprises') }}</span>
-    <span><span class="map-legend-icon" data-kind="shop" style="background:#ec4899;"></span>{{ t('tpl.boutiques') }}</span>
+    {% if _leg is none or _leg.pro %}<span><span class="map-legend-icon" data-kind="pro" style="background:#3b82f6;"></span>{{ t('tpl.pilotes_pro') }}</span>{% endif %}
+    {% if _leg is none or _leg.recreational %}<span><span class="map-legend-icon" data-kind="recreational" style="background:#14b8a6;"></span>{{ t('tpl.pilotes_recreatifs') }}</span>{% endif %}
+    {% if _leg is none or _leg.school %}<span><span class="map-legend-icon" data-kind="school" style="background:#22c55e;"></span>{{ t('tpl.ecoles') }}</span>{% endif %}
+    {% if _leg is none or _leg.company %}<span><span class="map-legend-icon" data-kind="company" style="background:#6366f1;"></span>{{ t('tpl.entreprises') }}</span>{% endif %}
+    {% if _leg is none or _leg.shop %}<span><span class="map-legend-icon" data-kind="shop" style="background:#ec4899;"></span>{{ t('tpl.boutiques') }}</span>{% endif %}
     <span><span class="map-legend-icon" data-kind="mission" style="background:#f59e0b;"></span>{{ t('tpl.missions_ouvertes') }}</span>
     {% if _center %}<span><span class="map-legend-icon" data-kind="area" style="background:#7a5fc4;"></span>{{ t('tpl.zone_recherchee') }}{% if _center.radius_km %} · {{ _center.radius_km }} km{% endif %}</span>{% endif %}
     <span class="muted" id="map-count"></span>

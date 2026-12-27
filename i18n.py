@@ -2274,6 +2274,17 @@ except (OSError, ValueError) as _exc:
     import logging as _logging
     _logging.getLogger("aubepilot.i18n").error("_interface.json illisible : %s", _exc)
 
+# Le Hangar (hangar.py) : meme forme et meme repli en anglais.
+_HANGAR_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "translations", "_hangar.json")
+try:
+    with open(_HANGAR_FILE, encoding="utf-8") as _f:
+        for _key, _entry in json.load(_f).items():
+            _T[_key] = dict(_entry)
+            _INTERFACE_KEYS.append(_key)
+except (OSError, ValueError) as _exc:
+    import logging as _logging
+    _logging.getLogger("aubepilot.i18n").error("_hangar.json illisible : %s", _exc)
+
 EXTRA_LANGS = ("ar", "pt", "de", "vi", "id", "zh", "zh-hant", "ja", "it", "sw", "tl", "fa", "ko", "pl",
                "am", "ne", "th", "ta", "he", "ha", "nl", "el", "ro",
                "sv", "cs", "hu", "da", "fi", "nb",

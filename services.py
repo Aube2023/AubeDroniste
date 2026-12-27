@@ -5963,6 +5963,8 @@ def export_user_data(user_id: int) -> dict:
             "review_status, review_note, created_at FROM pilot_certifications WHERE pilot_user_id=?",
             (user_id,)),
         "drones": rows("SELECT * FROM pilot_drones WHERE pilot_user_id=?", (user_id,)),
+        "hangar": rows("SELECT * FROM hangars WHERE user_id=?", (user_id,)),
+        "hangar_projects": rows("SELECT * FROM hangar_items WHERE user_id=?", (user_id,)),
         "packages": rows("SELECT * FROM pilot_packages WHERE pilot_user_id=?", (user_id,)),
         "portfolio": rows("SELECT id, title, description, kind, original_filename, size_bytes, "
                           "created_at FROM pilot_portfolio_items WHERE pilot_user_id=?", (user_id,)),
@@ -6029,6 +6031,8 @@ def delete_account(user_id: int) -> dict:
         for table in ("pilot_certifications", "pilot_drones", "pilot_specialties",
                       "pilot_territories", "pilot_packages", "pilot_portfolio_items"):
             db.execute(f"DELETE FROM {table} WHERE pilot_user_id=?", (user_id,), commit=False)
+        for table in ("hangar_items", "hangars"):
+            db.execute(f"DELETE FROM {table} WHERE user_id=?", (user_id,), commit=False)
         db.execute("UPDATE pilot_profiles SET headline=NULL, business_name=NULL, insurance_company=NULL, "
                    "insurance_policy=NULL, insurance_document_path=NULL, portfolio_url=NULL, "
                    "languages=NULL, is_available=0 WHERE user_id=?", (user_id,), commit=False)

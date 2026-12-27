@@ -100,6 +100,17 @@ VERSION_DATE = "2026-12-27"
 
 _UPDATES = [
     ("2026-12", {"fr": "Décembre 2026", "en": "December 2026", "es": "Diciembre de 2026"}, [
+        {"fr": "Le Hangar : chaque pilote, entreprise et école a maintenant son hangar en 3D, à son nom. On y "
+               "choisit le décor, on y voit ses drones, on y range ses projets, et on peut l'ouvrir au public pour se "
+               "faire connaître (dans Mon espace). Les comptes vérifiés y reçoivent le forfait Pro d'AubeSite "
+               "pour leur site web. Les autres outils Aube arrivent bientôt.",
+         "en": "The Hangar: every pilot, company and school now has a 3D hangar in their name. Choose the look, see "
+               "your drones, keep your projects there, and open it to the public to get known (in My space). "
+               "Verified accounts get AubeSite's Pro plan there for their website. The other Aube tools are coming soon.",
+         "es": "El Hangar: cada piloto, empresa y escuela tiene ahora su hangar en 3D, a su nombre. Elija la decoración, "
+               "vea sus drones, guarde sus proyectos y ábralo al público para darse a conocer (en Mi "
+               "espacio). Las cuentas verificadas reciben ahí el plan Pro de AubeSite para su sitio web. Las demás "
+               "herramientas de Aube llegan pronto."},
         {"fr": "Le site se lit maintenant en 72 langues : gujarati, kannada, malayalam, yoruba, igbo, somali et zoulou s'ajoutent. Et plus aucun texte resté en "
                "anglais en chinois (simplifié et traditionnel), espagnol, arabe, hindi, ourdou, bengali, russe, "
                "ukrainien, turc, portugais, allemand, italien et swahili.",

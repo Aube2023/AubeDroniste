@@ -28,8 +28,12 @@
   <a href="#t-paiement" role="tab" id="tab-paiement" aria-controls="t-paiement" data-tab="paiement">{{ t('plus.tab_payment') }}</a>
   <a href="#t-brevets" role="tab" id="tab-brevets" aria-controls="t-brevets" data-tab="brevets">{{ t('plus.tab_licences') }}</a>
   <a href="#t-flotte" role="tab" id="tab-flotte" aria-controls="t-flotte" data-tab="flotte">{{ t('plus.tab_fleet') }}</a>
+  {% if hangar_enabled and current_user.role in ('pilot', 'both') %}<a href="#t-hangar" role="tab" id="tab-hangar" aria-controls="t-hangar" data-tab="hangar">{{ t('hgr.tab') }}</a>{% endif %}
 </nav>
 
+{% if hangar_enabled and current_user.role in ('pilot', 'both') %}
+<div class="tab-panel" id="t-hangar" data-tab="hangar" role="tabpanel" aria-labelledby="tab-hangar">{% include "_hangar_card.html" %}</div>
+{% endif %}
 <div class="tab-panel" id="t-medias" data-tab="medias" role="tabpanel" aria-labelledby="tab-medias">
 {# ===== Photo de profil : la photo actuelle, en ajouter une, ou en choisir une ===== #}
 <section class="card photo-card" id="photo-profil">

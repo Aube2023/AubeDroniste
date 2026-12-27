@@ -85,6 +85,7 @@
       {% if is_owner %}
       <div class="actions-row mt">
         <a class="cta" href="{{ url_for('pilot_edit') }}#t-profil">{{ t('tpl.completer_mon_profil') }}</a>
+        {% if hangar_enabled %}<a class="ghost" href="{{ url_for('my_hangar') }}">{{ t('hgr.card_title') }}</a>{% endif %}
       </div>
       {% else %}
       <div class="actions-row" style="margin-top: 18px;">
@@ -103,6 +104,7 @@
         <a href="{{ url_for('mission_create', pilot=pilot.id) }}" class="ghost">{{ t('contact.request_quote') }}</a>
         {% endif %}
         {% endif %}
+        {% if hangar_open %}<a href="{{ url_for('pilot_hangar', user_id=pilot.id) }}" class="ghost">{{ t('hgr.visit') }}</a>{% endif %}
         <button type="button" class="ghost" data-compare="{{ pilot.id }}" data-name="{{ masked_name }}" aria-pressed="false">⇄ {{ t('cmp.add') }}</button>
         <a href="{{ url_for('missions_search') }}" class="ghost">{{ t('tpl.voir_les_missions_ouvertes') }}</a>
         {% if current_user %}

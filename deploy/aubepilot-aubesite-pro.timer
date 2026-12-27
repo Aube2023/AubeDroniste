@@ -1,0 +1,10 @@
+[Unit]
+Description=AubePilot - forfait Pro d'AubeSite offert, toutes les 10 minutes
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=10min
+Unit=aubepilot-aubesite-pro.service
+
+[Install]
+WantedBy=timers.target

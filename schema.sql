@@ -802,3 +802,28 @@ CREATE TABLE IF NOT EXISTS stripe_commissions (
     payout_id TEXT,
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+-- Le Hangar (hangar.py) : décor 3D choisi par le pilote, et ses projets.
+CREATE TABLE IF NOT EXISTS hangars (
+    user_id    INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    name       TEXT NOT NULL DEFAULT '',
+    style      TEXT NOT NULL DEFAULT 'arche',
+    wall       TEXT NOT NULL DEFAULT 'blanc',
+    floor      TEXT NOT NULL DEFAULT 'beton',
+    light      TEXT NOT NULL DEFAULT 'aube',
+    is_public  INTEGER NOT NULL DEFAULT 0,
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS hangar_items (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    kind       TEXT NOT NULL,                    -- drone | app | site | course | other
+    title      TEXT NOT NULL,
+    note       TEXT NOT NULL DEFAULT '',         -- privée : jamais sur la page publique
+    url        TEXT NOT NULL DEFAULT '',
+    status     TEXT NOT NULL DEFAULT 'idea',     -- idea | building | done
+    is_public  INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_hangar_items_user ON hangar_items(user_id);

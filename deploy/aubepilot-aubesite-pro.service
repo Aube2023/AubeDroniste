@@ -1,0 +1,17 @@
+# Forfait Pro d'AubeSite offert aux pilotes, entreprises et écoles vérifiés (scripts/aubesite_pro.py).
+# Installé dans /etc/systemd/system/ ; minuterie : aubepilot-aubesite-pro.timer.
+# En root : il lit /opt/aubesite/.env (www-data, 600) pour joindre la base d'AubeSite.
+[Unit]
+Description=AubePilot - forfait Pro d'AubeSite offert aux comptes verifies
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/srv/aubepilot
+Environment=AUBEPILOT_DATA=/var/lib/aubepilot
+ExecStart=/srv/aubepilot/.venv/bin/python /srv/aubepilot/scripts/aubesite_pro.py
+ProtectSystem=strict
+ReadWritePaths=/var/lib/aubepilot
+PrivateTmp=yes
+NoNewPrivileges=yes

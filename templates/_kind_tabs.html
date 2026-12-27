@@ -1,0 +1,10 @@
+{# Onglets de l'annuaire (accueil et /pilotes) : une catégorie vide ne s'affiche pas.
+   `kind_counts` = effectifs, `kind_now` = onglet choisi, `kind_args` = recherche à garder. #}
+{% set _now = kind_now|default('') %}{% set _args = kind_args|default({}) %}
+<nav class="dir-tabs" aria-label="{{ t('tpl.type_de_profil') }}">
+  <a href="{{ url_for('pilots_search', **_args) }}" class="{{ '' if _now or not kind_on_page|default(false) else 'on' }}">{{ t('tpl.tous') }} <span class="n">{{ kind_counts.all }}</span></a>
+  {% for code, label in [('pro', t('tpl.pilotes_pro') if kind_counts.recreational else t('nav.pilots')), ('recreational', t('tpl.pilotes_recreatifs')),
+                         ('company', t('tpl.entreprises')), ('school', t('tpl.ecoles')), ('shop', t('tpl.boutiques'))] %}
+  {% if kind_counts[code] or _now == code %}<a href="{{ url_for('pilots_search', kind=code, **_args) }}" class="{{ 'on' if _now == code else '' }}">{{ label }} <span class="n">{{ kind_counts[code] }}</span></a>{% endif %}
+  {% endfor %}
+</nav>

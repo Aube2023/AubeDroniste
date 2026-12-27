@@ -3,6 +3,7 @@
 Point d'entree Flask. Auth PAM partagee, SQLite local, templates Jinja
 + une API JSON pour la recherche dynamique cote frontend.
 """
+import hmac
 import json
 import logging
 import os
@@ -31,6 +32,7 @@ import geocode
 import geoip
 import i18n
 import feed
+import hangar
 import job_posts
 import meteo
 import payments
@@ -261,7 +263,7 @@ _static_ver_cache: dict = {}
 # (donc absentes d'ici : une seule URL, pas d'alternates). Publier du francais
 # sous /ru/faq en le declarant russe tromperait les moteurs.
 LANG_ENDPOINTS = {
-    "index": None, "pilots_search": None, "pilots_compare": None, "pilot_detail": None,
+    "index": None, "pilots_search": None, "pilots_compare": None, "pilot_detail": None, "pilot_hangar": None,
     "missions_search": None, "mission_detail": None, "schools": None, "gallery": None,
     "before_you_fly": None,
     "opportunities": None, "jobs": None,
@@ -541,6 +543,7 @@ def _inject_globals():
         "animations_enabled": config.ANIMATIONS_ENABLED,
         # URLs cross-service ecosysteme
         "aubecrew_url": AUBECREW_URL,
+        "hangar_enabled": config.HANGAR_ENABLED,
         "aubemail_url": AUBEMAIL_URL,
         # AubeCaptcha : widget affiche seulement si une sitekey est configuree
         "aubecaptcha_sitekey": config.AUBECAPTCHA_SITEKEY,
@@ -1979,9 +1982,18 @@ def pilots_search():
     )
     params.update(geo)
     pg = _pages(len(pilots), PILOTS_PER_PAGE)
+    # Nombre par catégorie pour CETTE recherche : « 78 pilotes » comptait aussi
+    # les entreprises et les écoles.
+    every = pilots if not params["kind"] else services.search_pilots(
+        lat=geo["lat"], lng=geo["lng"], radius_km=geo["radius_km"], strict_radius=geo["near_only"],
+        limit=LIST_MAX, **{k: v for k, v in params.items() if k not in geo and k != "kind"})
+    kind_counts = {code: 0 for code in services.PROFILE_KIND_CODES}
+    for p in every:
+        kind_counts[p.get("kind") if p.get("kind") in kind_counts else "pro"] += 1
+    kind_counts["all"] = len(every)
     return render_template(
         "pilots_search.html", pilots=pilots, shown=pilots[pg["start"]:pg["stop"]], pg=pg, params=params,
-        kind_counts=services.count_pilots_by_kind(params["only_available"]),
+        kind_counts=kind_counts,
         map_center=_map_center(geo),
         seo=seo.pilots_list(getattr(g, "lang", i18n.DEFAULT), params,
                             filtered=bool(request.args)),
@@ -2175,6 +2187,7 @@ def pilot_detail(user_id):
     return render_template(
         "pilot_detail.html",
         pilot=profile,
+        hangar_open=config.HANGAR_ENABLED and hangar.get(user_id)["is_public"],
         pilot_unpayable=_pilot_unpayable(user_id),
         reviews=services.reviews_for(user_id),
         reveal_identity=reveal,
@@ -2355,6 +2368,115 @@ def pilot_reference():
         cv_lang=reference.pdf_lang(lang),
         seo=_NOINDEX,
     )
+
+
+# ---------------------------------------------------------------------------
+# Le Hangar : structure 3D du pilote (hangar.py, static/js/hangar.js)
+# ---------------------------------------------------------------------------
+
+def _hangar_page(user_id: int, owner: bool):
+    profile = _public_pilot_or_404(user_id)
+    decor = hangar.get(user_id)
+    items = hangar.list_items(user_id, public_only=not owner)
+    lang = getattr(g, "lang", i18n.DEFAULT)
+    avatar = thumbs.url(profile["avatar_path"], 320) if profile.get("avatar_path") else ""
+    score = services.pilot_visibility(user_id)["score"] if owner else None
+    for d in profile.get("drones") or []:
+        d["category_label"] = _drone_label(d["category"], lang)
+    data = hangar.scene(profile, decor, items, owner=owner, avatar=avatar, score=score)
+    return render_template(
+        "hangar.html", owner=owner, pilot=profile, decor=decor, items=items, scene=data, score=score,
+        can_message=(profile.get("kind") or "pro") not in config.NO_MISSION_KINDS,
+        styles=hangar.STYLES, walls=hangar.WALLS, floors=hangar.FLOORS, lights=hangar.LIGHTS,
+        kinds=hangar.KINDS, statuses=hangar.STATUSES, limits=hangar,
+        share_url=f"{seo.CANONICAL_BASE}/pilotes/{user_id}/hangar",
+        aubeapp_url=config.AUBEAPP_URL, aubesite_url=config.AUBESITE_URL, aubedesign_url=config.AUBEDESIGN_URL,
+        tools=config.HANGAR_TOOLS, gifts=hangar.gifts(profile),
+        seo={"title": i18n.t("hgr.title_of", lang, name=data["sign"]) + " · AubePilot",
+             "description": i18n.t("hgr.meta", lang, name=data["who"]), "robots": "noindex, follow"},
+    )
+
+
+def _hangar_owner() -> int:
+    """Identifiant du propriétaire connecté ; 404 si le hangar est fermé, 403 sans profil pilote."""
+    if not config.HANGAR_ENABLED:
+        abort(404)
+    if g.user["role"] not in ("pilot", "both"):
+        abort(403)
+    return g.user["id"]
+
+
+@app.route("/espace/hangar")
+@auth.login_required
+def my_hangar():
+    if config.HANGAR_ENABLED and g.user["role"] not in ("pilot", "both"):
+        return redirect(url_for("pilot_edit"))
+    return _hangar_page(_hangar_owner(), owner=True)
+
+
+@app.route("/pilotes/<int:user_id>/hangar")
+def pilot_hangar(user_id):
+    if not config.HANGAR_ENABLED or not hangar.get(user_id)["is_public"]:
+        abort(404)
+    return _hangar_page(user_id, owner=False)
+
+
+@app.route("/internal/membre", methods=["POST"])
+def internal_member():
+    """AubeApp demande si une adresse AubeMail est celle d'un pilote, d'une
+    entreprise ou d'une ecole VERIFIE (brevet ou justificatif valide par
+    l'admin, non expire) : ces comptes ont une application gratuite. Les autres
+    repondent non. Meme cle que les appels a AubeMail."""
+    key = config.AUBE_INTERNAL_API_KEY
+    if not config.HANGAR_ENABLED or not key:
+        abort(404)
+    if not hmac.compare_digest(request.headers.get("X-Aube-Internal-Key", "").encode(), key.encode()):
+        abort(403)
+    email = str((request.get_json(silent=True) or {}).get("courriel") or "").strip().lower()
+    row = db.fetchone("SELECT 1 FROM users WHERE lower(email)=? AND role IN ('pilot', 'both') "
+                      "AND is_verified=1 AND deleted_at IS NULL", (email,))
+    return jsonify(membre=bool(email and row))
+
+
+@app.route("/espace/hangar/decor", methods=["POST"])
+@auth.login_required
+def hangar_decor():
+    hangar.save_decor(_hangar_owner(), request.form)
+    if request.headers.get("X-Requested-With") == "fetch":   # enregistré à chaque choix
+        return "", 204
+    return redirect(url_for("my_hangar") + "#decor")
+
+
+@app.route("/espace/hangar/public", methods=["POST"])
+@auth.login_required
+def hangar_public():
+    hangar.set_public(_hangar_owner(), bool(request.form.get("is_public")))
+    return redirect(url_for("my_hangar") + "#vitrine")
+
+
+@app.route("/espace/hangar/projet", methods=["POST"])
+@app.route("/espace/hangar/projet/<int:item_id>", methods=["POST"])
+@auth.login_required
+def hangar_item(item_id=None):
+    uid, lang = _hangar_owner(), getattr(g, "lang", i18n.DEFAULT)
+    fields, error = hangar.validate_item(request.form)
+    if error:
+        flash(i18n.t(error, lang), "error")
+    elif item_id is None:
+        item_id = hangar.add_item(uid, fields)
+        if item_id is None:
+            flash(i18n.t("hgr.err_full", lang, n=hangar.MAX_ITEMS), "error")
+    elif not hangar.update_item(item_id, uid, fields):
+        abort(404)
+    return redirect(url_for("my_hangar") + (f"#projet-{item_id}" if item_id else "#projets"))
+
+
+@app.route("/espace/hangar/projet/<int:item_id>/supprimer", methods=["POST"])
+@auth.login_required
+def hangar_item_delete(item_id):
+    if not hangar.delete_item(item_id, _hangar_owner()):
+        abort(404)
+    return redirect(url_for("my_hangar") + "#projets")
 
 
 @app.route("/pilotes/<int:user_id>/avis", methods=["POST"])

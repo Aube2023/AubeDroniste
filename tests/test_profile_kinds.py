@@ -1,5 +1,6 @@
 """Types de profil (pro / récréatif / école) : inscription, profil, onglets de
 l'annuaire, carte, API, fiche publique. Imports dans les tests (conftest)."""
+import re
 import pytest
 
 
@@ -70,8 +71,10 @@ def test_directory_tabs_badges_and_school_name(client, make_user):
         rec = make_user("kind_dir_rec", role="pilot", country="Suisse")
         services.upsert_pilot_profile(rec["id"], kind="recreational")
     html = client.get("/pilotes?country=Suisse").data.decode()
-    assert ('class="dir-tabs"' in html and "Pilotes pro" in html and "Écoles" in html
-            and "Entreprises" in html and "Boutiques" in html)
+    tabs = html.split('class="dir-tabs"')[1].split("</nav>")[0]
+    # Le nombre est celui de la recherche, par catégorie ; une catégorie vide est absente.
+    assert re.findall(r'>([^<>]+) <span class="n">(\d+)<', tabs) == [
+        ("Tous", "2"), ("Pilotes récréatifs", "1"), ("Écoles", "1")]
     assert "Swiss Drone Academy" in html and "Jean Secret" not in html     # ecole en clair, personne jamais
     assert 'kind-badge kind-school' in html and 'kind-badge kind-recreational' in html
     assert "A1/A3 · STS-01" in html
@@ -80,8 +83,7 @@ def test_directory_tabs_badges_and_school_name(client, make_user):
     assert 'name="kind" value="school"' in html          # le filtre survit au formulaire
     html = client.get("/pilotes?country=Suisse&kind=pro").data.decode()
     assert "Swiss Drone Academy" not in html
-    # onglet Specialites : chips
-    assert 'id="specialites"' in html and "mission_type=thermographie" in html
+    assert 'value="thermographie"' in html               # la spécialité se choisit dans la barre
 
 
 def test_api_and_map_expose_kind(client, make_user):

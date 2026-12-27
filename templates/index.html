@@ -77,14 +77,7 @@
     <h2>{{ t('home.featured.h') }}</h2>
     <a href="{{ url_for('pilots_search') }}" class="ghost">{{ t('home.featured.all') }}</a>
   </div>
-  <nav class="dir-tabs" aria-label="{{ t('tpl.type_de_profil') }}">
-    <a href="{{ url_for('pilots_search') }}">{{ t('tpl.tous') }} <span class="n">{{ kind_counts.all }}</span></a>
-    <a href="{{ url_for('pilots_search', kind='pro') }}">{{ t('tpl.pilotes_pro') }} <span class="n">{{ kind_counts.pro }}</span></a>
-    <a href="{{ url_for('pilots_search', kind='recreational') }}">{{ t('tpl.pilotes_recreatifs') }} <span class="n">{{ kind_counts.recreational }}</span></a>
-    <a href="{{ url_for('pilots_search', kind='company') }}">{{ t('tpl.entreprises') }} <span class="n">{{ kind_counts.company }}</span></a>
-    <a href="{{ url_for('pilots_search', kind='school') }}">{{ t('tpl.ecoles') }} <span class="n">{{ kind_counts.school }}</span></a>
-    <a href="{{ url_for('pilots_search', kind='shop') }}">{{ t('tpl.boutiques') }} <span class="n">{{ kind_counts.shop }}</span></a>
-  </nav>
+  {% include "_kind_tabs.html" with context %}
   {% include "_fx_picker.html" %}
   <div class="grid-cards">
     {% for p in featured_pilots %}

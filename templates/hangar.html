@@ -1,0 +1,259 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="{{ static_v('css/hangar.css') }}">
+
+{% macro choix(name, value, current, label, swatch='') %}
+<label class="hgr-choice"><input type="radio" name="{{ name }}" value="{{ value }}"{% if value == current %} checked{% endif %}>
+  <span>{% if swatch %}<i style="background: {{ swatch }}"></i>{% endif %}{{ label }}</span></label>
+{% endmacro %}
+
+{% macro champs(i=None, kind='drone') %}
+<div class="hgr-two">
+  <label>{{ t('hgr.item_kind') }}
+    <select name="kind">{% for k in kinds %}<option value="{{ k }}"{% if k == (i.kind if i else kind) %} selected{% endif %}>{{ t('hgr.kind_' ~ k) }}</option>{% endfor %}</select></label>
+  <label>{{ t('hgr.item_status') }}
+    <select name="status">{% for s in statuses %}<option value="{{ s }}"{% if i and s == i.status %} selected{% endif %}>{{ t('hgr.status_' ~ s) }}</option>{% endfor %}</select></label>
+</div>
+<label>{{ t('hgr.item_title') }}
+  <input name="title" required maxlength="{{ limits.TITLE_MAX }}" value="{{ i.title if i else '' }}" autocomplete="off"></label>
+<label>{{ t('hgr.item_url') }}
+  <input name="url" inputmode="url" maxlength="500" value="{{ i.url if i else '' }}" autocomplete="off"></label>
+<label>{{ t('hgr.item_note') }}
+  <textarea name="note" rows="2" maxlength="{{ limits.NOTE_MAX }}">{{ i.note if i else '' }}</textarea>
+  <span class="field-hint">{{ t('hgr.item_note_hint') }}</span></label>
+<label class="hgr-check"><input type="checkbox" name="is_public" value="1"{% if i and i.is_public %} checked{% endif %}> {{ t('hgr.item_public') }}</label>
+{% endmacro %}
+
+{% macro projet(i) %}
+<li class="hgr-item" id="projet-{{ i.id }}" data-item="{{ i.id }}">
+  <div class="hgr-item-head">
+    <strong>{{ i.title }}</strong>
+    <span class="hgr-status is-{{ i.status }}">{{ t('hgr.status_' ~ i.status) }}</span>
+  </div>
+  <div class="hgr-item-foot">
+    <span>{{ t('hgr.kind_' ~ i.kind) }}</span>
+    {% if i.url %}<a href="{{ i.url }}" target="_blank" rel="noopener noreferrer nofollow ugc">{{ t('hgr.item_open') }}</a>{% endif %}
+  </div>
+  {% if owner %}
+  <details>
+    <summary>{{ t('hgr.item_edit') }}</summary>
+    <form method="post" action="{{ url_for('hangar_item', item_id=i.id) }}">
+      {{ csrf_input() }}{{ champs(i) }}
+      <button class="cta" type="submit">{{ t('hgr.item_save') }}</button>
+    </form>
+    <form method="post" action="{{ url_for('hangar_item_delete', item_id=i.id) }}">
+      {{ csrf_input() }}<button class="hgr-link danger" type="submit">{{ t('hgr.item_delete') }}</button>
+    </form>
+  </details>
+  {% endif %}
+</li>
+{% endmacro %}
+
+{# AubeSite est ouvert ; son forfait Pro est offert aux comptes vérifiés. Le reste arrive. #}
+{% macro cadeau(poste) %}{% if gifts == 'open' %}<span class="hgr-free">{{ t('hgr.free_' ~ poste) }}</span>{% else %}<span class="hgr-free is-locked">{{ t('hgr.vf_locked') }}</span>{% endif %}{% endmacro %}
+{% macro bientot() %}<span class="hgr-free is-soon">{{ t('hgr.soon') }}</span>{% endmacro %}
+{% macro verifier() %}
+<div class="hgr-verify">
+  <p>{{ t('hgr.vf_how') }}</p>
+  {% if gifts == 'pending' %}<strong>{{ t('tpl.en_cours_de_verification') | capitalize }}</strong>
+  {% else %}<a class="cta" href="{{ url_for('pilot_edit') }}#t-brevets">{{ t('hgr.vf_cta') }}</a>{% endif %}
+</div>
+{% endmacro %}
+
+{# Poste d'un outil de création (AubeApp, AubeSite) : ce qu'il fait, son bouton, ce qu'on y a créé.
+   Un outil pas encore prêt (pret=False) n'a ni bouton ni lien : « Bientôt disponible ». #}
+{% macro outil(poste, nom, kind, url, faits, pret=True) %}
+<div class="hgr-panel" id="{{ poste }}" role="tabpanel" aria-labelledby="hgr-tab-{{ poste }}">
+  <h2>{{ t('hgr.st_' ~ poste) }}{% if owner %} {{ cadeau(poste) if pret else bientot() }}{% endif %}</h2>
+  {% if owner and not pret %}
+  <p>{{ t('hgr.' ~ poste ~ '_soon') }}</p>
+  {% elif owner and gifts == 'open' %}
+  <p>{{ t('hgr.' ~ poste ~ '_text') }}</p>
+  <div class="hgr-actions"><a class="cta" href="{{ url }}" target="_blank" rel="noopener">{{ t('hgr.' ~ poste ~ '_open') }}</a></div>
+  <p class="muted small">{{ t('hgr.' ~ poste ~ '_login') }}</p>
+  {% elif owner %}
+  <p>{{ t('hgr.of_' ~ poste) }}</p>
+  {{ verifier() }}
+  <p><a href="{{ url }}" target="_blank" rel="noopener">{{ t('hgr.crew_open') | replace('AubeCrew', nom) }}</a></p>
+  {% endif %}
+  {% if faits %}<ul class="hgr-list">{% for i in faits %}{{ projet(i) }}{% endfor %}</ul>
+  {% elif not owner %}<p class="muted">{{ t('hgr.' ~ poste ~ '_none') }}</p>{% endif %}
+  {% if owner %}
+  <details class="hgr-new">
+    <summary>{{ t('hgr.' ~ poste ~ '_store') }}</summary>
+    <p class="muted small">{{ t('hgr.' ~ poste ~ '_hint') }}</p>
+    <form method="post" action="{{ url_for('hangar_item') }}">
+      {{ csrf_input() }}{{ champs(kind=kind) }}
+      <button class="cta" type="submit">{{ t('hgr.item_add') }}</button>
+    </form>
+  </details>
+  {% endif %}
+</div>
+{% endmacro %}
+
+{% macro offres(titre, lignes) %}
+<h3>{{ titre }}</h3>
+<dl class="hgr-offers">
+  {% for name, text, url in lignes %}
+  <div><dt>{% if url %}<a href="{{ url }}"{% if url.startswith('http') %} target="_blank" rel="noopener"{% endif %}>{{ name }}</a>{% else %}{{ name }}{% endif %}</dt><dd>{{ text }}</dd></div>
+  {% endfor %}
+</dl>
+{% endmacro %}
+
+{% set sites = items | selectattr('kind', 'equalto', 'site') | list %}
+{% set projets = items | rejectattr('kind', 'in', ('app', 'site')) | list %}
+{% set postes = ['profil', 'drones', 'projets'] + (['outils'] if owner else []) + ['apps'] + (['site'] if owner or sites else []) + (['crew', 'vitrine', 'decor', 'offert'] if owner else []) %}
+
+<section class="hgr" data-hangar>
+  <header class="hgr-head">
+    <div>
+      <span class="eyebrow">{{ t('hgr.nav') if owner else t('hgr.public_eyebrow') }}</span>
+      <h1 data-sign>{{ scene.sign }}</h1>
+    </div>
+    <p class="muted">{{ t('hgr.lead_owner') if owner else t('hgr.lead_public') }} <span class="hgr-fin">{{ t('hgr.lead_zoom') }}</span></p>
+  </header>
+  <p class="hgr-gift">
+    <svg width="26" height="26" aria-hidden="true"><use href="#ap-mark"/></svg>
+    <span>{{ t('hgr.offered_line') if owner else t('hgr.pub_offered') }}</span>
+    {% if owner %}<a href="#offert" data-view="offert">{{ t('hgr.offered_see') }}</a>
+    {% elif not current_user %}<a href="{{ url_for('register') }}">{{ t('hgr.pub_join') }}</a>{% endif %}
+  </p>
+
+  <div class="hgr-body">
+    <div class="hgr-stage" data-stage>
+      <canvas data-canvas role="img" aria-label="{{ t('hgr.scene_alt') }}"></canvas>
+      <div class="hgr-tags" data-tags aria-hidden="true"></div>
+      <div class="hgr-tools">
+        <button type="button" data-view="ensemble">{{ t('hgr.overview') }}</button>
+        <button type="button" data-zoom="0.8" aria-label="{{ t('hgr.zoom_in') }}">+</button>
+        <button type="button" data-zoom="1.25" aria-label="{{ t('hgr.zoom_out') }}">−</button>
+      </div>
+      <p class="hgr-no3d" data-no3d hidden>{{ t('hgr.no_3d') }}</p>
+    </div>
+
+    <div class="hgr-side">
+      <div class="hgr-tabs" role="tablist">
+        {% for s in postes %}<a href="#{{ s }}" role="tab" id="hgr-tab-{{ s }}" aria-controls="{{ s }}" data-view="{{ s }}">{{ t('hgr.st_' ~ s) }}</a>{% endfor %}
+      </div>
+
+      <div class="hgr-panel" id="profil" role="tabpanel" aria-labelledby="hgr-tab-profil">
+        <h2>{{ scene.who }}</h2>
+        {% if scene.headline %}<p>{{ scene.headline }}</p>{% elif owner %}<p class="muted">{{ t('hgr.profile_none') }}</p>{% endif %}
+        {% if owner %}
+        <p class="hgr-score"><progress max="100" value="{{ score }}"></progress> {{ t('hgr.profile_score', n=score) }}</p>
+        <div class="hgr-actions">
+          <a class="cta" href="{{ url_for('pilot_edit') }}">{{ t('hgr.profile_edit') }}</a>
+          <a class="ghost" href="{{ url_for('pilot_portfolio') }}">{{ t('hgr.profile_work') }}</a>
+          <a class="ghost" href="{{ url_for('pilot_reference') }}">{{ t('ref.nav') }}</a>
+        </div>
+        {% else %}
+        <div class="hgr-actions">
+          {% if can_message %}<a class="cta" href="{{ url_for('pilot_message', user_id=pilot.id) }}">{{ t('hgr.profile_write') }}</a>{% endif %}
+          <a class="ghost" href="{{ url_for('pilot_detail', user_id=pilot.id) }}">{{ t('hgr.profile_see') }}</a>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="hgr-panel" id="drones" role="tabpanel" aria-labelledby="hgr-tab-drones">
+        <h2>{{ t('hgr.st_drones') }}</h2>
+        {% if pilot.drones %}
+        <ul class="hgr-list">{% for d in pilot.drones %}
+          <li class="hgr-item"><strong>{{ (d.brand or '') ~ ' ' ~ (d.model or '') if (d.brand or d.model) else d.category_label.split(' (')[0] }}</strong>
+            <div class="hgr-item-foot"><span>{{ d.category_label.split(' (')[0] }}</span></div></li>{% endfor %}
+        </ul>
+        {% else %}<p class="muted">{{ t('hgr.drones_none') }}</p>{% endif %}
+        {% if owner %}
+        <p class="muted small">{{ t('hgr.drones_hint') }}</p>
+        <div class="hgr-actions"><a class="cta" href="{{ url_for('pilot_edit') }}#t-flotte">{{ t('hgr.drones_manage') if pilot.drones else t('hgr.drones_add') }}</a></div>
+        {% endif %}
+      </div>
+
+      <div class="hgr-panel" id="projets" role="tabpanel" aria-labelledby="hgr-tab-projets">
+        <h2>{{ t('hgr.st_projets') }}</h2>
+        {% if projets %}<ul class="hgr-list">{% for i in projets %}{{ projet(i) }}{% endfor %}</ul>
+        {% else %}<p class="muted">{{ t('hgr.items_none') }}</p>{% endif %}
+        {% if owner %}
+        <details class="hgr-new"{% if not projets %} open{% endif %}>
+          <summary>{{ t('hgr.item_new') }}</summary>
+          <p class="muted small">{{ t('hgr.items_hint') }}</p>
+          <form method="post" action="{{ url_for('hangar_item') }}">
+            {{ csrf_input() }}{{ champs() }}
+            <button class="cta" type="submit">{{ t('hgr.item_add') }}</button>
+          </form>
+        </details>
+        {% endif %}
+      </div>
+
+      {% if owner %}
+      <div class="hgr-panel" id="outils" role="tabpanel" aria-labelledby="hgr-tab-outils">
+        <h2>{{ t('hgr.st_outils') }}</h2>
+        <dl class="hgr-offers">{% for code, name, url in tools %}
+          <div><dt>{{ name }} {{ bientot() }}</dt><dd>{{ t('hgr.tool_' ~ code) }}</dd></div>{% endfor %}
+        </dl>
+      </div>
+      {% endif %}
+
+      {{ outil('apps', 'AubeApp', 'app', aubeapp_url, items | selectattr('kind', 'equalto', 'app') | list, pret=False) }}
+      {% if 'site' in postes %}{{ outil('site', 'AubeSite', 'site', aubesite_url, sites) }}{% endif %}
+
+      {% if owner %}
+      <div class="hgr-panel" id="crew" role="tabpanel" aria-labelledby="hgr-tab-crew">
+        <h2>AubeCrew {{ bientot() }}</h2>
+        <p>{{ t('hgr.crew_soon') }}</p>
+      </div>
+
+      <div class="hgr-panel" id="vitrine" role="tabpanel" aria-labelledby="hgr-tab-vitrine">
+        <h2>{{ t('hgr.st_vitrine') }}</h2>
+        <p><strong>{{ t('hgr.pub_on') if decor.is_public else t('hgr.pub_off') }}</strong></p>
+        <p class="muted small">{{ t('hgr.pub_shows') }}</p>
+        <form method="post" action="{{ url_for('hangar_public') }}" class="hgr-actions">
+          {{ csrf_input() }}
+          {% if not decor.is_public %}<input type="hidden" name="is_public" value="1">
+          <button class="cta" type="submit">{{ t('hgr.pub_open') }}</button>
+          {% else %}<a class="cta" href="{{ url_for('pilot_hangar', user_id=pilot.id) }}">{{ t('hgr.pub_visit') }}</a>
+          <button class="ghost" type="submit">{{ t('hgr.pub_close') }}</button>{% endif %}
+        </form>
+        {% if decor.is_public %}{% set share_text = t('hgr.pub_share', name=scene.sign) %}{% include "_share.html" %}{% endif %}
+      </div>
+
+      <div class="hgr-panel" id="decor" role="tabpanel" aria-labelledby="hgr-tab-decor">
+        <h2>{{ t('hgr.st_decor') }}</h2>
+        <form method="post" action="{{ url_for('hangar_decor') }}" data-decor
+              data-saved="{{ t('hgr.decor_saved') }}" data-failed="{{ t('hgr.decor_failed') }}">
+          {{ csrf_input() }}
+          <label>{{ t('hgr.decor_name') }}
+            <input name="name" maxlength="{{ limits.NAME_MAX }}" value="{{ decor.name }}" placeholder="{{ scene.who }}" autocomplete="off"></label>
+          <fieldset><legend>{{ t('hgr.decor_style') }}</legend>{% for s in styles %}{{ choix('style', s, decor.style, t('hgr.style_' ~ s)) }}{% endfor %}</fieldset>
+          <fieldset><legend>{{ t('hgr.decor_wall') }}</legend>{% for w, hex in walls.items() %}{{ choix('wall', w, decor.wall, t('hgr.wall_' ~ w), hex) }}{% endfor %}</fieldset>
+          <fieldset><legend>{{ t('hgr.decor_floor') }}</legend>{% for f in floors %}{{ choix('floor', f, decor.floor, t('hgr.floor_' ~ f)) }}{% endfor %}</fieldset>
+          <fieldset><legend>{{ t('hgr.decor_light') }}</legend>{% for l in lights %}{{ choix('light', l, decor.light, t('hgr.light_' ~ l)) }}{% endfor %}</fieldset>
+          <p class="hgr-saved" data-state role="status"></p>
+          <button class="cta" type="submit" data-nojs>{{ t('hgr.item_save') }}</button>
+        </form>
+      </div>
+
+      <div class="hgr-panel" id="offert" role="tabpanel" aria-labelledby="hgr-tab-offert">
+        <h2>{{ t('hgr.of_title') }}</h2>
+        <p>{{ t('hgr.of_intro') }}</p>
+        {{ offres(t('hgr.all_title'), [
+          (t('hgr.tab'), t('hgr.of_hangar'), ''), (t('hgr.of_fiche_name'), t('hgr.of_fiche'), url_for('pilot_detail', user_id=pilot.id))]) }}
+        {{ offres(t('hgr.vf_title'), [('AubeSite Pro', t('hgr.of_site'), aubesite_url)]) }}
+        {% if gifts != 'open' %}{{ verifier() }}{% endif %}
+        <h3>{{ t('hgr.soon') }}</h3>
+        <p class="muted small hgr-rest">{{ (['AubeApp', 'AubeCrew'] + (tools | map(attribute=1) | list)) | join(' · ') }}</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="hangar-data">{{ dict(scene, mark=url_for('static', filename='brand/logo-mark-white.svg'),
+  tools=tools | map(attribute=1) | list if owner else [],
+  gratuits={'crew': t('hgr.soon'), 'site': t('hgr.free_site') if gifts == 'open' else t('hgr.vf_locked'), 'apps': t('hgr.soon')}, words={
+  'soon': t('hgr.soon'),
+  'drones': t('hgr.st_drones'), 'projets': t('hgr.st_projets'), 'outils': t('hgr.st_outils'), 'apps': t('hgr.st_apps'), 'site': t('hgr.st_site'), 'crew': 'AubeCrew',
+  'profil': t('hgr.st_profil'), 'vitrine': t('hgr.st_vitrine'), 'decor': t('hgr.st_decor'),
+  'offert': t('hgr.offered'), 'open': t('hgr.sign_open'), 'closed': t('hgr.sign_closed'), 'add': t('hgr.drones_add'), 'new': t('hgr.item_new')
+}) | tojson }}</script>
+{% endblock %}
+{% block scripts %}<script type="module" src="{{ static_v('js/hangar.js') }}"></script>{% endblock %}

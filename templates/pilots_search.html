@@ -3,45 +3,14 @@
 <span class="fond-aube-doux" hidden></span>{# fond d’aube derrière la page, cf. style.css #}
 {% set fr = (lang == 'fr') %}
 
-{% set n = pilots|length %}
+{# « Faire simple » (2026-12-25) : la recherche, les catégories avec leur vrai
+   nombre (pilotes, entreprises et écoles ne sont pas confondus), et quatre
+   cases (« Trier par » et « Plus de filtres » retirés à la demande de Nicolas).
+   Les spécialités sont dans la barre de recherche et en bas de page
+   (_directory_hub.html). #}
 <div class="search-head centered">
   <h1>{{ t('tpl.trouver_un_pilote') }}</h1>
-  <p class="lead muted">{{ t('search.pilots_intro') }}</p>
-  <p class="search-count">
-    {% if n == 0 %}{{ t('search.pilots_none') }}{% elif n == 1 %}{{ t('search.pilots_one') }}{% else %}{{ t('search.pilots_many', n=n) }}{% endif %}{% if params.near_label and n %}, {{ t('search.nearest_around', place=params.near_label) }}{% endif %}{% if n %}.{% endif %}
-  </p>
 </div>
-
-{% set base_args = request.args.to_dict() %}
-{% set _ = base_args.pop('kind', None) %}{% set _ = base_args.pop('page', None) %}
-<nav class="dir-tabs" aria-label="{{ t('tpl.type_de_profil') }}">
-  <a href="{{ url_for('pilots_search', **base_args) }}" class="{{ 'on' if not params.kind else '' }}">{{ t('tpl.tous') }} <span class="n">{{ kind_counts.all }}</span></a>
-  <a href="{{ url_for('pilots_search', kind='pro', **base_args) }}" class="{{ 'on' if params.kind == 'pro' else '' }}">{{ t('tpl.pilotes_pro') }} <span class="n">{{ kind_counts.pro }}</span></a>
-  <a href="{{ url_for('pilots_search', kind='recreational', **base_args) }}" class="{{ 'on' if params.kind == 'recreational' else '' }}">{{ t('tpl.pilotes_recreatifs') }} <span class="n">{{ kind_counts.recreational }}</span></a>
-  <a href="{{ url_for('pilots_search', kind='company', **base_args) }}" class="{{ 'on' if params.kind == 'company' else '' }}">{{ t('tpl.entreprises') }} <span class="n">{{ kind_counts.company }}</span></a>
-  <a href="{{ url_for('pilots_search', kind='school', **base_args) }}" class="{{ 'on' if params.kind == 'school' else '' }}">{{ t('tpl.ecoles') }} <span class="n">{{ kind_counts.school }}</span></a>
-  <a href="{{ url_for('pilots_search', kind='shop', **base_args) }}" class="{{ 'on' if params.kind == 'shop' else '' }}">{{ t('tpl.boutiques') }} <span class="n">{{ kind_counts.shop }}</span></a>
-  <a href="#specialites" class="{{ 'on' if params.mission_type else '' }}" data-action="open-details" data-target="specialites">{{ t('tpl.specialites') }}{% if params.mission_type %} · {{ mission_label(params.mission_type) }}{% endif %}</a>
-</nav>
-<details class="disclosure spec-chips" id="specialites" {% if params.mission_type %}open{% endif %}>
-  <summary>{{ t('tpl.choisir_une_specialite') }}</summary>
-  {% set spec_args = request.args.to_dict() %}{% set _ = spec_args.pop('mission_type', None) %}{% set _ = spec_args.pop('page', None) %}
-  <div class="spec-groups" style="margin-top: 10px;">
-    <div class="chips">
-      <a class="chip-check {{ 'on' if not params.mission_type else '' }}" href="{{ url_for('pilots_search', **spec_args) }}">{{ t('tpl.toutes') }}</a>
-    </div>
-    {% for gname, codes in mission_groups %}
-    <div class="spec-group">
-      <div class="spec-group-title">{{ mission_group_label(gname) }}</div>
-      <div class="chips">
-        {% for code in codes %}
-        <a class="chip-check {{ 'on' if params.mission_type == code else '' }}" href="{{ url_for('pilots_search', mission_type=code, **spec_args) }}">{{ mission_label(code) }}</a>
-        {% endfor %}
-      </div>
-    </div>
-    {% endfor %}
-  </div>
-</details>
 
 {# only_available est coché par défaut : ce n'est pas un filtre « actif » #}
 {% set has_filters = params.near or params.text or params.country or params.city or params.mission_type or params.capability or params.authority or params.min_rating or params.only_verified or params.only_insured or params.near_only or params.sort %}
@@ -82,9 +51,13 @@
   </div>
 </form>
 
-{% include "_map.html" with context %}
+{% set kind_args = request.args.to_dict() %}
+{% set _ = kind_args.pop('kind', None) %}{% set _ = kind_args.pop('page', None) %}
+{% set kind_now = params.kind %}{% set kind_on_page = true %}
+{% include "_kind_tabs.html" with context %}
 
-{% include "_fx_picker.html" %}
+{% set map_simple = true %}{% include "_map.html" with context %}
+
 <div id="resultats" class="grid-cards">
   {% for p in shown %}
   {% include "_pilot_card.html" %}

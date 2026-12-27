@@ -36,6 +36,9 @@ os.environ.setdefault("AUBEPILOT_DATA", tempfile.mkdtemp(prefix="aubepilot-test-
 # ouvert ici pour garder les tests des plafonds ; la coupure a son propre test.
 os.environ.setdefault("AUBEPILOT_PUBLIC_VIDEOS", "1")
 
+# Le Hangar est ferme par defaut (config.HANGAR_ENABLED) ; sa fermeture a son test.
+os.environ.setdefault("AUBEPILOT_HANGAR", "1")
+
 # En production, toute inscription DOIT creer l'identite AubeMail associee
 # (cf. config.ALLOW_LOCAL_ACCOUNTS). En test il n'y a pas de service AubeMail :
 # on autorise donc les comptes purement locaux, sinon toute inscription echoue.

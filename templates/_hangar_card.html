@@ -1,0 +1,10 @@
+{# Entrée vers le Hangar 3D (Mon espace, onglet du profil) : pilotes, écoles et entreprises. #}
+<section class="hangar-card">
+  <img src="{{ static_v('img/hangar-apercu.webp') }}" alt="{{ t('hgr.card_alt') }}" width="1200" height="520" loading="lazy">
+  <div>
+    <span class="eyebrow">{{ t('hgr.offered') }}</span>
+    <h2>{{ t('hgr.card_title') }}</h2>
+    <p>{{ t('hgr.card_text') }}</p>
+    <a class="cta" href="{{ url_for('my_hangar') }}">{{ t('hgr.card_open') }}</a>
+  </div>
+</section>

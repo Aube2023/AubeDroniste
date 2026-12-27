@@ -46,7 +46,8 @@ window.aubeMissionLayer = function (ui) {
   }
   toolbar.querySelectorAll('button').forEach(btn => {
     const key = btn.dataset.layer;
-    if (key !== 'all') btn.querySelector('b').textContent = data[key].length;
+    // Pas de nombre sur « Pilotes » : la couche compte aussi les entreprises et les écoles.
+    if (key === 'missions') btn.querySelector('b').textContent = data[key].length;
     btn.addEventListener('click', () => select(key, true));
   });
   // Page Missions : les missions seules, sans la bascule Tous / Pilotes / Missions.

@@ -3,29 +3,33 @@
 {% block title %}{{ t('tpl.mon_espace') }} · AubePilot{% endblock %}
 {% block content %}
 
+{# Une entreprise ou une école est saluée par son nom entier, une personne par son prénom. #}
+{% set _org = my_pilot_profile and my_pilot_profile.kind in ('company', 'school', 'shop') %}
 <section class="cockpit-banner">
-  <div>
-    <span class="eyebrow">{{ t('tpl.mon_espace') }}</span>
-    <h1>{{ t('tpl.bonjour') }}, {{ current_user.full_name.split(' ')[0] }}.</h1>
-    <div class="meta">
-      {{ current_user.email }}
-      · <strong>{% if current_user.role == 'both' %}{{ t('tpl.client_et_pilote') }}{% elif current_user.role == 'pilot' %}{{ t('tpl.pilote') }}{% else %}{{ t('tpl.client') }}{% endif %}</strong>
-      {% if current_user.country %} · {{ country_name(current_user.country) }}{% if current_user.city %}, {{ current_user.city }}{% endif %}{% endif %}
-      {% if unread %} · <a href="{{ url_for('messages_inbox') }}"><strong>{{ unread }}</strong> {{ t('tpl.unread_many') if unread > 1 else t('tpl.unread_one') }} →</a>{% endif %}
-    </div>
-  </div>
+  <span class="eyebrow">{{ t('tpl.mon_espace') }}</span>
+  <h1>{{ t('tpl.bonjour') }}, {{ (my_pilot_profile.business_name or current_user.full_name) if _org else current_user.full_name.split(' ')[0] }}.</h1>
+  <p class="meta">
+    {{ current_user.email }}
+    · <strong>{% if current_user.role == 'both' %}{{ t('tpl.client_et_pilote') }}{% elif current_user.role == 'pilot' %}{{ t('tpl.pilote') }}{% else %}{{ t('tpl.client') }}{% endif %}</strong>
+    {% if current_user.country %} · {{ country_name(current_user.country) }}{% if current_user.city %}, {{ current_user.city }}{% endif %}{% endif %}
+    {% if unread %} · <a href="{{ url_for('messages_inbox') }}"><strong>{{ unread }}</strong> {{ t('tpl.unread_many') if unread > 1 else t('tpl.unread_one') }} →</a>{% endif %}
+  </p>
+  {# Les deux gestes principaux d'abord, le reste en liens discrets dessous. #}
   <div class="cockpit-actions">
     {% if is_client %}<a class="cta" href="{{ url_for('mission_create') }}">{{ t('tpl.publier_une_mission') }}</a>{% endif %}
-    {% if is_pilot %}<a class="ghost" href="{{ url_for('pilot_edit') }}">{{ t('tpl.mon_profil_pilote') }}</a>
-    <a class="ghost" href="{{ url_for('pilot_reference') }}">{{ t('ref.nav') }}</a>
-    {% if beacon_enabled %}<a class="ghost" href="{{ url_for('beacon_views.devices_page') }}">{{ t('beacon.nav') }}</a>{% endif %}
-    <a class="ghost" href="{{ url_for('pilot_campaign') }}">{{ t('tpl.ma_collecte') }}</a>{% endif %}
-    {% if not is_pilot %}<a class="ghost" href="{{ url_for('pilot_edit') }}">{{ t('tpl.devenir_pilote') }}</a>{% endif %}
-    <a class="ghost" href="{{ url_for('my_job_posts') }}">{{ t('job.mine_h1') }}</a>
-    <a class="ghost" href="{{ url_for('settings') }}">{{ t('tpl.parametres') }}</a>
-    <a class="ghost" href="{{ url_for('feedback_page') }}">{{ t('fb.nav') }}</a>
+    <a class="{{ 'ghost' if is_client else 'cta' }}" href="{{ url_for('pilot_edit') }}">{{ t('tpl.mon_profil_pilote') if is_pilot else t('tpl.devenir_pilote') }}</a>
+  </div>
+  <div class="cockpit-links">
+    {% if is_pilot %}<a href="{{ url_for('pilot_reference') }}">{{ t('ref.nav') }}</a>
+    {% if beacon_enabled %}<a href="{{ url_for('beacon_views.devices_page') }}">{{ t('beacon.nav') }}</a>{% endif %}
+    <a href="{{ url_for('pilot_campaign') }}">{{ t('tpl.ma_collecte') }}</a>{% endif %}
+    <a href="{{ url_for('my_job_posts') }}">{{ t('job.mine_h1') }}</a>
+    <a href="{{ url_for('settings') }}">{{ t('tpl.parametres') }}</a>
+    <a href="{{ url_for('feedback_page') }}">{{ t('fb.nav') }}</a>
   </div>
 </section>
+
+{% if hangar_enabled and is_pilot %}{% include "_hangar_card.html" %}{% endif %}
 
 <div class="cockpit-grid">
   {% if is_pilot and my_pilot_profile %}
