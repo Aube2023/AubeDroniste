@@ -25,6 +25,13 @@ Mode d'emploi (depuis la racine du projet) :
     .venv/bin/python tools/langue_completer.py fusionner --dossier <travail> [code ...]
         fusionne fr, en et chaque langue sans défaut dans translations/_interface.json ;
         dit quelles langues manquent encore. Ne retire jamais une traduction existante.
+    .venv/bin/python tools/langue_completer.py manquants --dossier <travail> [code ...]
+        pour des textes DÉJÀ dans _interface.json mais pas encore traduits dans certaines
+        langues (affichés en anglais en attendant) : regroupe les langues qui ont les mêmes
+        manques et écrit pour chaque groupe <travail>/g<N>/ prêt pour verifier et fusionner
+        (src2/nv_NN.json, _jumeaux.json, langues.txt), plus lexique/<code>.json : les mots du
+        site déjà traduits dans cette langue (pilote, devis, mission…), court, à lire en entier.
+        Sans code : toutes les langues qui ont des manques.
 """
 import glob
 import json
@@ -139,6 +146,69 @@ def controler(code, dossier):
     return defauts, {k: trad[k] for k in src if isinstance(trad.get(k), str)}
 
 
+# Mots du métier : leur traduction déjà employée sur le site, pour que le traducteur
+# garde les mêmes (« devis » et pas « citation », « pilote » et pas « passager »).
+LEXIQUE = ["Pilot", "Pilots", "Drone pilot", "Client", "Clients", "Quote", "Quotes", "My quotes",
+           "Your quote", "Quotes received", "Quotes sent", "Request a quote", "Send the quote",
+           "Quote accepted", "Withdraw my quote", "On quote",
+           "Booking", "Bookings", "Mission", "Missions", "Message", "Messages", "Dispute", "Deliverables",
+           "Payment", "Payments", "Deposit", "Refund", "Withdraw", "Profile", "Settings", "Dashboard",
+           "Review", "Reviews", "Certificates", "Insurance", "Commission", "Package", "Packages",
+           "Portfolio", "Feed", "Jobs", "Tenders", "Schools", "Companies", "Sign up", "Log in", "Log out",
+           "Cancel", "Save", "Send", "Delete", "Publish", "Compare", "Verified", "Country", "City",
+           "Price", "Contract", "Invoice", "Payout", "Payouts", "Escrow", "Fleet", "Equipment"]
+
+
+def lexique(i18n, code):
+    vus = {}
+    for e in i18n._T.values():
+        en, t = (e.get("en") or "").strip(), (e.get(code) or "").strip()
+        cle = en.rstrip(".:!?").strip()
+        if cle in LEXIQUE and t and t != en and cle not in vus:
+            vus[cle] = t
+    return {k: vus[k] for k in LEXIQUE if k in vus}
+
+
+def manquants(dossier, codes):
+    i18n = table_du_site()
+    table = lire(os.path.join(RACINE, "translations", "_interface.json"))
+    codes = codes or [c for c in i18n.SUPPORTED if c not in ("fr", "en")]
+    groupes = {}
+    for code in codes:
+        cles = tuple(k for k, e in table.items() if e.get("fr") and not (e.get(code) or "").strip())
+        if cles:
+            groupes.setdefault(cles, []).append(code)
+    os.makedirs(os.path.join(dossier, "lexique"), exist_ok=True)
+    for n, (cles, langues) in enumerate(sorted(groupes.items(), key=lambda g: (-len(g[0]), g[1])), 1):
+        g = os.path.join(dossier, f"g{n}")
+        os.makedirs(os.path.join(g, "src2"), exist_ok=True)
+        for vieux in glob.glob(os.path.join(g, "src2", "nv_*.json")):
+            os.remove(vieux)
+        toutes = {k: {"fr": table[k]["fr"], "en": table[k].get("en") or ""} for k in cles}
+        vus, uniques, jumeaux = {}, {}, {}
+        for k, e in toutes.items():
+            sig = (e["fr"].strip(), e["en"].strip())
+            if sig in vus:
+                jumeaux[k] = vus[sig]
+            else:
+                vus[sig] = k
+                uniques[k] = e
+        noms = list(uniques)
+        paquets = max(1, -(-len(noms) // TAILLE))
+        taille = -(-len(noms) // paquets)
+        for i in range(0, len(noms), taille):
+            ecrire(os.path.join(g, "src2", f"nv_{i // taille + 1:02d}.json"), {k: uniques[k] for k in noms[i:i + taille]})
+        ecrire(os.path.join(g, "src2", "_toutes.json"), toutes)
+        ecrire(os.path.join(g, "src2", "_reprises.json"), {})
+        ecrire(os.path.join(g, "src2", "_jumeaux.json"), jumeaux)
+        with open(os.path.join(g, "langues.txt"), "w", encoding="utf-8") as f:
+            f.write(" ".join(langues) + "\n")
+        for code in langues:
+            ecrire(os.path.join(dossier, "lexique", f"{code}.json"), lexique(i18n, code))
+        print(f"g{n} : {len(noms)} textes à traduire ({len(jumeaux)} jumeaux) en {paquets} paquet(s) "
+              f"pour {len(langues)} langue(s) : {' '.join(langues)}")
+
+
 def main():
     a = sys.argv[1:]
     if len(a) < 3 or "--dossier" not in a:
@@ -190,6 +260,8 @@ def main():
         ecrire(os.path.join(dossier, "ref", f"{code}_courts.json"), courts)
         print(f"{code} : {len(ref)} textes de référence dans {dossier}/ref/{code}.json, "
               f"{len(courts)} libellés courts dans {dossier}/ref/{code}_courts.json")
+    elif action == "manquants":
+        manquants(dossier, reste[1:])
     elif action == "verifier":
         code = reste[1]
         defauts, trad = controler(code, dossier)
