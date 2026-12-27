@@ -57,3 +57,61 @@ def test_inscription_depuis_le_niger(client, app_ctx):
     row = db.fetchone("SELECT country, phone, signup_source FROM users WHERE username='pilote_niamey'")
     assert row["country"] == "Niger" and row["phone"] == "+227 90 12 34 56"
     assert row["signup_source"] == "afr-ne"
+
+
+# ---------------------------------------------------------------------------
+# Territoires (2026-12-27) : Hong Kong, Taïwan, Kosovo, La Réunion, Porto Rico…
+# ---------------------------------------------------------------------------
+
+TERRITOIRES = {"Hong Kong": "+852", "Taïwan": "+886", "Macao": "+853", "Kosovo": "+383",
+               "Porto Rico": "+1", "La Réunion": "+262", "Guadeloupe": "+590",
+               "Martinique": "+596", "Guyane française": "+594", "Mayotte": "+262",
+               "Nouvelle-Calédonie": "+687", "Polynésie française": "+689",
+               "Saint-Pierre-et-Miquelon": "+508", "Groenland": "+299", "Jersey": "+44"}
+
+
+def test_territoires_dans_la_liste_et_les_indicatifs():
+    import config
+    par_nom = {(a or b): code for code, _, a, b in _indicatifs()}
+    for nom, indicatif in TERRITOIRES.items():
+        assert nom in config.COUNTRIES, nom
+        assert par_nom[nom] == indicatif, nom
+    assert "Sahara occidental" not in config.COUNTRIES   # disputé : on choisit le Maroc
+
+
+def test_chaque_pays_a_un_nom_dans_chaque_langue():
+    import config
+    import i18n
+    manquants = {}
+    for langue in i18n.SUPPORTED:
+        if langue == "fr":
+            continue
+        table = i18n._COUNTRY_NAMES.get(langue, {})
+        absents = [c for c in config.COUNTRIES if not table.get(c)]
+        if absents:
+            manquants[langue] = absents
+    assert not manquants, manquants
+
+
+def test_noms_des_territoires_traduits():
+    import i18n
+    assert i18n.country_name("Taïwan", "en") == "Taiwan"
+    assert i18n.country_name("Hong Kong", "zh") == "中国香港"
+    assert i18n.country_name("Hong Kong", "zh-hant") == "香港"
+    assert i18n.country_name("La Réunion", "es") == "Reunión"
+    assert i18n.fr_in_country("La Réunion") == "à La Réunion"
+    assert i18n.fr_in_country("Île de Man") == "à l'Île de Man"
+    assert i18n.fr_in_country("Samoa américaines") == "aux Samoa américaines"
+
+
+def test_inscription_depuis_la_reunion(client, app_ctx):
+    import db
+    page = client.get("/inscription?pays=RE").get_data(as_text=True)
+    assert '<option value="La Réunion" selected>' in page
+    r = client.post("/inscription", data={
+        "accept_terms": "1", "username": "pilote_reunion", "password": "demo1234",
+        "confirm": "demo1234", "full_name": "Pilote Réunion", "role": "pilot",
+        "country": "La Réunion", "city": "Saint-Denis",
+    })
+    assert r.status_code == 302
+    assert db.fetchone("SELECT country FROM users WHERE username='pilote_reunion'")["country"] == "La Réunion"

@@ -213,6 +213,13 @@ _FR_A = {"Cuba", "Madagascar", "Malte", "Monaco", "Singapour", "Maurice",
          "Sainte-Lucie", "Saint-Kitts-et-Nevis", "Saint-Vincent-et-les-Grenadines",
          "Antigua-et-Barbuda", "Porto Rico", "Guam", "Sao Tomé-et-Principe",
          "São Tomé-et-Principe", "Gibraltar", "Saint-Christophe-et-Niévès"}
+# Territoires ajoutés le 2026-12-27 : ce sont des îles ou des villes, on dit
+# « à La Réunion », « à Mayotte », « à Curaçao », « à l'Île de Man ».
+_FR_A |= {"La Réunion", "Mayotte", "Saint-Pierre-et-Miquelon", "Wallis-et-Futuna",
+          "Saint-Barthélemy", "Saint-Martin", "Saint-Martin (partie néerlandaise)",
+          "Anguilla", "Montserrat", "Aruba", "Curaçao", "Jersey", "Guernesey",
+          "Sainte-Hélène", "Niue"}
+_FR_AUX |= {"Samoa américaines", "Pays-Bas caribéens", "Tokelau"}
 _FR_EN = {"Haïti"}                     # h aspire mais « en Haïti » est l'usage
 _FR_A_LA = {"Barbade", "Dominique", "Grenade", "Réunion", "Martinique", "Guadeloupe"}
 _FR_AU = {"Mexique", "Cambodge", "Mozambique", "Zimbabwe", "Belize", "Suriname",
@@ -230,6 +237,8 @@ def fr_in_country(name: str) -> str:
         return "aux " + n
     if n in _FR_A:
         return "à " + n
+    if n.startswith("Île "):
+        return "à l'" + n
     if n in _FR_A_LA:
         return "à la " + n
     if n in _FR_AU:

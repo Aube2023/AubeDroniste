@@ -100,13 +100,18 @@ VERSION_DATE = "2026-12-27"
 
 _UPDATES = [
     ("2026-12", {"fr": "Décembre 2026", "en": "December 2026", "es": "Diciembre de 2026"}, [
-        {"fr": "Inscription depuis n'importe quel pays : le choix de l'indicatif téléphonique compte maintenant "
-               "les 195 pays (le Niger, le Tchad, le Mali… y manquaient) et se cale sur le pays choisi. Le site est "
-               "aussi entièrement traduit en haoussa.",
-         "en": "Sign up from any country: the phone code list now has all 195 countries (Niger, Chad, Mali… were "
-               "missing) and follows the country you choose. The site is also fully translated into Hausa.",
-         "es": "Inscripción desde cualquier país: la lista de prefijos telefónicos tiene ahora los 195 países (faltaban "
-               "Níger, Chad, Malí…) y se ajusta al país elegido. El sitio también está traducido por completo al hausa."},
+        {"fr": "Inscription depuis n'importe quel pays : la liste compte maintenant 241 pays et territoires "
+               "(Hong Kong, Taïwan, Kosovo, Porto Rico, La Réunion, Guadeloupe, Martinique, Nouvelle-Calédonie…), et "
+               "le choix de l'indicatif téléphonique les a tous (le Niger, le Tchad, le Mali… y manquaient) et se "
+               "cale sur le pays choisi. Le site est aussi entièrement traduit en haoussa.",
+         "en": "Sign up from any country: the list now has 241 countries and territories (Hong Kong, Taiwan, "
+               "Kosovo, Puerto Rico, Réunion, Guadeloupe, Martinique, New Caledonia…), and the phone code list has "
+               "them all (Niger, Chad, Mali… were missing) and follows the country you choose. The site is also fully "
+               "translated into Hausa.",
+         "es": "Inscripción desde cualquier país: la lista tiene ahora 241 países y territorios (Hong Kong, Taiwán, "
+               "Kosovo, Puerto Rico, Reunión, Guadalupe, Martinica, Nueva Caledonia…), y la lista de prefijos "
+               "telefónicos los tiene todos (faltaban Níger, Chad, Malí…) y se ajusta al país elegido. El sitio también "
+               "está traducido por completo al hausa."},
         {"fr": "Comparer des pilotes : touchez « Comparer » sur les cartes, puis voyez jusqu'à quatre pilotes côte à "
                "côte (brevets et assurance vérifiés ou seulement déclarés, avis, tarifs, matériel). Le lien se partage. "
                "La liste des pilotes se trie aussi : vérifiés d'abord, meilleures notes ou connectés récemment.",

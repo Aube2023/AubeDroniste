@@ -31,8 +31,8 @@ def test_chaque_pays_payable_est_reconnu_sous_son_nom_du_site():
 
 def test_la_liste_du_formulaire_couvre_les_pays_payables():
     payables = {payments._country_for_stripe(n) for n in config.COUNTRIES} - {None}
-    # Gibraltar n'est pas dans la liste du formulaire (territoire, pas un pays).
-    assert payables == set(payments._STRIPE_CONNECT_COUNTRIES) - {"GI"}
+    # Gibraltar est dans la liste depuis l'ajout des territoires (2026-12-27).
+    assert payables == set(payments._STRIPE_CONNECT_COUNTRIES)
 
 
 @pytest.mark.parametrize("nom,code", [
