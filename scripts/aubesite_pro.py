@@ -6,10 +6,14 @@ Toutes les 10 minutes (deploy/aubepilot-aubesite-pro.timer, sur le serveur, en r
 lire /opt/aubesite/.env) :
   1. adresses des comptes vérifiés d'AubePilot : courriel AubeMail et adresse des avis
      confirmée (users.email, users.notify_email), rôle pilot ou both, is_verified=1 ;
-  2. dans la base d'AubeSite (table "User", par psql) : un compte au forfait Gratuit, sans
-     abonnement Stripe, qui porte une de ces adresses passe au forfait Pro ;
-  3. un compte passé en Pro par ce script qui n'est plus vérifié revient au Gratuit, s'il
-     n'a toujours pas d'abonnement : un abonnement payé n'est JAMAIS touché ;
+  2. dans la base d'AubeSite (table "User", par psql) : UN SEUL compte par pilote, au
+     forfait Gratuit et sans abonnement Stripe, passe au forfait Pro normal (2 sites, rien de
+     plus) : celui de l'adresse AubeMail s'il existe, sinon celui de l'adresse des avis.
+     Deux comptes AubeSite pour un même pilote ne font donc pas 4 sites. Un pilote qui a déjà
+     un compte AubeSite payant (abonnement) ou au Pro n'en reçoit pas un deuxième ;
+  3. un compte passé en Pro par ce script qui n'est plus celui d'un pilote vérifié revient au
+     Gratuit, s'il n'a toujours pas d'abonnement : un abonnement payé n'est JAMAIS touché.
+     Rien n'est effacé : AubeSite garde les sites en trop, il empêche seulement d'en ajouter ;
   4. la liste des comptes passés en Pro ici est gardée dans $AUBEPILOT_DATA/aubesite_pro.json :
      c'est elle qui dit lesquels reprendre.
 AubeSite n'a rien à changer : son forfait se lit dans "User".plan (src/lib/plans.ts, planOf) ;
@@ -33,30 +37,49 @@ ENV_AUBESITE = os.environ.get("AUBESITE_ENV", "/opt/aubesite/.env")
 ID_PRISMA = re.compile(r"^[a-z0-9]{8,40}$")   # identifiants cuid de Prisma
 
 
-def membres(chemin=BASE_PILOT) -> set:
-    """Adresses (en minuscules) des pilotes, entreprises et écoles vérifiés."""
+def membres(chemin=BASE_PILOT) -> dict:
+    """{id du pilote: [adresse AubeMail, adresse des avis]} (en minuscules) des pilotes,
+    entreprises et écoles VÉRIFIÉS, dans l'ordre de préférence."""
     con = sqlite3.connect(f"file:{chemin}?mode=ro", uri=True)
     try:
-        rangs = con.execute("SELECT email, notify_email FROM users WHERE role IN ('pilot', 'both') "
+        rangs = con.execute("SELECT id, email, notify_email FROM users WHERE role IN ('pilot', 'both') "
                             "AND is_verified=1 AND deleted_at IS NULL").fetchall()
     finally:
         con.close()
-    return {a.strip().lower() for r in rangs for a in r if a and "@" in a}
+    pilotes = {}
+    for uid, *adresses in rangs:
+        propres = []
+        for a in adresses:
+            a = (a or "").strip().lower()
+            if "@" in a and a not in propres:
+                propres.append(a)
+        if propres:
+            pilotes[uid] = propres
+    return pilotes
 
 
-def decider(adresses: set, comptes: list, offerts: set):
-    """comptes = [{"id", "email", "plan", "abonne"}] d'AubeSite ; offerts = ids passés en Pro ici.
+def decider(pilotes: dict, comptes: list, offerts: set):
+    """pilotes = membres() ; comptes = [{"id", "email", "plan", "abonne"}] d'AubeSite ;
+    offerts = ids passés en Pro ici. Un seul compte Pro offert par pilote.
     Rend (à passer en Pro, à remettre au Gratuit, offerts après)."""
     par_id = {c["id"]: c for c in comptes}
-    a_offrir = sorted(c["id"] for c in comptes
-                      if c["email"] in adresses and c["plan"] == "free" and not c["abonne"])
-    a_reprendre = sorted(i for i in offerts if i in par_id and par_id[i]["email"] not in adresses
+    par_adresse = {c["email"]: c for c in comptes}
+    garder, a_offrir = set(), []
+    for adresses in pilotes.values():
+        siens = [par_adresse[a] for a in adresses if a in par_adresse]
+        if any(c["abonne"] for c in siens):
+            continue                                  # il paie déjà AubeSite : pas de cadeau en plus
+        deja = [c for c in siens if c["plan"] == "pro" and c["id"] in offerts]
+        if deja:
+            garder.add(deja[0]["id"])                 # le cadeau reste sur le même compte
+        elif any(c["plan"] != "free" for c in siens):
+            continue                                  # Pro donné autrement : c'est déjà son forfait
+        elif siens and siens[0]["id"] not in garder:
+            a_offrir.append(siens[0]["id"])
+            garder.add(siens[0]["id"])
+    a_reprendre = sorted(i for i in offerts if i in par_id and i not in garder
                          and par_id[i]["plan"] == "pro" and not par_id[i]["abonne"])
-    # Un compte effacé, abonné ou changé de forfait par AubeSite n'est plus à nous.
-    apres = {i for i in (set(offerts) | set(a_offrir)) - set(a_reprendre)
-             if i in par_id and not par_id[i]["abonne"]
-             and (par_id[i]["plan"] == "pro" or i in a_offrir)}
-    return a_offrir, a_reprendre, apres
+    return sorted(a_offrir), a_reprendre, garder
 
 
 def url_aubesite(env=ENV_AUBESITE) -> str:
