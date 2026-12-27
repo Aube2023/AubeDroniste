@@ -35,7 +35,9 @@ PDF_LANGS = ("fr", "en", "es", "ru", "uk", "tr", "pt", "de", "vi", "id", "it", "
              "sl", "lt", "lv", "et", "ha",
              # 2026-12-11 : latin, cyrillique, géorgien (tools/audit_polices_pdf.py le contrôle)
              "sr", "ms", "ca", "sq", "mk", "is", "af", "kk", "ka",
-             "mn", "tg", "ky", "tk", "az", "uz", "hy")
+             "mn", "tg", "ky", "tk", "az", "uz", "hy",
+             # 2026-12-27 : yoruba, igbo, somali, zoulou (latin)
+             "yo", "ig", "so", "zu")
 
 
 def _upper(text: str, lang: str) -> str:

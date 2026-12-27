@@ -244,7 +244,7 @@ _COUNTRY_LANG = {
     "France": "fr", "Allemagne": "de", "Autriche": "de", "Italie": "it", "Pays-Bas": "nl",
     "Pologne": "pl", "Roumanie": "ro", "Grèce": "el", "Suède": "sv", "Danemark": "da",
     "Hongrie": "hu", "Turquie": "tr", "Viêt Nam": "vi", "Vietnam": "vi", "Japon": "ja",
-    "Corée du Sud": "ko", "Indonésie": "id", "Thaïlande": "th",
+    "Corée du Sud": "ko", "Indonésie": "id", "Thaïlande": "th", "Somalie": "so",
 }
 
 

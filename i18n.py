@@ -33,7 +33,8 @@ SUPPORTED = ("fr", "en", "es", "ru", "hi", "uk", "tr", "ur", "bn", "ar", "pt", "
              "sv", "cs", "hu", "da", "fi", "nb",
              "sk", "bg", "hr", "sl", "lt", "lv", "et",
              "sr", "ms", "ca", "sq", "mk", "is", "af", "kk", "mr", "ka", "pa", "te", "mn",
-             "tg", "ky", "tk", "ps", "az", "uz", "hy")
+             "tg", "ky", "tk", "ps", "az", "uz", "hy",
+               "gu", "kn", "ml", "yo", "ig", "so", "zu")
 DEFAULT = "fr"
 COOKIE = "aube_lang"
 COOKIE_MAX_AGE = 60 * 60 * 24 * 365  # 1 an
@@ -115,6 +116,15 @@ LANGUAGE_META = {
     "az": ("Azərbaycanca",  "🇦🇿"),
     "mn": ("Монгол",        "🇲🇳"),
     "hy": ("Հայերեն",       "🇦🇲"),
+    # Sept langues du 2026-12-27 : Inde (gujarati, kannada, malayalam), Nigeria
+    # (yoruba, igbo), Somalie, Afrique du Sud (zoulou).
+    "gu": ("ગુજરાતી", "🇮🇳"),
+    "kn": ("ಕನ್ನಡ", "🇮🇳"),
+    "ml": ("മലയാളം", "🇮🇳"),
+    "yo": ("Yorùbá", "🇳🇬"),
+    "ig": ("Igbo", "🇳🇬"),
+    "so": ("Soomaali", "🇸🇴"),
+    "zu": ("isiZulu", "🇿🇦"),
 }
 
 # Palettes d'accent de l'interface : le nom est celui d'un ciel, la couleur
@@ -162,6 +172,7 @@ LOCALES = {
     "sr": "sr_RS", "ms": "ms_MY", "ca": "ca_ES", "sq": "sq_AL", "mk": "mk_MK", "is": "is_IS", "af": "af_ZA",
     "ka": "ka_GE", "kk": "kk_KZ", "te": "te_IN", "mr": "mr_IN", "pa": "pa_IN", "tg": "tg_TJ", "uz": "uz_UZ",
     "ky": "ky_KG", "tk": "tk_TM", "ps": "ps_AF", "az": "az_AZ", "mn": "mn_MN", "hy": "hy_AM",
+    "gu": "gu_IN", "kn": "kn_IN", "ml": "ml_IN", "yo": "yo_NG", "ig": "ig_NG", "so": "so_SO", "zu": "zu_ZA",
 }
 
 
@@ -2268,7 +2279,8 @@ EXTRA_LANGS = ("ar", "pt", "de", "vi", "id", "zh", "zh-hant", "ja", "it", "sw", 
                "sv", "cs", "hu", "da", "fi", "nb",
                "sk", "bg", "hr", "sl", "lt", "lv", "et",
                "sr", "ms", "ca", "sq", "mk", "is", "af", "kk", "mr", "ka", "pa", "te", "mn",
-               "tg", "ky", "tk", "ps", "az", "uz", "hy")
+               "tg", "ky", "tk", "ps", "az", "uz", "hy",
+               "gu", "kn", "ml", "yo", "ig", "so", "zu")
 # Repli en anglais des cles d'interface pas encore traduites (voir plus haut).
 _INTERFACE_EN_ATTENTE = sorted({_lang for _key in _INTERFACE_KEYS for _lang in SUPPORTED
                                 if not (_T[_key].get(_lang) or "").strip()})

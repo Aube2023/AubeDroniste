@@ -100,6 +100,15 @@ VERSION_DATE = "2026-12-27"
 
 _UPDATES = [
     ("2026-12", {"fr": "Décembre 2026", "en": "December 2026", "es": "Diciembre de 2026"}, [
+        {"fr": "Le site se lit maintenant en 72 langues : gujarati, kannada, malayalam, yoruba, igbo, somali et zoulou s'ajoutent. Et plus aucun texte resté en "
+               "anglais en chinois (simplifié et traditionnel), espagnol, arabe, hindi, ourdou, bengali, russe, "
+               "ukrainien, turc, portugais, allemand, italien et swahili.",
+         "en": "The site now reads in 72 languages: Gujarati, Kannada, Malayalam, Yoruba, Igbo, Somali and Zulu are new. And no more text left in English in "
+               "Chinese (simplified and traditional), Spanish, Arabic, Hindi, Urdu, Bengali, Russian, Ukrainian, "
+               "Turkish, Portuguese, German, Italian and Swahili.",
+         "es": "El sitio se lee ahora en 72 idiomas: se suman guyaratí, canarés, malayalam, yoruba, igbo, somalí y zulú. Y ya no queda texto en inglés en "
+               "chino (simplificado y tradicional), español, árabe, hindi, urdu, bengalí, ruso, ucraniano, "
+               "turco, portugués, alemán, italiano y suajili."},
         {"fr": "Inscription depuis n'importe quel pays : la liste compte maintenant 241 pays et territoires "
                "(Hong Kong, Taïwan, Kosovo, Porto Rico, La Réunion, Guadeloupe, Martinique, Nouvelle-Calédonie…), et "
                "le choix de l'indicatif téléphonique les a tous (le Niger, le Tchad, le Mali… y manquaient) et se "
