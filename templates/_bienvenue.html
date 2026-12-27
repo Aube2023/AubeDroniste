@@ -1,0 +1,33 @@
+{# Carte de bienvenue des nouveaux pilotes, entreprises et écoles (app._welcome_card). #}
+<section class="welcome-card" aria-labelledby="welcome-title">
+  <span class="eyebrow">{{ t('welc.eyebrow') }}</span>
+  <h2 id="welcome-title">{{ t('welc.title', name=((my_pilot_profile.business_name if my_pilot_profile and my_pilot_profile.kind in ('company', 'school', 'shop') else '') or current_user.full_name.split(' ')[0])) }}</h2>
+  <p class="welcome-lead">{{ t('welc.lead') }}</p>
+  <ul class="welcome-grid">
+    <li><a href="{{ url_for('pilot_edit') }}"><strong>{{ t('welc.profile_t') }}</strong><span>{{ t('welc.profile_d') }}</span></a></li>
+    {% if welcome.verified %}<li><a href="{{ welcome.aubesite }}" target="_blank" rel="noopener"><strong>{{ t('welc.site_t') }}</strong><span>{{ t('welc.site_d') }}</span></a></li>
+    {% else %}<li><a href="{{ url_for('pilot_edit') }}#t-brevets"><strong>{{ t('welc.verify_t') }}</strong><span>{{ t('welc.verify_d') }}</span></a></li>{% endif %}
+    {% if hangar_enabled %}<li><a href="{{ url_for('my_hangar') }}"><strong>{{ t('welc.hangar_t') }}</strong><span>{{ t('welc.hangar_d') }}</span></a></li>{% endif %}
+    <li><a href="{{ url_for('messages_inbox') }}"><strong>{{ t('welc.clients_t') }}</strong><span>{{ t('welc.clients_pay') if welcome.payable else t('welc.clients_d') }}</span></a></li>
+    <li><a href="{{ url_for('missions_search') }}"><strong>{{ t('welc.work_t') }}</strong><span>{{ t('welc.work_d') }}</span></a></li>
+    <li><a href="{{ url_for('pilot_reference') }}"><strong>{{ t('welc.badge_t') }}</strong><span>{{ t('welc.badge_d') }}</span></a></li>
+  </ul>
+  <div class="welcome-actions">
+    <a class="cta" href="{{ url_for('pilot_edit') }}">{{ t('welc.cta') }}</a>
+    <button type="button" class="ghost" data-decouverte>{{ t('welc.tour') }}</button>
+    <form method="post" action="{{ url_for('welcome_close') }}">{{ csrf_input() }}<button type="submit" class="welcome-close">{{ t('welc.close') }}</button></form>
+  </div>
+</section>
+{# Visite guidée (static/js/decouverte.js) : chaque étape pointe vers le premier élément visible de sa liste. #}
+{% set _a = "a[href='%s']" %}
+{% set _steps = [
+  {'sel': ['.cockpit-actions ' ~ (_a % url_for('pilot_edit'))], 'titre': t('welc.profile_t'), 'texte': t('welc.profile_d')},
+  ({'sel': [".welcome-grid " ~ (_a % welcome.aubesite)], 'titre': t('welc.site_t'), 'texte': t('welc.site_d')} if welcome.verified else
+   {'sel': [".welcome-grid a[href$='#t-brevets']"], 'titre': t('welc.verify_t'), 'texte': t('welc.verify_d')}),
+] + ([{'sel': ['.hangar-card a.cta'], 'titre': t('welc.hangar_t'), 'texte': t('welc.hangar_d')}] if hangar_enabled else []) + [
+  {'sel': ['.topnav ' ~ (_a % url_for('missions_search')), '.mobile-tabs ' ~ (_a % url_for('missions_search'))], 'titre': t('welc.work_t'), 'texte': t('welc.work_d')},
+  {'sel': ['.topnav ' ~ (_a % url_for('messages_inbox')), '.mobile-tabs ' ~ (_a % url_for('messages_inbox'))], 'titre': t('welc.clients_t'), 'texte': t('welc.clients_pay') if welcome.payable else t('welc.clients_d')},
+  {'sel': ['.cockpit-links ' ~ (_a % url_for('pilot_reference'))], 'titre': t('welc.badge_t'), 'texte': t('welc.badge_d')},
+] %}
+<script type="application/json" id="decouverte-data">{{ {'auto': true, 'steps': _steps, 'words': {'next': t('welc.next'), 'prev': t('welc.prev'), 'skip': t('welc.skip'), 'done': t('welc.done')}} | tojson }}</script>
+<script src="{{ static_v('js/decouverte.js') }}" defer></script>

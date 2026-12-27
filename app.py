@@ -10,7 +10,7 @@ import os
 import re
 import secrets
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from urllib.parse import parse_qsl, quote, urlsplit, urlunsplit
 
 from flask import has_request_context
@@ -2983,6 +2983,35 @@ def logout():
 # Espace utilisateur
 # ---------------------------------------------------------------------------
 
+# Carte de bienvenue des nouveaux pilotes, entreprises et écoles (Mon espace) :
+# ce qu'ils peuvent faire ici, un lien par chose. Montrée les 14 premiers jours,
+# jusqu'à « C'est noté » (cookie, pas de colonne en base). Demande de Nicolas du 2026-12-27.
+WELCOME_COOKIE = "ap_bienvenue"
+WELCOME_DAYS = 14
+
+
+def _welcome_card(user):
+    if request.cookies.get(WELCOME_COOKIE) == "vu":
+        return None
+    try:
+        created = datetime.fromisoformat(str(user.get("created_at") or "")[:19])
+    except ValueError:
+        return None
+    if datetime.now(timezone.utc).replace(tzinfo=None) - created > timedelta(days=WELCOME_DAYS):
+        return None
+    return {"payable": payments.country_is_payable(user.get("country") or ""),
+            "verified": bool(user.get("is_verified")), "aubesite": config.AUBESITE_URL}
+
+
+@app.route("/espace/bienvenue/fermer", methods=["POST"])
+@auth.login_required
+def welcome_close():
+    resp = make_response(redirect(url_for("dashboard")))
+    resp.set_cookie(WELCOME_COOKIE, "vu", max_age=365 * 86400, httponly=True, samesite="Lax",
+                    secure=app.config.get("SESSION_COOKIE_SECURE", False))
+    return resp
+
+
 @app.route("/espace")
 @auth.login_required
 def dashboard():
@@ -2993,6 +3022,7 @@ def dashboard():
         "dashboard.html",
         is_pilot=is_pilot,
         is_client=is_client,
+        welcome=_welcome_card(user) if is_pilot else None,
         my_pilot_profile=services.get_pilot_profile(user["id"]) if is_pilot else None,
         my_missions=services.list_missions_by_client(user["id"]) if is_client else [],
         my_bids=services.list_missions_by_pilot(user["id"]) if is_pilot else [],

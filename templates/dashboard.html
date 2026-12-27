@@ -29,6 +29,8 @@
   </div>
 </section>
 
+{% if welcome %}{% include "_bienvenue.html" %}{% endif %}
+
 {% if hangar_enabled and is_pilot %}{% include "_hangar_card.html" %}{% endif %}
 
 <div class="cockpit-grid">

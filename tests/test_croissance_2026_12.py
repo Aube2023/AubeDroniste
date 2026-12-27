@@ -151,7 +151,7 @@ def test_admin_inscriptions_par_source(auth_client, make_user, client, app_ctx):
 
 def test_politique_mentionne_le_code_de_campagne(client):
     html = unescape(client.get("/confidentialite").data.decode())
-    assert "Version 1.15" in html and "24 décembre 2026" in html
+    assert "Version 1.16" in html and "27 décembre 2026" in html
     assert "code de campagne" in html
 
 
