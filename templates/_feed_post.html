@@ -1,5 +1,6 @@
 {# Une publication du fil : attend `post` (feed.list_posts / get_post) et
    `full` (page de la publication : tous les commentaires). #}
+{% from "_autotr.html" import autotr_note with context %}
 {% set is_pilot = post.role in ('pilot', 'both') %}
 {% set mine = current_user and current_user.id == post.author_user_id %}
 <article class="fpost" id="post-{{ post.id }}">
@@ -33,12 +34,17 @@
         {% if mine or (current_user and current_user.is_admin) %}
         <form method="post" action="{{ url_for('feed_delete', post_id=post.id) }}">{{ csrf_input() }}<button type="submit" class="linkish danger">{{ t('feed.delete') }}</button></form>
         {% endif %}
+        {% if mine and current_user.is_admin %}
+        <form method="post" action="{{ url_for('feed_announce', post_id=post.id) }}">{{ csrf_input() }}<input type="hidden" name="on" value="{{ '0' if post.announced_at else '1' }}"><button type="submit" class="linkish">📣 {{ t('ann.remove') if post.announced_at else t('ann.make') }}</button></form>
+        {% endif %}
         {% if not mine %}{% with report_type='post', report_id=post.id %}{% include "_report_form.html" %}{% endwith %}{% endif %}
       </div>
     </details>
   </header>
 
-  {% if post.body %}<div class="fpost-body" dir="auto">{{ post.body|urlize(48, true, target='_blank') }}</div>{% endif %}
+  {% if post.body %}{% set tr = post.body_tr if post.body_tr is defined else none %}
+  <div class="fpost-body" dir="auto"{% if tr %} lang="{{ tr.lang }}"{% endif %}>{{ (tr.text if tr else post.body)|urlize(48, true, target='_blank') }}</div>
+  {% if tr %}{{ autotr_note(tr) }}{% endif %}{% endif %}
 
   {% set medias = post.media or [] %}
   {% if medias %}

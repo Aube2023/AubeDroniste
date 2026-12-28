@@ -169,6 +169,32 @@
   {% endif %}
 </header>
 
+{% if announcement and request.endpoint not in ('feed_index', 'feed_post') %}
+{# Annonce de la plateforme (app._inject_announcement) : fermée = retenue dans le
+   stockage local par son numéro (script juste dessous), révélée sinon. #}
+<div class="annonce-bar" data-annonce="{{ announcement.id }}" role="region" aria-label="{{ t('ann.label') }}" hidden>
+  <svg class="annonce-logo" width="20" height="20" aria-hidden="true"><use href="#ap-mark"/></svg>
+  <span class="annonce-tag">{{ t('ann.label') }}</span>
+  <a class="annonce-text" href="{{ announcement.url }}" lang="{{ announcement.lang }}" dir="auto">{{ announcement.title }}</a>
+  <a class="annonce-read" href="{{ announcement.url }}">{{ t('ann.read') }} →</a>
+  <button type="button" class="annonce-close" aria-label="{{ t('map.close') }}">×</button>
+</div>
+<script nonce="{{ csp_nonce }}">
+/* Tout de suite, sans attendre les gros scripts : montrée tant que cette annonce
+   (son numéro) n'a pas été fermée sur cet appareil. */
+(function () {
+  var bar = document.currentScript.previousElementSibling, k = 'ap_annonce_fermee', id = bar.getAttribute('data-annonce'), f = null;
+  try { f = localStorage.getItem(k); } catch (e) {}
+  if (f === id) return;
+  bar.hidden = false;
+  bar.querySelector('.annonce-close').addEventListener('click', function () {
+    bar.hidden = true;
+    try { localStorage.setItem(k, id); } catch (e) {}
+  });
+})();
+</script>
+{% endif %}
+
 {% with msgs = get_flashed_messages(with_categories=true) %}
   {% if msgs %}
     <div class="flashes">

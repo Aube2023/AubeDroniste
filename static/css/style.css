@@ -2001,6 +2001,26 @@ body:has(.fond-aube) .wizard { box-shadow: 0 18px 50px rgba(20, 22, 40, .14); }
 .cockpit-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; margin-top: 14px; }
 .cockpit-links a { padding: 9px 14px; border-radius: 10px; font-weight: 500; font-size: .95rem; color: var(--ink-soft); text-decoration: none; }
 .cockpit-links a:hover { background: var(--paper-3); color: var(--ink); }
+/* Annonce de la plateforme (feed.current_announcement) : bandeau sous l'en-tête, carte épinglée du Fil. */
+.annonce-bar { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 12px; padding: 9px 44px 9px 16px; position: relative;
+  background: linear-gradient(90deg, rgba(var(--amber-rgb), .16), rgba(var(--amber-rgb), .08)); border-bottom: 1px solid rgba(var(--amber-rgb), .3); font-size: .93rem; }
+.annonce-bar[hidden] { display: none; }
+.annonce-logo { flex: none; }
+.annonce-tag { font: 700 11px/1 var(--mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--amber); }
+.annonce-text { color: var(--ink); font-weight: 600; text-decoration: none; }
+.annonce-text:hover { text-decoration: underline; }
+.annonce-read { color: var(--amber); font-weight: 700; text-decoration: none; white-space: nowrap; }
+[dir="rtl"] .annonce-read { unicode-bidi: plaintext; }
+.annonce-close { position: absolute; inset-inline-end: 8px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; color: var(--ink-soft); font-size: 20px; line-height: 1; cursor: pointer; }
+.annonce-close:hover { background: rgba(var(--amber-rgb), .14); color: var(--ink); }
+.annonce-pin { margin: 0 0 18px; padding: 12px 12px 2px; border-radius: 16px; background: rgba(var(--amber-rgb), .08); border: 1px solid rgba(var(--amber-rgb), .32); }
+.annonce-pin-head { display: flex; align-items: center; gap: 8px; margin: 2px 6px 10px; font-size: .9rem; }
+.annonce-pin-head strong { font: 700 12px/1 var(--mono, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--amber); }
+.annonce-pin-head span { color: var(--ink-soft); }
+.annonce-pin .fpost { margin-bottom: 10px; }
+.fcompose-annonce { display: flex; align-items: flex-start; gap: 8px; margin: 10px 2px 0; font-size: .88rem; color: var(--ink-soft); cursor: pointer; }
+.fcompose-annonce input { margin-top: 3px; }
+
 /* Carte de bienvenue des nouveaux pilotes (templates/_bienvenue.html). */
 .welcome-card { position: relative; margin: 0 0 24px; padding: clamp(22px, 3vw, 32px); border-radius: 16px; text-align: center;
   background: linear-gradient(135deg, rgba(var(--amber-rgb), .10), rgba(var(--amber-rgb), .02)); border: 1px solid rgba(var(--amber-rgb), .28); }

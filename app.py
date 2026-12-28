@@ -6665,6 +6665,26 @@ def _413(_e):
 
 
 @app.context_processor
+def _inject_announcement():
+    """Annonce de la plateforme (feed.current_announcement) pour le bandeau de
+    base.html : titre traduit dans la langue de la page quand la traduction est
+    en cache (sinon l'original, la traduction part au fil de fond)."""
+    from flask import has_request_context
+    if not has_request_context() or request.endpoint in (None, "static"):
+        return {"announcement": None}
+    try:
+        ann = feed.current_announcement()
+    except Exception:   # base pas encore migrée : jamais de page cassée pour un bandeau
+        return {"announcement": None}
+    if not ann:
+        return {"announcement": None}
+    item = {"title": ann["title"], "src_lang": i18n.DEFAULT}
+    autotranslate.localize_titles([item], getattr(g, "lang", i18n.DEFAULT))
+    return {"announcement": {"id": ann["id"], "title": item["title_shown"], "lang": item["title_lang"],
+                             "url": url_for("feed_post", post_id=ann["id"])}}
+
+
+@app.context_processor
 def _inject_payments():
     """Expose des helpers paiement pour les templates."""
     return {
@@ -6781,11 +6801,12 @@ def feed_index():
                 flash(i18n.t(key, lang, mb=MAX_PORTFOLIO_MB), "error")
                 return redirect(url_for("feed_index"))
         try:
-            pid = feed.create_post(viewer["id"], body, medias=medias)
+            announce = bool(viewer.get("is_admin")) and request.form.get("annonce") == "1"
+            pid = feed.create_post(viewer["id"], body, medias=medias, announce=announce)
         except ValueError:
             flash(i18n.t("feed.err_empty", lang), "error")
             return redirect(url_for("feed_index"))
-        flash(i18n.t("feed.posted", lang), "success")
+        flash(i18n.t("ann.made" if announce else "feed.posted", lang), "success")
         return redirect(url_for("feed_index") + f"#post-{pid}")
     media_only = request.args.get("medias") == "1"
     following = bool(viewer) and request.args.get("abonnements") == "1"
@@ -6797,8 +6818,15 @@ def feed_index():
                             limit=feed.PAGE + 1)
     more = len(posts) > feed.PAGE
     posts = posts[:feed.PAGE]
+    pinned = None
+    if not (media_only or following or author or before):
+        ann = feed.current_announcement()
+        pinned = feed.get_post(ann["id"], viewer["id"] if viewer else None) if ann else None
+        if pinned:
+            autotranslate.localize_fields([pinned], ("body",), lang, src_lang=i18n.DEFAULT)
+            posts = [p for p in posts if p["id"] != pinned["id"]]
     return render_template("feed.html", posts=posts, media_only=media_only, following=following,
-                           author=author,
+                           author=author, pinned=pinned,
                            next_before=posts[-1]["id"] if (more and posts) else None,
                            can_post=feed.can_post(viewer), max_mb=MAX_PORTFOLIO_MB,
                            media_max=feed.MEDIA_MAX, video_max=MAX_FEED_VIDEOS,
@@ -6812,7 +6840,26 @@ def feed_post(post_id):
     post = feed.get_post(post_id, viewer["id"] if viewer else None)
     if not post:
         abort(404)
+    ann = feed.current_announcement()
+    if ann and ann["id"] == post["id"]:
+        post["is_announcement"] = True
+        autotranslate.localize_fields([post], ("body",), getattr(g, "lang", i18n.DEFAULT), src_lang=i18n.DEFAULT)
     return render_template("feed_post.html", post=post)
+
+
+@app.route("/fil/<int:post_id>/annonce", methods=["POST"])
+@auth.login_required
+def feed_announce(post_id):
+    """Admin : faire d'une de ses publications l'annonce de la plateforme, ou la retirer."""
+    if not g.user.get("is_admin"):
+        abort(403)
+    p = feed.raw_post(post_id)
+    if not p or p["author_user_id"] != g.user["id"]:
+        abort(404)
+    on = request.form.get("on") == "1"
+    feed.set_announcement(post_id, on)
+    flash(i18n.t("ann.made" if on else "ann.removed", getattr(g, "lang", i18n.DEFAULT)), "success")
+    return redirect(url_for("feed_post", post_id=post_id))
 
 
 @app.route("/fil/<int:post_id>/aimer", methods=["POST"])

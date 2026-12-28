@@ -3,7 +3,11 @@
 {% block content %}
 <div class="feed-wrap">
   <p><a href="{{ url_for('feed_index') }}" class="ghost">← {{ t('feed.back') }}</a></p>
-  {% set full = true %}{% include "_feed_post.html" %}
+  {% if post.is_announcement %}<section class="annonce-pin" aria-label="{{ t('ann.label') }}">
+    <p class="annonce-pin-head"><svg width="22" height="22" aria-hidden="true"><use href="#ap-mark"/></svg><strong>{{ t('ann.label') }}</strong><span>AubePilot</span></p>
+    {% set full = true %}{% include "_feed_post.html" %}
+  </section>
+  {% else %}  {% set full = true %}{% include "_feed_post.html" %}{% endif %}
 </div>
 <span hidden id="feed-i18n" data-copied="{{ t('feed.copied') }}"></span>
 <script src="{{ url_for('static', filename='js/feed.js') }}" defer></script>

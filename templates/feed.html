@@ -31,6 +31,7 @@
       <span class="muted small fcompose-hint">{{ t('plus.media_hint_multi', n=media_max, mb=max_mb) }}{% if not videos_open %} · {{ t('video.paused') }}{% else %}{% if video_max %} · <span class="fcompose-vquota">{{ t('feed.video_quota', used=video_used, max=video_max) }}</span>{% endif %}{% if video_max_seconds %} · {{ t('video.length_rule', s=video_max_seconds) }}{% endif %}{% endif %}</span>
       <button type="submit" class="cta">{{ t('feed.publish') }}</button>
     </div>
+    {% if current_user.is_admin %}<label class="fcompose-annonce"><input type="checkbox" name="annonce" value="1" checked> 📣 {{ t('ann.compose') }}</label>{% endif %}
   </form>
   {% elif current_user %}
   <p class="feed-note">{{ t('feed.pilots_only') }}</p>
@@ -44,6 +45,13 @@
     <a href="{{ url_for('feed_index', medias=1) }}" class="{{ 'on' if media_only else '' }}">{{ t('feed.filter_media') }}</a>
     {% if author %}<a href="{{ url_for('feed_index', auteur=author.id) }}" class="on">{{ author.full_name or author.username }}</a>{% endif %}
   </nav>
+
+  {% if pinned %}
+  <section class="annonce-pin" aria-label="{{ t('ann.label') }}">
+    <p class="annonce-pin-head"><svg width="22" height="22" aria-hidden="true"><use href="#ap-mark"/></svg><strong>{{ t('ann.label') }}</strong><span>AubePilot</span></p>
+    {% with post = pinned %}{% set full = false %}{% include "_feed_post.html" %}{% endwith %}
+  </section>
+  {% endif %}
 
   {% for post in posts %}
     {% set full = false %}{% include "_feed_post.html" %}

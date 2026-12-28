@@ -136,6 +136,9 @@ _ADD_COLUMNS = [
     ("bookings", "stripe_pilot_account", "TEXT"),
     # Fil : reaction choisie (like, bravo, love, insight, support ; feed.REACTIONS), 2026-12-12.
     ("feed_likes", "reaction", "TEXT NOT NULL DEFAULT 'like'"),
+    # Fil : annonce de la plateforme (publication d'un admin montrée partout :
+    # bandeau sur tout le site + en tête du Fil, feed.ANNOUNCE_DAYS), 2026-12-27.
+    ("feed_posts", "announced_at", "TEXT"),
     ("pilot_profiles", "business_name", "TEXT"),
     # Demande privee creee par le pilote depuis un premier contact (messagerie
     # directe de la fiche, 2026-09-27).

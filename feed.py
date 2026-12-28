@@ -17,6 +17,12 @@ MEDIA_MAX = 10          # photos/videos par publication (carrousel)
 # Reactions (2026-12-12, comme LinkedIn) : une seule par personne et par
 # publication, rangee dans feed_likes.reaction. Libelles : feed.react.<code>.
 REACTIONS = {"like": "👍", "bravo": "👏", "love": "❤️", "insight": "💡", "support": "🤝"}
+# Annonce de la plateforme (demande de Nicolas du 2026-12-27) : une publication
+# d'un admin cochée « Annonce » est montrée partout pendant ANNOUNCE_DAYS jours :
+# bandeau en haut de chaque page (templates/base.html) et en tête du Fil. La
+# plus récente seule ; feed_posts.announced_at = date de l'annonce, NULL sinon.
+ANNOUNCE_DAYS = 30
+ANNOUNCE_TITLE_MAX = 140
 
 TABLES = [
     """CREATE TABLE IF NOT EXISTS feed_posts (
@@ -210,7 +216,7 @@ def list_comments(post_id: int, viewer_id: Optional[int] = None, last: Optional[
 
 def create_post(author_id: int, body: str, media_path: Optional[str] = None,
                 media_kind: Optional[str] = None, media_mime: Optional[str] = None,
-                medias: Optional[list] = None) -> int:
+                medias: Optional[list] = None, announce: bool = False) -> int:
     """`medias` : [(chemin, type, mime), ...] pour un carrousel ; sinon une
     seule piece par media_path/media_kind/media_mime."""
     body = (body or "").strip()[:BODY_MAX]
@@ -224,10 +230,41 @@ def create_post(author_id: int, body: str, media_path: Optional[str] = None,
         "INSERT INTO feed_posts (author_user_id, body, media_path, media_kind, media_mime) VALUES (?, ?, ?, ?, ?)",
         (author_id, body, first[0], first[1], first[2]))
     pid = int(cur.lastrowid or 0)
+    if announce:
+        set_announcement(pid, True)
     for pos, (path, kind, mime) in enumerate(medias):
         db.execute("INSERT INTO feed_media (post_id, path, kind, mime, position) VALUES (?, ?, ?, ?, ?)",
                    (pid, path, kind, mime, pos))
     return pid
+
+
+def set_announcement(post_id: int, on: bool) -> None:
+    """Fait d'une publication l'annonce de la plateforme (ou la retire). Le
+    contrôle « admin » est fait par l'appelant ET à la lecture (current_announcement)."""
+    db.execute("UPDATE feed_posts SET announced_at = CASE WHEN ? THEN datetime('now') ELSE NULL END "
+               "WHERE id=? AND deleted_at IS NULL", (1 if on else 0, post_id))
+
+
+def announcement_title(body: str) -> str:
+    """Première ligne non vide du texte, coupée à un mot près."""
+    line = next((ln.strip() for ln in (body or "").splitlines() if ln.strip()), "")
+    if len(line) > ANNOUNCE_TITLE_MAX:
+        line = line[:ANNOUNCE_TITLE_MAX].rsplit(" ", 1)[0].rstrip(" ,;:.") + "…"
+    return line
+
+
+def current_announcement() -> Optional[dict]:
+    """L'annonce en cours : publication non supprimée d'un admin, annoncée il y
+    a moins de ANNOUNCE_DAYS jours ; la plus récente. {id, title, body} ou None."""
+    r = db.fetchone(
+        "SELECT f.id, f.body, f.announced_at FROM feed_posts f JOIN users u ON u.id = f.author_user_id "
+        "WHERE f.announced_at IS NOT NULL AND f.deleted_at IS NULL AND u.is_admin = 1 "
+        "AND f.announced_at > datetime('now', ?) ORDER BY f.announced_at DESC LIMIT 1",
+        (f"-{ANNOUNCE_DAYS} days",))
+    if not r:
+        return None
+    title = announcement_title(r["body"])
+    return {"id": r["id"], "title": title, "body": r["body"], "announced_at": r["announced_at"]} if title else None
 
 
 def count_active_videos(user_id: int) -> int:
