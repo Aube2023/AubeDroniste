@@ -408,9 +408,10 @@
       {% if d.photo_path %}
       <div class="fleet-photo"><img src="{{ thumb(d.photo_path, 640) }}" alt="{{ d.brand }} {{ d.model }}" width="640" height="400" loading="lazy" decoding="async"></div>
       {% else %}
-      <div class="fleet-photo fleet-photo-empty" aria-hidden="true">
-        <svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><circle cx="54" cy="10" r="6"/><circle cx="10" cy="30" r="6"/><circle cx="54" cy="30" r="6"/><rect x="24" y="14" width="16" height="12" rx="3"/><path d="M15 14l9 3M49 14l-9 3M15 26l9-3M49 26l-9-3"/></svg>
-      </div>
+      {# Pas de photo : image d'illustration de la famille de l'appareil (dessinée
+         chez nous, sans marque), signalée comme telle. Remplacée dès que le pilote
+         ajoute sa propre photo. #}
+      <div class="fleet-photo is-illustration"><img src="{{ drone_illustration(d) }}" alt="{{ (d.brand or '') ~ ' ' ~ (d.model or '') }} · {{ t('fleet.illustration') }}" width="640" height="400" loading="lazy" decoding="async"><span class="fleet-illu">{{ t('fleet.illustration') }}</span></div>
       {% endif %}
       {# Catégorie sans ses exemples de modèles : « Inspection », pas « Inspection (M30T, M350…) » #}
       <span class="cat">{{ drone_label(d.category).split(' (')[0] }}</span>

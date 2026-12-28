@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "AubeLink haijibu: jaribu tena baada ya muda mfupi.",
   "aubelink.delete_orphan": "Beacon imefutwa, lakini AubeLink haikuweza kuarifiwa: uoanishaji unabaki huko hadi msimamizi auondoe.",
   "aubelink.reload": "Hali ya AubeLink imebadilika: pakia upya ukurasa ili kusasisha vitufe.",
-  "aubelink.owner_deleted": "Akaunti ya mmiliki imefutwa: AubeLink haiulizwi tena kwa niaba yake."
+  "aubelink.owner_deleted": "Akaunti ya mmiliki imefutwa: AubeLink haiulizwi tena kwa niaba yake.",
+  "fleet.illustration": "Picha ya mfano"
  },
  "seo": {
   "home.title": "Ajiri rubani wa droni aliyeidhinishwa | AubePilot",

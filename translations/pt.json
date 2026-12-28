@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "O AubeLink não responde: tente novamente dentro de instantes.",
   "aubelink.delete_orphan": "Baliza eliminada, mas não foi possível avisar o AubeLink: o emparelhamento permanece lá até que um administrador o remova.",
   "aubelink.reload": "O estado do AubeLink mudou: recarregue a página para atualizar os botões.",
-  "aubelink.owner_deleted": "Conta do proprietário excluída: o AubeLink já não é consultado em seu nome."
+  "aubelink.owner_deleted": "Conta do proprietário excluída: o AubeLink já não é consultado em seu nome.",
+  "fleet.illustration": "Imagem ilustrativa"
  },
  "seo": {
   "home.title": "Contrate um piloto de drone certificado | AubePilot",

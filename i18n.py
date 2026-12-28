@@ -1965,6 +1965,7 @@ _T = {
                           "tr": "Engelleyici: bu eksik olduğu sürece koca bir kanalda görünmezsiniz.",
                           "ur": "رکاوٹ: جب تک یہ نہیں ہوگا، آپ ایک پورے ذریعے سے غائب رہیں گے۔",
                           "bn": "প্রতিবন্ধক: এটি না থাকলে আপনি একটি গোটা মাধ্যম থেকেই অনুপস্থিত।"},
+    "fleet.illustration": {"fr": "Illustration", "en": "Illustration", "es": "Ilustración", "ru": "Иллюстрация", "hi": "प्रतीकात्मक चित्र", "uk": "Ілюстрація", "tr": "Temsili görsel", "ur": "علامتی تصویر", "bn": "প্রতীকী ছবি"},
     "vis.done":          {"fr": "Tout y est. Votre fiche est complète.", "en": "All done. Your profile is complete.", "es": "Todo listo. Su ficha está completa.", "ru": "Всё готово. Профиль заполнен.", "hi": "सब पूरा। आपकी प्रोफ़ाइल पूर्ण है।", "uk": "Усе готово. Ваш профіль заповнений.", "tr": "Hepsi tamam. Profiliniz eksiksiz.", "ur": "سب مکمل۔ آپ کی پروفائل مکمل ہے۔", "bn": "সব হয়েছে। আপনার প্রোফাইল সম্পূর্ণ।"},
     "landing.by_specialty":      {"fr": "Par spécialité", "en": "By specialty", "es": "Por especialidad", "ru": "По специализациям", "hi": "विशेषज्ञता के अनुसार", "uk": "За спеціалізацією", "tr": "Uzmanlığa göre", "ur": "اسپیشلٹی کے لحاظ سے", "bn": "বিশেষত্ব অনুযায়ী"},
     # ---- AubeBeacon (balises de telemetrie, cf. beacon/) ; les 22 autres langues dans translations/<code>.json

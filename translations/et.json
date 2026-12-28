@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "AubeLink ei vasta: proovige varsti uuesti.",
   "aubelink.delete_orphan": "Majakas kustutati, kuid AubeLinki ei õnnestunud teavitada: seos jääb sinna, kuni administraator selle eemaldab.",
   "aubelink.reload": "AubeLinki olek on muutunud: nuppude värskendamiseks laadige leht uuesti.",
-  "aubelink.owner_deleted": "Omaniku konto on kustutatud: AubeLinkilt enam tema nimel andmeid ei küsita."
+  "aubelink.owner_deleted": "Omaniku konto on kustutatud: AubeLinkilt enam tema nimel andmeid ei küsita.",
+  "fleet.illustration": "Illustratsioon"
  },
  "seo": {
   "home.title": "Leidke sertifitseeritud droonipiloot | AubePilot",

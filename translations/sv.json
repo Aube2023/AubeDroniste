@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "AubeLink svarar inte: försök igen strax.",
   "aubelink.delete_orphan": "Sändaren har raderats, men AubeLink kunde inte meddelas: parkopplingen finns kvar där tills en administratör tar bort den.",
   "aubelink.reload": "AubeLink-statusen har ändrats: ladda om sidan för att uppdatera knapparna.",
-  "aubelink.owner_deleted": "Ägarens konto har raderats: AubeLink tillfrågas inte längre för dennes räkning."
+  "aubelink.owner_deleted": "Ägarens konto har raderats: AubeLink tillfrågas inte längre för dennes räkning.",
+  "fleet.illustration": "Illustration"
  },
  "seo": {
   "home.title": "Certifierad drönarpilot – gratis offert | AubePilot",

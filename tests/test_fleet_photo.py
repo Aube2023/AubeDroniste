@@ -46,4 +46,6 @@ def test_carte_sans_photo_reste_propre(make_user, auth_client, app_ctx, client):
     auth_client(u["id"]).post("/espace/pilote/drone", data={"category": "loisir", "brand": "DJI", "model": "Avata 2"},
                               content_type="multipart/form-data")
     html = client.get(f"/pilotes/{u['id']}").data.decode()
-    assert "fleet-photo-empty" in html and "Loisir / FPV" in html
+    # Depuis le 2026-12-28 : image d'illustration de la famille (Avata = cinewhoop), marquée comme telle.
+    assert "fleet-photo is-illustration" in html and "/static/img/drones/cinewhoop.webp" in html
+    assert 'class="fleet-illu"' in html and "Loisir / FPV" in html

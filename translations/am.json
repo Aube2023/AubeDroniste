@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "AubeLink ምላሽ እየሰጠ አይደለም፡ ትንሽ ቆይተው እንደገና ይሞክሩ።",
   "aubelink.delete_orphan": "ቢኮኑ ተሰርዟል፣ ግን ለAubeLink ማሳወቅ አልተቻለም፡ አስተዳዳሪ እስኪያስወግደው ድረስ ማጣመሩ እዚያው ይቆያል።",
   "aubelink.reload": "የAubeLink ሁኔታ ተቀይሯል፡ አዝራሮቹን ለማዘመን ገጹን እንደገና ይጫኑ።",
-  "aubelink.owner_deleted": "የባለቤቱ መለያ ተሰርዟል፡ AubeLink ከእንግዲህ በእሱ ስም አይጠየቅም።"
+  "aubelink.owner_deleted": "የባለቤቱ መለያ ተሰርዟል፡ AubeLink ከእንግዲህ በእሱ ስም አይጠየቅም።",
+  "fleet.illustration": "ምሳሌ ምስል"
  },
  "seo": {
   "home.title": "የተመሰከረለት የድሮን አብራሪ ይቅጠሩ — ነጻ የዋጋ ግምት | AubePilot",

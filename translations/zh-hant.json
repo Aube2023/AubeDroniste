@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "AubeLink 無響應：請稍後重試。",
   "aubelink.delete_orphan": "信標已刪除，但無法通知 AubeLink：該配對將保留在那裡，直到管理員將其移除。",
   "aubelink.reload": "AubeLink 狀態已變化：請重新載入頁面以更新按鈕。",
-  "aubelink.owner_deleted": "所有者的賬戶已刪除：不再以其名義查詢 AubeLink。"
+  "aubelink.owner_deleted": "所有者的賬戶已刪除：不再以其名義查詢 AubeLink。",
+  "fleet.illustration": "示意圖"
  },
  "seo": {
   "home.title": "聘請持證無人機飛手 — 免費報價 | AubePilot",

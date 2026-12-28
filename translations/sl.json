@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "AubeLink se ne odziva: poskusite znova čez nekaj trenutkov.",
   "aubelink.delete_orphan": "Svetilnik je izbrisan, vendar AubeLink ni bilo mogoče obvestiti: seznanitev tam ostane, dokler je administrator ne odstrani.",
   "aubelink.reload": "Stanje AubeLink se je spremenilo: znova naložite stran, da se gumbi posodobijo.",
-  "aubelink.owner_deleted": "Račun lastnika je izbrisan: AubeLink se v njegovem imenu ne poizveduje več."
+  "aubelink.owner_deleted": "Račun lastnika je izbrisan: AubeLink se v njegovem imenu ne poizveduje več.",
+  "fleet.illustration": "Simbolična slika"
  },
  "seo": {
   "home.title": "Certificiran pilot drona – brezplačne ponudbe | AubePilot",

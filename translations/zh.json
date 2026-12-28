@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "AubeLink 无响应：请稍后重试。",
   "aubelink.delete_orphan": "信标已删除，但无法通知 AubeLink：该配对将保留在那里，直到管理员将其移除。",
   "aubelink.reload": "AubeLink 状态已变化：请重新加载页面以更新按钮。",
-  "aubelink.owner_deleted": "所有者的账户已删除：不再以其名义查询 AubeLink。"
+  "aubelink.owner_deleted": "所有者的账户已删除：不再以其名义查询 AubeLink。",
+  "fleet.illustration": "示意图"
  },
  "seo": {
   "home.title": "聘请持证无人机飞手 — 免费报价 | AubePilot",

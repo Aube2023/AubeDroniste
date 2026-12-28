@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "AubeLink neatbild: drīz mēģiniet vēlreiz.",
   "aubelink.delete_orphan": "Bāka dzēsta, taču AubeLink nevarēja paziņot: sapārojums tur saglabājas, līdz administrators to noņems.",
   "aubelink.reload": "AubeLink statuss ir mainījies: pārlādējiet lapu, lai atjauninātu pogas.",
-  "aubelink.owner_deleted": "Īpašnieka konts ir dzēsts: AubeLink vairs netiek vaicāts viņa vārdā."
+  "aubelink.owner_deleted": "Īpašnieka konts ir dzēsts: AubeLink vairs netiek vaicāts viņa vārdā.",
+  "fleet.illustration": "Ilustrācija"
  },
  "seo": {
   "home.title": "Sertificēts dronu pilots — bezmaksas piedāvājumi | AubePilot",

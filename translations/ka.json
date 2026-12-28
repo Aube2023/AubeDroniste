@@ -1769,7 +1769,8 @@
   "ref.html_code": "HTML კოდი თქვენი ვებგვერდისთვის",
   "ref.copy_code": "კოდის კოპირება",
   "ref.linkedin": "ჩემს LinkedIn პროფილზე დამატება",
-  "ref.linkedin_help": "ამატებს ჩანაწერს „ვერიფიცირებული პილოტი · AubePilot“ LinkedIn-ის განყოფილებაში „ლიცენზიები და სერტიფიკატები“ (Licenses & certifications), თქვენი პროფილის ბმულით."
+  "ref.linkedin_help": "ამატებს ჩანაწერს „ვერიფიცირებული პილოტი · AubePilot“ LinkedIn-ის განყოფილებაში „ლიცენზიები და სერტიფიკატები“ (Licenses & certifications), თქვენი პროფილის ბმულით.",
+  "fleet.illustration": "ილუსტრაცია"
  },
  "seo": {
   "home.title": "დაიქირავეთ სერტიფიცირებული დრონის პილოტი | AubePilot",

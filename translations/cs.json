@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "AubeLink neodpovídá: zkuste to znovu za chvíli.",
   "aubelink.delete_orphan": "Maják smazán, ale AubeLink nebylo možné informovat: spárování tam zůstane, dokud ho administrátor neodstraní.",
   "aubelink.reload": "Stav AubeLink se změnil: obnovte stránku, aby se aktualizovala tlačítka.",
-  "aubelink.owner_deleted": "Účet vlastníka byl smazán: AubeLink se již jeho jménem nedotazuje."
+  "aubelink.owner_deleted": "Účet vlastníka byl smazán: AubeLink se již jeho jménem nedotazuje.",
+  "fleet.illustration": "Ilustrace"
  },
  "seo": {
   "home.title": "Certifikovaný pilot dronu – nabídky zdarma | AubePilot",

@@ -1654,6 +1654,42 @@ def list_drones(pilot_user_id: int) -> list:
     return out
 
 
+# Image d'illustration d'un appareil sans photo (2026-12-28) : 34 drones sur 43
+# en production n'avaient pas de photo. Images dessinees chez nous en 3D
+# (tools/drones_illustrations.py), sans marque : les photos des fabricants sont
+# protegees. Le modele saisi choisit la famille ; a defaut, la categorie.
+DRONE_ILLUSTRATIONS = ("micro", "compact", "enterprise", "survey", "cinema",
+                       "agri", "cargo", "fpv", "cinewhoop", "vtol")
+_ILLUSTRATION_PAR_MODELE = [
+    # Du plus precis au plus general : « Matrice 300 » avant « Matrice 30 ».
+    ("vtol", r"wingtra|ebee|trinity|vtol|dragonfish|quantix|scaneagle|integrator|\bpuma\b|jump ?20|\bvector\b"),
+    ("cargo", r"flycart|cargo|delivery|livraison|\bfc ?30\b"),
+    ("agri", r"agras|\bt(10|16|20|25|30|40|50|60|70|100)p?\b|mg-1|\bxag\b|\bp100\b|spray|fumig|epandage"),
+    ("cinema", r"inspire|alta ?[x8]|cinema|\bastro\b"),
+    ("enterprise", r"matrice ?(100|200|210|300|350|400|600)\b|\bm(200|210|300|350|400|600)\b|\bif ?(800|1200)\b|h520"),
+    ("survey", r"phantom|\bp4\b"),
+    ("cinewhoop", r"avata|whoop|meteor|pavo|\bo4\b|cinelog|\bduct"),
+    ("fpv", r"\bfpv\b|manta|freestyle|nazgul|mark ?[45]|chimera|apex|source one|iflight|geprc|emax"),
+    ("micro", r"\bmini\b|\bneo\b|\bflip\b|\bspark\b|tello|aeotic|holy ?stone|zino mini"),
+    ("compact", r"mavic|\bair ?\d|matrice ?(3|4|5)\d?[a-z]*\b|\bm(30|3|4)[a-z]*\b|\bevo\b|anafi|skydio|zino|poweregg"),
+]
+_ILLUSTRATION_PAR_CATEGORIE = {
+    "micro": "micro", "loisir": "fpv", "pro_camera": "compact", "cinema": "cinema",
+    "rtk": "survey", "agri": "agri", "inspection": "enterprise", "livraison": "cargo", "vtol": "vtol",
+}
+
+
+def drone_illustration(drone: dict) -> str:
+    """Famille d'image a montrer pour un appareil sans photo
+    (static/img/drones/<famille>.webp)."""
+    texte = f"{drone.get('brand') or ''} {drone.get('model') or ''}".lower()
+    if texte.strip():
+        for famille, motif in _ILLUSTRATION_PAR_MODELE:
+            if re.search(motif, texte):
+                return famille
+    return _ILLUSTRATION_PAR_CATEGORIE.get(drone.get("category") or "", "compact")
+
+
 def set_drone_photo(drone_id: int, owner_user_id: int, photo_path: str) -> bool:
     """Pose ou remplace la photo d'un appareil (proprietaire seulement)."""
     cur = db.execute(

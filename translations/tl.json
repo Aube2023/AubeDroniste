@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "Hindi tumutugon ang AubeLink: subukan ulit maya-maya.",
   "aubelink.delete_orphan": "Nabura ang beacon, pero hindi naabisuhan ang AubeLink: mananatili roon ang pares hanggang alisin ito ng isang administrator.",
   "aubelink.reload": "Nagbago ang katayuan ng AubeLink: i-reload ang pahina para ma-update ang mga button.",
-  "aubelink.owner_deleted": "Binura na ang account ng may-ari: hindi na tinatanong ang AubeLink sa ngalan niya."
+  "aubelink.owner_deleted": "Binura na ang account ng may-ari: hindi na tinatanong ang AubeLink sa ngalan niya.",
+  "fleet.illustration": "Halimbawang larawan"
  },
  "seo": {
   "home.title": "Umupa ng Sertipikadong Piloto ng Drone | AubePilot",

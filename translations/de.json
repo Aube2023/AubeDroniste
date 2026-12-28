@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "AubeLink antwortet nicht: Versuchen Sie es gleich noch einmal.",
   "aubelink.delete_orphan": "Beacon gelöscht, aber AubeLink konnte nicht benachrichtigt werden: Die Kopplung bleibt dort bestehen, bis ein Administrator sie entfernt.",
   "aubelink.reload": "Der AubeLink-Status hat sich geändert: Laden Sie die Seite neu, um die Schaltflächen zu aktualisieren.",
-  "aubelink.owner_deleted": "Konto des Eigentümers gelöscht: AubeLink wird nicht mehr in seinem Namen abgefragt."
+  "aubelink.owner_deleted": "Konto des Eigentümers gelöscht: AubeLink wird nicht mehr in seinem Namen abgefragt.",
+  "fleet.illustration": "Symbolbild"
  },
  "seo": {
   "home.title": "Zertifizierten Drohnenpiloten buchen | AubePilot",

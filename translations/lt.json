@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "AubeLink neatsako: netrukus bandykite dar kartą.",
   "aubelink.delete_orphan": "Švyturys ištrintas, tačiau AubeLink nepavyko apie tai pranešti: susiejimas ten išliks, kol jį pašalins administratorius.",
   "aubelink.reload": "AubeLink būsena pasikeitė: perkraukite puslapį, kad mygtukai atsinaujintų.",
-  "aubelink.owner_deleted": "Savininko paskyra ištrinta: AubeLink jo vardu nebeužklausiamas."
+  "aubelink.owner_deleted": "Savininko paskyra ištrinta: AubeLink jo vardu nebeužklausiamas.",
+  "fleet.illustration": "Iliustracija"
  },
  "seo": {
   "home.title": "Sertifikuotas dronų pilotas, nemokami pasiūlymai | AubePilot",

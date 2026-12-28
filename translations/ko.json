@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "AubeLink가 응답하지 않습니다: 잠시 후 다시 시도하세요.",
   "aubelink.delete_orphan": "비콘을 삭제했지만 AubeLink에 알리지 못했습니다: 관리자가 제거할 때까지 페어링이 그곳에 남아 있습니다.",
   "aubelink.reload": "AubeLink 상태가 바뀌었습니다: 버튼을 갱신하려면 페이지를 새로 고치세요.",
-  "aubelink.owner_deleted": "소유자 계정이 삭제되었습니다: 더 이상 그 이름으로 AubeLink를 조회하지 않습니다."
+  "aubelink.owner_deleted": "소유자 계정이 삭제되었습니다: 더 이상 그 이름으로 AubeLink를 조회하지 않습니다.",
+  "fleet.illustration": "예시 이미지"
  },
  "seo": {
   "home.title": "인증 드론 조종자 섭외 — 무료 견적 | AubePilot",

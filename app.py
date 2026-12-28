@@ -802,6 +802,8 @@ def _inject_helpers():
         "video_max_seconds": videos.MAX_SECONDS,   # duree max d'une video publique (videos.compact)
         "activity_bucket": services.activity_bucket,
         "drone_label": _drone_label,
+        # Image d'illustration d'un appareil sans photo (services.drone_illustration)
+        "drone_illustration": lambda d: _static_v("img/drones/" + services.drone_illustration(d) + ".webp"),
         "auth_label": _auth_label,
         "mission_groups": __import__("config").MISSION_TYPE_GROUPS,
         "mission_group_label": _mission_group_label,

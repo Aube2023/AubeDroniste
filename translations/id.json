@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "AubeLink tidak merespons: coba lagi sebentar lagi.",
   "aubelink.delete_orphan": "Beacon dihapus, tetapi AubeLink tidak dapat diberi tahu: pasangan tetap ada di sana sampai administrator menghapusnya.",
   "aubelink.reload": "Status AubeLink telah berubah: muat ulang halaman untuk memperbarui tombol.",
-  "aubelink.owner_deleted": "Akun pemilik telah dihapus: AubeLink tidak lagi ditanyakan atas namanya."
+  "aubelink.owner_deleted": "Akun pemilik telah dihapus: AubeLink tidak lagi ditanyakan atas namanya.",
+  "fleet.illustration": "Ilustrasi"
  },
  "seo": {
   "home.title": "Sewa pilot drone bersertifikat | AubePilot",

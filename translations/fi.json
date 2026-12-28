@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "AubeLink ei vastaa: yritä pian uudelleen.",
   "aubelink.delete_orphan": "Majakka poistettu, mutta AubeLinkille ei voitu ilmoittaa: paritus säilyy siellä, kunnes ylläpitäjä poistaa sen.",
   "aubelink.reload": "AubeLinkin tila on muuttunut: lataa sivu uudelleen päivittääksesi painikkeet.",
-  "aubelink.owner_deleted": "Omistajan tili on poistettu: AubeLinkiltä ei enää kysytä tietoja hänen puolestaan."
+  "aubelink.owner_deleted": "Omistajan tili on poistettu: AubeLinkiltä ei enää kysytä tietoja hänen puolestaan.",
+  "fleet.illustration": "Kuvituskuva"
  },
  "seo": {
   "home.title": "Sertifioitu drone-lentäjä – ilmaiset tarjoukset | AubePilot",

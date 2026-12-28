@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "AubeLink non risponde: riprovi tra un attimo.",
   "aubelink.delete_orphan": "Beacon eliminato, ma non è stato possibile avvisare AubeLink: l'abbinamento resta lì finché un amministratore non lo rimuove.",
   "aubelink.reload": "Lo stato di AubeLink è cambiato: ricarichi la pagina per aggiornare i pulsanti.",
-  "aubelink.owner_deleted": "Account del proprietario eliminato: AubeLink non viene più interrogato a suo nome."
+  "aubelink.owner_deleted": "Account del proprietario eliminato: AubeLink non viene più interrogato a suo nome.",
+  "fleet.illustration": "Immagine illustrativa"
  },
  "seo": {
   "home.title": "Trova un pilota di drone certificato | AubePilot",

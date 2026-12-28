@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "AubeLink אינו מגיב: נסו שוב בעוד רגע.",
   "aubelink.delete_orphan": "המשואה נמחקה, אך לא ניתן היה להודיע ל-AubeLink: הצימוד נשאר שם עד שמנהל יסיר אותו.",
   "aubelink.reload": "מצב AubeLink השתנה: טענו מחדש את הדף כדי לעדכן את הכפתורים.",
-  "aubelink.owner_deleted": "חשבון הבעלים נמחק: AubeLink אינו נשאל עוד בשמו."
+  "aubelink.owner_deleted": "חשבון הבעלים נמחק: AubeLink אינו נשאל עוד בשמו.",
+  "fleet.illustration": "תמונה להמחשה"
  },
  "seo": {
   "home.title": "שכירת טייס רחפן מוסמך — הצעות מחיר חינם | AubePilot",

@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "AubeLink nie odpowiada: spróbuj ponownie za chwilę.",
   "aubelink.delete_orphan": "Beacon usunięto, ale nie udało się powiadomić AubeLink: parowanie pozostaje tam, dopóki administrator go nie usunie.",
   "aubelink.reload": "Stan AubeLink się zmienił: odśwież stronę, aby zaktualizować przyciski.",
-  "aubelink.owner_deleted": "Konto właściciela zostało usunięte: AubeLink nie jest już odpytywany w jego imieniu."
+  "aubelink.owner_deleted": "Konto właściciela zostało usunięte: AubeLink nie jest już odpytywany w jego imieniu.",
+  "fleet.illustration": "Zdjęcie poglądowe"
  },
  "seo": {
   "home.title": "Wynajmij certyfikowanego pilota drona | AubePilot",

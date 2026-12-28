@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "AubeLink svarer ikke: prøv igen om lidt.",
   "aubelink.delete_orphan": "Beaconen er slettet, men AubeLink kunne ikke underrettes: parringen forbliver der, indtil en administrator fjerner den.",
   "aubelink.reload": "AubeLink-status er ændret: genindlæs siden for at opdatere knapperne.",
-  "aubelink.owner_deleted": "Ejerens konto er slettet: AubeLink forespørges ikke længere på vedkommendes vegne."
+  "aubelink.owner_deleted": "Ejerens konto er slettet: AubeLink forespørges ikke længere på vedkommendes vegne.",
+  "fleet.illustration": "Illustration"
  },
  "seo": {
   "home.title": "Hyr en certificeret dronepilot — gratis tilbud | AubePilot",

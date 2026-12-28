@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "AubeLink が応答しません：しばらくしてから再試行してください。",
   "aubelink.delete_orphan": "ビーコンを削除しましたが、AubeLink に通知できませんでした：管理者が解除するまでペアリングはそこに残ります。",
   "aubelink.reload": "AubeLink の状態が変わりました：ボタンを更新するにはページを再読み込みしてください。",
-  "aubelink.owner_deleted": "所有者のアカウントは削除されました：その名義で AubeLink に問い合わせることはもうありません。"
+  "aubelink.owner_deleted": "所有者のアカウントは削除されました：その名義で AubeLink に問い合わせることはもうありません。",
+  "fleet.illustration": "イメージ図"
  },
  "seo": {
   "home.title": "認定ドローンパイロットを探す — 無料見積もり | AubePilot",

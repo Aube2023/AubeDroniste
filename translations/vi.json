@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "AubeLink không phản hồi: vui lòng thử lại sau giây lát.",
   "aubelink.delete_orphan": "Đã xóa beacon, nhưng không thể báo cho AubeLink: việc ghép vẫn còn ở đó cho đến khi quản trị viên gỡ bỏ.",
   "aubelink.reload": "Trạng thái AubeLink đã thay đổi: hãy tải lại trang để cập nhật các nút.",
-  "aubelink.owner_deleted": "Tài khoản của chủ sở hữu đã bị xóa: AubeLink không còn được truy vấn thay mặt họ."
+  "aubelink.owner_deleted": "Tài khoản của chủ sở hữu đã bị xóa: AubeLink không còn được truy vấn thay mặt họ.",
+  "fleet.illustration": "Ảnh minh họa"
  },
  "seo": {
   "home.title": "Thuê phi công drone được chứng nhận | AubePilot",

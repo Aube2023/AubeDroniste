@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "AubeLink nu răspunde: încercați din nou în curând.",
   "aubelink.delete_orphan": "Baliză ștearsă, dar AubeLink nu a putut fi anunțat: asocierea rămâne acolo până când un administrator o elimină.",
   "aubelink.reload": "Starea AubeLink s-a schimbat: reîncărcați pagina pentru a actualiza butoanele.",
-  "aubelink.owner_deleted": "Contul proprietarului a fost șters: AubeLink nu mai este interogat în numele lui."
+  "aubelink.owner_deleted": "Contul proprietarului a fost șters: AubeLink nu mai este interogat în numele lui.",
+  "fleet.illustration": "Imagine ilustrativă"
  },
  "seo": {
   "home.title": "Angajați un pilot de dronă certificat | AubePilot",

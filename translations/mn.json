@@ -1769,7 +1769,8 @@
   "ref.html_code": "Вэбсайтад зориулсан HTML код",
   "ref.copy_code": "Кодыг хуулах",
   "ref.linkedin": "LinkedIn профайлдаа нэмэх",
-  "ref.linkedin_help": "“Баталгаажсан нисгэгч · AubePilot”-ийг LinkedIn-ий “Лиценз ба гэрчилгээ” хэсэгт, таны профайлын холбоосын хамт нэмнэ."
+  "ref.linkedin_help": "“Баталгаажсан нисгэгч · AubePilot”-ийг LinkedIn-ий “Лиценз ба гэрчилгээ” хэсэгт, таны профайлын холбоосын хамт нэмнэ.",
+  "fleet.illustration": "Жишээ зураг"
  },
  "seo": {
   "home.title": "Гэрчилгээтэй дроны нисгэгч хөлслөх | AubePilot",

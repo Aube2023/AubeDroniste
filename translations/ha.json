@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "AubeLink baya amsawa: sake gwadawa nan ba da jimawa ba.",
   "aubelink.delete_orphan": "An share beacon, amma ba a iya sanar da AubeLink ba: haɗin zai ci gaba da kasancewa a can har sai mai gudanarwa ya cire shi.",
   "aubelink.reload": "Yanayin AubeLink ya canza: sake loda shafin don sabunta maɓallan.",
-  "aubelink.owner_deleted": "An goge asusun mai shi: ba a ƙara tambayar AubeLink a madadinsa."
+  "aubelink.owner_deleted": "An goge asusun mai shi: ba a ƙara tambayar AubeLink a madadinsa.",
+  "fleet.illustration": "Hoton misali"
  },
  "seo": {
   "home.title": "Hayar Matuƙin Drone Mai Lasisi | AubePilot",

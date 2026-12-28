@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "Az AubeLink nem válaszol: próbálja újra hamarosan.",
   "aubelink.delete_orphan": "A jeladó törölve, de az AubeLinket nem sikerült értesíteni: a párosítás ott megmarad, amíg egy adminisztrátor el nem távolítja.",
   "aubelink.reload": "Az AubeLink állapota megváltozott: töltse újra az oldalt a gombok frissítéséhez.",
-  "aubelink.owner_deleted": "A tulajdonos fiókja törölve: az AubeLinket már nem kérdezzük le a nevében."
+  "aubelink.owner_deleted": "A tulajdonos fiókja törölve: az AubeLinket már nem kérdezzük le a nevében.",
+  "fleet.illustration": "Illusztráció"
  },
  "seo": {
   "home.title": "Tanúsított drónpilóta – ingyenes ajánlatok | AubePilot",

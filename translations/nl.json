@@ -1420,7 +1420,8 @@
   "aubelink.err.unreachable": "AubeLink reageert niet: probeer het zo meteen opnieuw.",
   "aubelink.delete_orphan": "Baken verwijderd, maar AubeLink kon niet op de hoogte worden gebracht: de koppeling blijft daar bestaan tot een beheerder haar verwijdert.",
   "aubelink.reload": "De AubeLink-status is gewijzigd: laad de pagina opnieuw om de knoppen bij te werken.",
-  "aubelink.owner_deleted": "Account van de eigenaar verwijderd: AubeLink wordt niet meer namens hem geraadpleegd."
+  "aubelink.owner_deleted": "Account van de eigenaar verwijderd: AubeLink wordt niet meer namens hem geraadpleegd.",
+  "fleet.illustration": "Illustratie"
  },
  "seo": {
   "home.title": "Huur een gecertificeerde dronepiloot | AubePilot",
