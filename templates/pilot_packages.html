@@ -2,6 +2,43 @@
 {% set fr = (lang == 'fr') %}
 {% block title %}{% if is_school %}{{ t('tpl.mes_formations') }}{% else %}{{ t('tpl.mes_forfaits') }}{% endif %} · AubePilot{% endblock %}
 {% block content %}
+{# Niveaux Standard et Premium d'un forfait, délai de livraison et retouches
+   (forfaits.py, 2026-12-28). `p` = forfait existant, ou rien pour un nouveau. #}
+{% macro tier_fields(p=None) %}
+<div class="grid-2">
+  <label>{{ t('svc.days_field') }}
+    <input name="delivery_days" type="number" min="0" max="365" step="1" value="{{ p.delivery_days if p and p.delivery_days is not none else '' }}" placeholder="3">
+  </label>
+  <label>{{ t('svc.revisions_field') }}
+    <input name="revisions" type="number" min="0" max="99" step="1" value="{{ p.revisions if p and p.revisions is not none else '' }}" placeholder="1">
+  </label>
+</div>
+<details class="tiers-edit"{% if p and (p.std_description or p.std_price or p.pre_description or p.pre_price) %} open{% endif %}>
+  <summary>{{ t('svc.tiers_title') }}</summary>
+  <p class="muted small">{{ t('svc.tiers_hint') }}</p>
+  <div class="tiers-edit-grid">
+    {% for key, pre in [('standard', 'std_'), ('premium', 'pre_')] %}
+    <fieldset class="tier-edit">
+      <legend>{{ t('svc.tier_' ~ key) }}</legend>
+      <div class="grid-3">
+        <label>{{ t('tpl.prix') }}
+          <input name="{{ pre }}price" type="number" step="0.01" min="0" value="{{ (p[pre ~ 'price']|int if p[pre ~ 'price'] == (p[pre ~ 'price']|int) else p[pre ~ 'price']) if p and p[pre ~ 'price'] else '' }}">
+        </label>
+        <label>{{ t('svc.days_field') }}
+          <input name="{{ pre }}delivery_days" type="number" min="0" max="365" step="1" value="{{ p[pre ~ 'delivery_days'] if p and p[pre ~ 'delivery_days'] is not none else '' }}">
+        </label>
+        <label>{{ t('svc.revisions_field') }}
+          <input name="{{ pre }}revisions" type="number" min="0" max="99" step="1" value="{{ p[pre ~ 'revisions'] if p and p[pre ~ 'revisions'] is not none else '' }}">
+        </label>
+      </div>
+      <label>{{ t('svc.tier_adds') }}
+        <textarea name="{{ pre }}description" rows="2" maxlength="2000" placeholder="{{ t('svc.tier_desc_ph_' ~ key) }}">{{ p[pre ~ 'description'] or '' if p else '' }}</textarea>
+      </label>
+    </fieldset>
+    {% endfor %}
+  </div>
+</details>
+{% endmacro %}
 
 <div class="row-between" style="align-items: end; margin-bottom: 24px;">
   <div>
@@ -55,6 +92,8 @@
       <textarea name="deliverables" rows="2" placeholder="{{ t('tpl.100_photos_jpg_retouchees_30_raw') }}"></textarea>
     </label>
 
+    {{ tier_fields() }}
+
     <label style="margin-bottom: 6px;">{{ t('tpl.capacites_materiel_requises_optionnel') }}</label>
     <div class="chips check-grid">
       {% for cap in drone_capabilities %}
@@ -100,6 +139,11 @@
     {% if p.capabilities %}
     <p class="muted small" style="margin-top: 6px;"><strong>{{ t('tpl.materiel') }}</strong> {{ p.capabilities }}</p>
     {% endif %}
+    {% set _tiers = tiers_of(p) %}
+    <p class="tiers-summary small">
+      {% for tr in _tiers %}<span>{% if _tiers|length > 1 %}<strong>{{ t('svc.tier_' ~ tr.key) }}</strong> {% endif %}{% if tr.price %}{{ tr.price|money }} {{ tr.currency }}{% else %}{{ t('tpl.sur_devis') }}{% endif %}{% if tr.delivery_days %} · ⏱ {{ t('svc.delivery', n=tr.delivery_days) }}{% endif %}{% if tr.revisions is not none %} · {{ t('svc.revisions', n=tr.revisions) }}{% endif %}</span>{% endfor %}
+      {% if p.is_active %}<a href="{{ url_for('service_detail', user_id=current_user.id, package_id=p.id) }}">{{ t('svc.see_page') }} →</a>{% endif %}
+    </p>
 
     <div class="actions-row" style="margin-top: 12px;">
       <form method="post" action="{{ url_for('pilot_package_toggle', package_id=p.id) }}" style="display: inline-block;">
@@ -135,6 +179,7 @@
         <label>{{ t('tpl.duree_h') }}<input name="duration_hours" type="number" step="0.5" value="{{ p.duration_hours or '' }}"></label>
       </div>
       <label>{{ t('tpl.livrables_2') }}<textarea name="deliverables" rows="2">{{ p.deliverables or '' }}</textarea></label>
+      {{ tier_fields(p) }}
       <button class="cta" type="submit">{{ t('tpl.enregistrer') }}</button>
     </form>
   </div>

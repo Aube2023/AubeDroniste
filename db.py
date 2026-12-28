@@ -613,6 +613,10 @@ _ADD_COLUMNS.extend(_SUIVI_COLUMNS)
 from diagnostic import TABLES as _DIAG_TABLES, COLUMNS as _DIAG_COLUMNS  # noqa: E402
 _ADD_TABLES.extend(_DIAG_TABLES)
 _ADD_COLUMNS.extend(_DIAG_COLUMNS)
+# Forfaits à niveaux (Basique, Standard, Premium), délai de livraison et
+# retouches (2026-12-28) : forfaits.py.
+from forfaits import COLUMNS as _FORFAIT_COLUMNS  # noqa: E402
+_ADD_COLUMNS.extend(_FORFAIT_COLUMNS)
 
 
 def _reclass_unconfirmed_visits(c) -> None:

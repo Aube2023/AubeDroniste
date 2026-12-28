@@ -15,6 +15,7 @@ from typing import Iterable, Optional
 
 import autotranslate
 import db
+import forfaits
 import i18n
 import thumbs
 from config import (
@@ -1810,7 +1811,15 @@ def search_pilots(*, country: str = "", city: str = "", mission_type: str = "",
         "       COALESCE(c.n_certs, 0) AS certs_total, "
         "       COALESCE(c.n_verified, 0) AS certs_verified, "
         "       c.verified_auths AS verified_auths, "
-        f"       {_SPECIALTY_CODES_SQL} AS specialty_codes "
+        f"       {_SPECIALTY_CODES_SQL} AS specialty_codes, "
+        # « À partir de » sur la carte : le plus petit prix d'un forfait actif
+        # (niveaux Standard et Premium compris, forfaits.py), 2026-12-28.
+        "       (SELECT MIN(x.v) FROM (SELECT NULLIF(pk.price, 0) AS v, pk.pilot_user_id AS uid FROM pilot_packages pk WHERE pk.is_active=1 "
+        "          UNION ALL SELECT NULLIF(pk.std_price, 0), pk.pilot_user_id FROM pilot_packages pk WHERE pk.is_active=1 "
+        "          UNION ALL SELECT NULLIF(pk.pre_price, 0), pk.pilot_user_id FROM pilot_packages pk WHERE pk.is_active=1) x "
+        "        WHERE x.uid = u.id) AS pkg_from, "
+        "       (SELECT pk.currency FROM pilot_packages pk WHERE pk.pilot_user_id = u.id AND pk.is_active=1 "
+        "        ORDER BY (pk.price > 0) DESC, pk.price LIMIT 1) AS pkg_currency "
         "FROM users u "
         "JOIN pilot_profiles p ON p.user_id = u.id "
         "LEFT JOIN ("
@@ -4040,7 +4049,7 @@ def create_pilot_package(pilot_user_id: int, *, title: str, description: str,
                          mission_type: Optional[str] = None,
                          duration_hours: Optional[float] = None,
                          deliverables: str = "", capabilities: str = "",
-                         is_active: bool = True) -> int:
+                         is_active: bool = True, extra: Optional[dict] = None) -> int:
     cur = db.execute(
         "INSERT INTO pilot_packages (pilot_user_id, title, description, "
         "  mission_type, price, currency, duration_hours, deliverables, "
@@ -4052,6 +4061,9 @@ def create_pilot_package(pilot_user_id: int, *, title: str, description: str,
          1 if is_active else 0),
     )
     add_pilot_specialty(pilot_user_id, mission_type)
+    # Niveaux Standard / Premium, délai et retouches (forfaits.py).
+    if extra and cur.lastrowid:
+        update_pilot_package(cur.lastrowid, pilot_user_id, **extra)
     return cur.lastrowid or 0
 
 
@@ -4064,7 +4076,7 @@ def update_pilot_package(package_id: int, pilot_user_id: int, **fields) -> bool:
         return False
     allowed = {"title", "description", "mission_type", "price", "currency",
                "duration_hours", "deliverables", "capabilities", "is_active",
-               "sort_order"}
+               "sort_order", *forfaits.FIELDS}
     sets, args = [], []
     for k, v in fields.items():
         if k not in allowed:

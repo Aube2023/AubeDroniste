@@ -34,7 +34,9 @@
     {% if prefill_package %}
     <div class="notice notice-teal">
       <span class="eyebrow">{{ t('tpl.reservation_d_un_forfait') }}</span>
-      <strong>{{ prefill_package.title }} · {% if prefill_package.price %}{{ prefill_package.price|money }} {{ prefill_package.currency }}{% else %}{{ t('tpl.sur_devis') }}{% endif %}</strong>
+      {% set _pt = prefill_tier if prefill_tier is defined and prefill_tier else none %}
+      {% set _pp = _pt.price if _pt else prefill_package.price %}
+      <strong>{{ prefill_package.title }}{% if _pt and _pt.key != 'basic' %} · {{ t('svc.tier_' ~ _pt.key) }}{% endif %} · {% if _pp %}{{ _pp|money }} {{ prefill_package.currency }}{% else %}{{ t('tpl.sur_devis') }}{% endif %}</strong>
       <p class="muted small prewrap">{{ prefill_package.description }}</p>
       {% if prefill_package.deliverables %}
       <p class="muted small"><strong>{{ t('tpl.inclus') }}</strong> {{ prefill_package.deliverables }}</p>

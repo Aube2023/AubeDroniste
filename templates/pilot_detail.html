@@ -136,16 +136,16 @@
       <span class="k">{% if is_shop %}{{ t('tpl.produits') }}{% else %}{{ t('tpl.formations_2') }}{% endif %}</span>
     </div>
     {% else %}
-    {% set priced = packages|selectattr('price')|list %}
+    {% set priced = packages|selectattr('from_price')|list %}
     {% if pilot.hourly_rate %}
     <div>
       <span class="v">{{ pilot.hourly_rate|money }}<span style="color: var(--ink-dim); font-size: 1rem;"> {{ pilot.p_currency or '' }}/h</span></span>
       <span class="k">{{ t('tpl.tarif_horaire') }}</span>
     </div>
     {% elif priced %}
-    {% set cheapest = priced|sort(attribute='price')|first %}
+    {% set cheapest = priced|sort(attribute='from_price')|first %}
     <div>
-      <span class="v"><span style="color: var(--ink-dim); font-size: .9rem;">{{ t('plus.from') }} </span>{{ cheapest.price|money }}<span style="color: var(--ink-dim); font-size: 1rem;"> {{ cheapest.currency }}</span></span>
+      <span class="v"><span style="color: var(--ink-dim); font-size: .9rem;">{{ t('plus.from') }} </span>{{ cheapest.from_price|money }}<span style="color: var(--ink-dim); font-size: 1rem;"> {{ cheapest.currency }}</span></span>
       <a class="k" href="#forfaits">{{ t('plus.see_packages') }} →</a>
     </div>
     {% elif pilot.daily_rate %}
@@ -359,34 +359,10 @@
     {% if is_school %}{{ t('tpl.inscrivez_vous_a_une_formation_une') }}{% else %}{{ t('tpl.reservez_un_forfait_la_mission_est') }}{% endif %}
   </p>
 
-  <div class="pkg-grid">
-    {% for p in packages %}
-    <article class="pkg-card">
-      <header>
-        <h3 lang="{{ p.title_tr.lang }}" dir="auto">{{ p.title_tr.text }}</h3>
-        <div class="pkg-meta">
-          {% if p.mission_type %}{{ mission_label(p.mission_type) }}{% else %}{% if is_school %}{{ t('tpl.formation') }}{% else %}{{ t('tpl.forfait_general') }}{% endif %}{% endif %}
-          {% if p.duration_hours %} · {{ p.duration_hours }} h{% endif %}
-        </div>
-      </header>
-      <p class="prewrap" lang="{{ p.description_tr.lang }}" dir="auto" style="margin: 0; font-size: .95rem;">{{ p.description_tr.text }}</p>
-      {% if p.deliverables %}
-      <p class="muted small" style="margin: 0;"><strong>{{ t('tpl.inclus_2') }}</strong> <span lang="{{ p.deliverables_tr.lang }}" dir="auto">{{ p.deliverables_tr.text }}</span></p>
-      {% endif %}
-      {% if p.title_tr.original or p.description_tr.original or p.deliverables_tr.original %}{{ autotr_note({'original': [p.title, p.description, p.deliverables]|select|join('\n\n'), 'src': p.description_tr.src}) }}{% endif %}
-      <footer class="pkg-foot">
-        {% if p.price %}<div class="price big">{{ p.price|money }} <span class="cur">{{ p.currency }}</span></div>
-        {% else %}<div class="price big" style="font-size: 1.1rem;">{{ t('tpl.sur_devis_2') }}</div>{% endif %}
-        {% if pilot_unpayable and (not current_user or current_user.id != pilot.id) %}
-          <a class="cta" href="{{ url_for('pilot_message', user_id=pilot.id) }}">{{ t('contact.cta') }}</a>
-        {% elif current_user and current_user.id != pilot.id %}
-          <a class="cta" href="{{ url_for('mission_create', package=p.id, pilot=pilot.id) }}">{% if is_school %}{{ t('tpl.s_inscrire') }}{% else %}{{ t('tpl.reserver') }}{% endif %}</a>
-        {% elif not current_user %}
-          <a class="ghost" href="{{ url_for('login', next=url_for('mission_create', package=p.id, pilot=pilot.id)) }}">{% if is_school %}{{ t('tpl.se_connecter_pour_s_inscrire') }}{% else %}{{ t('tpl.se_connecter_pour_reserver') }}{% endif %}</a>
-        {% endif %}
-      </footer>
-    </article>
-    {% endfor %}
+  {# Un service par forfait, en cartes ; chaque carte mène à la page du
+     service (niveaux, réservation), comme sur une place de marché de services. #}
+  <div class="svc-cards">
+    {% for p in packages %}{% include "_service_card.html" %}{% endfor %}
   </div>
 </section>
 {% endif %}

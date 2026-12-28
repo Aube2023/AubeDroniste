@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% from "_autotr.html" import autotr_note with context %}
+{# Page d'un service (un forfait du pilote), comme sur une place de marché de
+   services (2026-12-28, app.service_detail, forfaits.py) : à gauche la
+   galerie, la description, la comparaison des niveaux, le pilote et ses avis ;
+   à droite une boîte de réservation collée, un onglet par niveau. Sur
+   téléphone, la boîte vient juste après la galerie. #}
+{% set is_owner = current_user and current_user.id == pilot.id %}
+{% set is_school = (pilot.kind == 'school') %}
+{% set tiers = pkg.tiers %}
+{% set multi = tiers|length > 1 %}
+{% set title = pkg.title_tr.text if pkg.title_tr else pkg.title %}
+{% macro book_url(tr) -%}
+{{ url_for('mission_create', package=pkg.id, pilot=pilot.id, **({'tier': tr.key} if tr.key != 'basic' else {})) }}
+{%- endmacro %}
+{% macro price(tr) -%}
+{% if tr.price %}{{ tr.price|money }} <span class="cur">{{ tr.currency }}</span>{% else %}{{ t('tpl.sur_devis_2') }}{% endif %}
+{%- endmacro %}
+{% block content %}
+<nav class="svc-crumbs" aria-label="{{ t('tpl.profil') }}">
+  <a href="{{ url_for('pilots_search') }}">{{ t('nav.pilots') }}</a>
+  <span aria-hidden="true">›</span>
+  <a href="{{ url_for('pilot_detail', user_id=pilot.id) }}">{{ pilot.full_name }}</a>
+  {% if pkg.mission_type %}<span aria-hidden="true">›</span>
+  <a href="{{ url_for('pilots_search', mission_type=pkg.mission_type) }}">{{ mission_label(pkg.mission_type) }}</a>{% endif %}
+</nav>
+
+<div class="svc-layout">
+  <div class="svc-main">
+    <h1 class="svc-title" lang="{{ pkg.title_tr.lang if pkg.title_tr else '' }}" dir="auto">{{ title }}</h1>
+
+    <a class="svc-seller" href="{{ url_for('pilot_detail', user_id=pilot.id) }}">
+      {% if pilot.avatar_path %}<img class="avatar" src="{{ thumb(pilot.avatar_path, 160) }}" alt="" width="44" height="44">
+      {% else %}<span class="avatar">{{ pilot.full_name[:1] }}</span>{% endif %}
+      <span class="svc-seller-id">
+        <strong>{{ pilot.full_name }}</strong>
+        {% if pilot.is_verified %}<span class="badge verified">{{ t('tpl.verifie') }}</span>{% endif %}
+        <span class="svc-seller-line">
+          {% if pilot.rating.count %}<span class="svc-stars">★ {{ '%.1f' % pilot.rating.avg }}</span> <span class="muted">({{ pilot.rating.count }})</span>{% else %}<span class="muted">{{ t('tpl.nouveau')|capitalize }}</span>{% endif %}
+          {% set _fl = country_flag(pilot.country) %}<span class="muted"> · {% if _fl %}{{ _fl }} {% endif %}{{ country_name(pilot.country) if pilot.country else '' }}{% if pilot.city %}, {{ pilot.city }}{% endif %}</span>
+          {% if trust.active in ('today', 'week') %}<span class="muted"> · </span><span class="dot-ok">{{ t('trust.active_' ~ trust.active) }}</span>{% endif %}
+        </span>
+      </span>
+    </a>
+
+    <div class="svc-gallery">
+      <div class="svc-stage">
+        <img id="svc-stage-img" src="{{ thumb(gallery[0], 1280) }}" data-full="{{ media_full(gallery[0]) }}" data-zoom tabindex="0" role="button"
+             alt="{{ title }}" width="1280" height="800" fetchpriority="high" decoding="async">
+      </div>
+      {% if gallery|length > 1 %}
+      <div class="svc-thumbs">
+        {% for im in gallery %}
+        <button type="button" class="svc-thumb{% if loop.first %} on{% endif %}" data-src="{{ thumb(im, 1280) }}" data-full="{{ media_full(im) }}" aria-label="{{ loop.index }} / {{ gallery|length }}">
+          <img src="{{ thumb(im, 160) }}" alt="" width="96" height="60" loading="lazy" decoding="async">
+        </button>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+
+    <section class="svc-section" id="description">
+      <h2>{{ t('svc.about_service') }}</h2>
+      <p class="prewrap" lang="{{ pkg.description_tr.lang }}" dir="auto">{{ pkg.description_tr.text }}</p>
+      {% if pkg.deliverables %}
+      <h3>{{ t('tpl.livrables_inclus') }}</h3>
+      <ul class="svc-checks" lang="{{ pkg.deliverables_tr.lang }}" dir="auto">
+        {% for line in pkg.deliverables_tr.text.replace('\r', '').replace(';', '\n').split('\n') if line.strip() %}<li>{{ line.strip() }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+      {% if pkg.capabilities %}<p class="muted small"><strong>{{ t('tpl.materiel') }}</strong> {{ pkg.capabilities.replace(',', ', ') }}</p>{% endif %}
+      {% if pkg.title_tr.original or pkg.description_tr.original or pkg.deliverables_tr.original %}{{ autotr_note({'original': [pkg.title, pkg.description, pkg.deliverables]|select|join('\n\n'), 'src': pkg.description_tr.src}) }}{% endif %}
+    </section>
+
+    {% if multi %}
+    <section class="svc-section" id="comparer">
+      <h2>{{ t('svc.compare') }}</h2>
+      <div class="svc-table-wrap">
+        <table class="svc-compare">
+          <thead>
+            <tr><th scope="col"><span class="sr-only">{{ t('tpl.prix') }}</span></th>
+              {% for tr in tiers %}<th scope="col"><span class="svc-tier-name">{{ t('svc.tier_' ~ tr.key) }}</span><span class="svc-tier-price">{{ price(tr) }}</span></th>{% endfor %}</tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">{{ t('tpl.description') }}</th>
+              {% for tr in tiers %}<td dir="auto" class="svc-cell-desc">{% if tr.key == 'basic' %}{{ (tr.description.text|truncate(180)) }}{% else %}{{ tr.description.text }}{% endif %}</td>{% endfor %}</tr>
+            <tr><th scope="row">{{ t('svc.delivery_label') }}</th>
+              {% for tr in tiers %}<td>{% if tr.delivery_days %}{{ t('svc.delivery', n=tr.delivery_days) }}{% else %}—{% endif %}</td>{% endfor %}</tr>
+            <tr><th scope="row">{{ t('svc.revisions_label') }}</th>
+              {% for tr in tiers %}<td>{% if tr.revisions is not none %}{{ tr.revisions }}{% else %}—{% endif %}</td>{% endfor %}</tr>
+            {% if not is_owner %}
+            <tr class="svc-compare-cta"><th scope="row"></th>
+              {% for tr in tiers %}<td>
+                {% if pilot_unpayable %}<a class="ghost" href="{{ url_for('pilot_message', user_id=pilot.id) }}">{{ t('contact.cta') }}</a>
+                {% elif current_user %}<a class="cta" href="{{ book_url(tr) }}">{{ t('tpl.reserver') }}</a>
+                {% else %}<a class="ghost" href="{{ url_for('login', next=book_url(tr)) }}">{{ t('tpl.reserver') }}</a>{% endif %}
+              </td>{% endfor %}</tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="svc-section svc-about" id="pilote">
+      <h2>{{ t('svc.about_pilot') }}</h2>
+      <div class="svc-about-head">
+        {% if pilot.avatar_path %}<img class="avatar big" src="{{ thumb(pilot.avatar_path, 320) }}" alt="" width="80" height="80">
+        {% else %}<span class="avatar big">{{ pilot.full_name[:1] }}</span>{% endif %}
+        <div>
+          <strong class="svc-about-name">{{ pilot.full_name }}</strong>
+          {% if pilot.headline %}<p class="muted" dir="auto">{{ pilot.headline }}</p>{% endif %}
+          {% if pilot.rating.count %}<span class="svc-stars">★ {{ '%.1f' % pilot.rating.avg }}</span> <span class="muted">({{ pilot.rating.count }} {{ t('tpl.avis') }})</span>{% endif %}
+        </div>
+      </div>
+      <ul class="svc-facts">
+        {% if trust.member_since %}<li>{{ t('trust.member_since', date=trust.member_since) }}</li>{% endif %}
+        {% if trust.active %}<li><span class="{{ 'dot-ok' if trust.active in ('today', 'week') else 'muted' }}">{{ t('trust.active_' ~ trust.active) }}</span></li>{% endif %}
+        {% if trust.response %}<li>⚡ {% if trust.response.under_h <= 24 %}{{ t('trust.responds_h', n=trust.response.under_h) }}{% else %}{{ t('trust.responds_d', n=(trust.response.under_h // 24)) }}{% endif %}</li>{% endif %}
+        {% if trust.completed %}<li>✓ {{ t('trust.completed', n=trust.completed) }}</li>{% endif %}
+      </ul>
+      {% if pilot.bio %}<p class="svc-bio" lang="{{ pilot.bio_tr.lang }}" dir="auto">{{ pilot.bio_tr.text|truncate(420) }}</p>{% endif %}
+      <div class="actions-row">
+        {% if not is_owner %}<a class="ghost" href="{{ url_for('pilot_message', user_id=pilot.id) }}">{{ t('contact.cta') }}</a>{% endif %}
+        <a class="ghost" href="{{ url_for('pilot_detail', user_id=pilot.id) }}">{{ t('svc.see_profile') }} →</a>
+      </div>
+    </section>
+
+    <section class="svc-section" id="avis">
+      <h2>{{ t('tpl.avis_des_clients') }}</h2>
+      {% for r in reviews %}
+      <div class="review-quote">
+        <div class="stars">{% for _ in range(r.rating) %}★{% endfor %}{% for _ in range(5 - r.rating) %}<span style="color: var(--ink-faint);">★</span>{% endfor %}</div>
+        <q>{{ r.comment or t('tpl.no_written_comment') }}</q>
+        <cite>{{ mask_name(r.author_name) }} · {{ r.created_at[:10] }}</cite>
+      </div>
+      {% else %}
+      <p class="muted">{% if is_school %}{{ t('tpl.pas_encore_d_avis_soyez_le') }}{% else %}{{ t('tpl.pas_encore_d_avis_soyez_le_2') }}{% endif %}</p>
+      {% endfor %}
+    </section>
+
+    {% if others %}
+    <section class="svc-section" id="autres">
+      <h2>{{ t('svc.other_services', name=pilot.full_name) }}</h2>
+      <div class="svc-cards">
+        {% for p in others %}{% include "_service_card.html" %}{% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </div>
+
+  <aside class="svc-aside" id="offre" aria-label="{{ t('tpl.forfaits_proposes') }}">
+    <div class="svc-box">
+      {% if multi %}
+      <div class="svc-tabs" role="tablist">
+        {% for tr in tiers %}<button type="button" role="tab" id="svc-tab-{{ tr.key }}" aria-controls="svc-tier-{{ tr.key }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}>{{ t('svc.tier_' ~ tr.key) }}</button>{% endfor %}
+      </div>
+      {% endif %}
+      {% for tr in tiers %}
+      <div class="svc-panel" id="svc-tier-{{ tr.key }}"{% if multi %} role="tabpanel" aria-labelledby="svc-tab-{{ tr.key }}"{% endif %}{% if not loop.first %} hidden{% endif %}>
+        <div class="svc-panel-head">
+          <strong>{% if multi %}{{ t('svc.tier_' ~ tr.key) }}{% else %}{{ title }}{% endif %}</strong>
+          <span class="svc-price">{{ price(tr) }}</span>
+        </div>
+        <p class="svc-panel-desc" dir="auto">{{ tr.description.text }}</p>
+        {% if tr.delivery_days or tr.revisions is not none or pkg.duration_hours %}
+        <ul class="svc-meta">
+          {% if tr.delivery_days %}<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ t('svc.delivery', n=tr.delivery_days) }}</li>{% endif %}
+          {% if tr.revisions is not none %}<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg>{{ t('svc.revisions', n=tr.revisions) }}</li>{% endif %}
+          {% if pkg.duration_hours %}<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="5.5" r="2.5"/><circle cx="18.5" cy="5.5" r="2.5"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/><path d="M7.5 7.5l3 3M16.5 7.5l-3 3M7.5 16.5l3-3M16.5 16.5l-3-3"/><rect x="10" y="10" width="4" height="4" rx="1"/></svg>{{ t('svc.flight', n=pkg.duration_hours|round(1)|string|replace('.0', '')) }}</li>{% endif %}
+        </ul>
+        {% endif %}
+        {% if is_owner %}
+          <a class="ghost svc-book" href="{{ url_for('pilot_packages') }}">{{ t('tpl.mes_forfaits') }} →</a>
+        {% elif pilot_unpayable %}
+          <a class="cta svc-book" href="{{ url_for('pilot_message', user_id=pilot.id) }}">{{ t('contact.cta') }}</a>
+        {% elif current_user %}
+          <a class="cta svc-book" href="{{ book_url(tr) }}">{{ t('svc.book') }}{% if tr.price %} · {{ tr.price|money }} {{ tr.currency }}{% endif %} →</a>
+        {% else %}
+          <a class="cta svc-book" href="{{ url_for('login', next=book_url(tr)) }}">{{ t('tpl.se_connecter_pour_reserver') }}</a>
+        {% endif %}
+        {% if multi %}<a class="svc-compare-link" href="#comparer">{{ t('svc.compare') }}</a>{% endif %}
+      </div>
+      {% endfor %}
+      {% if not is_owner and not pilot_unpayable %}
+      <a class="ghost svc-contact" href="{{ url_for('pilot_message', user_id=pilot.id) }}">{{ t('contact.cta') }}</a>
+      {% endif %}
+    </div>
+  </aside>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/service.js') }}" defer></script>
+{% endblock %}

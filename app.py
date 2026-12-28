@@ -28,6 +28,7 @@ import config
 import content
 import db
 import drone_photos
+import forfaits
 import adsb
 import geocode
 import geoip
@@ -794,6 +795,7 @@ def _inject_helpers():
     return {
         "site_version": content.VERSION,
         "mission_label": _mission_label,
+        "tiers_of": forfaits.tiers,
         "profile_kinds": PROFILE_KINDS,
         "kind_label": lambda c, short=False: i18n.t(
             f"kind.{c if c in PROFILE_KIND_CODES else 'pro'}" + (".short" if short else ""),
@@ -1245,8 +1247,15 @@ def _mission_target(args, *, posting=False):
     return target
 
 
+def _mission_tier(values):
+    """Niveau de forfait choisi (standard, premium) ; le niveau de base sinon."""
+    tier = (values.get("tier") or values.get("package_tier") or "").strip()
+    return tier if tier in forfaits.TIERS and tier != "basic" else ""
+
+
 def _mission_url():
-    return url_for("mission_create", **_mission_target(request.args))
+    tier = _mission_tier(request.args)
+    return url_for("mission_create", **_mission_target(request.args), **({"tier": tier} if tier else {}))
 
 
 def _login_page(next_url):
@@ -2195,7 +2204,8 @@ def pilot_detail(user_id):
     autotranslate.localize_fields([profile], ("bio",), _page_lang, profile.get("lang"))
     packages = autotranslate.localize_fields(
         services.list_pilot_packages(user_id, only_active=True),
-        ("title", "description", "deliverables"), _page_lang, profile.get("lang"))
+        ("title", "description", "deliverables", *forfaits.TRANSLATED), _page_lang, profile.get("lang"))
+    _service_cards(packages, profile)
     return render_template(
         "pilot_detail.html",
         pilot=profile,
@@ -2225,6 +2235,71 @@ def pilot_detail(user_id):
         feed_posts=feed.list_posts(viewer_id, author_id=user_id, limit=3, comments_per_post=0),
         followers=feed.follower_count(user_id),
         is_following=feed.is_following(viewer_id, user_id),
+        seo=page_seo,
+    )
+
+
+def _service_images(profile):
+    """Images d'illustration des services d'un pilote : ses réalisations en
+    photo, sinon son image de couverture (celle du pilote ou celle par défaut)."""
+    # Même forme que cover_path (« uploads/… ») : thumb() et media_full() la lisent.
+    imgs = ["uploads/" + it["stored_filename"] for it in services.list_portfolio_items(profile["id"])
+            if it.get("kind") == "image" and it.get("stored_filename")]
+    return imgs or [profile.get("cover_path") or presets.default_cover(profile["id"])]
+
+
+def _service_cards(packages, profile):
+    """Ajoute à chaque forfait ses niveaux, son prix « à partir de » et une
+    image (une réalisation différente par service quand il y en a assez)."""
+    imgs = _service_images(profile)
+    for i, p in enumerate(packages):
+        p["tiers"] = forfaits.tiers(p)
+        p["from_price"] = forfaits.from_price(p)
+        p["image"] = imgs[i % len(imgs)]
+    return packages
+
+
+@app.route("/pilotes/<int:user_id>/services/<int:package_id>")
+def service_detail(user_id, package_id):
+    """Page d'un service (un forfait), comme une place de marché de services :
+    galerie, description, comparaison des niveaux, boîte de réservation."""
+    profile = services.get_pilot_profile(user_id)
+    if not profile or profile.get("role") not in ("pilot", "both") or profile.get("kind") == "shop":
+        abort(404)
+    _page_lang = getattr(g, "lang", i18n.DEFAULT)
+    packages = autotranslate.localize_fields(
+        services.list_pilot_packages(user_id, only_active=True),
+        ("title", "description", "deliverables", *forfaits.TRANSLATED), _page_lang, profile.get("lang"))
+    _service_cards(packages, profile)
+    pkg = next((p for p in packages if p["id"] == package_id), None)
+    if not pkg:
+        abort(404)
+    autotranslate.localize_fields([profile], ("bio",), _page_lang, profile.get("lang"))
+    imgs = _service_images(profile)
+    # La galerie commence par l'image de la carte du service.
+    start = imgs.index(pkg["image"]) if pkg["image"] in imgs else 0
+    gallery = (imgs[start:] + imgs[:start])[:8]
+    rating = services.pilot_rating(user_id)
+    image_url = None
+    if gallery and str(gallery[0]).startswith("uploads/"):
+        image_url = seo.CANONICAL_BASE + "/media/" + gallery[0][8:]
+    page_seo = seo.service_page(
+        _page_lang, title=pkg["title_tr"]["text"] if pkg.get("title_tr") else pkg["title"],
+        pilot_name=profile["full_name"], description=pkg["description"],
+        price=pkg["from_price"], currency=pkg.get("currency") or "",
+        image=image_url, path=f"/pilotes/{user_id}/services/{package_id}", rating=rating)
+    return render_template(
+        "service_detail.html",
+        pilot=profile, pkg=pkg, gallery=gallery,
+        others=[p for p in packages if p["id"] != package_id],
+        reviews=services.reviews_for(user_id, limit=6),
+        pilot_unpayable=_pilot_unpayable(user_id),
+        trust={
+            "member_since": i18n.month_year(profile.get("created_at"), _page_lang),
+            "response": services.pilot_response_time(user_id),
+            "completed": services.pilot_completed_count(user_id),
+            "active": services.activity_bucket(profile.get("last_seen_at")),
+        },
         seo=page_seo,
     )
 
@@ -3581,6 +3656,7 @@ def pilot_packages():
             deliverables=(request.form.get("deliverables") or "").strip(),
             capabilities=",".join(request.form.getlist("capabilities")),
             is_active=True,
+            extra=forfaits.parse_form(request.form),
         )
         flash(i18n.t("fl.package_added", getattr(g, "lang", i18n.DEFAULT)), "success")
         return redirect(url_for("pilot_packages"))
@@ -3607,6 +3683,8 @@ def pilot_package_update(package_id):
         "capabilities": ",".join(request.form.getlist("capabilities")) or None,
     }
     fields = {k: v for k, v in fields.items() if v is not None}
+    # Niveaux Standard / Premium, délai, retouches : un champ vidé retire le niveau.
+    fields.update(forfaits.parse_form(request.form))
     services.update_pilot_package(package_id, user["id"], **fields)
     flash(i18n.t("fl.package_updated", getattr(g, "lang", i18n.DEFAULT)), "success")
     return redirect(url_for("pilot_packages"))
@@ -4815,16 +4893,31 @@ def mission_create():
             _ping_index([f"/missions/{mission_id}", "/missions"])
         return redirect(url_for("mission_detail", mission_id=mission_id))
     form_prefill = {"currency": _currency_for_country(g.user.get("country"))}
+    chosen = None
     if pkg:
+        # Niveau choisi sur la page du service (forfaits.py) : son prix et ce
+        # qu'il ajoute passent dans la demande.
+        chosen = forfaits.tier(pkg, _mission_tier(request.args) or "basic") or forfaits.tier(pkg, "basic")
+        _lang = getattr(g, "lang", i18n.DEFAULT)
+        extra = ""
+        if chosen and chosen["key"] != "basic":
+            extra = "\n\n" + i18n.t("svc.tier_line", _lang, tier=i18n.t("svc.tier_" + chosen["key"], _lang))
+            if chosen["description"]["text"]:
+                extra += "\n" + chosen["description"]["text"]
+        if chosen and chosen.get("delivery_days"):
+            extra += "\n" + i18n.t("svc.delivery", _lang, n=chosen["delivery_days"])
+        if chosen and chosen.get("revisions"):
+            extra += "\n" + i18n.t("svc.revisions", _lang, n=chosen["revisions"])
+        price = chosen["price"] if chosen else pkg["price"]
         form_prefill = {
             "title": pkg["title"],
             "description": pkg["description"]
-                + (f"\n\nLivrables : {pkg['deliverables']}" if pkg.get("deliverables") else ""),
+                + (f"\n\nLivrables : {pkg['deliverables']}" if pkg.get("deliverables") else "") + extra,
             "mission_type": pkg.get("mission_type") or "autre",
             "duration_hours": pkg.get("duration_hours") or "",
             # Forfait « sur devis » (prix 0) : budget laisse vide.
-            "budget_min": _money(pkg["price"]) if pkg["price"] else "",
-            "budget_max": _money(pkg["price"]) if pkg["price"] else "",
+            "budget_min": _money(price) if price else "",
+            "budget_max": _money(price) if price else "",
             "currency": pkg["currency"],
             "requires_capabilities": (pkg.get("capabilities") or "").split(","),
         }
@@ -4833,6 +4926,7 @@ def mission_create():
         form=form_prefill,
         target_pilot=target_pilot,
         prefill_package=pkg,
+        prefill_tier=chosen,
     )
 
 

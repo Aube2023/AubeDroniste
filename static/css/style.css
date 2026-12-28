@@ -4043,3 +4043,111 @@ html.in-app .cmp-bar { bottom: 0; }
 .hangar-card h2 { margin: 8px 0 10px; font-size: clamp(1.4rem, 2.4vw, 1.9rem); letter-spacing: -.02em; }
 .hangar-card p { margin: 0 auto 20px; color: var(--ink-soft); max-width: 48ch; }
 @media (max-width: 760px) { .hangar-card { grid-template-columns: 1fr; } .hangar-card img { height: 190px; min-height: 0; } }
+
+/* ==========================================================================
+   Page d'un service et cartes de service (2026-12-28, service_detail.html,
+   _service_card.html, forfaits.py) : mise en page d'une place de marché de
+   services, galerie et texte à gauche, boîte de réservation collée à droite.
+   ========================================================================== */
+.svc-crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13.5px; color: var(--ink-dim); margin: 4px 0 14px; }
+.svc-crumbs a { color: var(--ink-dim); text-decoration: none; }
+.svc-crumbs a:hover { color: var(--amber); }
+.svc-layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 40px; align-items: start; }
+.svc-main { min-width: 0; }
+.svc-title { font-family: var(--display); font-size: clamp(1.6rem, 2.6vw, 2.15rem); line-height: 1.18; margin: 0 0 14px; letter-spacing: -.01em; }
+.svc-seller { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; margin-bottom: 18px; }
+.svc-seller .avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; display: grid; place-items: center; background: var(--paper-3); font-weight: 700; }
+.svc-seller-id { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.svc-seller-id strong { font-size: 15px; }
+.svc-seller:hover strong { color: var(--amber); }
+.svc-seller-line { flex-basis: 100%; font-size: 13.5px; }
+.svc-stars { color: #e2a400; font-weight: 700; }
+.svc-gallery { margin-bottom: 30px; }
+.svc-stage { border-radius: 14px; overflow: hidden; background: var(--paper-3); aspect-ratio: 16 / 10; }
+.svc-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.svc-thumbs { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.svc-thumb { flex: none; padding: 0; border: 2px solid transparent; border-radius: 9px; overflow: hidden; background: none; cursor: pointer; opacity: .72; transition: opacity .15s, border-color .15s; }
+.svc-thumb img { display: block; width: 96px; height: 60px; object-fit: cover; }
+.svc-thumb:hover, .svc-thumb:focus-visible { opacity: 1; }
+.svc-thumb.on { border-color: var(--amber); opacity: 1; }
+.svc-section { padding: 26px 0; border-top: 1px solid var(--rule-soft); }
+.svc-section h2 { font-family: var(--display); font-size: 1.3rem; margin: 0 0 14px; }
+.svc-section h3 { font-size: 1rem; margin: 18px 0 8px; }
+.svc-section .prewrap { white-space: pre-line; line-height: 1.6; }
+.svc-checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; }
+.svc-checks li { position: relative; padding-inline-start: 26px; line-height: 1.45; }
+.svc-checks li::before { content: "✓"; position: absolute; inset-inline-start: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; background: rgba(30,122,106,.12); color: var(--teal); font-size: 11px; font-weight: 800; display: grid; place-items: center; }
+.svc-table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 12px; }
+.svc-compare { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; }
+.svc-compare th, .svc-compare td { padding: 12px 14px; border-bottom: 1px solid var(--rule-soft); text-align: start; vertical-align: top; }
+.svc-compare thead th { background: var(--paper-2); vertical-align: bottom; }
+.svc-compare tbody th { color: var(--ink-dim); font-weight: 600; width: 22%; }
+.svc-compare tr:last-child th, .svc-compare tr:last-child td { border-bottom: 0; }
+.svc-tier-name { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-dim); }
+.svc-tier-price { display: block; font-family: var(--display); font-size: 1.2rem; font-weight: 800; margin-top: 2px; }
+.svc-tier-price .cur, .svc-price .cur, .svc-card-foot .cur { font-size: .7em; font-weight: 600; color: var(--ink-dim); }
+.svc-cell-desc { line-height: 1.45; white-space: pre-line; }
+.svc-compare-cta .cta, .svc-compare-cta .ghost { padding: 8px 16px; font-size: 13.5px; }
+.svc-about-head { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; }
+.svc-about-head .avatar.big { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; flex: none; display: grid; place-items: center; background: var(--paper-3); font-size: 1.6rem; font-weight: 700; }
+.svc-about-head p { margin: 2px 0 4px; }
+.svc-about-name { font-size: 1.1rem; }
+.svc-facts { list-style: none; padding: 14px 16px; margin: 0 0 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 18px; border: 1px solid var(--rule-soft); border-radius: 12px; background: var(--paper-2); font-size: 14px; }
+.svc-bio { line-height: 1.6; color: var(--ink-soft); }
+.svc-aside { position: sticky; top: 84px; }
+.svc-box { border: 1px solid var(--rule); border-radius: 16px; background: var(--paper); box-shadow: 0 12px 34px -18px rgba(20,22,31,.28); overflow: hidden; }
+.svc-tabs { display: flex; border-bottom: 1px solid var(--rule); }
+.svc-tabs [role="tab"] { flex: 1; padding: 15px 8px 13px; border: 0; border-bottom: 3px solid transparent; background: var(--paper-2); color: var(--ink-dim); font: 700 14.5px var(--sans); cursor: pointer; transition: color .15s, background .15s; }
+.svc-tabs [role="tab"] + [role="tab"] { border-inline-start: 1px solid var(--rule-soft); }
+.svc-tabs [role="tab"]:hover { color: var(--ink); }
+.svc-tabs [role="tab"][aria-selected="true"] { background: var(--paper); color: var(--ink); border-bottom-color: var(--amber); }
+.svc-tabs [role="tab"]:focus-visible { outline: 2px solid var(--amber); outline-offset: -4px; }
+.svc-panel { padding: 22px 22px 6px; }
+.svc-panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+.svc-panel-head strong { font-size: 15.5px; }
+.svc-price { font-family: var(--display); font-size: 1.55rem; font-weight: 800; white-space: nowrap; }
+.svc-panel-desc { color: var(--ink-soft); line-height: 1.55; margin: 0 0 14px; white-space: pre-line; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.svc-meta { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; font-weight: 600; }
+.svc-meta li { display: inline-flex; align-items: center; gap: 7px; }
+.svc-meta svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; color: var(--ink-dim); }
+.svc-book { display: flex !important; justify-content: center; width: 100%; box-sizing: border-box; text-align: center; }
+.svc-compare-link { display: block; text-align: center; margin: 12px 0 8px; font-size: 13.5px; font-weight: 600; }
+.svc-contact { display: flex !important; justify-content: center; margin: 10px 22px 20px; text-align: center; }
+@media (max-width: 960px) {
+  .svc-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .svc-aside { position: static; order: -1; margin: 0 0 26px; }
+  .svc-main { display: contents; }
+  .svc-title, .svc-seller, .svc-gallery { order: -2; }
+}
+
+/* Cartes de service (fiche du pilote, « autres services ») */
+.svc-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+.svc-card { display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; background: var(--paper); color: inherit; text-decoration: none; transition: transform .18s, box-shadow .18s, border-color .18s; }
+.svc-card:hover { transform: translateY(-3px); border-color: rgba(var(--amber-rgb), .35); box-shadow: 0 14px 30px -18px rgba(20,22,31,.35); color: inherit; }
+.svc-card-img { aspect-ratio: 16 / 10; background: var(--paper-3); overflow: hidden; }
+.svc-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s; }
+.svc-card:hover .svc-card-img img { transform: scale(1.04); }
+.svc-card-body { padding: 14px 16px 10px; flex: 1; }
+.svc-card-type { display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-dim); margin-bottom: 6px; }
+.svc-card h3 { font-size: 1.02rem; line-height: 1.35; margin: 0 0 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.svc-card-desc { font-size: 13.5px; line-height: 1.45; color: var(--ink-soft); margin: 0 0 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.svc-card-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; color: var(--ink-dim); }
+.svc-card-foot { padding: 11px 16px; border-top: 1px solid var(--rule-soft); text-align: end; font-size: 15px; }
+.svc-from { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-dim); }
+.svc-card-foot strong { font-family: var(--display); font-weight: 800; }
+@media (prefers-reduced-motion: reduce) {
+  .svc-card, .svc-card-img img, .svc-thumb { transition: none; }
+  .svc-card:hover, .svc-card:hover .svc-card-img img { transform: none; }
+}
+
+/* Carte pilote de l'annuaire : « dès » devant le prix d'un forfait */
+.rate-from { font-size: .8em; font-weight: 500; color: var(--ink-dim); }
+
+/* Éditeur des forfaits : niveaux Standard et Premium */
+.tiers-edit { margin: 6px 0 16px; border: 1px solid var(--rule); border-radius: 12px; padding: 4px 16px; background: var(--paper-2); }
+.tiers-edit summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
+.tiers-edit[open] summary { margin-bottom: 2px; }
+.tiers-edit-grid { display: grid; gap: 14px; padding-bottom: 14px; }
+.tier-edit { border: 1px solid var(--rule-soft); border-radius: 10px; padding: 10px 14px 4px; background: var(--paper); margin: 0; }
+.tier-edit legend { font-weight: 700; padding: 0 6px; }
+.tiers-summary { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; color: var(--ink-soft); }

@@ -431,6 +431,37 @@ def pilot_profile(lang="fr", *, name, city="", country="", headline="",
             "og_type": "profile", "jsonld": [profile_ld]}
 
 
+def service_page(lang="fr", *, title, pilot_name, description="", price=0, currency="",
+                 image=None, path="", rating=None):
+    """Page d'un service de pilote (forfait, app.service_detail) : titre
+    « service · pilote », description du forfait, donnees structurees Service
+    avec l'offre au plus petit prix (aucune note inventee : celle du pilote,
+    seulement s'il a des avis)."""
+    full = f"{title} · {pilot_name}"
+    if len(full) > 60:
+        full = title
+    service = {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": title,
+        "provider": {"@type": "Person", "name": pilot_name},
+        "description": _truncate(description or title, 250),
+    }
+    if path:
+        service["url"] = lang_url(path, lang)
+    if image:
+        service["image"] = image
+    if price and currency:
+        service["offers"] = {"@type": "Offer", "price": f"{float(price):.2f}", "priceCurrency": currency}
+    if rating and rating.get("count"):
+        service["aggregateRating"] = {
+            "@type": "AggregateRating", "ratingValue": rating["avg"],
+            "reviewCount": rating["count"], "bestRating": 5, "worstRating": 1,
+        }
+    return {"title": full + " | AubePilot", "description": _truncate(description or title),
+            "og_image": image, "jsonld": [service]}
+
+
 def mission_posting(lang="fr", *, mission, mission_type_label="", url=None):
     title_txt = mission.get("title") or _s(lang, "mission_posting.default_title")
     place = ", ".join(x for x in [mission.get("city"), mission.get("country")] if x)

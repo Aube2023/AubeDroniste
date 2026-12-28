@@ -1,0 +1,20 @@
+{# Carte d'un service (forfait) : attend `p` (forfait passé par app._service_cards)
+   et `pilot`. Fiche du pilote (#forfaits) et « Autres services » de la page de
+   service. Toute la carte mène à la page du service. #}
+{% set _basic = p.tiers[0] %}
+<a class="svc-card" href="{{ url_for('service_detail', user_id=pilot.id, package_id=p.id) }}">
+  <div class="svc-card-img"><img src="{{ thumb(p.image, 640) }}" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
+  <div class="svc-card-body">
+    <span class="svc-card-type">{% if p.mission_type %}{{ mission_label(p.mission_type) }}{% elif pilot.kind == 'school' %}{{ t('tpl.formation') }}{% else %}{{ t('tpl.forfait_general') }}{% endif %}</span>
+    <h3 lang="{{ p.title_tr.lang if p.title_tr else '' }}" dir="auto">{{ p.title_tr.text if p.title_tr else p.title }}</h3>
+    {% if p.description_tr %}<p class="svc-card-desc" lang="{{ p.description_tr.lang }}" dir="auto">{{ p.description_tr.text }}</p>{% endif %}
+    <div class="svc-card-meta">
+      {% if p.tiers|length > 1 %}<span>{% for tr in p.tiers %}{{ t('svc.tier_' ~ tr.key) }}{% if not loop.last %} · {% endif %}{% endfor %}</span>{% endif %}
+      {% if _basic.delivery_days %}<span>⏱ {{ t('svc.delivery', n=_basic.delivery_days) }}</span>{% endif %}
+    </div>
+  </div>
+  <div class="svc-card-foot">
+    {% if p.from_price %}<span class="svc-from">{{ t('plus.from') }}</span> <strong>{{ p.from_price|money }} <span class="cur">{{ p.currency }}</span></strong>
+    {% else %}<strong>{{ t('tpl.sur_devis_2') }}</strong>{% endif %}
+  </div>
+</a>
