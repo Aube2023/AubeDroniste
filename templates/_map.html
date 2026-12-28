@@ -367,20 +367,36 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
   });
   // Vue du monde (accueil, page Pilotes) : la Terre tourne doucement jusqu'au
   // premier geste du visiteur.
+  // Vitesse (2026-12-28) : chaque pas de rotation redessine le globe 60 fois
+  // par seconde ; sans fin, la page occupait le processeur et la carte
+  // graphique tant qu'elle restait ouverte, et tout le site semblait lent sur
+  // un ordinateur deja charge. La Terre tourne donc seulement quand la carte
+  // est a l'ecran et l'onglet visible, pendant 36 s en tout (un tiers de tour),
+  // puis ralentit et s'arrete.
   if (SHOWCASE && !(CENTER && CENTER.lng != null) && !REDUCED && !PHONE) {
     spinning = true;
+    var SPIN_STEP = 2500, spinLeft = 36000, onScreen = true;
     var stopSpin = function () { spinning = false; };
     ['mousedown', 'touchstart', 'wheel', 'dragstart'].forEach(function (ev) { map.on(ev, stopSpin); });
     // Un clic sur un repere (element HTML) n'atteint pas la carte : on ecoute
     // tout le cadre, et une fiche ouverte arrete aussi la rotation.
     el.addEventListener('pointerdown', function () { if (spinning) { spinning = false; map.stop(); } }, true);
     var spin = function () {
-      if (!GLOBE || !spinning || map.getZoom() > 3 || document.hidden || el.querySelector('.maplibregl-popup')) return;
-      var c = map.getCenter(); c.lng -= 8;
-      map.easeTo({center: c, duration: 2500, easing: function (t) { return t; }});
+      if (!GLOBE || !spinning || map.getZoom() > 3 || document.hidden || !onScreen || el.querySelector('.maplibregl-popup')) return;
+      if (spinLeft <= 0) { spinning = false; return; }
+      spinLeft -= SPIN_STEP;
+      var last = spinLeft <= 0, c = map.getCenter(); c.lng -= last ? 6 : 8;
+      map.easeTo({center: c, duration: last ? 4000 : SPIN_STEP,
+                  easing: last ? function (t) { return 1 - (1 - t) * (1 - t); } : function (t) { return t; }});
     };
+    var resume = function () { if (spinning && !map.isMoving()) spin(); };
     map.on('moveend', spin);
     map.once('idle', spin);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) resume(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+      var was = onScreen; onScreen = es[0].isIntersecting;
+      if (onScreen && !was) resume();
+    }).observe(el);
   }
 
   // Mode « Terre » (2026-12-12) : imagerie satellite + relief en 3D (altitudes

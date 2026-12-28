@@ -392,3 +392,26 @@ document.addEventListener('change', function (e) {
     card.classList.remove('tilt');
   }, {passive: true});
 })();
+
+/* Ciel anime de l'accueil (vitesse, 2026-12-28) : les deux drones du bandeau
+   (helices image par image + ombres) redessinaient la page sans fin. Ils se
+   mettent en pause (.sky.dort) hors de l'ecran ou apres 30 s sans geste, et
+   repartent au moindre mouvement. */
+(function () {
+  var sky = document.querySelector('.hero-band .sky');
+  if (!sky) return;
+  var vu = true, calmeT = 0;
+  function maj(actif) { sky.classList.toggle('dort', !vu || !actif); }
+  function geste() {
+    maj(true);
+    clearTimeout(calmeT);
+    calmeT = setTimeout(function () { maj(false); }, 30000);
+  }
+  ['pointermove', 'scroll', 'keydown', 'touchstart'].forEach(function (ev) {
+    addEventListener(ev, geste, {passive: true});
+  });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+    vu = es[0].isIntersecting; maj(true);
+  }).observe(sky);
+  geste();
+})();

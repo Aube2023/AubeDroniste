@@ -56,12 +56,22 @@
     })();
 
     // --- on l'oublie : il penche la tête -----------------------------------
+    // Vitesse (2026-12-28) : hélices, drone et oreilles animés sans fin
+    // redessinaient l'ourson 60 fois par seconde tant que la page restait
+    // ouverte. Il s'endort (animations en pause, classe « dort ») quand on
+    // l'oublie ou qu'il sort de l'écran, et se réveille au moindre geste.
+    var vu = true;
     function reveil() {
       m.classList.remove("penche");
+      m.classList.toggle("dort", !vu);
       clearTimeout(oubliT);
-      oubliT = setTimeout(function () { m.classList.add("penche"); }, 9000);
+      oubliT = setTimeout(function () { m.classList.add("penche", "dort"); }, 9000);
     }
     reveil();
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+      vu = es[0].isIntersecting;
+      if (vu) reveil(); else m.classList.add("dort");
+    }).observe(m);
 
     // --- coucou au survol, clic = aller au champ ---------------------------
     tete.addEventListener("pointerenter", function () { etat("coucou", true); });

@@ -3348,6 +3348,8 @@ a.vis-chip:hover, a.vis-chip:focus-visible { text-decoration: none; border-color
   clip-path: polygon(48% 0, 52% 0, 82% 100%, 18% 100%);
   animation: beam-scan 4.6s ease-in-out infinite alternate; }
 @keyframes rotor-frames { from { background-position: 0 0; } to { background-position: 120% 0; } }
+/* hors de l'écran ou 30 s sans geste : en pause (app.js) */
+.hero-band .sky.dort *, .hero-band .sky.dort *::before, .hero-band .sky.dort *::after { animation-play-state: paused; }
 @keyframes drone-cross-a {
   0%   { transform: translateX(-180px) rotate(5deg); }
   45%  { transform: translateX(42vw) translateY(10px) rotate(4deg); }
@@ -3887,6 +3889,8 @@ html[data-fx="off"] .pilot-card.tilt::after { display: none; }
 @keyframes m-coucou { from { transform: translateY(-22px) rotate(-18deg); } to { transform: translateY(-24px) rotate(18deg); } }
 @keyframes m-flotte { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-7px) rotate(3deg); } }
 @keyframes m-helice { from { transform: scaleX(1); } to { transform: scaleX(.25); } }
+/* ourson oublié ou hors de l'écran : animations en pause (mascotte.js) */
+.mascotte.dort .m-oreilles, .mascotte.dort .m-drone, .mascotte.dort .m-helice { animation-play-state: paused; }
 @media (max-width: 760px) {
   .mascotte { transform: scale(.78); transform-origin: 100% 100%; inset-inline-end: 18px; }
   .mascotte-mains { transform: scale(.78); transform-origin: 100% 0; inset-inline-end: 18px; }
