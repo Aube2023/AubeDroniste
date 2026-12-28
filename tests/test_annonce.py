@@ -83,3 +83,10 @@ def test_titre_coupe_proprement():
 def test_politique_nomme_l_annonce_fermee(client):
     h = H.unescape(client.get("/confidentialite").get_data(as_text=True))
     assert "dernière annonce de la plateforme" in h and "Version 1.17" in h
+
+
+def test_langue_de_l_annonce_reconnue():
+    assert feed.guess_lang(TEXTE) == "fr"
+    en = "New for pilots on AubePilot\n\nWe have improved the site and opened up several things for you: your 3D hangar is in My space."
+    assert feed.guess_lang(en) == "en"
+    assert feed.guess_lang("AubePilot 2026") == "fr"   # trop court : langue du site par défaut

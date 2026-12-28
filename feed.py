@@ -5,6 +5,7 @@ peut aimer et commenter. Lecture publique (comme les fiches). Les comptes
 bloques (user_blocks) ne se voient plus et ne peuvent plus se commenter ;
 signalement par /signaler (target_type 'post' / 'comment').
 """
+import re
 from typing import Optional
 
 import db
@@ -253,6 +254,25 @@ def announcement_title(body: str) -> str:
     return line
 
 
+# Langue d'une annonce, pour la traduire dans celle de chaque lecteur : mots
+# courants de chaque langue (l'admin écrit en français ou en anglais le plus souvent).
+_STOPWORDS = {
+    "fr": {"le", "la", "les", "des", "et", "pour", "vous", "nous", "est", "une", "du", "sur", "avec", "pas", "que", "qui", "dans", "votre", "vos"},
+    "en": {"the", "and", "for", "you", "your", "with", "is", "are", "to", "of", "on", "in", "we", "our", "now", "not", "it", "at"},
+    "es": {"el", "los", "las", "y", "para", "usted", "con", "es", "una", "del", "que", "en", "por", "su", "sus", "nuestro"},
+    "pt": {"o", "os", "as", "e", "para", "você", "com", "é", "uma", "do", "da", "que", "em", "seu", "sua", "não", "nosso"},
+    "de": {"der", "die", "das", "und", "für", "sie", "mit", "ist", "eine", "den", "auf", "nicht", "wir", "ihr", "ihre", "jetzt"},
+}
+
+
+def guess_lang(text: str, fallback: str = "fr") -> str:
+    words = re.findall(r"[a-zàâäçéèêëîïôöùûüñõãœ']+", (text or "").lower())
+    scores = {lang: sum(1 for w in words if w in sw) for lang, sw in _STOPWORDS.items()}
+    best = max(scores, key=scores.get)
+    second = max(v for k, v in scores.items() if k != best)
+    return best if scores[best] >= 3 and scores[best] > second * 1.3 else fallback
+
+
 def current_announcement() -> Optional[dict]:
     """L'annonce en cours : publication non supprimée d'un admin, annoncée il y
     a moins de ANNOUNCE_DAYS jours ; la plus récente. {id, title, body} ou None."""
@@ -264,7 +284,8 @@ def current_announcement() -> Optional[dict]:
     if not r:
         return None
     title = announcement_title(r["body"])
-    return {"id": r["id"], "title": title, "body": r["body"], "announced_at": r["announced_at"]} if title else None
+    return ({"id": r["id"], "title": title, "body": r["body"], "announced_at": r["announced_at"],
+             "lang": guess_lang(r["body"])} if title else None)
 
 
 def count_active_videos(user_id: int) -> int:

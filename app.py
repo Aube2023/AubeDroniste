@@ -6678,7 +6678,7 @@ def _inject_announcement():
         return {"announcement": None}
     if not ann:
         return {"announcement": None}
-    item = {"title": ann["title"], "src_lang": i18n.DEFAULT}
+    item = {"title": ann["title"], "src_lang": ann["lang"]}
     autotranslate.localize_titles([item], getattr(g, "lang", i18n.DEFAULT))
     return {"announcement": {"id": ann["id"], "title": item["title_shown"], "lang": item["title_lang"],
                              "url": url_for("feed_post", post_id=ann["id"])}}
@@ -6823,7 +6823,7 @@ def feed_index():
         ann = feed.current_announcement()
         pinned = feed.get_post(ann["id"], viewer["id"] if viewer else None) if ann else None
         if pinned:
-            autotranslate.localize_fields([pinned], ("body",), lang, src_lang=i18n.DEFAULT)
+            autotranslate.localize_fields([pinned], ("body",), lang, src_lang=ann["lang"])
             posts = [p for p in posts if p["id"] != pinned["id"]]
     return render_template("feed.html", posts=posts, media_only=media_only, following=following,
                            author=author, pinned=pinned,
@@ -6843,7 +6843,7 @@ def feed_post(post_id):
     ann = feed.current_announcement()
     if ann and ann["id"] == post["id"]:
         post["is_announcement"] = True
-        autotranslate.localize_fields([post], ("body",), getattr(g, "lang", i18n.DEFAULT), src_lang=i18n.DEFAULT)
+        autotranslate.localize_fields([post], ("body",), getattr(g, "lang", i18n.DEFAULT), src_lang=ann["lang"])
     return render_template("feed_post.html", post=post)
 
 
