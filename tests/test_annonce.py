@@ -82,7 +82,7 @@ def test_titre_coupe_proprement():
 
 def test_politique_nomme_l_annonce_fermee(client):
     h = H.unescape(client.get("/confidentialite").get_data(as_text=True))
-    assert "dernière annonce de la plateforme" in h and "Version 1.17" in h
+    assert "dernière annonce de la plateforme" in h and "Version 1.18" in h
 
 
 def test_langue_de_l_annonce_reconnue():
@@ -90,3 +90,22 @@ def test_langue_de_l_annonce_reconnue():
     en = "New for pilots on AubePilot\n\nWe have improved the site and opened up several things for you: your 3D hangar is in My space."
     assert feed.guess_lang(en) == "en"
     assert feed.guess_lang("AubePilot 2026") == "fr"   # trop court : langue du site par défaut
+
+
+def test_annonce_lue_le_bandeau_disparait(auth_client, make_user):
+    """Lue = page de l'annonce ouverte ou clic sur « Lire » : son numéro est
+    retenu comme pour une annonce fermée (plus de bandeau sur cet appareil)."""
+    _vider()
+    c = auth_client(_admin(make_user))
+    c.post("/fil", data={"body": TEXTE, "annonce": "1"})
+    ann = feed.current_announcement()
+    page = H.unescape(c.get(f"/fil/{ann['id']}").get_data(as_text=True))
+    assert f"localStorage.setItem('ap_annonce_fermee', '{ann['id']}')" in page
+    # Sur les autres pages, le clic sur le titre ou « Lire » retient aussi l'annonce.
+    h = H.unescape(c.get("/pilotes").get_data(as_text=True))
+    assert "querySelectorAll('.annonce-text, .annonce-read')" in h
+    # Une publication ordinaire ne touche pas au bandeau.
+    c.post("/fil", data={"body": "Une publication ordinaire du jour"})
+    autre = db.fetchone("SELECT MAX(id) m FROM feed_posts")["m"]
+    assert autre != ann["id"]
+    assert "ap_annonce_fermee" not in c.get(f"/fil/{autre}").get_data(as_text=True)

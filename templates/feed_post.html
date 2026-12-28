@@ -7,6 +7,10 @@
     <p class="annonce-pin-head"><svg width="22" height="22" aria-hidden="true"><use href="#ap-mark"/></svg><strong>{{ t('ann.label') }}</strong><span>AubePilot</span></p>
     {% set full = true %}{% include "_feed_post.html" %}
   </section>
+  {% if announcement and announcement.id == post.id %}
+  {# Annonce en cours ouverte, donc lue : plus de bandeau en haut des pages (base.html). #}
+  <script nonce="{{ csp_nonce }}">try { localStorage.setItem('ap_annonce_fermee', '{{ post.id }}'); } catch (e) {}</script>
+  {% endif %}
   {% else %}  {% set full = true %}{% include "_feed_post.html" %}{% endif %}
 </div>
 <span hidden id="feed-i18n" data-copied="{{ t('feed.copied') }}"></span>
