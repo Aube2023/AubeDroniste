@@ -411,7 +411,8 @@
       {# Pas de photo : image d'illustration de la famille de l'appareil (dessinée
          chez nous, sans marque), signalée comme telle. Remplacée dès que le pilote
          ajoute sa propre photo. #}
-      <div class="fleet-photo is-illustration"><img src="{{ drone_illustration(d) }}" alt="{{ (d.brand or '') ~ ' ' ~ (d.model or '') }} · {{ t('fleet.illustration') }}" width="640" height="400" loading="lazy" decoding="async"><span class="fleet-illu">{{ t('fleet.illustration') }}</span></div>
+      {% set vis_d = drone_visuel(d) %}
+      <div class="fleet-photo is-illustration{{ ' is-model-photo' if vis_d.photo else '' }}"><img src="{{ vis_d.src }}" alt="{{ (d.brand or '') ~ ' ' ~ (d.model or '') }} · {{ t('fleet.illustration') }}" width="640" height="400" loading="lazy" decoding="async"><span class="fleet-illu">{{ t('fleet.illustration') }}</span>{% if vis_d.photo %}<a class="fleet-credit" href="{{ vis_d.page }}" target="_blank" rel="noopener nofollow" title="Wikimedia Commons · {{ vis_d.auteur }} · {{ vis_d.licence }}">{{ vis_d.auteur }} · {{ vis_d.licence }}</a>{% endif %}</div>
       {% endif %}
       {# Catégorie sans ses exemples de modèles : « Inspection », pas « Inspection (M30T, M350…) » #}
       <span class="cat">{{ drone_label(d.category).split(' (')[0] }}</span>

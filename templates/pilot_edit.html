@@ -525,7 +525,7 @@
         <img src="{{ thumb(d.photo_path, 160) }}" alt="" style="width: 72px; height: 54px; object-fit: cover; border-radius: 8px; border: 1px solid var(--rule); flex: 0 0 auto;">
         {% else %}
         {# Sans photo : l'illustration que voient les clients, en attendant la vraie. #}
-        <span class="fleet-thumb-illu" title="{{ t('tpl.sans_photo') }} · {{ t('fleet.illustration') }}"><img src="{{ drone_illustration(d) }}" alt=""><span>{{ t('fleet.illustration') }}</span></span>
+        {% set vis_d = drone_visuel(d) %}<span class="fleet-thumb-illu" title="{{ t('tpl.sans_photo') }} · {{ t('fleet.illustration') }}{{ (' · ' ~ vis_d.auteur ~ ' · ' ~ vis_d.licence) if vis_d.photo else '' }}"><img src="{{ vis_d.src }}" alt=""><span>{{ t('fleet.illustration') }}</span></span>
         {% endif %}
         <div style="min-width: 0;">
           <strong>{{ d.brand }} {{ d.model }}</strong>, {{ drone_label(d.category).split(' (')[0] }}

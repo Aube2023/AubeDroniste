@@ -21,8 +21,20 @@
       t.classList.toggle("on", on);
       t.tabIndex = on ? 0 : -1;
       if (on && focusTab) t.focus();
+      // Sur téléphone, l'onglet actif reste visible dans la barre qui défile
+      // (défilement horizontal seulement : la page ne bouge pas).
+      if (on && nav.scrollWidth > nav.clientWidth && getComputedStyle(nav).direction !== "rtl") {
+        nav.scrollLeft = Math.max(0, t.offsetLeft - (nav.clientWidth - t.offsetWidth) / 2);
+      }
     });
+    edge();
   }
+
+  // Fondu à droite tant qu'il reste des onglets cachés (voir .ptabs.at-end).
+  function edge() {
+    nav.classList.toggle("at-end", Math.abs(nav.scrollLeft) + nav.clientWidth >= nav.scrollWidth - 4);
+  }
+  nav.addEventListener("scroll", edge, { passive: true });
 
   function fromHash() {
     var h = location.hash.slice(1);

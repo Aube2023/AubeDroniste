@@ -1928,6 +1928,14 @@ body:has(.fond-aube) .wizard { box-shadow: 0 18px 50px rgba(20, 22, 40, .14); }
 .fleet-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* Illustration d'un appareil sans photo (2026-12-28, services.drone_illustration) */
 .fleet-photo.is-illustration { position: relative; background: #eef1f8; }
+/* Vraie photo libre du modèle : crédit obligatoire (auteur · licence), lien vers Commons. */
+.fleet-credit {
+  position: absolute; inset-inline-end: 8px; bottom: 8px; max-width: 58%;
+  font-size: 10px; line-height: 1.3; padding: 2px 7px; border-radius: 999px;
+  color: #fff; background: rgba(15, 18, 30, .55); text-decoration: none;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: ltr;
+}
+.fleet-credit:hover, .fleet-credit:focus-visible { background: rgba(15, 18, 30, .8); text-decoration: underline; }
 .fleet-illu {
   position: absolute; inset-inline-start: 10px; bottom: 10px;
   padding: 3px 9px; border-radius: 999px; font: 600 11px/1.3 var(--sans); letter-spacing: .02em;
@@ -3590,10 +3598,31 @@ form[data-drop-form].drag { outline: 2px dashed var(--amber); outline-offset: 2p
 
 /* ---- Onglets de « Mon profil pilote » (profile-tabs.js) ---- */
 .ptabs { display: none; }
-.js-tabs .ptabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--rule); margin: 22px 0 18px;
-  position: sticky; top: 64px; z-index: 5; background: var(--paper); scrollbar-width: none; }
-.ptabs a { padding: 10px 14px; border-bottom: 2px solid transparent; color: var(--ink-soft); text-decoration: none; white-space: nowrap; font-weight: 600; }
-.ptabs a.on { color: var(--amber); border-bottom-color: var(--amber); }
+/* Barre en pastilles arrondies, assortie à la carte « Être trouvé » (2026-12-28) :
+   onglet actif rempli, défilement horizontal sur téléphone avec fondu à droite. */
+.js-tabs .ptabs { display: flex; gap: 4px; overflow-x: auto; margin: 0 0 20px; padding: 5px;
+  position: sticky; top: 64px; z-index: 5; scrollbar-width: none;
+  background: var(--paper); background: color-mix(in srgb, var(--paper) 92%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid var(--rule-soft); border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(20,22,31,.03), 0 8px 24px rgba(20,22,31,.05); }
+.js-tabs .ptabs::-webkit-scrollbar { display: none; }
+.ptabs a { flex: 0 0 auto; padding: 9px 16px; border-radius: 11px; color: var(--ink-soft); text-decoration: none;
+  white-space: nowrap; font-weight: 600; font-size: 14.5px; transition: background .15s, color .15s; }
+.ptabs a:hover { background: rgba(var(--amber-rgb), .06); color: var(--ink); }
+.ptabs a:focus-visible { outline: 2px solid var(--amber); outline-offset: 1px; }
+.ptabs a.on { color: var(--amber); background: rgba(var(--amber-rgb), .11);
+  box-shadow: inset 0 0 0 1px rgba(var(--amber-rgb), .18); }
+@media (max-width: 760px) {
+  .js-tabs .ptabs { margin-inline: -4px; border-radius: 14px;
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+            mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  [dir="rtl"] .js-tabs .ptabs { -webkit-mask-image: linear-gradient(270deg, #000 85%, transparent);
+            mask-image: linear-gradient(270deg, #000 85%, transparent); }
+  .js-tabs .ptabs.at-end { -webkit-mask-image: none; mask-image: none; }
+  .ptabs a { padding: 8px 13px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .ptabs a { transition: none; } }
 .ptabs a.dirty::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--signal); vertical-align: middle; }
 .js-tabs .tab-panel[hidden] { display: none; }
 .tab-panel, .tab-panel [id] { scroll-margin-block-start: 130px; }

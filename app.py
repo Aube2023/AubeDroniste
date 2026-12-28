@@ -27,6 +27,7 @@ import bots
 import config
 import content
 import db
+import drone_photos
 import adsb
 import geocode
 import geoip
@@ -713,6 +714,14 @@ _DRONE_CATEGORY_LABELS = dict(DRONE_CATEGORIES)
 _LINK_KIND_LABELS = dict(config.PILOT_LINK_KINDS)
 
 
+def _drone_visuel(d):
+    slug = drone_photos.photo_modele(d)
+    if slug and slug in drone_photos.PHOTOS:
+        return dict(drone_photos.PHOTOS[slug], photo=True,
+                    src=_static_v("img/drones/modeles/" + slug + ".webp"))
+    return {"photo": False, "src": _static_v("img/drones/" + services.drone_illustration(d) + ".webp")}
+
+
 def _drone_label(code: str, lang=None) -> str:
     """Libelle d'une categorie de drone, traduit (cle dronecat.<code>). Les
     gabarits coupent au premier « ( » pour retirer les exemples de modeles."""
@@ -802,8 +811,9 @@ def _inject_helpers():
         "video_max_seconds": videos.MAX_SECONDS,   # duree max d'une video publique (videos.compact)
         "activity_bucket": services.activity_bucket,
         "drone_label": _drone_label,
-        # Image d'illustration d'un appareil sans photo (services.drone_illustration)
-        "drone_illustration": lambda d: _static_v("img/drones/" + services.drone_illustration(d) + ".webp"),
+        # Image d'un appareil sans photo du pilote : vraie photo libre du modèle
+        # (drone_photos.py, avec auteur et licence), sinon illustration 3D de sa famille.
+        "drone_visuel": _drone_visuel,
         "auth_label": _auth_label,
         "mission_groups": __import__("config").MISSION_TYPE_GROUPS,
         "mission_group_label": _mission_group_label,
