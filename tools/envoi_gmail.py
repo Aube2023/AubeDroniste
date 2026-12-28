@@ -10,6 +10,8 @@ relire alors les messages envoyés avant de relancer, pour ne jamais écrire deu
 La boucle est ICI et non dans la page (onglet en arrière-plan = minuteries ralenties, doublons).
 Avant chaque message, le domaine doit avoir un serveur de courrier (MX, via dig) : sinon le message
 est sauté et noté « ecarte » (2026-12-20 : 8 domaines morts tirés d'une vieille liste officielle).
+Toute adresse ou tout domaine de prospection/ne_plus_contacter.json (désabonnements) est refusé
+et noté « ecarte » : ajouter chaque nouvelle demande de désabonnement à ce fichier.
 """
 import json, os, random, subprocess, sys, time, urllib.parse
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -39,11 +41,30 @@ def a_un_mx(courriel):
         return True
     return bool(r.stdout.strip())
 
+def refuses():
+    """Adresses et domaines qui ont demandé à ne plus être contactés (prospection/ne_plus_contacter.json)."""
+    f = os.path.join(os.path.dirname(ICI), "prospection", "ne_plus_contacter.json")
+    adr, dom = set(), set()
+    for m in json.load(open(f, encoding="utf-8")).get("messages", []):
+        c = (m.get("courriel") or "").lower().strip()
+        if "@" in c:
+            adr.add(c); dom.add(c.split("@")[1])
+        if m.get("site"):
+            dom.add(m["site"].lower().removeprefix("www."))
+    return adr, dom
+
 def main():
     f = sys.argv[1]; n = int(sys.argv[2]) if len(sys.argv) > 2 else 999
     d = json.load(open(f)); exp = d["expediteur"]
+    global NON_ADR, NON_DOM
+    NON_ADR, NON_DOM = refuses()
     for m in [x for x in d["messages"] if not x.get("envoye") and not x.get("ecarte")][:n]:
         if m.get("a_verifier"): sys.exit(f"À VÉRIFIER d'abord : {m['courriel']}")
+        c = m["courriel"].lower().strip()
+        if c in NON_ADR or c.split("@")[1] in NON_DOM:
+            m["ecarte"] = "a demandé à ne plus être contacté (prospection/ne_plus_contacter.json)"
+            json.dump(d, open(f, "w"), ensure_ascii=False, indent=1)
+            print("refusé (désabonné)", m["courriel"]); continue
         if not a_un_mx(m["courriel"]):
             m["ecarte"] = "domaine sans serveur de courrier (MX)"; json.dump(d, open(f, "w"), ensure_ascii=False, indent=1)
             print("sauté (pas de MX)", m["courriel"]); continue
