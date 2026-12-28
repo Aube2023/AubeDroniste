@@ -999,10 +999,11 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
     d.addEventListener('mouseleave', function () { setScale(d, false); });
     // Les points du groupe partagent-ils tous ~la meme coordonnee ? (les
     // pilotes situes par leur ville ont des coords identiques -> zoomer ne
-    // les separera jamais : on liste directement les membres.) Seuil ~200 m,
-    // coherent avec l'arrondi a 100 m du serveur.
+    // les separera jamais : on liste directement les membres.) Depuis le
+    // 2026-12-28 ces points sont ecartes (spreadSameSpot) : seuil ~45 m, pour
+    // les seuls reperes encore vraiment superposes.
     var sameSpot = arr.every(function (pt) {
-      return Math.abs(pt.lngLat[0] - center[0]) < 0.002 && Math.abs(pt.lngLat[1] - center[1]) < 0.002;
+      return Math.abs(pt.lngLat[0] - center[0]) < 0.0004 && Math.abs(pt.lngLat[1] - center[1]) < 0.0004;
     });
     // Liste d'un meme endroit (refaite le 2026-12-20) : photo ou initiale,
     // nom, type en couleur, ✓ verifie, ville ; toute la ligne est un lien.
@@ -1042,12 +1043,46 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
         .addTo(map);
     }
     d.addEventListener('click', function () {
+      // Clic sur un groupe (2026-12-28) : on zoome jusqu'a ce que chaque fiche
+      // ait son repere (les membres d'un meme point sont ecartes, cf.
+      // spreadSameSpot) ; la liste ne sert plus qu'au zoom maximal, ou quand
+      // les reperes restent vraiment au meme endroit.
       // Differe : ce meme clic remonte ensuite a la carte, qui ferme toute
       // bulle ouverte ; la liste s'ouvrait et se refermait aussitot.
-      if (sameSpot || map.getZoom() >= 11) setTimeout(showList, 0);
-      else map.flyTo({center: center, zoom: map.getZoom() + 2.2, duration: 500});
+      var z = map.getZoom();
+      if (sameSpot || z >= 16) { setTimeout(showList, 0); return; }
+      var b = new maplibregl.LngLatBounds();
+      arr.forEach(function (pt) { b.extend(pt.lngLat); });
+      var cam = null;
+      try { cam = map.cameraForBounds(b, {padding: 110, maxZoom: 16.5}); } catch (e) {}
+      if (cam && cam.zoom > z + 0.4) map.flyTo({center: cam.center, zoom: cam.zoom, duration: 650});
+      else map.flyTo({center: center, zoom: Math.min(z + 2.2, 16.5), duration: 500});
     });
   }
+  // Membres au MEME point (2026-12-28) : ceux qui n'ont donne que leur ville
+  // sont tous au centre de la ville (3 a Nairobi, collés pour toujours). On
+  // les ecarte en tournesol autour de ce point (~180 a 600 m, ordre stable par
+  // numero de fiche) : en zoomant, chaque fiche a son propre repere. Aucune
+  // adresse exacte n'est inventee ni montree : le point reste dans la ville.
+  function spreadSameSpot(pts) {
+    var spots = {};
+    pts.forEach(function (pt) {
+      var key = pt.lngLat[0].toFixed(3) + ',' + pt.lngLat[1].toFixed(3);
+      (spots[key] = spots[key] || []).push(pt);
+    });
+    Object.keys(spots).forEach(function (key) {
+      var grp = spots[key];
+      if (grp.length < 2) return;
+      grp.sort(function (a, b) { return a.p.id - b.p.id; });
+      var lng0 = grp[0].lngLat[0], lat0 = grp[0].lngLat[1];
+      var mPerDegLat = 111320, mPerDegLng = 111320 * Math.max(0.2, Math.cos(lat0 * Math.PI / 180));
+      grp.forEach(function (pt, i) {
+        var r = 260 * Math.sqrt(i + 0.5), a = i * 2.39996;   // angle d'or
+        pt.lngLat = [lng0 + r * Math.cos(a) / mPerDegLng, lat0 + r * Math.sin(a) / mPerDegLat];
+      });
+    });
+  }
+
   // Regroupement par grille ecran (~54 px), recalcule apres chaque deplacement.
   function renderPilots() {
     // Regroupement par distance a l'ecran (2026-12-12) : un point rejoint le
@@ -1185,8 +1220,9 @@ html[data-theme="dark"] #aube-map .aube-panel-x:hover{background:rgba(255,255,25
           var pt = {p: p, lngLat: [p.lng, p.lat]};
           pilotPts.push(pt);
           pointById[p.id] = pt;
-          allBounds.extend(pt.lngLat);
         });
+        spreadSameSpot(pilotPts);
+        pilotPts.forEach(function (pt) { allBounds.extend(pt.lngLat); });
         missionLayer = window.aubeMissionLayer({
           map: map, el: el, data: data, focus: FOCUS, center: CENTER, allBounds: allBounds,
           labels: L10N, prefix: LANG_PREFIX, pin: pinEl, scale: setScale, head: popHead,

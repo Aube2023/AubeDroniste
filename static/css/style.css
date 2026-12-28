@@ -3079,15 +3079,105 @@ html[lang="bn"] .eyebrow { font-size: 12.5px; }
 .share-btn:hover { border-color: var(--amber); color: var(--amber); }
 
 /* ============ « Être trouvé » : ce qui manque au pilote ============ */
-.visibility-block { margin: 28px 0; padding-top: 18px; border-top: 1px solid var(--rule); }
-.vis-gauge { height: 8px; border-radius: 999px; background: var(--paper-3); margin: 10px 0 16px; overflow: hidden; }
-.vis-gauge span { display: block; height: 100%; background: var(--amber); }
-.vis-list { list-style: none; margin: 0; padding: 0; }
-.vis-list li { padding: 8px 0; border-bottom: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
-.vis-list li a { font-weight: 600; }
-.vis-list li.blocking a { color: var(--signal); }
-.vis-list li .small { flex: 1; min-width: 220px; }
-.vis-more summary { width: fit-content; padding-block: 10px; color: var(--ink-soft); cursor: pointer; font-weight: 600; }
+/* Carte refaite le 2026-12-28 : anneau dégradé, vues de la fiche, UNE prochaine
+   étape mise en avant, puis tous les points en pastilles (cochées si faites). */
+.visibility-block {
+  position: relative; overflow: hidden;
+  margin: 22px 0 26px; padding: 24px 26px 22px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(var(--amber-rgb), .07), transparent 55%),
+    var(--paper);
+  border: 1px solid var(--rule-soft); border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(20,22,31,.03), 0 10px 32px rgba(20,22,31,.06);
+}
+[data-theme="dark"] .visibility-block { background: radial-gradient(120% 90% at 100% 0%, rgba(var(--amber-rgb), .10), transparent 55%), var(--paper-2); border-color: var(--rule); box-shadow: none; }
+.vis-head { display: flex; align-items: center; gap: 14px 20px; flex-wrap: wrap; }
+.vis-head-text { flex: 1 1 220px; min-width: 0; }
+.vis-head-text h2 { margin: 0; font-size: 1.5rem; line-height: 1.15; letter-spacing: -.01em; }
+.vis-head-text p { margin: 5px 0 0; color: var(--ink-dim); font-size: .93rem; }
+.vis-frac { color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.vis-ring { position: relative; flex: none; width: 76px; height: 76px; }
+.vis-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.vis-ring circle { fill: none; stroke-width: 6; }
+.vis-ring-bg { stroke: var(--paper-3); }
+.vis-ring-fg { stroke: url(#vis-grad); stroke-linecap: round; }
+.vis-grad-a { stop-color: var(--amber); }
+.vis-grad-b { stop-color: var(--gold); }
+.is-done .vis-grad-a, .is-done .vis-grad-b { stop-color: var(--teal); }
+.vis-ring-n {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font: 800 1.3rem/1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.02em;
+}
+.vis-ring-n small { font-size: .55em; font-weight: 700; color: var(--ink-dim); margin-inline-start: 1px; }
+.vis-views {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0;
+  padding: 8px 14px; border-radius: 999px; background: var(--paper); border: 1px solid var(--rule-soft);
+  color: var(--ink-soft); font-size: .86rem; line-height: 1.35; max-width: 100%;
+}
+[data-theme="dark"] .vis-views { background: var(--paper-3); }
+.vis-views svg, .vis-done svg, .vis-chip svg { flex: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.vis-views svg { width: 18px; height: 18px; stroke-width: 1.8; color: var(--amber); }
+
+/* La prochaine étape : un seul geste clair */
+.vis-next {
+  display: flex; align-items: center; gap: 14px 22px; flex-wrap: wrap;
+  margin-top: 20px; padding: 18px 20px; border-radius: 16px;
+  text-decoration: none; color: inherit;
+  background: linear-gradient(135deg, rgba(var(--amber-rgb), .10), color-mix(in srgb, var(--gold) 8%, transparent));
+  border: 1px solid rgba(var(--amber-rgb), .22);
+  transition: border-color .15s, box-shadow .15s;
+}
+.vis-next:hover, .vis-next:focus-visible { text-decoration: none; border-color: rgba(var(--amber-rgb), .5); box-shadow: 0 8px 24px rgba(var(--amber-rgb), .14); }
+.vis-next.is-blocking {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--signal) 9%, transparent), color-mix(in srgb, var(--signal) 3%, transparent));
+  border-color: color-mix(in srgb, var(--signal) 28%, transparent);
+}
+.vis-next.is-blocking:hover, .vis-next.is-blocking:focus-visible { border-color: color-mix(in srgb, var(--signal) 55%, transparent); box-shadow: 0 8px 24px color-mix(in srgb, var(--signal) 14%, transparent); }
+.vis-next-body { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.vis-next-title { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font: 700 1.08rem/1.25 var(--display); color: var(--ink); }
+.vis-next-why { color: var(--ink-soft); font-size: .92rem; line-height: 1.45; }
+.vis-next-cta {
+  flex: none; padding: 10px 18px; border-radius: 999px;
+  background: var(--amber); color: var(--cta-fg); font-weight: 700; font-size: .92rem; white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(var(--amber-rgb), .25); transition: transform .15s;
+}
+.vis-next.is-blocking .vis-next-cta { background: var(--signal); box-shadow: 0 4px 12px color-mix(in srgb, var(--signal) 25%, transparent); }
+.vis-next:hover .vis-next-cta { transform: translateX(2px); }
+[dir="rtl"] .vis-next:hover .vis-next-cta { transform: translateX(-2px); }
+.vis-tag {
+  padding: 3px 9px; border-radius: 999px; font: 600 .72rem/1.2 var(--sans);
+  color: var(--signal); background: color-mix(in srgb, var(--signal) 12%, transparent);
+}
+
+/* Tous les points en pastilles : à faire (lien) puis faits (cochés) */
+.vis-chips { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.vis-chip {
+  display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px;
+  font-size: .86rem; line-height: 1.2; text-decoration: none;
+  border: 1px solid var(--rule); background: var(--paper); color: var(--ink-soft); font-weight: 600;
+  transition: border-color .15s, color .15s, background .15s;
+}
+[data-theme="dark"] .vis-chip { background: var(--paper-3); }
+a.vis-chip:hover, a.vis-chip:focus-visible { text-decoration: none; border-color: var(--amber); color: var(--amber); }
+.vis-dot { width: 8px; height: 8px; border-radius: 50%; border: 2px solid currentColor; opacity: .7; box-sizing: border-box; }
+.vis-chip.is-blocking { color: var(--signal); border-color: color-mix(in srgb, var(--signal) 35%, var(--rule)); }
+.vis-chip.is-blocking .vis-dot { background: currentColor; opacity: 1; }
+.vis-chip.is-ok { border-color: transparent; background: color-mix(in srgb, var(--teal) 9%, transparent); color: var(--teal); font-weight: 500; }
+.vis-chip.is-ok svg { width: 14px; height: 14px; stroke-width: 2.6; }
+.vis-done { display: flex; align-items: center; gap: 8px; margin: 16px 0 0; color: var(--teal); font-weight: 600; }
+.vis-done svg { width: 20px; height: 20px; stroke-width: 2.4; }
+@media (max-width: 560px) {
+  .visibility-block { padding: 18px 16px; border-radius: 18px; }
+  .vis-ring { width: 64px; height: 64px; }
+  .vis-head-text h2 { font-size: 1.28rem; }
+  .vis-views { border-radius: 12px; }
+  .vis-next { padding: 16px; }
+  .vis-next-cta { width: 100%; text-align: center; box-sizing: border-box; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vis-next, .vis-next-cta, .vis-chip { transition: none; }
+  .vis-next:hover .vis-next-cta { transform: none; }
+}
 
 /* ---- Tuiles du cockpit : un seul chiffre par tuile, sa légende dessous ---- */
 .cockpit-tile .num-big .unit { font-size: 1.4rem; color: var(--ink-dim); margin-inline-start: 2px; }

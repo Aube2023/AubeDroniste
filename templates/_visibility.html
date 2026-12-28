@@ -1,7 +1,9 @@
 {# Ce qui manque au pilote pour être trouvé. Attend `vis` (services.pilot_visibility).
-   Chaque ligne renvoie à un mécanisme réel du site, pas à un score décoratif :
-   c'est pour ça que le libellé dit ce que le point DÉBLOQUE. #}
-{% set fr = (lang == 'fr') %}
+   Chaque point renvoie à un mécanisme réel du site, pas à un score décoratif :
+   c'est pour ça que le libellé dit ce que le point DÉBLOQUE.
+   Refait le 2026-12-28 : anneau du pourcentage, vues de la fiche, UNE prochaine
+   étape mise en avant (la bloquante d'abord), puis tous les points en pastilles,
+   cochées quand c'est fait. Aucun texte nouveau : tout existe déjà traduit. #}
 {% set LINKS = {
   'location': url_for('pilot_edit') ~ '#position', 'city': url_for('pilot_edit') ~ '#ville',
   'specialties': url_for('pilot_edit') ~ '#specialites', 'available': url_for('pilot_edit') ~ '#disponibilite',
@@ -14,41 +16,56 @@
   'deliverables': url_for('pilot_edit') ~ '#livrables', 'links': url_for('pilot_edit') ~ '#liens',
 } %}
 {% set todo = vis['items'] | rejectattr('ok') | sort(attribute='blocking', reverse=true) | list %}
+{% set done = vis['items'] | selectattr('ok') | list %}
+{% set score = vis['score'] %}
 
-<section class="visibility-block" aria-labelledby="vis-title">
-  <div class="row-between" style="align-items: baseline; gap: 12px; flex-wrap: wrap;">
-    <h2 id="vis-title" style="margin: 0;">{{ t('vis.title') }}</h2>
-    <span class="mono muted small">{{ t('vis.score', n=vis['score']) }}</span>
+<section class="visibility-block{{ ' is-done' if not todo else '' }}" aria-labelledby="vis-title">
+  <div class="vis-head">
+    <div class="vis-ring" role="img" aria-label="{{ t('vis.score', n=score) }}">
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <defs><linearGradient id="vis-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="vis-grad-a"/><stop offset="1" class="vis-grad-b"/></linearGradient></defs>
+        <circle class="vis-ring-bg" cx="32" cy="32" r="27" pathLength="100"/>
+        <circle class="vis-ring-fg" cx="32" cy="32" r="27" pathLength="100" stroke-dasharray="{{ score }} 100"/>
+      </svg>
+      <span class="vis-ring-n" aria-hidden="true">{{ score }}<small>%</small></span>
+    </div>
+    <div class="vis-head-text">
+      <h2 id="vis-title">{{ t('vis.title') }}</h2>
+      <p>{{ t('vis.score', n=score) }} <span class="vis-frac">· {{ done|length }}/{{ vis['items']|length }}</span></p>
+    </div>
+    {% if profile_views is defined and profile_views %}
+    <p class="vis-views">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span>{% if profile_views.d30 %}{{ t('vis.views', n=profile_views.d30, w=profile_views.d7) }}{% else %}{{ t('vis.views_none') }}{% endif %}</span>
+    </p>
+    {% endif %}
   </div>
-  <div class="vis-gauge" role="img" aria-label="{{ t('vis.score', n=vis['score']) }}">
-    <span style="width: {{ vis['score'] }}%;"></span>
-  </div>
-  {% if profile_views is defined and profile_views %}
-  <p class="muted small" style="margin: 10px 0 0;">
-    {% if profile_views.d30 %}👁 {{ t('vis.views', n=profile_views.d30, w=profile_views.d7) }}{% else %}{{ t('vis.views_none') }}{% endif %}
-  </p>
-  {% endif %}
 
   {% if todo %}
-  {% macro steps(items) %}
-  <ul class="vis-list">
-    {% for it in items %}
-    <li class="{{ 'blocking' if it.blocking else '' }}">
-      <a href="{{ LINKS.get(it.key, url_for('pilot_edit')) }}">{{ t('tpl.vis_' ~ it.key ~ '_title') }} →</a>
-      <span class="muted small">{{ t('tpl.vis_' ~ it.key ~ '_why') }}</span>
-      {% if it.blocking %}<span class="tag tag-urgent" title="{{ t('vis.blocking') }}">{{ t('tpl.bloquant') }}</span>{% endif %}
-    </li>
+  {% set nx = todo[0] %}
+  <a class="vis-next{{ ' is-blocking' if nx.blocking else '' }}" href="{{ LINKS.get(nx.key, url_for('pilot_edit')) }}">
+    <span class="vis-next-body">
+      <span class="vis-next-title">
+        {{ t('tpl.vis_' ~ nx.key ~ '_title') }}
+        {% if nx.blocking %}<span class="vis-tag" title="{{ t('vis.blocking') }}">{{ t('tpl.bloquant') }}</span>{% endif %}
+      </span>
+      <span class="vis-next-why">{{ t('tpl.vis_' ~ nx.key ~ '_why') }}</span>
+    </span>
+    <span class="vis-next-cta">{{ t('tpl.completer') }}</span>
+  </a>
+
+  <ul class="vis-chips">
+    {% for it in todo[1:] %}
+    <li><a class="vis-chip{{ ' is-blocking' if it.blocking else '' }}" href="{{ LINKS.get(it.key, url_for('pilot_edit')) }}" title="{{ t('tpl.vis_' ~ it.key ~ '_why') }}"><span class="vis-dot" aria-hidden="true"></span>{{ t('tpl.vis_' ~ it.key ~ '_title') }}</a></li>
+    {% endfor %}
+    {% for it in done %}
+    <li><span class="vis-chip is-ok"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{{ t('tpl.vis_' ~ it.key ~ '_title') }}</span></li>
     {% endfor %}
   </ul>
-  {% endmacro %}
-  {{ steps(todo[:3]) }}
-  {% if todo|length > 3 %}
-  <details class="vis-more">
-    <summary>{{ t('common.see_all') }} ({{ todo|length }})</summary>
-    {{ steps(todo[3:]) }}
-  </details>
-  {% endif %}
   {% else %}
-  <p class="muted">{{ t('vis.done') }}</p>
+  <p class="vis-done">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    {{ t('vis.done') }}
+  </p>
   {% endif %}
 </section>
