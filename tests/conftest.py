@@ -48,6 +48,10 @@ os.environ.setdefault("AUBE_ALLOW_LOCAL_ACCOUNTS", "1")
 # restent d'origine ; tests/test_autotranslate.py rallume la traduction.
 os.environ.setdefault("AUBEPILOT_AUTO_TRANSLATE", "0")
 
+# Aucun Chrome lance pendant les tests : l'apercu du site web d'un membre reste
+# en attente ; tests/test_site_preview.py remplace la capture.
+os.environ["AUBEPILOT_CHROME"] = ""
+
 # DB de test partagee dans un meme process : compteur global garantissant
 # l'unicite des usernames/emails crees (sinon UNIQUE users.email).
 _uid_seq = itertools.count(1)

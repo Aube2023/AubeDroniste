@@ -165,6 +165,11 @@ AUBE_INTERNAL_SECRET = os.environ.get("AUBE_INTERNAL_SECRET", "")
 AUBECREW_URL = os.environ.get("AUBECREW_URL", "https://crew.aubeetoilee.com")
 # Le Hangar (hangar.py) : fermé partout tant que Nicolas ne l'a pas ouvert.
 HANGAR_ENABLED = os.environ.get("AUBEPILOT_HANGAR", "0").strip().lower() in ("1", "true", "yes", "on")
+# Aperçu du site web sur la fiche (site_preview.py) : Chrome sans fenêtre qui fait
+# l'image. Sur le Mac de développement, celui des Applications ; ailleurs, rien tant
+# qu'AUBEPILOT_CHROME ne le dit pas (l'aperçu attend alors scripts/apercus_sites.py).
+_MAC_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+SITE_PREVIEW_CHROME = os.environ.get("AUBEPILOT_CHROME", _MAC_CHROME if os.path.exists(_MAC_CHROME) else "").strip()
 AUBEAPP_URL = os.environ.get("AUBEAPP_URL", "https://app.aubeetoilee.com")
 AUBESITE_URL = os.environ.get("AUBESITE_URL", "https://site.aubeetoilee.com")
 AUBEDESIGN_URL = os.environ.get("AUBEDESIGN_URL", "https://design.aubeetoilee.com")

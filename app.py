@@ -41,6 +41,7 @@ import payments
 import security
 import seo
 import services
+import site_preview
 import taxes
 import thumbs
 import presets
@@ -2206,9 +2207,15 @@ def pilot_detail(user_id):
         services.list_pilot_packages(user_id, only_active=True),
         ("title", "description", "deliverables", *forfaits.TRANSLATED), _page_lang, profile.get("lang"))
     _service_cards(packages, profile)
+    # Aperçu de son site web : même règle que le lien (toujours pour une
+    # organisation, après une mission payée pour un pilote individuel).
+    site = site_preview.for_profile(profile, reveal or profile.get("kind") in config.ORG_KINDS)
+    if site:
+        g.frame_src = site["frame_src"]
     return render_template(
         "pilot_detail.html",
         pilot=profile,
+        site=site,
         hangar_open=config.HANGAR_ENABLED and hangar.get(user_id)["is_public"],
         pilot_unpayable=_pilot_unpayable(user_id),
         reviews=services.reviews_for(user_id),
@@ -2237,6 +2244,16 @@ def pilot_detail(user_id):
         is_following=feed.is_following(viewer_id, user_id),
         seo=page_seo,
     )
+
+
+@app.route("/espace/pilote/apercu-site", methods=["POST"])
+@auth.login_required
+@security.rate_limit(per_minute=3, per_hour=10)
+def site_preview_refresh():
+    """Le membre redemande l'image de son site (il vient de le refaire, par exemple)."""
+    if site_preview.sync(g.user["id"], force=True):
+        flash(i18n.t("site.preparing", getattr(g, "lang", i18n.DEFAULT)), "success")
+    return redirect(url_for("pilot_detail", user_id=g.user["id"]) + "#site")
 
 
 def _service_images(profile):
@@ -2940,6 +2957,7 @@ def register():
                     school_programs=(request.form.get("school_programs") or "").strip()[:2000] or None,
                 )
             if role in ("pilot", "both"):
+                site_preview.sync(user_id)
                 _ping_index([f"/pilotes/{user_id}", "/pilotes"])
         except auth.AubeMailRequiredError:
             flash(i18n.t("fl.aubemail_account_missing", getattr(g, "lang", i18n.DEFAULT)), "error")
@@ -3449,6 +3467,7 @@ def pilot_edit():
             services.set_pilot_deliverables(user["id"], request.form.getlist("deliverables"))
             services.set_pilot_links(user["id"], zip(request.form.getlist("link_kind"),
                                                      request.form.getlist("link_url")))
+        site_preview.sync(user["id"])
         flash(i18n.t("fl.pilot_profile_saved", getattr(g, "lang", i18n.DEFAULT)), "success")
         _ping_index([f"/pilotes/{user['id']}", "/pilotes"])
         return redirect(url_for("pilot_edit"))
@@ -4448,7 +4467,7 @@ _MEDIA_BLOCKED_EXT = {"svg", "svgz", "html", "htm", "xhtml", "xml", "js", "mjs"}
 # d'un pilote a n'importe quel visiteur (contournement total du controle).
 _MEDIA_PUBLIC_RE = re.compile(
     r"^(?:avatar_[^/]+|cover_u\d+_[^/]+|u\d+_drone_[^/]+|portfolio_u\d+/[^/]+|partner_\d+_[^/]+"
-    r"|orglogo_u\d+_[^/]+|feed_u\d+/[^/]+)$"   # orglogo : logo d'entreprise des offres d'emploi (job_posts.py)
+    r"|orglogo_u\d+_[^/]+|site_u\d+_[0-9a-f]{16}\.webp|feed_u\d+/[^/]+)$"   # site : apercu du site web ; orglogo : logo d'entreprise des offres d'emploi (job_posts.py)
 )
 
 

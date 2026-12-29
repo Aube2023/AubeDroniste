@@ -175,6 +175,7 @@
 
 <nav class="profile-sections" aria-label="{{ t('tpl.profil') }}">
   <a href="#presentation">{{ t('tpl.presentation') }}</a>
+  {% if site and (site.image or is_owner) %}<a href="#site">{{ t('linkkind.website') }}</a>{% endif %}
   {% if portfolio %}<a href="#portfolio">{{ t('tpl.portfolio') }}</a>{% endif %}
   {% if show_packages %}<a href="#forfaits">{% if is_school %}{{ t('tpl.formations') }}{% else %}{{ t('tpl.forfaits_proposes') }}{% endif %}</a>{% endif %}
   {% if show_fleet and pilot.drones %}<a href="#flotte">{{ t('tpl.aeronefs_declares') }}</a>{% endif %}
@@ -189,6 +190,8 @@
   {{ autotr_note(pilot.bio_tr) }}
 </div>
 {% endif %}
+
+{% include "_site_card.html" %}
 
 {% set show_certs = not is_school and not is_shop and (not is_company or pilot.certifications) %}
 <div{% if not pilot.bio %} id="presentation"{% endif %} class="{% if show_certs %}grid-2{% endif %}">
@@ -570,6 +573,7 @@
 {% set share_hint = t('share.own_hint') if (current_user and current_user.id == pilot.id) else t('share.pilot_hint') %}
 {% include "_share.html" %}
 
+{% if site and site.frame_src %}<script src="{{ url_for('static', filename='js/site-preview.js') }}" defer></script>{% endif %}
 {% if view_token %}<span hidden data-view-beacon data-url="{{ url_for('pilot_view_beacon', user_id=pilot.id) }}" data-token="{{ view_token }}"></span>
 <script src="{{ url_for('static', filename='js/view-beacon.js') }}" defer></script>{% endif %}
 {% endblock %}

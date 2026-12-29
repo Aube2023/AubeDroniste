@@ -184,7 +184,9 @@ def apply_security_headers(resp):
         "img-src 'self' data: blob: https:; "
         "worker-src 'self' blob:; "
         "child-src 'self' blob:; "
-        "frame-src 'self' https://js.stripe.com https://hooks.stripe.com; "
+        # g.frame_src : le site du membre, sur sa fiche seulement (site_preview.py).
+        "frame-src " + " ".join(["'self'", "https://js.stripe.com", "https://hooks.stripe.com",
+                                 *getattr(g, "frame_src", ())]) + "; "
         "connect-src 'self' https://api.stripe.com "
         + ("https://tilecache.rainviewer.com " if _meteo_enabled() else "")
         + _beacon_ws_src() +

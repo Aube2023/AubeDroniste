@@ -803,6 +803,21 @@ CREATE TABLE IF NOT EXISTS stripe_commissions (
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+-- Aperçu du site web d'un membre sur sa fiche (site_preview.py).
+CREATE TABLE IF NOT EXISTS site_previews (
+    pilot_user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    url           TEXT NOT NULL,                    -- adresse donnee par le membre
+    final_url     TEXT,                             -- apres redirections
+    title         TEXT,
+    description   TEXT,
+    image_name    TEXT,                             -- site_u<id>_<hasard>.webp dans UPLOAD_DIR
+    can_embed     INTEGER NOT NULL DEFAULT 0,       -- le site accepte d'etre affiche dans la fiche
+    status        TEXT NOT NULL DEFAULT 'pending',  -- pending | ok | error
+    error         TEXT,
+    captured_at   TEXT,
+    updated_at    TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
 -- Le Hangar (hangar.py) : décor 3D choisi par le pilote, et ses projets.
 CREATE TABLE IF NOT EXISTS hangars (
     user_id    INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,

@@ -1,0 +1,46 @@
+{# Aperçu du site web du membre (site_preview.py). Image prise à l'avance, servie
+   par nous ; le site lui-même n'est chargé qu'au clic (static/js/site-preview.js).
+   Un visiteur ne voit rien tant que l'image n'est pas faite ; le membre, lui,
+   voit où elle en est. #}
+{% if site and (site.image or is_owner) %}
+<section class="card site-card{% if site.image %} has-image{% endif %}" id="site">
+  <div class="site-head">
+  <span class="eyebrow">{{ t('linkkind.website') }}</span>
+  <h2 class="card-title" dir="auto">{{ site.title or site.host }}</h2>
+  {% if site.description %}<p class="site-desc" dir="auto">{{ site.description }}</p>{% endif %}
+  </div>
+  {% if site.image %}
+  <a class="site-window" href="{{ site.link }}" target="_blank" rel="noopener noreferrer"{% if site.frame_src %} data-site-open{% endif %}
+     aria-label="{% if site.frame_src %}{{ t('site.browse') }}{% else %}{{ t('tpl.visiter_le_site') }}{% endif %} : {{ site.host }}">
+    <span class="site-bar" aria-hidden="true"><i></i><i></i><i></i><span class="site-addr" dir="ltr">{{ site.host }}</span></span>
+    <img src="{{ thumb(site.image, 1280) }}" srcset="{{ thumb(site.image, 640) }} 640w, {{ thumb(site.image, 1280) }} 1280w, {{ thumb(site.image, 1920) }} 1920w"
+         sizes="(max-width: 899px) 92vw, 700px" width="1280" height="800" loading="lazy" decoding="async"
+         alt="{{ t('site.alt', host=site.host) }}">
+  </a>
+  {% else %}
+  <p class="muted">{% if site.status == 'error' %}{{ t('site.failed') }}{% else %}{{ t('site.preparing') }}{% endif %}</p>
+  {% endif %}
+  <div class="site-actions">
+  <div class="actions-row">
+    {% if site.image and site.frame_src %}<button type="button" class="cta" data-site-open hidden>{{ t('site.browse') }}</button>{% endif %}
+    <a class="{{ 'ghost' if site.image and site.frame_src else 'cta' }}" href="{{ site.link }}" target="_blank" rel="noopener noreferrer">{{ t('tpl.visiter_le_site') }} ↗</a>
+    {% if is_owner %}
+    <form method="post" action="{{ url_for('site_preview_refresh') }}" class="inline">
+      {{ csrf_input() }}<button type="submit" class="ghost">{{ t('site.refresh') }}</button>
+    </form>
+    {% endif %}
+  </div>
+  {% if is_owner and not is_org %}<p class="muted small" style="margin: 10px 0 0;">{{ t('tpl.lien_revele_apres_paiement_d_une') }}</p>{% endif %}
+  </div>
+</section>
+{% if site.image and site.frame_src %}
+<dialog class="site-dialog" id="site-dialog" aria-label="{{ site.host }}" data-src="{{ site.link }}">
+  <div class="site-dialog-bar">
+    <span class="site-addr" dir="ltr">{{ site.host }}</span>
+    <a class="ghost" href="{{ site.link }}" target="_blank" rel="noopener noreferrer" aria-label="{{ t('tpl.visiter_le_site') }} ↗" title="{{ t('tpl.visiter_le_site') }}">↗</a>
+    <button type="button" class="cta" data-site-close>{{ t('map.close') }}</button>
+  </div>
+  <div class="site-stage"><span class="site-wait" aria-hidden="true"></span></div>
+</dialog>
+{% endif %}
+{% endif %}

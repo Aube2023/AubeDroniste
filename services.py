@@ -6013,6 +6013,7 @@ def export_user_data(user_id: int) -> dict:
         "drones": rows("SELECT * FROM pilot_drones WHERE pilot_user_id=?", (user_id,)),
         "hangar": rows("SELECT * FROM hangars WHERE user_id=?", (user_id,)),
         "hangar_projects": rows("SELECT * FROM hangar_items WHERE user_id=?", (user_id,)),
+        "website_preview": rows("SELECT * FROM site_previews WHERE pilot_user_id=?", (user_id,)),
         "packages": rows("SELECT * FROM pilot_packages WHERE pilot_user_id=?", (user_id,)),
         "portfolio": rows("SELECT id, title, description, kind, original_filename, size_bytes, "
                           "created_at FROM pilot_portfolio_items WHERE pilot_user_id=?", (user_id,)),
@@ -6077,7 +6078,7 @@ def delete_account(user_id: int) -> dict:
         db.execute("UPDATE bids SET status='withdrawn' WHERE pilot_user_id=? AND status='pending'",
                    (user_id,), commit=False)
         for table in ("pilot_certifications", "pilot_drones", "pilot_specialties",
-                      "pilot_territories", "pilot_packages", "pilot_portfolio_items"):
+                      "pilot_territories", "pilot_packages", "pilot_portfolio_items", "site_previews"):
             db.execute(f"DELETE FROM {table} WHERE pilot_user_id=?", (user_id,), commit=False)
         for table in ("hangar_items", "hangars"):
             db.execute(f"DELETE FROM {table} WHERE user_id=?", (user_id,), commit=False)
@@ -6120,14 +6121,15 @@ def delete_account(user_id: int) -> dict:
 
 def _remove_user_uploads(user_id: int) -> int:
     """Efface du disque tous les fichiers nommes d'apres l'utilisateur
-    (`u<id>_*`, `avatar_u<id>_*`, `cover_u<id>_*`, `orglogo_u<id>_*`, dossiers `portfolio_u<id>/`,
+    (`u<id>_*`, `avatar_u<id>_*`, `cover_u<id>_*`, `orglogo_u<id>_*`, `site_u<id>_*`, dossiers `portfolio_u<id>/`,
     `feed_u<id>/` et `msg_u<id>/`).
     Retourne le nombre de fichiers retires ; ne leve jamais (la suppression du
     compte est deja engagee en base)."""
     import shutil
     from config import UPLOAD_DIR
     removed = 0
-    prefixes = (f"u{user_id}_", f"avatar_u{user_id}_", f"cover_u{user_id}_", f"orglogo_u{user_id}_")
+    prefixes = (f"u{user_id}_", f"avatar_u{user_id}_", f"cover_u{user_id}_", f"orglogo_u{user_id}_",
+                f"site_u{user_id}_")   # site_ : apercu du site web (site_preview.py)
     try:
         for name in os.listdir(UPLOAD_DIR):
             full = os.path.join(UPLOAD_DIR, name)

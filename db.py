@@ -619,6 +619,13 @@ from forfaits import COLUMNS as _FORFAIT_COLUMNS  # noqa: E402
 _ADD_COLUMNS.extend(_FORFAIT_COLUMNS)
 
 
+def _site_preview_tables() -> list:
+    """Aperçu du site web des membres (2026-12-29) : le DDL vit dans site_preview.py,
+    qui importe db ; on le lit donc au moment de migrer."""
+    from site_preview import TABLES
+    return TABLES
+
+
 def _reclass_unconfirmed_visits(c) -> None:
     """Une seule fois (2026-12-24) : jusque-la « human » voulait dire « en-tetes
     credibles », sans preuve d'affichage. Ces lignes deviennent « unsure », et
@@ -664,7 +671,7 @@ def run_migrations():
                 if "duplicate column" not in str(exc).lower():
                     raise
                 log.info("migration: %s.%s deja presente (course)", table, column)
-        for stmt in _ADD_TABLES:
+        for stmt in _ADD_TABLES + _site_preview_tables():
             c.execute(stmt)
         if not _table_exists(c, "users"):
             # Schema pas encore la (course d'initialisation) : index et
