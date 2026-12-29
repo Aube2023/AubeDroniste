@@ -25,7 +25,7 @@ from urllib.parse import urlsplit
 
 VIEW_W, VIEW_H, SCALE = 1280, 800, 1.5
 LOAD_TIMEOUT_S = 25      # chargement de la page
-SETTLE_S = 2.5           # polices, images et animations d'entrée après « load »
+SETTLE_S = 6             # polices, images, animations d'entrée et écrans de chargement après « load »
 TOTAL_TIMEOUT_S = 60     # au-delà, Chrome est arrêté
 
 # Page de blocage d'un pare-feu : l'image n'aurait rien à voir avec le site.
