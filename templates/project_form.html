@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+{# Publier ou modifier un projet. Les fichiers s'ajoutent ensuite par versions. #}
+<article class="proj-page proj-narrow">
+  <h1>{{ t('proj.edit') if project else t('proj.new') }}</h1>
+  <p class="muted">{{ t('proj.rule') }}</p>
+  <form method="post" enctype="multipart/form-data" class="auth-form proj-form">
+    {{ csrf_input() }}
+    <label>{{ t('proj.f_title') }}
+      <input name="title" value="{{ form.title or '' }}" required minlength="{{ limits.TITLE_MIN }}" maxlength="{{ limits.TITLE_MAX }}"></label>
+    <label>{{ t('proj.f_summary') }}
+      <input name="summary" value="{{ form.summary or '' }}" maxlength="{{ limits.SUMMARY_MAX }}"></label>
+    <div class="grid-2">
+      <label>{{ t('tpl.categorie') }}
+        <select name="category">{% for c in categories %}<option value="{{ c }}"{% if c == form.category %} selected{% endif %}>{{ proj_cat(c) }}</option>{% endfor %}</select></label>
+      <label>{{ t('proj.f_licence') }}
+        <select name="licence">{% for code, l in licences.items() %}<option value="{{ code }}"{% if code == form.licence %} selected{% endif %}>{{ l[0] or t('proj.lic_reserved') }}</option>{% endfor %}</select>
+        <span class="muted small">{{ t('proj.f_licence_hint') }}</span></label>
+    </div>
+    <label>{{ t('tpl.presentation') }}
+      <textarea name="readme" rows="10" maxlength="{{ limits.README_MAX }}">{{ form.readme or '' }}</textarea>
+      <span class="muted small">{{ t('proj.f_readme_hint') }}</span></label>
+    <label>{{ t('proj.f_cover') }}
+      <input type="file" name="cover" accept="image/*"></label>
+    {% if not project %}
+    <label>{{ t('proj.f_files') }}
+      <input type="file" name="files" multiple>
+      <span class="muted small">{{ t('proj.f_files_hint', n=limits.MAX_FILES, mb=limits.MAX_FILE_MB) }}</span></label>
+    <label>{{ t('proj.f_version') }}
+      <input name="version" value="{{ form.version or '1.0' }}" maxlength="{{ limits.VERSION_MAX }}"></label>
+    {% endif %}
+    <label class="check"><input type="checkbox" name="is_public" value="1"{% if form.is_public %} checked{% endif %}> <span>{{ t('proj.f_public') }}</span></label>
+    <div class="proj-actions">
+      <button class="cta">{{ t('common.save') }}</button>
+      <a class="ghost" href="{{ url_for('project_detail', pid=project.id) if project else url_for('projects_list') }}">{{ t('common.cancel') }}</a>
+    </div>
+  </form>
+  {% if project %}
+  <details class="proj-del"><summary>{{ t('proj.delete') }}</summary>
+    <form method="post" action="{{ url_for('project_delete', pid=project.id) }}">{{ csrf_input() }}<button class="ghost danger">{{ t('common.delete') }}</button></form></details>
+  {% endif %}
+</article>
+{% endblock %}

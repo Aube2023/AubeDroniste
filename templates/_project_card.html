@@ -1,0 +1,19 @@
+{# Un projet partagé dans une liste. `p` vient de projects.explore() ou of_user(). #}
+<article class="proj-card">
+  <a class="proj-cover{{ '' if p.cover else ' plain' }}" href="{{ url_for('project_detail', pid=p.id) }}" tabindex="-1" aria-hidden="true">
+    {% if p.cover %}<img src="{{ thumb(p.cover, 640) }}" alt="" width="640" height="360" loading="lazy" decoding="async">
+    {% else %}<span>{{ p.title|trim|first|upper }}</span>{% endif %}
+  </a>
+  <div class="proj-body">
+    <h3><a href="{{ url_for('project_detail', pid=p.id) }}" dir="auto">{{ p.title }}</a></h3>
+    {% if p.summary %}<p class="proj-sum" dir="auto">{{ p.summary }}</p>{% endif %}
+    <p class="opp-tags">
+      {% if not p.is_public or p.status != 'ok' %}<span class="opp-tag opp-tag-own">{{ t('proj.draft') }}</span>{% endif %}
+      <span class="opp-tag">{{ proj_cat(p.category) }}</span>
+      <span class="opp-tag">{{ licences[p.licence][0] or t('proj.lic_reserved') }}</span>
+    </p>
+    <p class="proj-foot"><span dir="auto">{{ p.owner_name or p.owner_username }}</span>
+      <span class="proj-count">★ {{ p.stars }}</span>
+      <time datetime="{{ p.updated_at[:10] }}" data-rel>{{ p.updated_at[:10] }}</time></p>
+  </div>
+</article>

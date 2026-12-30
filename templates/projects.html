@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+{# Projets de drones partagés : recherche, catégories, puis les logiciels libres de référence. #}
+<div class="search-head centered">
+  <span class="eyebrow">{{ t('proj.nav') }}</span>
+  <h1>{{ t('proj.h1') }}</h1>
+  <p class="lead muted">{{ t('proj.lead') }}</p>
+  <p class="proj-actions"><a class="cta" href="{{ url_for('project_new') }}">{{ t('proj.new') }}</a>
+    {% if current_user %}<a class="ghost" href="{{ url_for('my_projects') }}">{{ t('proj.mine') }}</a>{% endif %}</p>
+</div>
+
+<form method="get" class="search-form centered wide" action="{{ url_for('projects_list') }}">
+  <div class="search-bar">
+    <label class="search-field grow">
+      <span>{{ t('opp.filter_q') }}</span>
+      <input name="q" value="{{ q }}" maxlength="80">
+    </label>
+    <label class="search-field">
+      <span>{{ t('tpl.categorie') }}</span>
+      <select name="cat" data-action="submit-on-change-select">
+        <option value="">{{ t('proj.all') }}</option>
+        {% for c in categories %}<option value="{{ c }}"{% if c == category %} selected{% endif %}>{{ proj_cat(c) }}</option>{% endfor %}
+      </select>
+    </label>
+    {% if sort == 'recent' %}<input type="hidden" name="tri" value="recent">{% endif %}
+    <button type="submit" class="cta search-submit">{{ t('opp.filter_btn') }}</button>
+  </div>
+</form>
+
+<section id="resultats" class="proj-list">
+  {% if items %}
+  <nav class="dir-tabs" aria-label="{{ t('proj.nav') }}">
+    <a href="{{ url_for('projects_list', q=q or none, cat=category or none) }}" class="{{ 'on' if sort == 'stars' else '' }}">{{ t('proj.sort_stars') }}</a>
+    <a href="{{ url_for('projects_list', q=q or none, cat=category or none, tri='recent') }}" class="{{ 'on' if sort == 'recent' else '' }}">{{ t('proj.sort_recent') }}</a>
+  </nav>
+  <div class="proj-grid">{% for p in items %}{% include "_project_card.html" %}{% endfor %}</div>
+  {% include "_pager.html" %}
+  {% else %}
+  <div class="empty-state"><strong>{{ t('proj.empty') }}</strong></div>
+  {% endif %}
+</section>
+
+{% if refs and refs['items'] %}
+<section class="proj-list" aria-labelledby="references">
+  <h2 id="references">{{ t('proj.refs_h') }}</h2>
+  <p class="muted">{{ t('proj.refs_lead', date=refs.date) }}</p>
+  <div class="proj-refs">
+    {% for r in refs['items'] %}
+    <a class="proj-ref" href="{{ r.url }}" target="_blank" rel="noopener">
+      <strong dir="ltr">{{ r.name }}</strong>
+      <span dir="ltr" lang="en">{{ r.description }}</span>
+      <small dir="ltr">★ {{ '{:,}'.format(r.stars).replace(',', '\u202f') }}{% if r.licence %} · {{ r.licence }}{% endif %}</small>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -100,6 +100,15 @@ VERSION_DATE = "2026-12-29"
 
 _UPDATES = [
     ("2026-12", {"fr": "Décembre 2026", "en": "December 2026", "es": "Diciembre de 2026"}, [
+        {"fr": "Projets de drones partagés : publiez un châssis, une station sol, des réglages ou du code avec vos fichiers. "
+               "Chaque version reste, les changements se lisent ligne par ligne et les modèles STL se voient en 3D. Les "
+               "autres mettent une étoile, posent une question ou repartent d'une copie si votre licence le permet.",
+         "en": "Shared drone projects: publish an airframe, a ground station, settings or code with your files. Every "
+               "version stays, changes read line by line and STL models open in 3D. Others can star a project, ask a "
+               "question or start from a copy when your licence allows it.",
+         "es": "Proyectos de drones compartidos: publique un chasis, una estación de tierra, ajustes o código con sus "
+               "archivos. Cada versión se conserva, los cambios se leen línea por línea y los modelos STL se ven en 3D. "
+               "Los demás pueden dar una estrella, hacer una pregunta o partir de una copia si su licencia lo permite."},
         {"fr": "Recruter un pilote est gratuit : l'employeur publie son offre, invite des pilotes de son pays et reçoit "
                "les candidatures dans sa messagerie, avec la fiche de chacun. Le pilote postule en un geste. La liste "
                "des emplois et des appels d'offres est refaite : votre pays d'abord, salaire et date en évidence.",

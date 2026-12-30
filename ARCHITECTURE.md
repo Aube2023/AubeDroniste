@@ -427,6 +427,27 @@ compteur mis à jour) → `transferred`. Si le pilote n'a pas encore de compte
 au moment du paiement, la contribution reste `paid` et
 `transfer_pending_contributions()` la verse plus tard (à appeler du cron).
 
+## Projets de drones partagés (`/projets`, 2026-12-29)
+
+`projects.py` (métier et fichiers), `projects_web.py` (pages, branchées par
+`register()` avant les routes par langue), `static/js/projets.js` (vue STL),
+essais `tests/test_projets.py`. Tables `projects`, `project_versions`,
+`project_files`, `project_stars`, `project_comments`.
+
+- **Fichiers** dans `DATA_DIR/projects/<ab>/<sha256>`, une seule fois quel que
+  soit le nombre de versions ou de copies ; `_sweep` efface celui dont plus
+  aucune ligne ne se sert. Jamais servis par `/media` : `project_file` les
+  envoie en téléchargement (`nosniff`), sauf les images, refaites par Pillow.
+- **Limites** : 30 fichiers, 10 Mo chacun, 100 Mo par compte, 5 Go pour tout
+  le site (`STORE_GB`). Types en liste blanche, programmes refusés jusque dans
+  les ZIP (noms lus, archive jamais ouverte sur le serveur).
+- **Brouillon** : 404 pour tout autre que l'auteur et l'administrateur, fichiers
+  compris. `status='hidden'` : retiré par l'équipe (bouton au bas de la fiche).
+- **Copie** : seulement si la licence le permet (`LICENCES`, troisième valeur),
+  en brouillon, avec le lien vers l'original.
+- **Logiciels de référence** : `refresh_references()` lit GitHub chaque nuit avec
+  la collecte des offres ; seulement des liens, aucun fichier repris.
+
 ## Offres d'emploi déposées par les entreprises
 
 Les entreprises et les écoles publient gratuitement leurs postes, avec leur

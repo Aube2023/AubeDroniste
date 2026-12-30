@@ -4943,7 +4943,7 @@ _BANNED_RX = [re.compile(p, re.IGNORECASE) for p in MESSAGE_BANNED_PATTERNS]
 # ---------------------------------------------------------------------------
 
 REPORT_REASONS = ("spam", "scam", "harassment", "inappropriate", "fake", "other")
-REPORT_TARGETS = ("user", "mission", "thread", "job", "post", "comment")   # job : offre d'emploi déposée (job_posts.py)
+REPORT_TARGETS = ("user", "mission", "thread", "job", "post", "comment", "project")   # job : offre d'emploi déposée (job_posts.py)
 
 
 def block_user(blocker_id: int, blocked_id: int) -> bool:
@@ -6013,6 +6013,12 @@ def export_user_data(user_id: int) -> dict:
             (user_id,)),
         "drones": rows("SELECT * FROM pilot_drones WHERE pilot_user_id=?", (user_id,)),
         "hangar": rows("SELECT * FROM hangars WHERE user_id=?", (user_id,)),
+        "shared_projects": rows("SELECT id, title, summary, category, readme, licence, is_public, created_at, updated_at "
+                                "FROM projects WHERE owner_id=?", (user_id,)),
+        "shared_project_files": rows("SELECT p.id AS project_id, v.name AS version, f.name, f.size FROM project_files f "
+                                     "JOIN project_versions v ON v.id=f.version_id JOIN projects p ON p.id=v.project_id "
+                                     "WHERE p.owner_id=?", (user_id,)),
+        "project_comments": rows("SELECT project_id, body, created_at FROM project_comments WHERE user_id=?", (user_id,)),
         "hangar_projects": rows("SELECT * FROM hangar_items WHERE user_id=?", (user_id,)),
         "website_preview": rows("SELECT * FROM site_previews WHERE pilot_user_id=?", (user_id,)),
         "packages": rows("SELECT * FROM pilot_packages WHERE pilot_user_id=?", (user_id,)),
@@ -6103,6 +6109,8 @@ def delete_account(user_id: int) -> dict:
                    "VALUES (?, 'account_deleted', ?, '{}')", (user_id, f"user:{user_id}"),
                    commit=False)
     autotranslate.prune()   # titres de ses realisations traduits
+    import projects
+    projects.delete_for_user(user_id)
     try:
         import auth
         auth.remove_local_password(user["username"])
@@ -6135,7 +6143,7 @@ def _remove_user_uploads(user_id: int) -> int:
     from config import UPLOAD_DIR
     removed = 0
     prefixes = (f"u{user_id}_", f"avatar_u{user_id}_", f"cover_u{user_id}_", f"orglogo_u{user_id}_",
-                f"site_u{user_id}_")   # site_ : apercu du site web (site_preview.py)
+                f"site_u{user_id}_", f"projet_u{user_id}_")   # site_ : apercu du site web (site_preview.py)
     try:
         for name in os.listdir(UPLOAD_DIR):
             full = os.path.join(UPLOAD_DIR, name)

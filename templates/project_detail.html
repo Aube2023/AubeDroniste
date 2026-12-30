@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block content %}
+{# Un projet partagé : présentation, fichiers, versions, questions (projects.py). #}
+{% set last = versions[0] if versions else none %}
+{% set stl = (last.files|selectattr('view', 'equalto', 'stl')|list) if last else [] %}
+<article class="proj-page">
+  <header class="proj-head">
+    <div>
+      <p class="eyebrow"><a href="{{ url_for('projects_list') }}">{{ t('proj.nav') }}</a> · <a href="{{ url_for('projects_list', cat=p.category) }}">{{ proj_cat(p.category) }}</a></p>
+      <h1 dir="auto">{{ p.title }}</h1>
+      {% if p.summary %}<p class="lead muted" dir="auto">{{ p.summary }}</p>{% endif %}
+      {% if not p.is_public or p.status != 'ok' %}<p><span class="opp-tag opp-tag-own">{{ t('proj.draft') }}</span></p>{% endif %}
+    </div>
+    <div class="proj-actions">
+      {% if is_owner %}
+      <a class="cta" href="{{ url_for('project_version', pid=p.id) }}">{{ t('proj.new_version') }}</a>
+      <a class="ghost" href="{{ url_for('project_edit', pid=p.id) }}">{{ t('proj.edit') }}</a>
+      {% endif %}
+      {% if p.is_public and p.status == 'ok' %}
+      <form method="post" action="{{ url_for('project_star', pid=p.id) }}">{{ csrf_input() }}
+        <button class="ghost proj-star{{ ' on' if starred else '' }}">★ {{ t('proj.unstar') if starred else t('proj.star') }} <b>{{ p.stars }}</b></button></form>
+      {% endif %}
+      {% if can_copy %}
+      <form method="post" action="{{ url_for('project_copy', pid=p.id) }}">{{ csrf_input() }}
+        <button class="ghost">{{ t('proj.copy') }}</button></form>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="proj-cols">
+    <div class="proj-main">
+      {% if stl %}
+      <div class="proj-3d" data-stl-stage hidden><canvas aria-label="{{ t('proj.view3d') }}" role="img"></canvas><span data-stl-name dir="ltr"></span></div>
+      {% endif %}
+      {% if p.cover %}<img class="proj-photo" src="{{ thumb(p.cover, 1280) }}" alt="{{ p.title }}" loading="lazy" decoding="async">{% endif %}
+      {% if readme %}<section class="card proj-readme" dir="auto">{{ readme|safe }}</section>{% endif %}
+
+      {% if last %}
+      <section class="card" id="fichiers">
+        <div class="row-between proj-files-head">
+          <h2 class="card-title">{{ t('proj.f_files') }} <small dir="auto">{{ last.name }}</small></h2>
+          {% if last.files %}<a class="ghost" href="{{ url_for('project_zip', pid=p.id, number=last.number) }}" rel="nofollow">{{ t('proj.zip') }}</a>{% endif %}
+        </div>
+        <ul class="proj-files">
+          {% for f in last.files %}
+          <li>
+            {% if f.view == 'image' %}<img src="{{ url_for('project_file', pid=p.id, fid=f.id, vue=1) }}" alt="" loading="lazy" width="44" height="44">
+            {% else %}<span class="proj-ext" aria-hidden="true">{{ f.ext }}</span>{% endif %}
+            <span class="proj-name" dir="ltr">{{ f.name }}</span>
+            <small>{{ f.size|filesize }}</small>
+            <span class="proj-do">
+              {% if f.view == 'stl' %}<button type="button" class="linklike" data-stl="{{ url_for('project_file', pid=p.id, fid=f.id) }}" data-name="{{ f.name }}" data-size="{{ f.size }}">{{ t('proj.view3d') }}</button>{% endif %}
+              {% if f.view == 'text' %}<a href="{{ url_for('project_file_view', pid=p.id, fid=f.id) }}" rel="nofollow">{{ t('tpl.afficher') }}</a>{% endif %}
+              <a href="{{ url_for('project_file', pid=p.id, fid=f.id) }}" rel="nofollow" download>{{ t('bk.download') }}</a>
+            </span>
+          </li>
+          {% endfor %}
+        </ul>
+        <p class="muted small">{{ t('proj.safety') }}</p>
+      </section>
+
+      <section class="card" id="versions">
+        <h2 class="card-title">{{ t('proj.versions') }}</h2>
+        <ol class="proj-versions">
+          {% for v in versions %}
+          <li>
+            <p><strong dir="auto">{{ v.name }}</strong> <time datetime="{{ v.created_at[:10] }}" data-rel>{{ v.created_at[:10] }}</time>
+              {% if v.files %}<a href="{{ url_for('project_zip', pid=p.id, number=v.number) }}" rel="nofollow">ZIP</a>{% endif %}</p>
+            {% if v.notes %}<p class="proj-notes" dir="auto">{{ v.notes }}</p>{% endif %}
+            {% if v.previous and (v.added or v.changed or v.removed) %}
+            <details><summary>{{ t('proj.changes', version=v.previous) }}</summary>
+              <ul class="proj-diff">
+                {% for f in v.added %}<li class="add"><b>{{ t('proj.added') }}</b> <span dir="ltr">{{ f.name }}</span></li>{% endfor %}
+                {% for f in v.changed %}<li><b>{{ t('proj.changed') }}</b> {% if f.diffable %}<a href="{{ url_for('project_file_view', pid=p.id, fid=f.id, avant=f.before) }}" rel="nofollow" dir="ltr">{{ f.name }}</a>{% else %}<span dir="ltr">{{ f.name }}</span>{% endif %}</li>{% endfor %}
+                {% for f in v.removed %}<li class="del"><b>{{ t('proj.removed') }}</b> <span dir="ltr">{{ f.name }}</span></li>{% endfor %}
+              </ul></details>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ol>
+      </section>
+      {% endif %}
+
+      {% if p.is_public and p.status == 'ok' %}
+      <section class="card" id="questions">
+        <h2 class="card-title">{{ t('proj.talk') }}</h2>
+        {% for c in comments %}
+        <div class="proj-talk">
+          <div class="proj-by"><strong dir="auto">{{ c.full_name }}</strong> <time datetime="{{ c.created_at[:10] }}" data-rel>{{ c.created_at[:10] }}</time>
+          {% if current_user and (current_user.id in (c.user_id, p.owner_id) or current_user.is_admin) %}
+          <form method="post" action="{{ url_for('project_comment_delete', pid=p.id, cid=c.id) }}">{{ csrf_input() }}<button class="linklike">{{ t('common.delete') }}</button></form>{% endif %}</div>
+          <p class="proj-notes" dir="auto">{{ c.body }}</p>
+        </div>
+        {% endfor %}
+        {% if current_user %}
+        <form method="post" class="proj-ask" action="{{ url_for('project_comment', pid=p.id) }}">{{ csrf_input() }}
+          <textarea name="body" rows="3" required maxlength="{{ comment_max }}" aria-label="{{ t('proj.talk_ph') }}" placeholder="{{ t('proj.talk_ph') }}"></textarea>
+          <button class="cta">{{ t('feed.comment_send') }}</button>
+        </form>
+        {% else %}<p><a class="ghost" href="{{ url_for('login', next=request.path) }}">{{ t('login.btn') }}</a></p>{% endif %}
+      </section>
+      {% endif %}
+    </div>
+
+    <aside class="proj-side">
+      <a class="proj-owner" href="{{ url_for('pilot_detail', user_id=p.owner_id) }}">
+        {% if p.owner_avatar %}<img src="{{ thumb(p.owner_avatar, 160) }}" alt="" width="44" height="44">{% endif %}
+        <strong dir="auto">{{ p.owner_name or p.owner_username }}</strong></a>
+      <dl>
+        <dt>{{ t('proj.f_licence') }}</dt><dd>{% if licence[1] %}<a href="{{ licence[1] }}" target="_blank" rel="noopener license">{{ licence[0] }}</a>{% else %}{{ t('proj.lic_reserved') }}{% endif %}</dd>
+        {% if last %}<dt>{{ t('proj.versions') }}</dt><dd>{{ versions|length }}</dd>{% endif %}
+        {% if p.copies %}<dt>{{ t('proj.copies') }}</dt><dd>{{ p.copies }}</dd>{% endif %}
+        {% if origin %}<dt>{{ t('proj.copied_from') }}</dt><dd><a href="{{ url_for('project_detail', pid=origin.id) }}" dir="auto">{{ origin.title }}</a></dd>{% endif %}
+      </dl>
+      {% if p.is_public and p.status == 'ok' and not is_owner %}
+      {% with report_type='project', report_id=p.id %}{% include "_report_form.html" %}{% endwith %}{% endif %}
+      {% if is_admin %}
+      <form method="post" action="{{ url_for('admin_project_status', pid=p.id) }}">{{ csrf_input() }}
+        <input type="hidden" name="status" value="{{ 'ok' if p.status == 'hidden' else 'hidden' }}">
+        <button class="ghost">{{ 'Remettre sur le site' if p.status == 'hidden' else 'Retirer du site' }}</button></form>
+      {% endif %}
+    </aside>
+  </div>
+</article>
+{% endblock %}
+{% block scripts %}{% if versions and versions[0].files|selectattr('view', 'equalto', 'stl')|list %}<script type="module" src="{{ static_v('js/projets.js') }}"></script>{% endif %}{% endblock %}

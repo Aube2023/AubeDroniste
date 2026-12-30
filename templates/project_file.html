@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+{# Un fichier texte d'un projet, ou ce qui a changé depuis une version d'avant. #}
+<article class="proj-page">
+  <p class="eyebrow"><a href="{{ url_for('project_detail', pid=p.id) }}" dir="auto">{{ p.title }}</a></p>
+  <h1 class="proj-file-title" dir="ltr">{{ f.name }}</h1>
+  <p class="muted">{% if old %}{{ t('proj.changes', version=old.version) }} · {% endif %}{{ f.version }} · {{ f.size|filesize }} ·
+    <a href="{{ url_for('project_file', pid=p.id, fid=f.id) }}" rel="nofollow" download>{{ t('bk.download') }}</a></p>
+  <div class="proj-code" dir="ltr" tabindex="0" role="region" aria-label="{{ f.name }}">
+    {%- for sign, line in lines -%}
+    <div class="{{ {'+': 'add', '-': 'del', '@': 'at'}.get(sign, '') }}">{% if old %}<i>{{ sign if sign in '+-' else ' ' }}</i>{% else %}<i>{{ loop.index }}</i>{% endif %}<code>{{ line }}</code></div>
+    {%- endfor -%}
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+{# Nouvelle version : fichiers ajoutés ou remplacés, fichiers cochés retirés. #}
+<article class="proj-page proj-narrow">
+  <p class="eyebrow"><a href="{{ url_for('project_detail', pid=p.id) }}" dir="auto">{{ p.title }}</a></p>
+  <h1>{{ t('proj.new_version') }}</h1>
+  <p class="muted">{{ t('proj.new_version_hint') }}</p>
+  <form method="post" enctype="multipart/form-data" class="auth-form proj-form">
+    {{ csrf_input() }}
+    <label>{{ t('proj.f_version') }}
+      <input name="version" value="{{ request.form.version or '' }}" maxlength="{{ limits.VERSION_MAX }}" placeholder="{{ ((last.number if last else 0) + 1) ~ '.0' }}"></label>
+    <label>{{ t('proj.f_notes') }}
+      <textarea name="notes" rows="4" maxlength="{{ limits.NOTES_MAX }}">{{ request.form.notes or '' }}</textarea></label>
+    <label>{{ t('proj.f_files') }}
+      <input type="file" name="files" multiple>
+      <span class="muted small">{{ t('proj.f_files_hint', n=limits.MAX_FILES, mb=limits.MAX_FILE_MB) }}</span></label>
+    {% if last and last.files %}
+    <fieldset class="fieldset-block"><legend>{{ t('common.delete') }}</legend>
+      {% for f in last.files %}<label class="check"><input type="checkbox" name="remove" value="{{ f.id }}"> <span dir="ltr">{{ f.name }}</span></label>{% endfor %}
+    </fieldset>
+    {% endif %}
+    <div class="proj-actions">
+      <button class="cta">{{ t('common.save') }}</button>
+      <a class="ghost" href="{{ url_for('project_detail', pid=p.id) }}">{{ t('common.cancel') }}</a>
+    </div>
+  </form>
+</article>
+{% endblock %}

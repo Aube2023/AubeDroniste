@@ -409,6 +409,8 @@ PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
 0 4 * * * $APP_USER $INSTALL_DIR/.venv/bin/python $INSTALL_DIR/scripts/release_stale_bookings.py >> $LOG_DIR/auto_release.log 2>&1
 0 3 * * * $APP_USER /usr/bin/sqlite3 $DATA_DIR/aubepilot.db \".backup '$BACKUP_DIR/aubepilot-\$(date +\\%F).db'\" && find $BACKUP_DIR -name 'aubepilot-*.db' -mtime +30 -delete
+10 3 * * * $APP_USER /usr/bin/rsync -a $DATA_DIR/uploads/ $BACKUP_DIR/uploads/ >> $LOG_DIR/backup_uploads.log 2>&1
+20 3 * * * $APP_USER mkdir -p $DATA_DIR/projects && /usr/bin/rsync -a --delete --max-delete=500 $DATA_DIR/projects/ $BACKUP_DIR/projects/ >> $LOG_DIR/backup_uploads.log 2>&1
 EOF"
 run "chmod 644 \"$CRON_FILE\""
 ok "Cron en place : auto-release 04h00, backup 03h00 (rétention 30j)"

@@ -182,6 +182,7 @@
   {% if portfolio %}<a href="#portfolio">{{ t('tpl.portfolio') }}</a>{% endif %}
   {% if show_packages %}<a href="#forfaits">{% if is_school %}{{ t('tpl.formations') }}{% else %}{{ t('tpl.forfaits_proposes') }}{% endif %}</a>{% endif %}
   {% if show_fleet and pilot.drones %}<a href="#flotte">{{ t('tpl.aeronefs_declares') }}</a>{% endif %}
+  {% if shared_projects %}<a href="#projets">{{ t('proj.nav') }}</a>{% endif %}
   {% if feed_posts %}<a href="#publications">{{ t('plus.recent_posts') }}</a>{% endif %}
   <a href="#avis">{{ t('tpl.avis_des_clients') }}</a>
 </nav>
@@ -434,6 +435,12 @@
 </section>
 {% endif %}
 
+{% if shared_projects %}
+<section class="card" id="projets">
+  <h2 class="card-title">{{ t('proj.h1') }}</h2>
+  <div class="proj-grid">{% for p in shared_projects %}{% include "_project_card.html" %}{% endfor %}</div>
+</section>
+{% endif %}
 {% if feed_posts %}
 <section class="card" id="publications">
   <div class="row-between" style="align-items: baseline; gap: 10px; flex-wrap: wrap;">

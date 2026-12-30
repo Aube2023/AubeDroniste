@@ -299,6 +299,10 @@ _ADD_INDEXES = [
     "CREATE INDEX IF NOT EXISTS idx_dm_client ON direct_messages(client_user_id, read_at)",
     "CREATE INDEX IF NOT EXISTS idx_hangar_items_user ON hangar_items(user_id)",
     "CREATE INDEX IF NOT EXISTS idx_job_applications_user ON job_applications(user_id)",
+    "CREATE INDEX IF NOT EXISTS idx_projects_owner ON projects(owner_id)",
+    "CREATE INDEX IF NOT EXISTS idx_project_files_version ON project_files(version_id)",
+    "CREATE INDEX IF NOT EXISTS idx_project_files_sha ON project_files(sha256)",
+    "CREATE INDEX IF NOT EXISTS idx_project_comments_project ON project_comments(project_id)",
 ]
 
 
@@ -613,6 +617,51 @@ END""",
     pilot_id   INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     PRIMARY KEY (opp_id, pilot_id)
+)""",
+    # Projets de drones partagés (projects.py, 2026-12-29).
+    """CREATE TABLE IF NOT EXISTS projects (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    owner_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    title       TEXT NOT NULL,
+    summary     TEXT NOT NULL DEFAULT '',
+    category    TEXT NOT NULL DEFAULT 'other',
+    readme      TEXT NOT NULL DEFAULT '',         -- Markdown, sans HTML
+    licence     TEXT NOT NULL DEFAULT 'cc-by-4.0',
+    cover       TEXT NOT NULL DEFAULT '',
+    is_public   INTEGER NOT NULL DEFAULT 0,
+    status      TEXT NOT NULL DEFAULT 'ok',       -- ok | hidden (retiré par l'équipe)
+    copied_from INTEGER REFERENCES projects(id) ON DELETE SET NULL,
+    created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at  TEXT NOT NULL DEFAULT (datetime('now'))
+)""",
+    """CREATE TABLE IF NOT EXISTS project_versions (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    number     INTEGER NOT NULL,
+    name       TEXT NOT NULL,
+    notes      TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE(project_id, number)
+)""",
+    """CREATE TABLE IF NOT EXISTS project_files (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    version_id INTEGER NOT NULL REFERENCES project_versions(id) ON DELETE CASCADE,
+    name       TEXT NOT NULL,
+    sha256     TEXT NOT NULL,                     -- DATA_DIR/projects/<ab>/<sha256>
+    size       INTEGER NOT NULL
+)""",
+    """CREATE TABLE IF NOT EXISTS project_stars (
+    project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    PRIMARY KEY (project_id, user_id)
+)""",
+    """CREATE TABLE IF NOT EXISTS project_comments (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id INTEGER NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+    user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    body       TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
 )""",
 ]
 

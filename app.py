@@ -40,6 +40,8 @@ import hangar
 import job_posts
 import meteo
 import payments
+import projects
+import projects_web
 import security
 import seo
 import services
@@ -273,6 +275,7 @@ LANG_ENDPOINTS = {
     "before_you_fly": None,
     "opportunities": None, "jobs": None,
     "job_detail": None,
+    "projects_list": None, "project_detail": None,
     "partners": None,
     "feed_index": None, "feed_post": None,
     "contact_form": None, "contact_submit": None, "login": None, "register": None,
@@ -1204,6 +1207,8 @@ def _sitemap_entries() -> list:
         entries.append((f"/missions/{m['id']}", str(m.get("lastmod") or "")[:10], "0.6", "weekly", all_langs))
     for p in job_posts.sitemap_posts():
         entries.append((f"/emplois/{p['id']}", str(p.get("lastmod") or "")[:10], "0.6", "weekly", all_langs))
+    for p in projects.sitemap():
+        entries.append((f"/projets/{p['id']}", str(p.get("lastmod") or "")[:10], "0.6", "weekly", all_langs))
     for c in services.landing_countries():
         entries.append((f"/pilotes/pays/{c['slug']}", "", "0.6", "weekly", all_langs))
     for c in services.landing_cities():
@@ -2365,6 +2370,7 @@ def pilot_detail(user_id):
         pilot=profile,
         albums=pilot_albums, loose=loose,
         site=site,
+        shared_projects=projects.of_user(user_id), licences=projects.LICENCES,
         hangar_open=config.HANGAR_ENABLED and hangar.get(user_id)["is_public"],
         pilot_unpayable=_pilot_unpayable(user_id),
         reviews=services.reviews_for(user_id),
@@ -4391,7 +4397,7 @@ def pilot_delete_drone(drone_id):
 # 2026-12-21 : 50 Mo (photos de drone et d'appareil reflex). Ce qui est garde
 # sur le disque reste petit : l'image est reduite puis recompressee.
 PHOTO_INPUT_MB = 50
-PHOTO_MAX_SIDE = {"avatar": 1200, "cover": 2400}
+PHOTO_MAX_SIDE = {"avatar": 1200, "cover": 2400, "projet": 1600}
 try:  # photos HEIC/HEIF (iPhone, certains Android) si la bibliothèque est là
     import pillow_heif  # type: ignore
     pillow_heif.register_heif_opener()
@@ -4643,7 +4649,7 @@ _MEDIA_BLOCKED_EXT = {"svg", "svgz", "html", "htm", "xhtml", "xml", "js", "mjs"}
 # d'un pilote a n'importe quel visiteur (contournement total du controle).
 _MEDIA_PUBLIC_RE = re.compile(
     r"^(?:avatar_[^/]+|cover_u\d+_[^/]+|u\d+_drone_[^/]+|portfolio_u\d+/[^/]+|partner_\d+_[^/]+"
-    r"|orglogo_u\d+_[^/]+|site_u\d+_[0-9a-f]{16}\.webp|feed_u\d+/[^/]+)$"   # site : apercu du site web ; orglogo : logo d'entreprise des offres d'emploi (job_posts.py)
+    r"|orglogo_u\d+_[^/]+|projet_u\d+_[^/]+|site_u\d+_[0-9a-f]{16}\.webp|feed_u\d+/[^/]+)$"   # site : apercu du site web ; orglogo : logo d'entreprise des offres d'emploi (job_posts.py)
 )
 
 
@@ -5848,6 +5854,11 @@ def report_content():
         if not post:
             abort(404)
         target_user_id, label = post.get("posted_by"), f"offre d'emploi #{post['id']} « {post['title_fr']} »"
+    elif target_type == "project":   # projet partagé (projects.py)
+        shared = projects.get(target_id)
+        if not projects.is_public(shared):
+            abort(404)
+        target_user_id, label = shared["owner_id"], f"projet #{shared['id']} « {shared['title']} »"
     else:  # thread : target_id = mission, peer_id = interlocuteur
         peer_id = _to_int(request.form.get("peer_id"))
         if not peer_id or not services.can_message(target_id, g.user["id"], peer_id):
@@ -7342,6 +7353,7 @@ def _register_lang_routes():
         )
 
 
+projects_web.register(app, pages=_pages, store_photo=_store_photo)   # avant les routes par langue
 _register_lang_routes()
 
 # AubeBeacon : ingestion de telemetrie des balises (/api/v1/telemetry), pages

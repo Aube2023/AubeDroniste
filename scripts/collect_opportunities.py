@@ -31,6 +31,7 @@ from app import app   # noqa: E402
 import fx             # noqa: E402
 import mailer         # noqa: E402
 import opportunities  # noqa: E402
+import projects       # noqa: E402
 import services       # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -39,6 +40,7 @@ log = logging.getLogger("opportunites")
 
 def main() -> int:
     log.info("taux de change: %s", fx.refresh())   # prix montrés dans la monnaie du visiteur (fx.py)
+    log.info("logiciels de référence: %s", projects.refresh_references())
     report = opportunities.collect()
     log.info("collecte: %s", report)
     if "--digest" in sys.argv or date.today().weekday() == 0:

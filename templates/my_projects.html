@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="proj-list">
+  <div class="row-between proj-files-head">
+    <h1>{{ t('proj.mine') }}</h1>
+    <a class="cta" href="{{ url_for('project_new') }}">{{ t('proj.new') }}</a>
+  </div>
+  <p class="muted small" dir="ltr">{{ used|filesize }} / {{ quota|filesize }}</p>
+  {% if items %}<div class="proj-grid">{% for p in items %}{% include "_project_card.html" %}{% endfor %}</div>
+  {% else %}<div class="empty-state"><strong>{{ t('proj.empty') }}</strong></div>{% endif %}
+</section>
+{% endblock %}
