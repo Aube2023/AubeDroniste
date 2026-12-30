@@ -4589,7 +4589,7 @@ def public_portfolio(kind: str = "", limit: int = 120) -> list:
     """Pieces de portfolio de tous les pilotes, les plus recentes d'abord.
     `kind` : 'image', 'video' ou '' (tout)."""
     sql = (
-        "SELECT i.id, i.title, i.kind, i.stored_filename, i.mime_type, i.album_id, i.sort_order, "
+        "SELECT i.id, i.title, i.kind, i.stored_filename, i.mime_type, i.album_id, i.sort_order, i.created_at, "
         "       u.id AS pilot_id, u.full_name, u.avatar_path, u.city, u.lang AS src_lang, "
         "       COALESCE(p.kind, 'pro') AS pilot_kind, p.business_name "
         + _PUBLIC_PORTFOLIO_FROM

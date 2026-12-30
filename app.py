@@ -1332,7 +1332,7 @@ def gallery():
     if kind not in ("image", "video", "album"):
         kind = ""
     counts = services.public_portfolio_counts()
-    entries = services.public_portfolio(kind=kind if kind != "album" else "", limit=LIST_MAX)
+    entries = albums.tidy(services.public_portfolio(kind=kind if kind != "album" else "", limit=LIST_MAX))
     # « Tout » : les pièces d'un même album tiennent en une seule carte (albums.py).
     grouped = albums.group(entries) if kind in ("", "album") else entries
     counts["album"] = sum("album" in e for e in grouped) if kind in ("", "album") else len(albums.sitemap())
@@ -1340,7 +1340,8 @@ def gallery():
         grouped = [e for e in grouped if "album" in e]
     pg = _pages(len(grouped), GALLERY_PER_PAGE)
     items = grouped[pg["start"]:pg["stop"]]
-    autotranslate.localize_titles([e.get("album") or e for e in items], lang)
+    autotranslate.localize_titles([e for e in items if "album" not in e], lang)
+    albums.localize([e["album"] for e in items if "album" in e], lang)
     page_seo = seo.simple_page(lang, title_key="gallery.title", description_key="gallery.description",
                                robots=None if counts["all"] else "noindex, follow")
     if kind or pg["page"] > 1:
@@ -2223,9 +2224,10 @@ def pilot_detail(user_id):
     site = site_preview.for_profile(profile, reveal or profile.get("kind") in config.ORG_KINDS)
     if site:
         g.frame_src = site["frame_src"]
-    portfolio = autotranslate.localize_titles(services.list_portfolio_items(user_id), _page_lang, profile.get("lang"))
+    portfolio = autotranslate.localize_titles(albums.tidy(services.list_portfolio_items(user_id)), _page_lang,
+                                              profile.get("lang"))
     pilot_albums, loose = albums.split(user_id, portfolio)
-    autotranslate.localize_titles(pilot_albums, _page_lang, profile.get("lang"))
+    albums.localize(pilot_albums, _page_lang, profile.get("lang"))
     return render_template(
         "pilot_detail.html",
         pilot=profile,
@@ -2297,11 +2299,11 @@ def album_page(user_id, album_id):
     if not profile or profile.get("role") not in ("pilot", "both"):
         abort(404)
     lang = getattr(g, "lang", i18n.DEFAULT)
-    items = autotranslate.localize_titles(services.list_portfolio_items(user_id), lang, profile.get("lang"))
+    items = autotranslate.localize_titles(albums.tidy(services.list_portfolio_items(user_id)), lang, profile.get("lang"))
     # Le pilote voit aussi un album resté à une seule photo ; le public, non.
     mine = getattr(g, "user", None) and g.user["id"] == user_id
     shown = albums.for_pilot(user_id, items) if mine else albums.split(user_id, items)[0]
-    autotranslate.localize_titles(shown, lang, profile.get("lang"))
+    albums.localize(shown, lang, profile.get("lang"))
     album = next((a for a in shown if a["id"] == album_id), None)
     if not album:
         abort(404)
@@ -4756,19 +4758,27 @@ def pilot_portfolio():
         for msg in refused[:5]:
             flash(msg, "error")
         albums.drop_if_empty(album_id, user["id"])
+        albums.arrange(user["id"])
         return redirect(url_for("pilot_portfolio"))
 
     items = services.list_portfolio_items(user["id"])
-    my_albums = albums.for_pilot(user["id"], items)
+    my_albums = _own_albums(user, items)
     return render_template(
         "pilot_portfolio.html",
-        items=items, albums=my_albums, album_names={a["id"]: a["title"] for a in my_albums},
+        items=items, albums=my_albums, album_names={a["id"]: a["title_shown"] for a in my_albums},
         upload_refusals=[diagnostic.message(r, getattr(g, "lang", i18n.DEFAULT))
                          for r in diagnostic.recent_for_user(user["id"])],
         max_mb=MAX_PORTFOLIO_MB,
         max_videos=MAX_PORTFOLIO_VIDEOS,
         video_count=services.count_portfolio_items(user["id"], "video"),
     )
+
+
+def _own_albums(user, items):
+    """Les albums du pilote avec le nom qu'il lit : le sien tel quel, ou celui
+    d'un album rangé tout seul et sans titre."""
+    lang = getattr(g, "lang", i18n.DEFAULT)
+    return albums.localize(albums.for_pilot(user["id"], items), lang, lang)
 
 
 @app.route("/espace/pilote/albums/nouveau", methods=["GET", "POST"], endpoint="album_new")
@@ -4788,17 +4798,22 @@ def album_form(album_id=None):
         picked = {int(i) for i in request.form.getlist("items") if i.isdigit()}
         saved = albums.save(user["id"], form["title"], form["description"], picked, album_id)
         if saved:
+            albums.arrange(user["id"])
             flash(i18n.t("album.saved", lang), "success")
             _ping_index([f"/pilotes/{user['id']}/albums/{saved}", "/realisations"])
             return redirect(url_for("album_page", user_id=user["id"], album_id=saved))
         flash(i18n.t("album.need", lang), "error")
     items = services.list_portfolio_items(user["id"])
-    if album and request.method == "GET":
-        picked = {it["id"] for it in items if it["album_id"] == album_id}
+    names = {a["id"]: a["title_shown"] for a in _own_albums(user, items)}
+    if album:
+        album["title_shown"] = names[album_id]
+        if request.method == "GET":
+            picked = {it["id"] for it in items if it["album_id"] == album_id}
+            form = {**album, "title": names[album_id]}
     return render_template(
         "album_edit.html", album=album, items=items, picked=picked,
         form={k: form.get(k) or "" for k in ("title", "description")},
-        names={a["id"]: a["title"] for a in albums.for_pilot(user["id"], [])},
+        names=names,
     )
 
 
@@ -4807,6 +4822,7 @@ def album_form(album_id=None):
 def album_delete(album_id):
     if not albums.delete(album_id, g.user["id"]):
         abort(404)
+    albums.arrange(g.user["id"])
     flash(i18n.t("album.deleted", getattr(g, "lang", i18n.DEFAULT)), "info")
     return redirect(url_for("pilot_portfolio"))
 
@@ -4819,6 +4835,7 @@ def pilot_portfolio_update(item_id):
         title=(request.form.get("title") or "").strip(),
         description=(request.form.get("description") or "").strip(),
     )
+    albums.arrange(g.user["id"])      # le nom d'un album automatique vient des titres
     flash(i18n.t("fl.portfolio_updated", getattr(g, "lang", i18n.DEFAULT)), "success")
     return redirect(url_for("pilot_portfolio"))
 
@@ -4858,6 +4875,7 @@ def pilot_portfolio_share(item_id):
 def pilot_portfolio_delete(item_id):
     item = services.delete_portfolio_item(item_id, g.user["id"])
     if item:
+        albums.arrange(g.user["id"])
         try:
             os.remove(os.path.join(UPLOAD_DIR, item["stored_filename"]))
         except OSError:

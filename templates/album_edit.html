@@ -45,7 +45,7 @@
 
 {% if album %}
 <div class="actions-row mt">
-  <a class="ghost" href="{{ url_for('album_page', user_id=album.pilot_user_id, album_id=album.id) }}">{{ album.title }} ↗</a>
+  <a class="ghost" href="{{ url_for('album_page', user_id=album.pilot_user_id, album_id=album.id) }}">{{ album.title_shown }} ↗</a>
   <form method="post" action="{{ url_for('album_delete', album_id=album.id) }}" data-confirm="{{ t('album.delete_confirm') }}">
     {{ csrf_input() }}<button class="ghost danger" type="submit">{{ t('album.delete') }}</button>
   </form>

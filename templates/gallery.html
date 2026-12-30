@@ -10,9 +10,6 @@
   <span class="eyebrow">{{ t('gallery.eyebrow') }}</span>
   <h1>{{ t('gallery.h1') }}</h1>
   <p class="lead muted">{{ t('gallery.lead') }}</p>
-  {% if current_user and current_user.role in ('pilot', 'both') %}
-  <p><a class="cta" href="{{ url_for('album_new') }}">＋ {{ t('album.new') }}</a></p>
-  {% endif %}
 </div>
 
 <section>

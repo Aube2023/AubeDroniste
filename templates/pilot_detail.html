@@ -333,7 +333,6 @@
     {% for a in albums %}{% with a_pilot = pilot.id %}{% include "_album_card.html" %}{% endwith %}{% endfor %}
   </div>
   {% endif %}
-  {% if is_owner and portfolio|length > 1 %}<p><a class="ghost" href="{{ url_for('album_new') }}">＋ {{ t('album.new') }}</a></p>{% endif %}
   <div class="media-grid">
     {% for it in loose %}
     <figure class="media-figure">

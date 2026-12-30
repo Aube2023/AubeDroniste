@@ -101,14 +101,14 @@ VERSION_DATE = "2026-12-29"
 _UPDATES = [
     ("2026-12", {"fr": "Décembre 2026", "en": "December 2026", "es": "Diciembre de 2026"}, [
         {"fr": "Des albums pour ses réalisations : un pilote regroupe les photos et vidéos d'un même chantier, et la "
-               "galerie comme sa fiche montrent un album bien rangé au lieu de photos en vrac. Un album se crée depuis "
-               "Mon portfolio, ou directement en envoyant ses photos.",
+               "galerie comme sa fiche montrent un album bien rangé au lieu de photos en vrac. Les photos "
+               "envoyées ensemble se rangent toutes seules ; le nom et les photos se changent dans Mon portfolio.",
          "en": "Albums for your work: a pilot groups the photos and videos of one job, and the gallery and the profile "
-               "show one tidy album instead of scattered photos. Create an album from My portfolio, or right when you "
-               "upload your photos.",
+               "show one tidy album instead of scattered photos. Photos uploaded together are "
+               "arranged automatically; change the name and the photos in My portfolio.",
          "es": "Álbumes para sus trabajos: un piloto agrupa las fotos y los vídeos de un mismo trabajo, y la galería y "
-               "su perfil muestran un álbum ordenado en lugar de fotos sueltas. Un álbum se crea desde Mi portafolio, "
-               "o al subir las fotos."},
+               "su perfil muestran un álbum ordenado en lugar de fotos sueltas. Las fotos subidas "
+               "juntas se ordenan solas; el nombre y las fotos se cambian en Mi portafolio."},
         {"fr": "Plus d'appels d'offres et d'emplois : les portails publics de l'Espagne, du Brésil, des Pays-Bas, de la "
                "Pologne et de la Suisse, la Banque mondiale et le PNUD s'ajoutent, avec quinze employeurs du drone de plus.",
          "en": "More tenders and jobs: the public portals of Spain, Brazil, the Netherlands, Poland and Switzerland, the "

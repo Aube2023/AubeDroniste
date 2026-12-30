@@ -97,7 +97,7 @@ def test_modifier_deplacer_et_supprimer(make_user, app_ctx, auth_client, client)
     assert h.count(" checked") == 3 and 'class="pick-in"' in h               # rangées dans « Deux »
     c.post(f"/espace/pilote/albums/{un}/modifier", data={"title": "Un bis", "items": ids[1:4]})
     dans = {it["id"]: it["album_id"] for it in services.list_portfolio_items(u["id"])}
-    assert dans == {ids[0]: None, ids[1]: un, ids[2]: un, ids[3]: un, ids[4]: deux}
+    assert dans == {ids[0]: 0, ids[1]: un, ids[2]: un, ids[3]: un, ids[4]: deux}
     # « Deux » n'a plus qu'une photo : elle s'affiche seule, l'album n'est plus public.
     pub = client.application.test_client()
     assert pub.get(f"/pilotes/{u['id']}/albums/{deux}").status_code == 404
@@ -136,10 +136,9 @@ def test_album_a_l_envoi_des_photos(make_user, app_ctx, auth_client):
     assert 'list="mes-albums"' in h and 'value="Chantier"' in h and "Mes albums" in h
 
 
-def test_bouton_dans_la_galerie_pour_les_pilotes_seulement(make_user, app_ctx, auth_client, client):
+def test_rien_a_creer_dans_la_galerie(make_user, app_ctx, auth_client):
     u = make_user("alb_bouton", role="pilot")
-    assert "/espace/pilote/albums/nouveau" not in client.application.test_client().get("/realisations").get_data(as_text=True)
-    assert "/espace/pilote/albums/nouveau" in auth_client(u["id"]).get("/realisations").get_data(as_text=True)
+    assert "/espace/pilote/albums/nouveau" not in auth_client(u["id"]).get("/realisations").get_data(as_text=True)
 
 
 def test_compte_supprime_et_export(make_user, app_ctx, client):
@@ -170,3 +169,126 @@ def test_titres_d_albums_gardes_par_le_menage_des_traductions(make_user, app_ctx
     assert db.fetchone(q)
     albums.delete(album, u["id"])
     assert db.fetchone(q) is None
+
+
+# ---------------------------------------------------------------------------
+# Rangement automatique
+# ---------------------------------------------------------------------------
+
+def _envoi(services, db, uid, when, titres):
+    out = []
+    for t in titres:
+        i = services.add_portfolio_item(pilot_user_id=uid, title=t, description="", kind="image", original_filename="x.jpg",
+                                        stored_filename=f"portfolio_u{uid}/{len(t)}_{when[8:10]}.jpg", mime_type=None, size_bytes=1)
+        db.execute("UPDATE pilot_portfolio_items SET created_at=? WHERE id=?", (when, i))
+        out.append(i)
+    return out
+
+
+def _rangement(services, uid):
+    lots = {}
+    for it in services.list_portfolio_items(uid):
+        lots.setdefault(it["album_id"], set()).add(it["id"])
+    return lots
+
+
+def test_noms_d_appareil():
+    import albums
+    for t in ("IMG 3967", "DJI 0022 (2)", "DJI 20250219073638 0050 T", "liveviewshot 20261111-172850", "157713", "", None, "photo",
+              "adef752a-7d46-4ece-8380-90f74d22265d", "WhatsApp Image 2026-12-01 at 12.00.00", "/Users/ad1/Pictures/FOTOS/DJI_0007.jpg"):
+        assert albums.raw_name(t), t
+    for t in ("toiture", "pont Rem", "Parque eolico", "EXACAM PRO7 - bsf5", "DJI Mavic 3 en vol", "橋", "Мост", "suivi A/B"):
+        assert not albums.raw_name(t), t
+
+
+def test_ranger_tout_seul_par_envoi(make_user, app_ctx, client):
+    """Deux envois : deux albums, nommés par le titre du pilote ou par le mois ;
+    une photo seule rejoint l'album d'avant."""
+    import albums
+    import db
+    import services
+    u = make_user("alb_auto", role="pilot", full_name="Auto Pilote")
+    a = _envoi(services, db, u["id"], "2026-11-02 10:00:00", ["Lignes à haute tension", "DJI 0050 T", "DJI 0051 T"])
+    b = _envoi(services, db, u["id"], "2026-11-02 11:15:00", ["IMG 1", "IMG 2"])
+    seule = _envoi(services, db, u["id"], "2026-12-09 08:00:00", ["IMG 9"])
+    assert albums.arrange(u["id"]) == 2
+    rang = _rangement(services, u["id"])
+    assert sorted(map(sorted, rang.values())) == [sorted(a), sorted(b + seule)] and None not in rang
+    assert albums.arrange(u["id"]) == 2 and _rangement(services, u["id"]) == rang      # rejouable, mêmes adresses
+    pub = client.application.test_client()
+    g = _page(pub, "/realisations")[1]
+    assert "Lignes à haute tension" in g and "Réalisations, décembre 2026" in g
+    assert "IMG 1" not in g and "DJI 0050" not in g
+    f = _page(pub, f"/pilotes/{u['id']}")[1]
+    assert f.count('class="media-figure album-card"') == 2 and "IMG 1" not in f
+    n = next(k for k, v in rang.items() if b[0] in v)
+    page = _page(pub, f"/pilotes/{u['id']}/albums/{n}")
+    assert page[0] == 200 and "<h1" in page[1] and "Réalisations, décembre 2026" in page[1] and ">IMG" not in page[1]
+    assert "Drone work, December 2026" in _page(pub, "/en/realisations")[1]
+
+
+def test_une_seule_photo_reste_une_photo(make_user, app_ctx):
+    import albums
+    import db
+    import services
+    u = make_user("alb_une", role="pilot")
+    un = _envoi(services, db, u["id"], "2026-11-02 10:00:00", ["Pont"])
+    assert albums.arrange(u["id"]) == 0 and list(_rangement(services, u["id"])) == [None]
+    # Un deuxième envoi : les deux font un album ; il disparaît si on n'en garde qu'une.
+    _envoi(services, db, u["id"], "2026-11-20 10:00:00", ["Barrage"])
+    assert albums.arrange(u["id"]) == 1
+    assert db.fetchone("SELECT title FROM portfolio_albums WHERE pilot_user_id=?", (u["id"],))["title"] == "Pont, Barrage"
+    services.delete_portfolio_item(un[0], u["id"])
+    assert albums.arrange(u["id"]) == 0
+    assert db.fetchone("SELECT COUNT(*) n FROM portfolio_albums WHERE pilot_user_id=?", (u["id"],))["n"] == 0
+
+
+def test_ce_que_le_pilote_a_range_ne_bouge_plus(make_user, app_ctx, auth_client):
+    import albums
+    import db
+    import services
+    u = make_user("alb_sien", role="pilot")
+    ids = _envoi(services, db, u["id"], "2026-11-02 10:00:00", ["IMG 1", "IMG 2", "IMG 3", "IMG 4"])
+    albums.arrange(u["id"])
+    (n,) = _rangement(services, u["id"])
+    c = auth_client(u["id"])
+    h = _page(c, f"/espace/pilote/albums/{n}/modifier")[1]
+    assert 'value="Réalisations, novembre 2026"' in h and h.count(" checked") == 4
+    assert "se rangent toutes seules" in _page(c, "/espace/pilote/portfolio")[1]
+    c.post(f"/espace/pilote/albums/{n}/modifier", data={"title": "Mon barrage", "items": ids[:3]})
+    assert _rangement(services, u["id"]) == {n: set(ids[:3]), 0: {ids[3]}}            # la photo sortie reste seule
+    neuf = _envoi(services, db, u["id"], "2026-11-02 10:05:00", ["IMG 5", "IMG 6"])
+    albums.arrange(u["id"])
+    rang = _rangement(services, u["id"])
+    assert rang[n] == set(ids[:3]) and rang[0] == {ids[3]} and set(neuf) in rang.values()
+    assert albums.get(n, u["id"])["title"] == "Mon barrage"
+    # Album supprimé : ses photos restent seules, il ne revient pas.
+    c.post(f"/espace/pilote/albums/{n}/supprimer")
+    assert _rangement(services, u["id"])[0] == set(ids)
+
+
+def test_envoi_de_photos_range_tout_seul(make_user, app_ctx, auth_client):
+    from PIL import Image
+
+    import services
+    u = make_user("alb_seul", role="pilot")
+    fichiers = []
+    for n in ("IMG_1.jpg", "IMG_2.jpg", "IMG_3.jpg"):
+        b = io.BytesIO()
+        Image.effect_noise((60, 40), 60).convert("RGB").save(b, "JPEG")
+        b.seek(0)
+        fichiers.append((b, n))
+    c = auth_client(u["id"])
+    c.post("/espace/pilote/portfolio", data={"title": "Toiture de l'aréna", "file": fichiers}, content_type="multipart/form-data")
+    rang = _rangement(services, u["id"])
+    assert len(rang) == 1 and None not in rang and len(next(iter(rang.values()))) == 3
+    assert "Toiture de l'aréna" in _page(c, f"/pilotes/{u['id']}/albums/{next(iter(rang))}")[1]
+
+
+def test_nom_compose_des_titres():
+    import albums
+    assert albums._auto_title(["IMG 1", "photo"]) == ""
+    assert albums._auto_title(["toiture", "Toiture ", "Pont"]) == "Toiture, Pont"
+    long = albums._auto_title(["Puente poliducto Salgar", "Generador eolico Guajira", "Parque eolico", "Parque solar Llanos 2 ECP"])
+    assert long == "Puente poliducto Salgar, Generador eolico Guajira, Parque eolico…"
+    assert len(albums._auto_title(["mot " * 60])) <= albums.TITLE_MAX
