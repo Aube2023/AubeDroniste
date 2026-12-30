@@ -42,6 +42,9 @@ MAX_ACTIVE = 20        # offres en vérification ou en ligne par compte
 TITLE_MIN, TITLE_MAX = 5, 140
 BODY_MIN, BODY_MAX = 80, 6000
 MAX_LOGO_MB = 2
+APPLICATION_STATUSES = ("new", "shortlisted", "hired", "declined")
+MESSAGE_MAX = 2000     # mot du candidat
+MAX_INVITES = 30       # invitations par offre
 FIELDS = ("title", "org", "country", "region", "city", "employment_type", "salary",
           "description", "apply_url", "apply_email", "closes_at")
 
@@ -127,8 +130,8 @@ def validate(form) -> tuple:
     if len(out["description"]) < BODY_MIN:
         errors.append("job.err_description")
     typed_url, typed_email = raw["apply_url"].strip(), raw["apply_email"].strip()
-    if ((typed_url and not out["apply_url"]) or (typed_email and not out["apply_email"])
-            or not (out["apply_url"] or out["apply_email"])):
+    # Ni l'un ni l'autre n'est obligatoire : on postule toujours avec sa fiche AubePilot.
+    if (typed_url and not out["apply_url"]) or (typed_email and not out["apply_email"]):
         errors.append("job.err_apply")
     today = date.today()
     if raw["closes_at"].strip():
@@ -340,6 +343,134 @@ def default_org(user_id: int) -> str:
     row = db.fetchone("SELECT u.full_name, p.business_name FROM users u "
                       "LEFT JOIN pilot_profiles p ON p.user_id = u.id WHERE u.id=?", (user_id,))
     return ((row["business_name"] or row["full_name"] or "").strip()) if row else ""
+
+
+# ---------------------------------------------------------------------------
+# Recrutement gratuit : candidatures et invitations
+# ---------------------------------------------------------------------------
+# Une candidature et une invitation sont aussi un message dans la conversation
+# directe (employeur = client, candidat = pilote) : courriel, pastille et
+# réponse passent par la messagerie du site, sans rien de plus à surveiller.
+
+def applicant_ok(user: Optional[dict]) -> bool:
+    """Peut postuler : un compte avec une fiche de pilote (pas une école ni une boutique)."""
+    return bool(user) and bool(db.fetchone(
+        "SELECT 1 FROM pilot_profiles p JOIN users u ON u.id=p.user_id WHERE p.user_id=? AND u.deleted_at IS NULL "
+        "AND u.role IN ('pilot','both') AND COALESCE(p.kind,'pro') NOT IN ('school','shop')", (user["id"],)))
+
+
+def application_of(opp_id: int, user_id: int) -> Optional[dict]:
+    row = db.fetchone("SELECT * FROM job_applications WHERE opp_id=? AND user_id=?", (opp_id, user_id))
+    return dict(row) if row else None
+
+
+def _tell(post: dict, pilot_id: int, sender_id: int, key: str, note: str = "") -> None:
+    """Dépose le message dans la conversation, dans la langue de qui le reçoit."""
+    import i18n
+    import seo
+    import services
+    to = pilot_id if sender_id == post["posted_by"] else post["posted_by"]
+    row = db.fetchone("SELECT lang FROM users WHERE id=?", (to,))
+    lang = (row["lang"] if row else "") or i18n.DEFAULT
+    text = i18n.t(key, lang, title=post["title_fr"], url=seo.CANONICAL_BASE + i18n.url_prefix(lang) + f"/emplois/{post['id']}")
+    services.send_contact_message(client_id=post["posted_by"], pilot_id=pilot_id, sender_id=sender_id,
+                                  body=text + (f"\n\n{note}" if note else ""))
+
+
+def apply(post: dict, user: dict, message: str) -> Optional[int]:
+    """Candidature, une seule par offre. None si elle existe déjà ou n'est pas permise."""
+    import services
+    if not is_public(post) or post["posted_by"] == user["id"] or not applicant_ok(user) \
+            or services.is_blocked_between(user["id"], post["posted_by"]):
+        return None
+    note = (message or "").strip()[:MESSAGE_MAX]
+    cur = db.execute("INSERT OR IGNORE INTO job_applications (opp_id, user_id, message) VALUES (?, ?, ?)",
+                     (post["id"], user["id"], note))
+    if not cur.rowcount:
+        return None
+    _tell(post, user["id"], user["id"], "job.app_body", note)
+    return cur.lastrowid
+
+
+def withdraw(opp_id: int, user_id: int) -> bool:
+    return db.execute("DELETE FROM job_applications WHERE opp_id=? AND user_id=?", (opp_id, user_id)).rowcount > 0
+
+
+def applications(opp_id: int) -> list:
+    """Candidats d'une offre : les nouveaux d'abord, les écartés à la fin."""
+    return [dict(r) for r in db.fetchall(
+        "SELECT a.*, u.full_name, u.avatar_path, u.country, u.city, u.is_verified, p.headline, p.years_experience, "
+        " (SELECT COUNT(*) FROM pilot_certifications c WHERE c.pilot_user_id=u.id AND c.is_verified=1) AS certs_verified, "
+        " (SELECT COUNT(*) FROM pilot_drones d WHERE d.pilot_user_id=u.id) AS drones "
+        "FROM job_applications a JOIN users u ON u.id=a.user_id JOIN pilot_profiles p ON p.user_id=u.id "
+        "WHERE a.opp_id=? AND u.deleted_at IS NULL "
+        "ORDER BY CASE a.status WHEN 'new' THEN 0 WHEN 'hired' THEN 1 WHEN 'shortlisted' THEN 2 ELSE 3 END, a.id DESC",
+        (opp_id,))]
+
+
+def application_counts(user_id: int) -> dict:
+    """{offre: nombre de candidatures} pour les offres d'un compte."""
+    return {r["opp_id"]: r["n"] for r in db.fetchall(
+        "SELECT a.opp_id, COUNT(*) AS n FROM job_applications a JOIN opportunities o ON o.id=a.opp_id "
+        "JOIN users u ON u.id=a.user_id WHERE o.source=? AND o.posted_by=? AND u.deleted_at IS NULL GROUP BY a.opp_id",
+        (SOURCE, user_id))}
+
+
+def set_application_status(opp_id: int, application_id: int, status: str) -> bool:
+    if status not in APPLICATION_STATUSES:
+        return False
+    return db.execute("UPDATE job_applications SET status=?, updated_at=datetime('now') WHERE id=? AND opp_id=?",
+                      (status, application_id, opp_id)).rowcount > 0
+
+
+def my_applications(user_id: int) -> list:
+    return [dict(r) for r in db.fetchall(
+        "SELECT a.status AS application_status, a.created_at AS applied_at, o.id, o.title_fr, o.org, o.country, o.city, "
+        "o.status, o.closes_at FROM job_applications a JOIN opportunities o ON o.id=a.opp_id "
+        "WHERE a.user_id=? ORDER BY a.id DESC", (user_id,))]
+
+
+def invited_ids(opp_id: int) -> set:
+    return {r["pilot_id"] for r in db.fetchall("SELECT pilot_id FROM job_invitations WHERE opp_id=?", (opp_id,))}
+
+
+def suggestions(post: dict, limit: int = 12) -> list:
+    """Pilotes professionnels du pays de l'offre, ceux de sa spécialité d'abord,
+    sans les candidats ni les personnes bloquées."""
+    import services
+    skip = {r["user_id"] for r in db.fetchall("SELECT user_id FROM job_applications WHERE opp_id=?", (post["id"],))}
+    skip.add(post["posted_by"])
+    found = services.search_pilots(country=post.get("country") or "", kind="pro", limit=200)
+    wanted = {c for c in (post.get("specialties") or "").split(",") if c}
+    city = (post.get("city") or "").casefold()
+    found = [p for p in found if p["id"] not in skip and not services.is_blocked_between(post["posted_by"], p["id"])]
+    found.sort(key=lambda p: (-len(wanted & set((p.get("specialty_codes") or "").split(","))),
+                              (p.get("city") or "").casefold() != city))
+    return found[:limit]
+
+
+def invite(post: dict, pilot_id: int) -> str:
+    """'' si l'invitation est partie, sinon la clé du motif de refus."""
+    import services
+    if not is_public(post) or not services.contact_pilot_ok(post["posted_by"], pilot_id) \
+            or services.is_blocked_between(post["posted_by"], pilot_id):
+        return "job.invite_none"
+    done = invited_ids(post["id"])
+    if pilot_id in done:
+        return ""
+    if len(done) >= MAX_INVITES:
+        return "job.invite_limit"
+    if db.execute("INSERT OR IGNORE INTO job_invitations (opp_id, pilot_id) VALUES (?, ?)", (post["id"], pilot_id)).rowcount:
+        _tell(post, pilot_id, post["posted_by"], "job.invite_body")
+    return ""
+
+
+def recruiting_pair(client_id: int, pilot_id: int) -> bool:
+    """Une candidature lie ces deux personnes : elles s'échangent leurs
+    coordonnées librement, une embauche ne passe pas par une réservation."""
+    return bool(db.fetchone(
+        "SELECT 1 FROM job_applications a JOIN opportunities o ON o.id=a.opp_id "
+        "WHERE o.source=? AND o.posted_by=? AND a.user_id=? LIMIT 1", (SOURCE, client_id, pilot_id)))
 
 
 # ---------------------------------------------------------------------------

@@ -100,6 +100,21 @@ VERSION_DATE = "2026-12-29"
 
 _UPDATES = [
     ("2026-12", {"fr": "Décembre 2026", "en": "December 2026", "es": "Diciembre de 2026"}, [
+        {"fr": "Recruter un pilote est gratuit : l'employeur publie son offre, invite des pilotes de son pays et reçoit "
+               "les candidatures dans sa messagerie, avec la fiche de chacun. Le pilote postule en un geste. La liste "
+               "des emplois et des appels d'offres est refaite : votre pays d'abord, salaire et date en évidence.",
+         "en": "Hiring a pilot is free: employers post an opening, invite pilots in their country and get applications in "
+               "their messages, with each pilot's profile. Pilots apply in one step. The list of jobs and tenders has "
+               "been redone: your country first, with salary and date easy to spot.",
+         "es": "Contratar a un piloto es gratis: la empresa publica su oferta, invita a pilotos de su país y recibe las "
+               "candidaturas en sus mensajes, con el perfil de cada uno. El piloto se postula en un solo paso. La lista "
+               "de empleos y licitaciones es nueva: su país primero, con el salario y la fecha a la vista."},
+        {"fr": "Les prix des pilotes se lisent dans la monnaie de votre pays, au taux du jour. Le devis et le paiement "
+               "restent dans la monnaie du pilote.",
+         "en": "Pilot prices are shown in your country's currency at today's rate. The quote and the payment stay in the "
+               "pilot's currency.",
+         "es": "Los precios de los pilotos se muestran en la moneda de su país, al cambio del día. El presupuesto y el "
+               "pago siguen en la moneda del piloto."},
         {"fr": "Des albums pour ses réalisations : un pilote regroupe les photos et vidéos d'un même chantier, et la "
                "galerie comme sa fiche montrent un album bien rangé au lieu de photos en vrac. Les photos "
                "envoyées ensemble se rangent toutes seules ; le nom et les photos se changent dans Mon portfolio.",

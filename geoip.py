@@ -130,14 +130,25 @@ def country_fr(code: str) -> str:
 _ISO_OF_NAME: dict = {}
 
 
-def flag_for_name(name: str) -> str:
-    """Drapeau emoji depuis le nom francais du pays tel qu'il est enregistre
-    sur les comptes (« Sénégal » -> 🇸🇳) ; chaine vide si le pays est inconnu,
-    pour ne jamais afficher un drapeau faux."""
+def iso_for_name(name: str) -> str:
+    """Code ISO2 depuis le nom français du pays tel qu'il est enregistré sur les
+    comptes et les offres (« Sénégal » -> SN) ; chaîne vide s'il est inconnu."""
     if not _ISO_OF_NAME:
         _ISO_OF_NAME.update({v.casefold(): k for k, v in _NAMES.items() if len(k) == 2 and k.isalpha()})
         _ISO_OF_NAME.setdefault("tchéquie", "CZ")   # nom court employé par les avis européens (TED)
-    code = _ISO_OF_NAME.get((name or "").strip().casefold(), "")
+    return _ISO_OF_NAME.get((name or "").strip().casefold(), "")
+
+
+def name_for_iso(code: str) -> str:
+    """Nom français d'un pays depuis son code (SN -> « Sénégal ») ; '' s'il est inconnu."""
+    code = (code or "").upper()
+    return _NAMES.get(code, "") if len(code) == 2 and code.isalpha() else ""
+
+
+def flag_for_name(name: str) -> str:
+    """Drapeau emoji d'un pays nommé en français ; chaine vide si le pays est
+    inconnu, pour ne jamais afficher un drapeau faux."""
+    code = iso_for_name(name)
     return flag(code) if code else ""
 
 

@@ -61,7 +61,7 @@
         <input name="apply_email" type="email" value="{{ form.apply_email }}" maxlength="200">
       </label>
     </div>
-    <p class="muted small" style="margin: -4px 0 12px;">{{ t('job.f_apply_hint') }}</p>
+    <p class="muted small" style="margin: -4px 0 12px;">{{ t('job.f_apply_optional') }}</p>
     <label>{{ t('job.f_closes') }}
       <input name="closes_at" type="date" value="{{ form.closes_at }}" min="{{ min_date }}" max="{{ max_date }}">
       <span class="muted small">{{ t('job.f_closes_hint', days=default_days, max=max_days) }}</span>

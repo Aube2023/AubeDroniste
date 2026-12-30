@@ -415,3 +415,30 @@ document.addEventListener('change', function (e) {
   }).observe(sky);
   geste();
 })();
+
+// Dates des offres en clair : « il y a 2 jours », « dans 5 jours » (la date
+// exacte reste au survol). Langue inconnue du navigateur : la date reste.
+(function () {
+  var lang = document.documentElement.lang;
+  if (!window.Intl || !Intl.RelativeTimeFormat || !Intl.RelativeTimeFormat.supportedLocalesOf(lang).length) return;
+  var rel = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
+  var now = new Date();
+  var today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  document.querySelectorAll('time[data-rel]').forEach(function (el) {
+    var days = Math.round((Date.parse(el.dateTime) - today) / 864e5);
+    if (isNaN(days)) return;
+    var close = el.getAttribute('data-rel') === 'add';
+    if (!close && days > 0) days = 0;                            // publié ce soir au Canada : déjà demain à l'heure du serveur
+    var text = Math.abs(days) < 45 ? rel.format(days, 'day') : rel.format(Math.round(days / 30.4), 'month');
+    if (close) {                                                 // une clôture garde sa date, le délai dessous
+      var left = document.createElement('span');
+      left.className = 'opp-left'; left.textContent = text;
+      el.parentNode.appendChild(left);
+      return;
+    }
+    el.title = el.textContent;
+    el.textContent = text;
+    var label = el.previousElementSibling;                       // « Publiée le » ne va pas avec « hier »
+    if (label && label.className === 'rel-label') label.hidden = true;
+  });
+})();

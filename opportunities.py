@@ -189,19 +189,30 @@ UAS_OTHER = re.compile(r"\b(rn|bsn|nurses?|nursing|ltss|assessors?|assessments?|
                        r"sensory|chemistry|hochschule)\b", re.I)
 
 
+# Aux Pays-Bas, « UAV » et « UAV-GC » sont surtout les conditions générales des
+# marchés de construction (Uniforme Administratieve Voorwaarden) : « Directievoerder
+# UAV » surveille un chantier de voirie. Ces métiers écartent l'offre quand
+# « UAV » est son seul terme drone.
+UAV_OTHER = re.compile(r"\b(?:directievoerder\w*|toezichthouder\w*|contract(?:manager|adviseur|beheerder|en|regie)\w*|"
+                       r"projectleider|werkvoorbereider|bestek\w*|bagger\w*|openbare ruimte|civiele?|gww)\b|"
+                       r"uav[-‑– ]?gc\b", re.I)
+
+
 def job_matches(title: str) -> bool:
     """Un intitulé de poste qui parle vraiment de drone (titre seul : le
     descriptif d'une offre cite « drone » pour un rien)."""
     if not title or JOB_NOISE.search(title) or not matches(title):
         return False
     hits = {h.lower() for h in KEYWORDS.findall(title)}
+    if hits == {"uav"} and UAV_OTHER.search(title):
+        return False
     return not (hits == {"uas"} and UAS_OTHER.search(title))
 
 
 # Habillage des agrégateurs autour d'un même poste : « Wir suchen: »,
 # « gesucht », « - In 3 Minuten erfolgreich bewerben ». Retiré de l'intitulé
 # affiché ; job_core() va plus loin pour reconnaître les reprises.
-_TITLE_WRAP = re.compile(r"^\s*(?:wir suchen|gesucht|we are hiring|hiring|now hiring)\s*:\s*|^\s*stage\s*:\s*(?=stage\b)|"
+_TITLE_WRAP = re.compile(r"^\s*read more about\s+|^\s*(?:wir suchen|gesucht|we are hiring|hiring|now hiring)\s*:\s*|^\s*stage\s*:\s*(?=stage\b)|"
                          r"\s*\((?:cdi|cdd|stage|alternance|int[ée]rim|full[- ]time|part[- ]time)\)\s*$|"
                          r"\s*[-–|]\s*in \d+ minuten erfolgreich bewerben\s*$|\s+gesucht\b", re.I)
 
@@ -1065,6 +1076,37 @@ def _strip_html(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", _html.unescape(text or ""))).strip()
 
 
+# Adzuna rend certains descriptifs (Pays-Bas) dont les chevrons ont disparu :
+# « <p>Syngenta</p><p>Je » arrive en « pSyngenta /ppJe ». On ne touche qu'aux
+# textes qui en portent la marque : un « /p » ou « /h3 » isolé, ou un nom de
+# balise collé au premier mot.
+_TAG = r"(?:h[1-6]|strong|span|div|em|ul|ol|li|br/?|p|b)"
+_BARE_START = re.compile(rf"^(?:{_TAG})+(?=[A-ZÀ-Þ0-9“\"€(])(?!H\b)")
+_BARE_CLOSE = re.compile(rf"\s*/(?P<tag>{_TAG})(?:\s*/?{_TAG}(?=/|h[1-6]|p|b|ul|ol|li|div|strong|em|\s|$|[^a-zà-ÿ]))*(?=[^a-zà-ÿ]|$)")
+_BARE_OPEN = re.compile(rf"(?<=\s)(?:{_TAG})+(?=[A-ZÀ-Þ][a-zà-ÿ])")
+
+
+def unbreak_markup(text: str) -> str:
+    """Retire les noms de balises restés dans un texte sans ses chevrons."""
+    t = text or ""
+    # Sans fermeture visible, un début ne compte que devant un vrai mot (« pDestinus », pas « bLOS »).
+    if not (re.search(rf"(?:^|\s)/{_TAG}", t) or re.match(rf"(?:{_TAG})+[A-ZÀ-Þ][a-zà-ÿ]|p[A-Z]{{2,}}\b", t)):
+        return t
+    def close(m):
+        before = t[:m.start()].rstrip()
+        # une fin de titre ou de paragraphe sans ponctuation : un point, sinon les phrases se collent
+        stop = "." if m.group("tag") not in ("b", "strong", "em", "span") and before and before[-1] not in ".!?:;…," else ""
+        return stop + " "
+    head = _BARE_START.match(t)
+    if head:
+        t = t[head.end():]
+    t = _BARE_CLOSE.sub(close, t)
+    t = _BARE_OPEN.sub("", t)
+    t = re.sub(r"(?<=[A-Za-zà-ÿ])br(?=[A-ZÀ-Þ][a-zà-ÿ])", ". ", t)
+    t = re.sub(rf"\s/{_TAG}(?=\s|$|…)", " ", t)
+    return re.sub(r"\s+([.,;:!?])", r"\1", re.sub(r"\s+", " ", t)).strip()
+
+
 def _rss_date(value: str) -> Optional[str]:
     from email.utils import parsedate_to_datetime
     try:
@@ -1369,7 +1411,7 @@ def parse_adzuna(data: dict, country: str) -> list:
     items = []
     for r in (data or {}).get("results") or []:
         title = clean_job_title(_strip_html(r.get("title") or ""))
-        desc = _strip_html(r.get("description") or "")
+        desc = unbreak_markup(_strip_html(r.get("description") or ""))
         url = (r.get("redirect_url") or "").strip()
         if not url or not job_matches(title):
             continue
@@ -1903,6 +1945,18 @@ def purge_noise(conn) -> int:
     return len(bad)
 
 
+def repair_summaries(conn) -> int:
+    """Résumés entrés avant unbreak_markup() : même nettoyage, une fois."""
+    fixed = 0
+    for oid, fr, en in conn.execute("SELECT id, summary_fr, summary_en FROM opportunities "
+                                    "WHERE source='adzuna' AND status='published'").fetchall():
+        new = (unbreak_markup(fr), unbreak_markup(en))
+        if new != (fr, en):
+            conn.execute("UPDATE opportunities SET summary_fr=?, summary_en=? WHERE id=?", (*new, oid))
+            fixed += 1
+    return fixed
+
+
 def expire(conn) -> int:
     """Un avis dont la date de clôture est passée n'est plus proposé."""
     cur = conn.execute("UPDATE opportunities SET status='closed' WHERE status='published' AND closes_at IS NOT NULL AND closes_at < ?",
@@ -1935,6 +1989,7 @@ def collect(verify: bool = True) -> dict:
             report[name] = {"error": str(exc)[:200]}
     with db.standalone() as conn:
         report["noise"] = purge_noise(conn)
+        report["repaired"] = repair_summaries(conn)
         report["dedup"] = dedupe_cross_sources(conn)
         report["expired"] = expire(conn)
     if verify:

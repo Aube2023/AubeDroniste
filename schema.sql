@@ -854,3 +854,22 @@ CREATE TABLE IF NOT EXISTS hangar_items (
     updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS idx_hangar_items_user ON hangar_items(user_id);
+
+-- Recrutement gratuit (job_posts.py) : candidatures aux offres déposées, et invitations.
+CREATE TABLE IF NOT EXISTS job_applications (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    opp_id     INTEGER NOT NULL REFERENCES opportunities(id) ON DELETE CASCADE,
+    user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    message    TEXT NOT NULL DEFAULT '',
+    status     TEXT NOT NULL DEFAULT 'new',      -- new | shortlisted | declined | hired
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE(opp_id, user_id)
+);
+CREATE INDEX IF NOT EXISTS idx_job_applications_user ON job_applications(user_id);
+CREATE TABLE IF NOT EXISTS job_invitations (
+    opp_id     INTEGER NOT NULL REFERENCES opportunities(id) ON DELETE CASCADE,
+    pilot_id   INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    PRIMARY KEY (opp_id, pilot_id)
+);

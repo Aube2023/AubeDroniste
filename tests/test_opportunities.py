@@ -331,7 +331,7 @@ def test_collecte_page_dashboard_admin_et_digest(client, auth_client, make_user,
     assert "Drone Maintenance Technician" in jobs_html and "zipline.com/open-roles/1" in jobs_html and "Télépilote Drone" in jobs_html
     assert "Volatus Aerospace" in jobs_html and "volatus.bamboohr.com/careers/134" in jobs_html
     assert "Levé LiDAR" not in jobs_html and "guichetemplois.gc.ca/jobsearch/jobposting/50315643" in jobs_html
-    assert "Salaire : 32,00 $ de l&#39;heure" in jobs_html and "Publiée le 2026-09-18" in jobs_html
+    assert "32,00 $ de l&#39;heure" in jobs_html and 'datetime="2026-09-18"' in jobs_html
     assert 'href="/opportunites"' in jobs_html and 'href="/emplois" class="on"' in jobs_html
     assert "Technicien/technicienne de drones" not in client.get("/opportunites").get_data(as_text=True)
     en_jobs = client.get("/en/emplois?region=Québec").get_data(as_text=True)
@@ -609,9 +609,9 @@ def test_emplois_pagines(client):
         for i in range(130):
             _job(conn, f"p{i}", f"Drone pilot number {i}", f"Org{i}", country="Canada", published=f"2026-12-{1 + i % 9:02d}")
     page1 = client.get("/emplois").get_data(as_text=True)
-    assert "130" in page1 and "1 / 7" in page1 and "page=2#resultats" in page1 and page1.count("opp-card-full") == 20
+    assert "130" in page1 and "1 / 7" in page1 and "page=2#resultats" in page1 and page1.count('class="opp-row') == 20
     last = client.get("/emplois?page=7").get_data(as_text=True)
-    assert "7 / 7" in last and last.count("opp-card-full") == 10
+    assert "7 / 7" in last and last.count('class="opp-row') == 10
     assert client.get("/emplois?page=abc").status_code == 200
 
 
@@ -650,5 +650,5 @@ def test_drapeau_du_pays_sur_les_offres(client):
         _job(conn, "f2", "Piloto de drone agrícola", "Agro", country="Brésil")
     page = client.get("/emplois").get_data(as_text=True)
     assert geoip.flag_for_name("Allemagne") == "🇩🇪" and "🇩🇪" in page and "🇧🇷" in page
-    assert page.count('class="cflag"') == 2
+    assert page.count('class="cflag"') == 4   # deux offres, et leurs deux pays en raccourci
     assert geoip.flag_for_name("Tchéquie") == "🇨🇿" and geoip.flag_for_name("Pays inconnu") == ""

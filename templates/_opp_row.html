@@ -1,0 +1,27 @@
+{# Une offre ou un appel d'offres, sur une ligne : qui, quoi, où, combien, quand.
+   `o` vient de services.localize_opportunities. #}
+<article class="opp-row{{ ' opp-row-own' if o.internal else '' }}">
+  {% if o.logo_url %}<img class="opp-logo" src="{{ o.logo_url }}" alt="" width="48" height="48" loading="lazy">
+  {% else %}<span class="opp-logo" aria-hidden="true">{{ (o.org or o.title)|trim|first|upper }}</span>{% endif %}
+  <div class="opp-main">
+    <h3><a href="{{ o.url }}"{% if not o.internal %} target="_blank" rel="noopener nofollow"{% endif %} dir="auto">{{ o.title }}</a></h3>
+    <p class="opp-who">{% if o.org %}<strong dir="auto">{{ o.org }}</strong>{% endif %}
+      <span>{% set _fl = country_flag(o.country) %}{% if _fl %}<span class="cflag" aria-hidden="true">{{ _fl }}</span> {% endif %}{{ [o.city, o.region if o.region not in (o.country, o.city) else '', o.country_label]|select|join(', ') }}</span></p>
+    {% if o.summary %}<p class="opp-text" dir="auto">{{ o.summary }}</p>{% endif %}
+    <p class="opp-tags">
+      {% if o.internal %}<span class="opp-tag opp-tag-own">{{ t('job.direct_source') }}</span>{% endif %}
+      {% for c in o.contracts or [] %}<span class="opp-tag">{{ t('job.type.' ~ c) }}</span>{% endfor %}
+      {% for c in (o.specialties or '').split(',') if c %}<span class="opp-tag">{{ mission_label(c) }}</span>{% endfor %}
+      {% if not o.internal %}<span class="opp-src">{{ t('opp.source') }} {% if o.source_url %}<a href="{{ o.source_url }}" target="_blank" rel="noopener">{{ o.source_label }}</a>{% else %}{{ o.source_label }}{% endif %}</span>{% endif %}
+    </p>
+  </div>
+  <div class="opp-side">
+    {% if o.salary %}<strong class="opp-pay">{{ o.salary }}</strong>
+    {% elif o.salary_low %}<strong class="opp-pay">{{ salary(o.salary_low, o.salary_high, o.currency) }}</strong>{% endif %}
+    {% if o.kind == 'job' %}
+      {% if o.published_at %}<span class="opp-when"><span class="rel-label">{{ t('opp.posted') }}</span> <time datetime="{{ o.published_at[:10] }}" data-rel>{{ o.published_at[:10] }}</time></span>{% endif %}
+    {% elif o.closes_at %}<span class="opp-when">{{ t('opp.closes') }} <time datetime="{{ o.closes_at[:10] }}" data-rel="add">{{ o.closes_at[:10] }}</time></span>
+    {% else %}<span class="opp-when">{{ t('opp.closes_none') }}</span>{% endif %}
+    <a class="ghost" href="{{ o.url }}"{% if not o.internal %} target="_blank" rel="noopener nofollow"{% endif %}>{{ t('opp.view_job') if o.kind == 'job' else t('opp.view') }}</a>
+  </div>
+</article>

@@ -6036,6 +6036,8 @@ def export_user_data(user_id: int) -> dict:
         "job_posts": rows("SELECT id, title_fr AS title, org, country, region, city, employment_type, salary, "
                           "body, apply_url, apply_email, status, published_at, closes_at FROM opportunities "
                           "WHERE source='aubepilot' AND posted_by=?", (user_id,)),
+        "job_applications": rows("SELECT a.opp_id, o.title_fr AS title, o.org, a.message, a.created_at FROM job_applications a "
+                                 "JOIN opportunities o ON o.id=a.opp_id WHERE a.user_id=?", (user_id,)),
         "sessions": rows("SELECT created_at, expires_at, user_agent, ip FROM sessions WHERE user_id=?",
                          (user_id,)),
     }
@@ -6083,8 +6085,9 @@ def delete_account(user_id: int) -> dict:
                       "pilot_territories", "pilot_packages", "pilot_portfolio_items", "portfolio_albums",
                       "site_previews"):
             db.execute(f"DELETE FROM {table} WHERE pilot_user_id=?", (user_id,), commit=False)
-        for table in ("hangar_items", "hangars"):
+        for table in ("hangar_items", "hangars", "job_applications"):
             db.execute(f"DELETE FROM {table} WHERE user_id=?", (user_id,), commit=False)
+        db.execute("DELETE FROM job_invitations WHERE pilot_id=?", (user_id,), commit=False)
         db.execute("UPDATE pilot_profiles SET headline=NULL, business_name=NULL, insurance_company=NULL, "
                    "insurance_policy=NULL, insurance_document_path=NULL, portfolio_url=NULL, "
                    "languages=NULL, is_available=0 WHERE user_id=?", (user_id,), commit=False)
@@ -6218,22 +6221,59 @@ def count_filtered_opportunities(**filters) -> int:
 
 def list_opportunities(*, kind: str = "", country: str = "", region: str = "", city: str = "",
                        specialty: str = "", text: str = "", limit: int = 200, offset: int = 0,
-                       include_hidden: bool = False) -> list:
+                       include_hidden: bool = False, first_country: str = "") -> list:
     """Fiches ouvertes : appels d'offres (kind=tender) les clôtures les plus
     proches d'abord (celles sans date à la fin), emplois (kind=job) les plus
-    récents d'abord. L'admin voit aussi les fiches masquées et closes."""
+    récents d'abord. `first_country` (pays du visiteur) passe avant les autres.
+    L'admin voit aussi les fiches masquées et closes."""
     where, args = _opportunity_filters(kind=kind, country=country, region=region, city=city,
                                        specialty=specialty, text=text, include_hidden=include_hidden)
-    q = ["SELECT * FROM opportunities WHERE 1=1", *where]
     if kind == "job":
         # Les offres déposées sur AubePilot par les employeurs d'abord (vérifiées, avec logo).
-        q.append("ORDER BY status='published' DESC, source='aubepilot' DESC, published_at DESC, id DESC LIMIT ?")
+        # Pour un même jour, les pays puis les employeurs alternent : une source qui
+        # publie cinquante postes d'un coup ne remplit plus les premières pages.
+        q = ["SELECT * FROM (SELECT o.*, ROW_NUMBER() OVER (PARTITION BY published_at, country ORDER BY nth, id DESC) AS turn "
+             "FROM (SELECT opportunities.*, ROW_NUMBER() OVER (PARTITION BY published_at, country, org ORDER BY id DESC) AS nth "
+             "FROM opportunities WHERE 1=1", *where, ") o)",
+             "ORDER BY status='published' DESC, source='aubepilot' DESC, country=? DESC, published_at DESC, turn, id DESC LIMIT ?"]
     else:
-        q.append("ORDER BY status='published' DESC, closes_at IS NULL, closes_at, id DESC LIMIT ?")
-    args.append(limit)
+        q = ["SELECT * FROM opportunities WHERE 1=1", *where,
+             "ORDER BY status='published' DESC, country=? DESC, closes_at IS NULL, closes_at, id DESC LIMIT ?"]
+    args += [first_country, limit]
     if offset:
         q.append("OFFSET ?"); args.append(offset)
     return [dict(r) for r in db.fetchall(" ".join(q), args)]
+
+
+_SALARY_TAIL = re.compile(r"\s*\(([\d,]+)(?:–([\d,]+))?\)$")   # posé par opportunities.parse_adzuna
+# Contrats tels que les sources les écrivent (anglais, allemand, suédois) -> job.type.*
+_CONTRACTS = (("full_time", ("full time", "full-time", "vollzeit")), ("part_time", ("part time", "part-time", "teilzeit")),
+              ("permanent", ("permanent", "unbefristet", "tillsvidare")),
+              ("contract", ("contract", "fixed_term", "temporary", "befristet")),
+              ("internship", ("intern",)), ("seasonal", ("seasonal",)), ("freelance", ("freelance",)))
+
+
+def _job_facts(o: dict) -> None:
+    """Sort du résumé le salaire, et de l'intitulé du contrat ses types connus."""
+    import fx
+    import geoip
+    o["currency"] = fx.currency_for(geoip.iso_for_name(o.get("country") or ""))
+    if o.get("source") == "aubepilot":
+        o["contracts"] = [o["employment_type"]] if o.get("employment_type") else []
+        return
+    tail = _SALARY_TAIL.search(o["summary"] or "")
+    if tail:
+        low, high = (int((n or "0").replace(",", "")) for n in tail.groups())
+        o["summary"] = o["summary"][:tail.start()]
+        o["salary_low"], o["salary_high"] = low, high
+    pay = re.match(r"^(?:Salaire :|Salary:) (.+)$", o["summary"] or "")   # Guichet-Emplois : le résumé n'est que le salaire
+    if pay:
+        o["salary"], o["summary"] = pay.group(1), ""
+    kind = (o.get("notice_type") or "").lower()
+    found = [code for code, words in _CONTRACTS if any(w in kind for w in words)]
+    if "unbefristet" in kind and "contract" in found:
+        found.remove("contract")
+    o["contracts"] = found
 
 
 def localize_opportunities(items: list, lang: str) -> list:
@@ -6261,6 +6301,8 @@ def localize_opportunities(items: list, lang: str) -> list:
         o["summary"] = o["summary_fr"] if fr else o["summary_en"]
         o["url"] = urls.get(lang) or (o["url_fr"] if fr else (o["url_en"] or o["url_fr"]))
         o["country_label"] = i18n.country_name(o.get("country") or "", lang)
+        if o.get("kind") == "job":
+            _job_facts(o)
         o["source_label"] = {"canadabuys": "CanadaBuys", "seao": "SEAO", "ted": "TED", "boamp": "BOAMP",
                              "contractsfinder": "Contracts Finder", "austender": "AusTender", "gets": "GETS",
                              "secop": "SECOP II", "samgov": "SAM.gov",

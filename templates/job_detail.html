@@ -18,7 +18,7 @@
       {% if logo_url %}<img src="{{ logo_url }}" alt="{{ post.org }}" width="72" height="72" style="width: 72px; height: 72px; object-fit: contain; border-radius: 10px; background: #fff; flex: none;">{% endif %}
       <div>
         <span class="eyebrow">{{ t('opp.kind_job') }}</span>
-        <h1 style="margin: 4px 0 6px;">{{ post.title_fr }}</h1>
+        <h1 style="margin: 4px 0 6px; font-size: clamp(1.5rem, 3.4vw, 2.2rem);">{{ post.title_fr }}</h1>
         <div class="muted">{{ post.org }}{% if place %} · {{ place }}{% endif %}</div>
       </div>
     </div>
@@ -33,13 +33,36 @@
 
     <div style="white-space: pre-line; margin-top: 20px; line-height: 1.6;">{{ post.body }}</div>
 
+    {% if public and not is_owner %}
+    {# Candidature gratuite : la fiche du pilote part à l'employeur. #}
+    <section id="postuler" class="job-apply">
+      {% if application %}
+      <strong>{{ t('job.applied') }}</strong>
+      <form method="post" action="{{ url_for('job_withdraw', opp_id=post.id) }}">{{ csrf_input() }}<button class="ghost" type="submit">{{ t('job.withdraw') }}</button></form>
+      {% elif can_apply %}
+      <form method="post" action="{{ url_for('job_apply', opp_id=post.id) }}">{{ csrf_input() }}
+        <label>{{ t('job.apply_msg') }}<textarea name="message" rows="4" maxlength="{{ message_max }}"></textarea></label>
+        <button class="cta" type="submit">{{ t('job.apply_with') }}</button>
+      </form>
+      <p class="muted small">{{ t('job.apply_lead') }}</p>
+      {% elif current_user %}
+      <a class="cta" href="{{ url_for('pilot_edit') }}">{{ t('job.apply_with') }}</a>
+      <p class="muted small">{{ t('job.apply_need_profile') }}</p>
+      {% else %}
+      <a class="cta" href="{{ url_for('login', next=request.path) }}">{{ t('job.apply_with') }}</a>
+      <p class="muted small">{{ t('job.apply_lead') }}</p>
+      {% endif %}
+    </section>
+    {% endif %}
+
     <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 22px;">
-      {% if post.apply_url %}<a class="cta" href="{{ post.apply_url }}" target="_blank" rel="noopener nofollow ugc">{{ t('job.apply') }}</a>{% endif %}
+      {% if post.apply_url %}<a class="ghost" href="{{ post.apply_url }}" target="_blank" rel="noopener nofollow ugc">{{ t('job.apply') }}</a>{% endif %}
       {% if post.apply_email %}
-      <a class="{{ 'ghost' if post.apply_url else 'cta' }}" href="mailto:{{ post.apply_email }}?subject={{ post.title_fr|urlquote }}">{{ t('job.apply_by_email') }}</a>
+      <a class="ghost" href="mailto:{{ post.apply_email }}?subject={{ post.title_fr|urlquote }}">{{ t('job.apply_by_email') }}</a>
       <span class="muted small">{{ post.apply_email }}</span>
       {% endif %}
-      {% if is_owner %}<a class="ghost" href="{{ url_for('job_post_edit', opp_id=post.id) }}">{{ t('job.edit') }}</a>{% endif %}
+      {% if is_owner %}<a class="cta" href="{{ url_for('job_applications', opp_id=post.id) }}">{{ t('job.apps_h') }}</a>
+      <a class="ghost" href="{{ url_for('job_post_edit', opp_id=post.id) }}">{{ t('job.edit') }}</a>{% endif %}
     </div>
 
     <p class="muted small" style="margin-top: 20px;">{{ t('job.disclaimer') }}</p>

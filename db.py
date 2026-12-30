@@ -298,6 +298,7 @@ _ADD_INDEXES = [
     "CREATE INDEX IF NOT EXISTS idx_dm_pilot ON direct_messages(pilot_user_id, read_at)",
     "CREATE INDEX IF NOT EXISTS idx_dm_client ON direct_messages(client_user_id, read_at)",
     "CREATE INDEX IF NOT EXISTS idx_hangar_items_user ON hangar_items(user_id)",
+    "CREATE INDEX IF NOT EXISTS idx_job_applications_user ON job_applications(user_id)",
 ]
 
 
@@ -595,6 +596,23 @@ END""",
     is_public  INTEGER NOT NULL DEFAULT 0,
     created_at TEXT NOT NULL DEFAULT (datetime('now')),
     updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+)""",
+    # Recrutement gratuit (job_posts.py) : candidatures et invitations (2026-12-29).
+    """CREATE TABLE IF NOT EXISTS job_applications (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    opp_id     INTEGER NOT NULL REFERENCES opportunities(id) ON DELETE CASCADE,
+    user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    message    TEXT NOT NULL DEFAULT '',
+    status     TEXT NOT NULL DEFAULT 'new',      -- new | shortlisted | declined | hired
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE(opp_id, user_id)
+)""",
+    """CREATE TABLE IF NOT EXISTS job_invitations (
+    opp_id     INTEGER NOT NULL REFERENCES opportunities(id) ON DELETE CASCADE,
+    pilot_id   INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    PRIMARY KEY (opp_id, pilot_id)
 )""",
 ]
 

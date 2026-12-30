@@ -4231,3 +4231,79 @@ html.in-app .cmp-bar { bottom: 0; }
 .pick-in { position: absolute; inset-inline: 0; bottom: 0; padding: 4px 8px; background: rgba(12,14,22,.72); color: #fff; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
 @media (max-width: 600px) { .album-pick-grid { grid-template-columns: repeat(3, 1fr); gap: 7px; } }
 @media (prefers-reduced-motion: reduce) { .album-card { transition: none; } .album-card:hover { transform: none; } }
+
+/* --- Emplois et appels d'offres : une ligne par offre (2026-12-29) --- */
+.opp-list { display: grid; gap: 10px; max-width: 1040px; margin: 0 auto; }
+.opp-row {
+  display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(150px, auto); gap: 6px 18px; align-items: start;
+  padding: 18px 20px; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper);
+}
+.opp-row:hover { border-color: rgba(var(--amber-rgb), .5); }
+.opp-row-own { border-color: rgba(var(--amber-rgb), .45); background: rgba(var(--amber-rgb), .04); }
+.opp-logo { width: 48px; height: 48px; border-radius: 10px; display: grid; place-items: center; object-fit: contain;
+  background: rgba(var(--amber-rgb), .1); color: var(--amber); font: 700 20px/1 var(--display); }
+img.opp-logo { background: #fff; }
+.opp-main { min-width: 0; }
+.opp-row h3 { margin: 0; font: 700 17px/1.35 var(--display); overflow-wrap: anywhere; }
+.opp-row h3 a { color: var(--ink); }
+.opp-row h3 a:hover { color: var(--amber); }
+.opp-who { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 14px; color: var(--ink-dim); overflow-wrap: anywhere; }
+.opp-who strong { color: var(--ink-soft); font-weight: 600; }
+.opp-text { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-soft); overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.opp-tags { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.opp-tag { padding: 3px 9px; border-radius: 999px; font: 500 12px/1.4 var(--sans); color: var(--ink-soft); background: var(--paper-3); }
+.opp-tag-own { color: var(--amber); background: rgba(var(--amber-rgb), .12); }
+.opp-src { font-size: 12px; color: var(--ink-dim); }
+.opp-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: end; max-width: 220px; }
+.opp-pay { font: 700 15px/1.3 var(--display); color: var(--ink); }
+.opp-pay .px-near { display: block; }
+.opp-when { font-size: 13px; color: var(--ink-dim); }
+.opp-left { display: block; font-weight: 600; color: var(--ink-soft); }
+.opp-side .ghost { margin-top: 4px; white-space: nowrap; }
+.opp-count { text-align: center; margin: 4px 0 16px; font-size: 13px; color: var(--ink-dim); }
+.opp-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px auto 12px; max-width: 1040px; }
+.opp-chips a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border: 1px solid var(--rule); border-radius: 999px;
+  background: var(--paper); color: var(--ink-soft); font: 500 13px/1.2 var(--sans); }
+.opp-chips a:hover { border-color: var(--amber); color: var(--ink); }
+.opp-chips a.on { background: var(--amber); border-color: var(--amber); color: var(--cta-fg); }
+.opp-chips .n { font: 600 11px/1 var(--mono); opacity: .75; }
+.px-local { white-space: nowrap; }
+.px-near { font: 500 12px/1.4 var(--sans); color: var(--ink-dim); white-space: nowrap; }
+.hire-band { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 32px; align-items: center; max-width: 1040px; margin: 22px auto 26px;
+  padding: 22px 26px; border: 1px solid rgba(var(--amber-rgb), .3); border-radius: 16px; background: rgba(var(--amber-rgb), .05); }
+.hire-band h2 { margin: 0 0 10px; font-size: 1.35rem; }
+.hire-band ol { margin: 0; padding-inline-start: 1.3em; display: grid; gap: 5px; color: var(--ink-soft); font-size: 15px; }
+.hire-go { display: grid; gap: 8px; text-align: center; max-width: 280px; }
+.hire-go small { color: var(--ink-dim); }
+@media (max-width: 760px) {
+  .opp-search .search-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* deux filtres par ligne */
+  .opp-search .search-field.grow, .opp-search .search-bar .cta { grid-column: 1 / -1; }
+  .opp-row { grid-template-columns: 40px minmax(0, 1fr); padding: 14px; gap: 6px 12px; }
+  .opp-logo { width: 40px; height: 40px; font-size: 17px; }
+  .opp-side { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; text-align: start; max-width: none; margin-top: 6px; }
+  .opp-pay { flex: 1 1 100%; }
+  .opp-pay .px-near { display: inline; }
+  .opp-chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin-inline: -4px; padding: 2px 4px 6px; }
+  .opp-chips a { flex: none; }
+  .hire-band { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+  .hire-band ol, .hire-go .ghost { display: none; }   /* au téléphone, les offres d'abord */
+  .hire-band h2 { margin: 0; }
+  .hire-go { max-width: none; }
+}
+.hire-page { max-width: 860px; margin: 0 auto; }
+.cand { margin-bottom: 12px; }
+.cand-who { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.cand-who > div { flex: 1 1 220px; min-width: 0; }
+.cand-who h2 { margin: 0; font-size: 1.1rem; }
+.cand-who img, .cand-row img { border-radius: 50%; object-fit: cover; flex: none; }
+.cand-msg { white-space: pre-line; overflow-wrap: anywhere; margin: 12px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--paper-3); }
+.cand-go { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
+.cand-go form { display: flex; flex-wrap: wrap; gap: 6px; }
+.cand-go .chip-check.on { background: var(--amber); border-color: var(--amber); color: var(--cta-fg); }
+.cand-invite { margin-top: 36px; }
+.cand-row { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; padding: 14px 18px; }
+.cand-row > div { flex: 1 1 0; min-width: 0; }
+.job-apply { margin-top: 22px; padding: 18px; border-radius: 12px; border: 1px solid rgba(var(--amber-rgb), .3); background: rgba(var(--amber-rgb), .05); display: grid; gap: 12px; justify-items: start; }
+.job-apply form, .job-apply label { width: 100%; }
+.job-apply p { margin: 0; }

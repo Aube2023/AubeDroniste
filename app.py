@@ -35,6 +35,7 @@ import geocode
 import geoip
 import i18n
 import feed
+import fx
 import hangar
 import job_posts
 import meteo
@@ -307,6 +308,61 @@ def _money(value) -> str:
     except (TypeError, ValueError):
         return str(value)
     return str(int(v)) if v == int(v) else "%.2f" % v
+
+
+def _visitor_country() -> str:
+    """Code ISO2 du visiteur : pays du compte, sinon pays de la connexion (résolu
+    à la volée, jamais gardé). '' pour un robot ou un pays inconnu."""
+    if not hasattr(g, "visitor_country"):
+        user = getattr(g, "user", None)
+        iso = geoip.iso_for_name(user.get("country") or "") if user else ""
+        if not iso and not bots.is_bot(request.headers):
+            iso = geoip.country_code(security.client_ip()) or ""
+        g.visitor_country = iso
+    return g.visitor_country
+
+
+def _visitor_currency() -> str:
+    """Monnaie du visiteur, '' si on ne sait pas : prix d'origine."""
+    return fx.currency_for(_visitor_country())
+
+
+@app.template_global()
+def salary(low, high, currency) -> Markup:
+    """Salaire annoncé, dans la monnaie de l'offre, et sa valeur chez le visiteur."""
+    def span(a, b):
+        return f"{a} – {b}" if b and b != a else a
+    def whole(v):
+        return f"{v:,}".replace(",", "\u202f") if v else ""
+    own = span(whole(low), whole(high)) + (f" {currency}" if currency else "")
+    cur = _visitor_currency()
+    near = [fx.local_text(v, currency or "", cur) for v in (low, high)]
+    if not near[0]:
+        return Markup("{}").format(own)
+    text = span(near[0].rsplit("\u00a0", 1)[0], near[1].rsplit("\u00a0", 1)[0]) + "\u00a0" + cur
+    return Markup('{} <span class="px-near">≈ {}</span>').format(own, text)
+
+
+@app.template_global()
+def price(amount, currency, per: str = "") -> Markup:
+    """Prix d'une carte, dans la monnaie du visiteur quand on sait la convertir
+    (« ≈ 25 CAD », le prix d'origine au survol), sinon tel que le pilote l'a fixé."""
+    own = f"{_money(amount)} {currency or ''}".strip()
+    local = fx.local_text(amount, currency or "", _visitor_currency())
+    if not local:
+        return Markup("{}{}").format(own, per)
+    return Markup('<span class="px-local" title="{0}{2}">≈ {1}{2}</span>').format(own, local, per)
+
+
+@app.template_global()
+def price_local(amount, currency, per: str = "") -> Markup:
+    """Sous le prix du pilote, sa valeur dans la monnaie du visiteur ; rien si c'est la même."""
+    local = fx.local_text(amount, currency or "", _visitor_currency())
+    if not local:
+        return Markup("")
+    lang = getattr(g, "lang", i18n.DEFAULT)
+    return Markup('<span class="px-near" title="{}">≈ {}{}</span>').format(
+        i18n.t("px.note", lang, currency=currency), local, per)
 
 
 @app.template_filter("mission_budget")
@@ -1499,13 +1555,18 @@ def _opportunities_page(kind: str):
     filters = dict(kind=kind, country=country, region=region, city=city, specialty=specialty, text=text)
     total = services.count_filtered_opportunities(**filters)
     pg = _pages(total, OPP_PER_PAGE)
+    # Sans pays choisi, celui du visiteur passe en premier.
+    home = "" if country else geoip.name_for_iso(_visitor_country())
     items = services.localize_opportunities(
-        services.list_opportunities(**filters, limit=OPP_PER_PAGE, offset=pg["start"]), lang)
+        services.list_opportunities(**filters, first_country=home, limit=OPP_PER_PAGE, offset=pg["start"]), lang)
+    countries = services.opportunity_countries(kind)
+    chips = [c for c in countries if c["country"] in (home, country)]
+    chips += [c for c in countries if c not in chips][:max(0, 7 - len(chips))]
     return render_template(
         "opportunities.html", kind=kind, items=items, total=total, pg=pg,
         regions=services.opportunity_regions(country, kind) if country else [],
         cities=cities, city=city,
-        countries=services.opportunity_countries(kind),
+        countries=countries, chips=chips,
         counts={"tender": services.count_opportunities("tender"), "job": services.count_opportunities("job")},
         country=country, region=region, specialty=specialty, q=text,
         sources=__import__("opportunities").localized_sources(kind, lang),
@@ -1656,13 +1717,84 @@ def job_detail(opp_id):
         page_seo["robots"] = "noindex, nofollow"
         page_seo.pop("jsonld", None)
     return render_template("job_detail.html", post=post, logo_url=logo, public=public,
-                           is_owner=is_owner, seo=page_seo)
+                           is_owner=is_owner, seo=page_seo,
+                           application=job_posts.application_of(opp_id, user["id"]) if user else None,
+                           can_apply=public and not is_owner and job_posts.applicant_ok(user),
+                           message_max=job_posts.MESSAGE_MAX)
+
+
+@app.route("/emplois/<int:opp_id>/postuler", methods=["POST"])
+@auth.login_required
+@security.rate_limit(per_minute=10, per_hour=40)
+def job_apply(opp_id):
+    """Candidature avec la fiche du pilote : l'employeur la reçoit dans sa
+    messagerie et par courriel. Gratuit des deux côtés."""
+    post, lang = job_posts.get(opp_id), getattr(g, "lang", i18n.DEFAULT)
+    if not post or not job_posts.is_public(post):
+        abort(404)
+    if job_posts.apply(post, g.user, request.form.get("message") or ""):
+        flash(i18n.t("job.apply_done", lang), "success")
+    elif not job_posts.applicant_ok(g.user):
+        flash(i18n.t("job.apply_need_profile", lang), "error")
+        return redirect(url_for("pilot_edit"))
+    return redirect(url_for("job_detail", opp_id=opp_id) + "#postuler")
+
+
+@app.route("/emplois/<int:opp_id>/retirer", methods=["POST"])
+@auth.login_required
+def job_withdraw(opp_id):
+    if job_posts.withdraw(opp_id, g.user["id"]):
+        flash(i18n.t("job.apply_withdrawn", getattr(g, "lang", i18n.DEFAULT)), "info")
+    if job_posts.is_public(job_posts.get(opp_id)):
+        return redirect(url_for("job_detail", opp_id=opp_id))
+    return redirect(url_for("my_job_posts"))
+
+
+def _own_job(opp_id: int) -> dict:
+    post = job_posts.get(opp_id)
+    if not post or post.get("posted_by") != g.user["id"] or post.get("status") == "hidden":
+        abort(404)
+    return post
+
+
+@app.route("/espace/offres/<int:opp_id>/candidatures")
+@auth.login_required
+def job_applications(opp_id):
+    """Candidats d'une offre, et pilotes du pays à inviter."""
+    post = _own_job(opp_id)
+    public = job_posts.is_public(post)
+    return render_template("job_applications.html", post=post, public=public,
+                           applications=job_posts.applications(opp_id), statuses=job_posts.APPLICATION_STATUSES,
+                           suggestions=job_posts.suggestions(post) if public else [],
+                           invited=job_posts.invited_ids(opp_id),
+                           seo=seo.simple_page(getattr(g, "lang", i18n.DEFAULT), title_key="job.apps_h",
+                                               robots="noindex, nofollow"))
+
+
+@app.route("/espace/offres/<int:opp_id>/candidatures/<int:application_id>", methods=["POST"])
+@auth.login_required
+def job_application_status(opp_id, application_id):
+    _own_job(opp_id)
+    job_posts.set_application_status(opp_id, application_id, request.form.get("status") or "")
+    return redirect(url_for("job_applications", opp_id=opp_id) + f"#candidat-{application_id}")
+
+
+@app.route("/espace/offres/<int:opp_id>/inviter/<int:pilot_id>", methods=["POST"])
+@auth.login_required
+@security.rate_limit(per_minute=15, per_hour=60)
+def job_invite(opp_id, pilot_id):
+    error = job_posts.invite(_own_job(opp_id), pilot_id)
+    lang = getattr(g, "lang", i18n.DEFAULT)
+    flash(i18n.t(error or "job.invited", lang, n=job_posts.MAX_INVITES), "error" if error else "success")
+    return redirect(url_for("job_applications", opp_id=opp_id) + "#inviter")
 
 
 @app.route("/espace/offres")
 @auth.login_required
 def my_job_posts():
     return render_template("my_job_posts.html", posts=job_posts.list_for_user(g.user["id"]),
+                           counts=job_posts.application_counts(g.user["id"]),
+                           my_applications=job_posts.my_applications(g.user["id"]),
                            logo_url=job_posts.logo_url(g.user["id"]),
                            seo=seo.simple_page(getattr(g, "lang", i18n.DEFAULT), title_key="job.mine_h1",
                                                robots="noindex, nofollow"))
@@ -6036,7 +6168,8 @@ def _contact_conv(client_id, pilot_id, user):
         "peer_id": peer["id"], "peer_name": peer["full_name"] or peer["username"],
         "peer_avatar": peer["avatar_path"], "peer_is_client": peer_id == client_id,
         "booking_id": None, "booking_status": None,
-        "funded": funded, "contacts_ok": funded or services.contacts_allowed(pilot_id),
+        "funded": funded, "contacts_ok": (funded or services.contacts_allowed(pilot_id)
+                                          or job_posts.recruiting_pair(client_id, pilot_id)),
         "peer_funded": funded, "i_am_pilot": user["id"] == pilot_id,
         "blocked_by_me": services.has_blocked(user["id"], peer_id),
         "blocked_me": services.has_blocked(peer_id, user["id"]),

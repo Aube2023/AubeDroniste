@@ -28,6 +28,7 @@ if os.path.exists(ENV_FILE) and os.access(ENV_FILE, os.R_OK):
             os.environ.setdefault(k.strip(), v.strip())
 
 from app import app   # noqa: E402
+import fx             # noqa: E402
 import mailer         # noqa: E402
 import opportunities  # noqa: E402
 import services       # noqa: E402
@@ -37,6 +38,7 @@ log = logging.getLogger("opportunites")
 
 
 def main() -> int:
+    log.info("taux de change: %s", fx.refresh())   # prix montrés dans la monnaie du visiteur (fx.py)
     report = opportunities.collect()
     log.info("collecte: %s", report)
     if "--digest" in sys.argv or date.today().weekday() == 0:

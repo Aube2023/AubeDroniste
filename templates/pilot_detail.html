@@ -140,17 +140,20 @@
     {% if pilot.hourly_rate %}
     <div>
       <span class="v">{{ pilot.hourly_rate|money }}<span style="color: var(--ink-dim); font-size: 1rem;"> {{ pilot.p_currency or '' }}/h</span></span>
+      {{ price_local(pilot.hourly_rate, pilot.p_currency, '/h') }}
       <span class="k">{{ t('tpl.tarif_horaire') }}</span>
     </div>
     {% elif priced %}
     {% set cheapest = priced|sort(attribute='from_price')|first %}
     <div>
       <span class="v"><span style="color: var(--ink-dim); font-size: .9rem;">{{ t('plus.from') }} </span>{{ cheapest.from_price|money }}<span style="color: var(--ink-dim); font-size: 1rem;"> {{ cheapest.currency }}</span></span>
+      {{ price_local(cheapest.from_price, cheapest.currency) }}
       <a class="k" href="#forfaits">{{ t('plus.see_packages') }} →</a>
     </div>
     {% elif pilot.daily_rate %}
     <div>
       <span class="v">{{ pilot.daily_rate|money }}<span style="color: var(--ink-dim); font-size: 1rem;"> {{ pilot.p_currency or '' }}/{{ t('plus.per_day') }}</span></span>
+      {{ price_local(pilot.daily_rate, pilot.p_currency) }}
       <span class="k">{{ t('tpl.tarif_journee') }}</span>
     </div>
     {% elif not is_org %}

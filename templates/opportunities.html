@@ -8,11 +8,6 @@
   <span class="eyebrow">{{ t('opp.eyebrow') }}</span>
   <h1>{{ t('opp.jobs_h1') if is_job else t('opp.h1') }}</h1>
   <p class="lead muted">{{ t('opp.jobs_lead') if is_job else t('opp.lead') }}</p>
-  {% if is_job %}
-  {# Offres déposées directement par les employeurs : gratuit, avec logo, vérifié. #}
-  <p style="margin: 14px 0 4px;"><a class="cta" href="{{ url_for('job_post_new') }}">{{ t('job.cta_publish') }}</a></p>
-  <p class="muted small" style="max-width: 60ch; margin: 6px auto 0;">{{ t('job.cta_lead') }}</p>
-  {% endif %}
 </div>
 
 <nav class="dir-tabs" aria-label="{{ t('opp.eyebrow') }}">
@@ -20,7 +15,26 @@
   <a href="{{ url_for('jobs') }}" class="{{ 'on' if is_job else '' }}">{{ t('opp.jobs_nav') }} <span class="n">{{ counts.job }}</span></a>
 </nav>
 
-<form method="get" class="search-form centered wide" action="{{ url_for('jobs' if is_job else 'opportunities') }}">
+{% if is_job and pg.page == 1 and not q %}
+{# Recruter est gratuit : publier, inviter, recevoir les candidatures (job_posts.py). #}
+<section class="hire-band" aria-labelledby="recruter">
+  <div>
+    <h2 id="recruter">{{ t('job.hire_h') }}</h2>
+    <ol>
+      <li>{{ t('job.hire_1') }}</li>
+      <li>{{ t('job.hire_2') }}</li>
+      <li>{{ t('job.hire_3') }}</li>
+    </ol>
+  </div>
+  <div class="hire-go">
+    <a class="cta" href="{{ url_for('job_post_new') }}">{{ t('job.cta_publish') }}</a>
+    <a class="ghost" href="{{ url_for('pilots_search') }}">{{ t('home.search_title') }}</a>
+    <small>{{ t('job.hire_free') }}</small>
+  </div>
+</section>
+{% endif %}
+
+<form method="get" class="search-form centered wide opp-search" action="{{ url_for('jobs' if is_job else 'opportunities') }}">
   <div class="search-bar">
     <label class="search-field grow">
       <span>{{ t('opp.filter_q') }}</span>
@@ -68,47 +82,19 @@
   </div>
 </form>
 
-<p class="muted small" style="text-align: center; margin: 10px 0 24px;">{{ t('opp.jobs_count', n=total) if is_job else t('opp.count', n=total) }}{% if pg.pages > 1 %} · {{ pg.page }} / {{ pg.pages }}{% endif %}</p>
+{% if chips|length > 1 %}
+<nav class="opp-chips" aria-label="{{ t('opp.filter_country') }}">
+  {% set here = url_for('jobs' if is_job else 'opportunities') %}
+  <a href="{{ here }}"{% if not country %} class="on" aria-current="true"{% endif %}>{{ t('opp.all_countries') }}</a>
+  {% for c in chips %}<a href="{{ here }}?country={{ c.country|urlquote }}"{% if c.country == country %} class="on" aria-current="true"{% endif %}><span class="cflag" aria-hidden="true">{{ country_flag(c.country) }}</span> {{ country_name(c.country) }} <span class="n">{{ c.n }}</span></a>{% endfor %}
+</nav>
+{% endif %}
+
+<p class="opp-count">{{ t('opp.jobs_count', n=total) if is_job else t('opp.count', n=total) }}{% if pg.pages > 1 %} · {{ pg.page }} / {{ pg.pages }}{% endif %}</p>
 
 {% if items %}
-<div id="resultats" class="grid-cards">
-  {% for o in items %}
-  <article class="mission-card opp-card opp-card-full">
-    <div class="header">
-      <span class="tag">{{ t('opp.kind_' ~ o.kind) }}</span>
-      {# Drapeau du pays : une offre reste dans la langue de son pays, le drapeau dit d'où elle vient. #}
-      <span class="tag tag-open">{% set _fl = country_flag(o.country) %}{% if _fl %}<span class="cflag" aria-hidden="true">{{ _fl }}</span> {% endif %}{{ o.country_label }}{% if o.region and o.region != o.country %} · {{ o.region }}{% endif %}</span>
-    </div>
-    {% if o.internal %}
-    {# Offre déposée sur AubePilot : fiche chez nous, logo de l'employeur. #}
-    <div style="display: flex; gap: 12px; align-items: center; margin-top: 8px;">
-      {% if o.logo_url %}<img src="{{ o.logo_url }}" alt="{{ o.org }}" width="48" height="48" loading="lazy" style="width: 48px; height: 48px; object-fit: contain; border-radius: 8px; background: #fff; flex: none;">{% endif %}
-      <h3 style="margin: 0;"><a href="{{ o.url }}">{{ o.title }}</a></h3>
-    </div>
-    {% else %}
-    <h3><a href="{{ o.url }}" target="_blank" rel="noopener nofollow">{{ o.title }}</a></h3>
-    {% endif %}
-    <div class="coords">{{ o.org }}{% if o.city %} · {{ o.city }}{% endif %}</div>
-    {% if o.summary %}<p class="muted small" style="margin: 8px 0 0;">{{ o.summary }}</p>{% endif %}
-    {% if o.specialties %}
-    <div class="auth-chips" style="margin-top: 8px;">{% for c in o.specialties.split(',') if c %}<span class="auth-chip">{{ mission_label(c) }}</span>{% endfor %}</div>
-    {% endif %}
-    <div class="footer">
-      {% if o.kind == 'job' %}
-      <span class="price">{% if o.published_at %}{{ t('opp.posted') }} {{ o.published_at }}{% endif %}</span>
-      <a href="{{ o.url }}"{% if not o.internal %} target="_blank" rel="noopener nofollow"{% endif %}>{{ t('opp.view_job') }}</a>
-      {% else %}
-      <span class="price">{% if o.closes_at %}{{ t('opp.closes') }} {{ o.closes_at }}{% else %}{{ t('opp.closes_none') }}{% endif %}</span>
-      <a href="{{ o.url }}" target="_blank" rel="noopener nofollow">{{ t('opp.view') }}</a>
-      {% endif %}
-    </div>
-    {% if o.internal %}
-    <div class="muted small" style="margin-top: 6px;">{{ t('job.direct_source') }}{% if o.employment_type %} · {{ t('job.type.' ~ o.employment_type) }}{% endif %}</div>
-    {% else %}
-    <div class="muted small" style="margin-top: 6px;">{{ t('opp.source') }} {% if o.source_url %}<a href="{{ o.source_url }}" target="_blank" rel="noopener">{{ o.source_label }}</a>{% else %}{{ o.source_label }}{% endif %}{% if o.notice_type %} · {{ o.notice_type }}{% endif %}</div>
-    {% endif %}
-  </article>
-  {% endfor %}
+<div id="resultats" class="opp-list">
+  {% for o in items %}{% include "_opp_row.html" %}{% endfor %}
 </div>
 {% include "_pager.html" %}
 {% else %}

@@ -280,7 +280,7 @@ def test_profil_en_onglets_et_tarif_des(make_user, auth_client, client, app_ctx)
                                   currency="CAD")
     page = client.get(f"/pilotes/{u['id']}").get_data(as_text=True)
     assert "dès" in page and "350.50" in page and 'id="forfaits"' in page
-    assert 'href="#forfaits"' in page and '>350.50 <span class="cur">CAD' in page
+    assert 'href="#forfaits"' in page and '<strong>350.50 CAD</strong>' in page
 
 
 def test_profil_conserve_latitude_et_rayon_a_zero(make_user, auth_client):

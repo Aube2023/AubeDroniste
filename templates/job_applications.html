@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+{# Candidats d'une offre déposée, et pilotes du pays à inviter (job_posts.py). #}
+<div class="hire-page">
+  <p class="muted small"><a href="{{ url_for('my_job_posts') }}">{{ t('job.mine_h1') }}</a></p>
+  <h1>{{ t('job.apps_h') }}</h1>
+  <p class="lead muted"><a href="{{ url_for('job_detail', opp_id=post.id) }}" dir="auto">{{ post.title_fr }}</a> · {{ post.org }}</p>
+  {% if not public %}<p class="card">{{ t('job.apps_pending') }}</p>{% endif %}
+
+  {% for a in applications %}
+  <article class="card cand" id="candidat-{{ a.id }}">
+    <div class="cand-who">
+      {% if a.avatar_path %}<img src="{{ thumb(a.avatar_path, 160) }}" alt="" width="52" height="52" loading="lazy">
+      {% else %}<span class="opp-logo" aria-hidden="true">{{ (a.full_name or '?')|first|upper }}</span>{% endif %}
+      <div>
+        <h2><a href="{{ url_for('pilot_detail', user_id=a.user_id) }}">{{ a.full_name }}</a></h2>
+        <p class="opp-who"><span>{{ [a.city, country_name(a.country) if a.country else '']|select|join(', ') }}</span>
+          {% if a.headline %}<span dir="auto">{{ a.headline }}</span>{% endif %}</p>
+      </div>
+      <span class="opp-when"><time datetime="{{ a.created_at[:10] }}" data-rel>{{ a.created_at[:10] }}</time></span>
+    </div>
+    {% if a.message %}<p class="cand-msg" dir="auto">{{ a.message }}</p>{% endif %}
+    <div class="cand-go">
+      <form method="post" action="{{ url_for('job_application_status', opp_id=post.id, application_id=a.id) }}">{{ csrf_input() }}
+        {% for s in statuses %}<button type="submit" name="status" value="{{ s }}" class="chip-check{{ ' on' if a.status == s else '' }}" aria-pressed="{{ 'true' if a.status == s else 'false' }}">{{ t('job.app.' ~ s) }}</button>{% endfor %}
+      </form>
+      <a class="ghost" href="{{ url_for('contact_thread', client_id=post.posted_by, pilot_id=a.user_id) }}">{{ t('nav.messages') }}</a>
+    </div>
+  </article>
+  {% else %}
+  {% if public %}<p class="muted">{{ t('job.apps_none') }}</p>{% endif %}
+  {% endfor %}
+
+  {% if public %}
+  <section id="inviter" class="cand-invite">
+    <h2>{{ t('job.invite_h') }}</h2>
+    <p class="muted">{{ t('job.invite_lead') }}</p>
+    {% for p in suggestions %}
+    <div class="card cand-row">
+      {% if p.avatar_path %}<img src="{{ thumb(p.avatar_path, 160) }}" alt="" width="44" height="44" loading="lazy">
+      {% else %}<span class="opp-logo" aria-hidden="true">{{ (p.full_name or '?')|first|upper }}</span>{% endif %}
+      <div>
+        <strong><a href="{{ url_for('pilot_detail', user_id=p.id) }}">{{ p.full_name }}</a></strong>
+        <p class="opp-who"><span>{{ p.city or '' }}</span>{% for c in (p.specialty_codes or '').split(',')[:3] if c %}<span>{{ mission_label(c) }}</span>{% endfor %}</p>
+      </div>
+      {% if p.id in invited %}<span class="opp-tag opp-tag-own">{{ t('job.invited') }}</span>
+      {% else %}<form method="post" action="{{ url_for('job_invite', opp_id=post.id, pilot_id=p.id) }}">{{ csrf_input() }}<button class="ghost" type="submit">{{ t('job.invite_btn') }}</button></form>{% endif %}
+    </div>
+    {% else %}<p class="muted">{{ t('job.invite_empty') }}</p>{% endfor %}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

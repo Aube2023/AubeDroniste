@@ -32,6 +32,7 @@
     </div>
     {% if p.status == 'rejected' and p.review_note %}<p class="small" style="margin: 8px 0 0;">{{ t('job.reject_reason') }} {{ p.review_note }}</p>{% endif %}
     <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
+      {% if p.status in ('published', 'closed') %}<a class="cta" href="{{ url_for('job_applications', opp_id=p.id) }}">{{ t('job.apps_h') }} ({{ counts.get(p.id, 0) }})</a>{% endif %}
       {% if p.status == 'published' %}<a class="ghost" href="{{ url_for('job_detail', opp_id=p.id) }}">{{ t('opp.view_job') }}</a>{% endif %}
       {% if p.status != 'hidden' %}<a class="ghost" href="{{ url_for('job_post_edit', opp_id=p.id) }}">{{ t('job.edit') }}</a>{% endif %}
       {% if p.status in ('pending', 'published') %}
@@ -45,5 +46,19 @@
   {% else %}
   <p class="muted" style="text-align: center;">{{ t('job.mine_empty') }}</p>
   {% endfor %}
+
+  {% if my_applications %}
+  <h2 id="candidatures" style="margin-top: 32px;">{{ t('job.my_apps_h') }}</h2>
+  {% for a in my_applications %}
+  <div class="card cand-row">
+    <div>
+      <strong>{% if a.status == 'published' %}<a href="{{ url_for('job_detail', opp_id=a.id) }}" dir="auto">{{ a.title_fr }}</a>{% else %}{{ a.title_fr }}{% endif %}</strong>
+      <p class="opp-who"><span>{{ a.org }}</span><span>{{ [a.city, country_name(a.country)]|select|join(', ') }}</span><time datetime="{{ a.applied_at[:10] }}" data-rel>{{ a.applied_at[:10] }}</time></p>
+    </div>
+    {% if a.status != 'published' %}<span class="opp-tag">{{ t('job.status.' ~ a.status) }}</span>{% endif %}
+    <form method="post" action="{{ url_for('job_withdraw', opp_id=a.id) }}">{{ csrf_input() }}<button class="ghost" type="submit">{{ t('job.withdraw') }}</button></form>
+  </div>
+  {% endfor %}
+  {% endif %}
 </div>
 {% endblock %}

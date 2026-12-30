@@ -44,8 +44,8 @@
       {% call(p) row('completed', t('cmp.missions')) %}{{ p.completed }}{% endcall %}
       {% call(p) row('certs', t('tpl.brevets')) %}{% for c in p.cert_facts %}<div>{% if c.ok %}<span class="cmp-ok">✓ {{ auth_chip(c.authority) }}</span>{% else %}{{ auth_chip(c.authority) }} <small class="muted">({{ t('cmp.declared') }})</small>{% endif %}</div>{% else %}{{ vide() }}{% endfor %}{% endcall %}
       {% call(p) row('insurance', t('partners.kind.insurance')) %}{% if p.insured == 'verified' %}<span class="cmp-ok">✓ {{ t('tpl.assurance_verifiee') }}</span>{% elif p.insured == 'declared' %}<span class="muted">{{ t('cmp.declared') }}</span>{% else %}{{ vide() }}{% endif %}{% endcall %}
-      {% call(p) row('rate', t('tpl.tarif_horaire')) %}{% if p.hourly_rate %}{{ p.hourly_rate|money }} {{ p.p_currency }}/h{% else %}{{ t('tpl.sur_devis_2') }}{% endif %}{% endcall %}
-      {% call(p) row('day', t('tpl.tarif_journee')) %}{% if p.daily_rate %}{{ p.daily_rate|money }} {{ p.p_currency }}{% else %}{{ t('tpl.sur_devis_2') }}{% endif %}{% endcall %}
+      {% call(p) row('rate', t('tpl.tarif_horaire')) %}{% if p.hourly_rate %}{{ p.hourly_rate|money }} {{ p.p_currency }}/h {{ price_local(p.hourly_rate, p.p_currency, "/h") }}{% else %}{{ t('tpl.sur_devis_2') }}{% endif %}{% endcall %}
+      {% call(p) row('day', t('tpl.tarif_journee')) %}{% if p.daily_rate %}{{ p.daily_rate|money }} {{ p.p_currency }} {{ price_local(p.daily_rate, p.p_currency) }}{% else %}{{ t('tpl.sur_devis_2') }}{% endif %}{% endcall %}
       {% call(p) row('payment', t('bk.payment')) %}{% if p.pays_online %}<span class="cmp-ok">✓ {{ t('bk.secure_stripe') }}</span>{% else %}<span class="muted">{{ t('cmp.pay_no') }}</span>{% endif %}{% endcall %}
       {% call(p) row('specialties', t('tpl.specialites')) %}{% for s in p.specialties %}<div>{{ mission_label(s) }}</div>{% else %}{{ vide() }}{% endfor %}{% endcall %}
       {% call(p) row('fleet', t('plus.tab_fleet')) %}{% for d in p.fleet %}<div>{{ d }}</div>{% else %}{{ vide() }}{% endfor %}{% endcall %}

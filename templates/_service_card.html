@@ -14,7 +14,7 @@
     </div>
   </div>
   <div class="svc-card-foot">
-    {% if p.from_price %}<span class="svc-from">{{ t('plus.from') }}</span> <strong>{{ p.from_price|money }} <span class="cur">{{ p.currency }}</span></strong>
+    {% if p.from_price %}<span class="svc-from">{{ t('plus.from') }}</span> <strong>{{ price(p.from_price, p.currency) }}</strong>
     {% else %}<strong>{{ t('tpl.sur_devis_2') }}</strong>{% endif %}
   </div>
 </a>
