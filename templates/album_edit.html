@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{# Créer ou modifier un album (app.album_new, app.album_edit) : un nom, un mot,
+   et des cases à cocher sur les photos du portfolio. Marche sans JavaScript. #}
+{% set titre = t('album.edit') if album else t('album.new') %}
+{% block title %}{{ titre }} · AubePilot{% endblock %}
+{% block content %}
+<div class="row-between" style="align-items: end; gap: 12px; flex-wrap: wrap; margin-bottom: 20px;">
+  <div>
+    <span class="eyebrow">{{ t('album.mine') }}</span>
+    <h1>{{ titre }}</h1>
+    <p class="muted">{{ t('album.lead') }}</p>
+  </div>
+  <a href="{{ url_for('pilot_portfolio') }}" class="ghost">← {{ t('tpl.mon_portfolio_2') }}</a>
+</div>
+
+{% if items|length < 2 %}
+<div class="empty-state">
+  <strong>{{ t('album.pick') }}</strong>
+  <p><a class="cta" href="{{ url_for('pilot_portfolio') }}">{{ t('tpl.ajouter_au_portfolio') }}</a></p>
+</div>
+{% else %}
+<form method="post" class="card album-form">
+  {{ csrf_input() }}
+  <div class="grid-2">
+    <label>{{ t('album.name') }}<input name="title" required maxlength="80" value="{{ form.title }}" placeholder="{{ t('album.name_ph') }}"></label>
+    <label>{{ t('tpl.description') }}<textarea name="description" rows="2" maxlength="1000">{{ form.description }}</textarea></label>
+  </div>
+  <fieldset class="album-pick">
+    <legend>{{ t('album.pick') }}</legend>
+    <div class="album-pick-grid">
+      {% for it in items %}
+      <label class="pick">
+        <input type="checkbox" name="items" value="{{ it.id }}"{% if it.id in picked %} checked{% endif %}>
+        <img src="{% if it.kind == 'video' %}{{ video_poster(it.stored_filename) }}{% else %}{{ thumb(it.stored_filename, 320) }}{% endif %}"
+             alt="{{ it.title or it.original_filename }}" width="320" height="240" loading="lazy" decoding="async">
+        <span class="pick-mark" aria-hidden="true">✓</span>
+        {% if it.album_id and names.get(it.album_id) and (not album or it.album_id != album.id) %}<span class="pick-in" dir="auto">{{ names[it.album_id] }}</span>{% endif %}
+      </label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  <div class="save-bar"><button class="cta" type="submit">{{ t('album.save') }}</button></div>
+</form>
+{% endif %}
+
+{% if album %}
+<div class="actions-row mt">
+  <a class="ghost" href="{{ url_for('album_page', user_id=album.pilot_user_id, album_id=album.id) }}">{{ album.title }} ↗</a>
+  <form method="post" action="{{ url_for('album_delete', album_id=album.id) }}" data-confirm="{{ t('album.delete_confirm') }}">
+    {{ csrf_input() }}<button class="ghost danger" type="submit">{{ t('album.delete') }}</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

@@ -462,6 +462,22 @@ def service_page(lang="fr", *, title, pilot_name, description="", price=0, curre
             "og_image": image, "jsonld": [service]}
 
 
+def album_page(lang="fr", *, title, pilot_name, description="", image=None, path="", count=0):
+    """Page d'un album de réalisations (app.album_page) : « album · pilote »."""
+    full = f"{title} · {pilot_name}"
+    if len(full) > 60:
+        full = title
+    desc = _truncate(description or f"{title}, {pilot_name}")
+    ld = {"@context": "https://schema.org", "@type": "ImageGallery", "name": title,
+          "description": desc, "numberOfItems": count,
+          "author": {"@type": "Person", "name": pilot_name}}
+    if path:
+        ld["url"] = lang_url(path, lang)
+    if image:
+        ld["image"] = image
+    return {"title": full + " | AubePilot", "description": desc, "og_image": image, "jsonld": [ld]}
+
+
 def mission_posting(lang="fr", *, mission, mission_type_label="", url=None):
     title_txt = mission.get("title") or _s(lang, "mission_posting.default_title")
     place = ", ".join(x for x in [mission.get("city"), mission.get("country")] if x)

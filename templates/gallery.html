@@ -10,18 +10,25 @@
   <span class="eyebrow">{{ t('gallery.eyebrow') }}</span>
   <h1>{{ t('gallery.h1') }}</h1>
   <p class="lead muted">{{ t('gallery.lead') }}</p>
+  {% if current_user and current_user.role in ('pilot', 'both') %}
+  <p><a class="cta" href="{{ url_for('album_new') }}">＋ {{ t('album.new') }}</a></p>
+  {% endif %}
 </div>
 
 <section>
   <nav class="dir-tabs" aria-label="{{ t('gallery.filter_label') }}">
     <a href="{{ url_for('gallery') }}" class="{{ 'on' if not kind else '' }}">{{ t('gallery.all') }} <span class="n">{{ counts.all }}</span></a>
+    {% if counts.album %}<a href="{{ url_for('gallery', type='album') }}" class="{{ 'on' if kind == 'album' else '' }}">{{ t('album.tab') }} <span class="n">{{ counts.album }}</span></a>{% endif %}
     <a href="{{ url_for('gallery', type='image') }}" class="{{ 'on' if kind == 'image' else '' }}">{{ t('gallery.photos') }} <span class="n">{{ counts.image }}</span></a>
     <a href="{{ url_for('gallery', type='video') }}" class="{{ 'on' if kind == 'video' else '' }}">{{ t('gallery.videos') }} <span class="n">{{ counts.video }}</span></a>
   </nav>
 
   {% if items %}
   <div id="resultats" class="media-grid gallery-grid">
-    {% for it in items %}{% include "_gallery_item.html" %}{% endfor %}
+    {% for it in items %}
+    {% if it.album %}{% with a = it.album, a_pilot = it.album.pilot_id, a_by = true %}{% include "_album_card.html" %}{% endwith %}
+    {% else %}{% include "_gallery_item.html" %}{% endif %}
+    {% endfor %}
   </div>
   {% include "_pager.html" %}
   {% if items|selectattr('title_original')|first %}<p class="muted small">{{ t('gallery.auto_note') }}</p>{% endif %}

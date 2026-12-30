@@ -231,6 +231,17 @@ def test_parse_sources_europe():
     assert len(uk) == 1 and uk[0]["region"] == "South West" and uk[0]["city"] == "Exeter" and uk[0]["country"] == "Royaume-Uni"
 
 
+def _monde_vide(url):
+    """Réponse vide des portails d'opportunities_monde (essayés dans test_opportunities_monde.py)."""
+    if url.startswith("https://procurement-notices.undp.org/"):
+        return b"<rdf></rdf>"
+    if "ezamowienia.gov.pl" in url:
+        return b"[]"
+    if any(h in url for h in ("pncp.gov.br", "tenderned.nl", "simap.ch", "search.worldbank.org")):
+        return b"{}"
+    return None
+
+
 def test_collecte_page_dashboard_admin_et_digest(client, auth_client, make_user, monkeypatch):
     import db, services, mailer
     from config import DATA_DIR
@@ -277,8 +288,15 @@ def test_collecte_page_dashboard_admin_et_digest(client, auth_client, make_user,
             return b"[]"
         if url.startswith("https://aviant.teamtailor.com/") or url.startswith("https://inspiredflight.bamboohr.com/"):
             return b'<rss><channel></channel></rss>' if "teamtailor" in url else b'{"result": []}'
-        if ".zohorecruit.in/" in url:
+        if ".teamtailor.com/" in url:
+            return b"<rss><channel></channel></rss>"
+        if ".bamboohr.com/" in url:
+            return b'{"result": []}'
+        if ".zohorecruit." in url:
             return b'{"data": []}'
+        monde = _monde_vide(url)
+        if monde is not None:
+            return monde
         if url.startswith("https://jobsearch.api.jobtechdev.se/"):
             return json.dumps(_jobtech_payload() if "q=UAS" in url else {"hits": []}).encode("utf-8")
         if ".jobs.personio.de/" in url:
@@ -289,6 +307,8 @@ def test_collecte_page_dashboard_admin_et_digest(client, auth_client, make_user,
         _ba_payload() if "was=Drohnenpilot&" in url and headers.get("X-API-Key") == "jobboerse-jobsuche" else {"ergebnisliste": []}).encode("utf-8"))
     monkeypatch.setattr(opp, "ADZUNA_APP_ID", "id"); monkeypatch.setattr(opp, "ADZUNA_APP_KEY", "key")
     monkeypatch.setattr(opp, "ADZUNA_PAUSE", 0); monkeypatch.setattr(opp, "JOBBANK_PAUSE", 0)
+    monkeypatch.setattr(opp._world(), "PNCP_PAUSE", 0)
+    monkeypatch.setattr(opp._world(), "_placsp_chunks", lambda url: iter([b"<feed></feed>"]))
     # Offres sans date de fin : fermées JOB_DAYS après leur publication (septembre
     # 2026 dans les fixtures) ; ici, jamais, quel que soit le jour du test.
     monkeypatch.setattr(opp, "JOB_DAYS", 36500)
@@ -396,6 +416,7 @@ def test_la_collecte_ne_bloque_pas_le_site(client, monkeypatch):
             return CSV.encode("utf-8")
         return json.dumps({"result": {"resources": []}, "results": [], "releases": [], "links": {}}).encode("utf-8")
     monkeypatch.setattr(opp, "_fetch", slow_fetch)
+    monkeypatch.setattr(opp._world(), "COLLECTORS", ())
     monkeypatch.setattr(opp, "_post_json", lambda *a, **k: {"notices": []})
     monkeypatch.setattr(opp, "link_status", lambda url: 200)
     # Sources coupées : le fil doit se terminer DANS le test, sinon il survit

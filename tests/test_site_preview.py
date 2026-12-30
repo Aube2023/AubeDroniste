@@ -260,4 +260,4 @@ def test_compte_supprime_efface_l_apercu(app, make_user):
 def test_politique_dit_que_le_site_s_ouvre_au_clic(client):
     import html as H
     h = H.unescape(client.get("/confidentialite").get_data(as_text=True))
-    assert "Parcourir le site ici" in h and "Version 1.19" in h
+    assert "Parcourir le site ici" in h and "Version 1.20" in h

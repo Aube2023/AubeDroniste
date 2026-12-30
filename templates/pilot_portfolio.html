@@ -41,9 +41,28 @@
       </label>
     </div>
     <p class="muted small">{{ t('plus.multi_title_hint') }}</p>
+    <label>{{ t('album.optional') }}
+      <input name="album" maxlength="80" list="mes-albums" autocomplete="off" placeholder="{{ t('album.name_ph') }}">
+    </label>
+    <datalist id="mes-albums">{% for a in albums %}<option value="{{ a.title }}"></option>{% endfor %}</datalist>
+    <p class="muted small">{{ t('album.optional_hint') }}</p>
     <button class="cta" type="submit">⬆ {{ t('tpl.ajouter_au_portfolio') }}</button>
   </form>
 </section>
+
+{% if items|length > 1 %}
+<section class="section" id="albums">
+  <div class="row-between" style="align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;">
+    <h2 style="font-size: 1.4rem; margin: 0;">{{ t('album.mine') }}</h2>
+    <a class="cta" href="{{ url_for('album_new') }}">＋ {{ t('album.new') }}</a>
+  </div>
+  {% if albums %}
+  <div class="media-grid gallery-grid album-grid">
+    {% for a in albums if a.count %}{% with a_edit = true %}{% include "_album_card.html" %}{% endwith %}{% endfor %}
+  </div>
+  {% else %}<p class="muted">{{ t('album.lead') }}</p>{% endif %}
+</section>
+{% endif %}
 
 <section class="section">
   <h2 style="font-size: 1.4rem; margin-bottom: 14px;">
@@ -78,6 +97,7 @@
           · {% set kb = it.size_bytes / 1024.0 %}{% if kb >= 1024 %}{{ '%.1f'|format(kb/1024.0) }} {{ t('tpl.mo') }}{% else %}{{ '%.0f'|format(kb) }} {{ t('tpl.ko') }}{% endif %}
           · {{ it.created_at[:10] }}
         </div>
+        {% if album_names.get(it.album_id) %}<a class="tag album-in" href="{{ url_for('album_edit', album_id=it.album_id) }}" dir="auto">{{ album_names[it.album_id] }}</a>{% endif %}
         {% if it.title %}
         <h3 class="media-title">{{ it.title }}</h3>
         {% endif %}

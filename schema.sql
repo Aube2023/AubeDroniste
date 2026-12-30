@@ -376,9 +376,20 @@ CREATE TABLE IF NOT EXISTS pilot_portfolio_items (
     size_bytes          INTEGER NOT NULL DEFAULT 0,
     thumb_filename      TEXT,
     sort_order          INTEGER NOT NULL DEFAULT 0,
-    created_at          TEXT NOT NULL DEFAULT (datetime('now'))
+    created_at          TEXT NOT NULL DEFAULT (datetime('now')),
+    album_id            INTEGER                      -- portfolio_albums.id, NULL = piece seule (albums.py)
 );
 CREATE INDEX IF NOT EXISTS idx_portfolio_pilot ON pilot_portfolio_items(pilot_user_id);
+
+-- Albums de realisations : photos et videos d'un meme chantier (albums.py).
+CREATE TABLE IF NOT EXISTS portfolio_albums (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    pilot_user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    title         TEXT NOT NULL,
+    description   TEXT,
+    created_at    TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at    TEXT NOT NULL DEFAULT (datetime('now'))
+);
 
 -- Livrables d'une booking (photos / videos / ortho / PDFs / ZIPs uploades
 -- par le pilote, telechargeables par le client, pushables vers AubeDrive

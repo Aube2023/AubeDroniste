@@ -339,6 +339,10 @@ def _live_sources(conn) -> set:
         "SELECT title FROM pilot_portfolio_items WHERE title IS NOT NULL").fetchall()}
     longs = [r[0] for r in conn.execute(
         "SELECT bio FROM users WHERE bio IS NOT NULL AND bio <> '' AND deleted_at IS NULL").fetchall()]
+    # Titre d'album : envoyé d'un bloc comme un titre de réalisation ; description : par morceaux.
+    for r in conn.execute("SELECT title, description FROM portfolio_albums").fetchall():
+        live.add(r[0])
+        longs.extend(x for x in r[1:] if x)
     for r in conn.execute("SELECT title, description, deliverables FROM pilot_packages").fetchall():
         longs.extend(x for x in r if x)
     for r in conn.execute("SELECT title, description FROM missions WHERE is_private=0").fetchall():

@@ -1,0 +1,24 @@
+{# Carte d'un album : attend `a` (albums.py, titre passé par
+   autotranslate.localize_titles) et `a_pilot` (identifiant du pilote).
+   `a_edit` : la carte mène à la modification (portfolio du pilote).
+   `a_by` : le nom du pilote sous le titre (galerie). #}
+<article class="media-figure album-card">
+  <a class="album-open" href="{{ url_for('album_edit', album_id=a.id) if a_edit else url_for('album_page', user_id=a_pilot, album_id=a.id) }}">
+    <span class="album-frame n{{ a.faces|length }}">
+      {% for f in a.faces %}
+      <img src="{% if f.kind == 'video' %}{{ video_poster(f.stored_filename) }}{% else %}{{ thumb(f.stored_filename, 640) }}{% endif %}"
+           alt="" width="640" height="480" loading="lazy" decoding="async">
+      {% endfor %}
+      <span class="album-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M6 4.5h12M8 1.5h8"/></svg>{{ t('album.word') }} · {{ a.count }}</span>
+    </span>
+    <span class="media-title" lang="{{ a.title_lang }}" dir="auto"{% if a.title_original %} title="{{ t('gallery.original', text=a.title_original) }}"{% endif %}>{{ a.title_shown or a.title }}</span>
+  </a>
+  {% if a_by %}
+  <a class="gallery-pilot" href="{{ url_for('pilot_detail', user_id=a_pilot) }}">
+    {% if a.avatar_path %}<img src="{{ thumb(a.avatar_path, 160) }}" alt="" width="28" height="28" loading="lazy" decoding="async">{% else %}<span class="gp-initial" aria-hidden="true">{{ a.pilot_name[:1] }}</span>{% endif %}
+    <span class="gp-name">{{ a.pilot_name }}</span>{% if a.city %}<span class="gp-city">{{ a.city }}</span>{% endif %}
+  </a>
+  {% elif a_edit %}
+  <span class="album-edit-line">{{ t('tpl.modifier') }} →</span>
+  {% endif %}
+</article>

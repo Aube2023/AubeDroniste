@@ -626,6 +626,12 @@ def _site_preview_tables() -> list:
     return TABLES
 
 
+def _album_ddl():
+    """Albums de réalisations (2026-12-29) : le DDL vit dans albums.py, qui importe db."""
+    import albums
+    return albums
+
+
 def _reclass_unconfirmed_visits(c) -> None:
     """Une seule fois (2026-12-24) : jusque-la « human » voulait dire « en-tetes
     credibles », sans preuve d'affichage. Ces lignes deviennent « unsure », et
@@ -656,7 +662,7 @@ def run_migrations():
     """
     with standalone() as c:
         c.execute("BEGIN IMMEDIATE")
-        for table, column, decl in _ADD_COLUMNS:
+        for table, column, decl in _ADD_COLUMNS + _album_ddl().COLUMNS:
             if not _table_exists(c, table):
                 # Base neuve en cours de creation par un autre worker : le
                 # schema complet (colonne incluse) arrive via init_schema.
@@ -671,13 +677,13 @@ def run_migrations():
                 if "duplicate column" not in str(exc).lower():
                     raise
                 log.info("migration: %s.%s deja presente (course)", table, column)
-        for stmt in _ADD_TABLES + _site_preview_tables():
+        for stmt in _ADD_TABLES + _site_preview_tables() + _album_ddl().TABLES:
             c.execute(stmt)
         if not _table_exists(c, "users"):
             # Schema pas encore la (course d'initialisation) : index et
             # rattrapages seront rejoues au prochain demarrage.
             return
-        for stmt in _ADD_INDEXES:
+        for stmt in _ADD_INDEXES + _album_ddl().INDEXES:
             c.execute(stmt)
         c.execute("CREATE INDEX IF NOT EXISTS idx_cert_review ON pilot_certifications(review_status)")
         for stmt in _POST_SQL:

@@ -50,7 +50,9 @@ STATE_FILE = os.path.join(DATA_DIR, "opportunities_state.json")
 # traduire (variables {names} et {systems} des clés src.employers.*).
 _EMPLOYER_NAMES = ("Volatus Aerospace, Zipline, Wing, Skydio, BRINC, Auterion, Elroy Air, Matternet, "
                    "Unusual Machines, Inspired Flight, Ondas, Pyka, Zeitview, Flyability, Pix4D, Wingcopter, "
-                   "Delair, Aviant, Anduril, Shield AI, Airbound, TechEagle, Drone Acharya")
+                   "Delair, Aviant, Anduril, Shield AI, Airbound, TechEagle, Drone Acharya, Heven AeroTech, "
+                   "Malloy Aeronautics, Windracers, Avilus, Beagle Systems, Grid Aero, Swarm Aero, SkySpecs, "
+                   "sees.ai, Emesent, Fotokite, Voliro, Propeller, Aerobotics, Woolpert")
 _EMPLOYER_ATS = ("Greenhouse, Ashby, Lever, Workable, Personio, Teamtailor, BambooHR, Zoho Recruit, "
                  "Pinpoint, Breezy")
 
@@ -98,9 +100,25 @@ SOURCES = {
                   "licence": "publiées par l'employeur, vérifiées par l'équipe AubePilot avant la mise en ligne",
                   "url": "https://pilot.aubeetoilee.com/emplois/publier", "kind": "job"},
 }
+
+
+
+def _world():
+    """Les sept portails d'opportunities_monde.py (import tardif : il importe ce module)."""
+    import opportunities_monde
+    return opportunities_monde
+
+
 for _s in SOURCES.values():
     _s.setdefault("kind", "tender")
 _SOURCE_VARS = {"employers": {"names": _EMPLOYER_NAMES, "systems": _EMPLOYER_ATS}}
+
+
+def all_sources() -> dict:
+    """SOURCES et celles d'opportunities_monde (nom propre + pays)."""
+    extra = {k: {"kind": "tender", "label": f"{v['name']} ({v['country']})" if v.get("country") else v["name"], **v}
+             for k, v in _world().SOURCES.items()}
+    return {**SOURCES, **extra}
 
 
 def localized_sources(kind: str, lang: str = "fr") -> dict:
@@ -109,10 +127,13 @@ def localized_sources(kind: str, lang: str = "fr") -> dict:
     français de SOURCES."""
     import i18n   # import tardif : la collecte nocturne n'a pas besoin de Flask
     out = {}
-    for code, src in SOURCES.items():
+    for code, src in all_sources().items():
         if src["kind"] != kind:
             continue
         item = dict(src)
+        if src.get("name"):
+            country = i18n.country_name(src["country"], lang) if src.get("country") else ""
+            item["label"] = f"{src['name']} ({country})" if country else src["name"]
         for field in ("label", "licence"):
             key = f"src.{code}.{field}"
             if i18n._T.get(key):
@@ -274,6 +295,23 @@ EMPLOYER_BOARDS = (
     ("ondas", "breezy", "ondas", "Ondas", False, "États-Unis"),
     ("inspiredflight", "bamboohr", "inspiredflight", "Inspired Flight", False, "États-Unis"),
     ("pyka", "lever", "pyka", "Pyka", False, "États-Unis"),
+    # 2026-12-29. Écartés exprès : Stark, Helsing, Destinus, Mach Industries et
+    # Neros (drones d'attaque, missiles) ; Parrot (403 à tout robot).
+    ("heven", "greenhouse", "hevenaerotech", "Heven AeroTech", False, "États-Unis"),
+    ("malloy", "teamtailor", "malloyaeronautics", "Malloy Aeronautics", False, "Royaume-Uni"),
+    ("windracers", "bamboohr", "windracers", "Windracers", False, "Royaume-Uni"),
+    ("avilus", "personio", "avilus", "Avilus", False, "Allemagne"),
+    ("beaglesystems", "personio", "beaglesystems", "Beagle Systems", False, "Allemagne"),
+    ("gridaero", "breezy", "grid-aero", "Grid Aero", False, "États-Unis"),
+    ("swarmaero", "ashby", "swarmaero", "Swarm Aero", True, "États-Unis"),
+    ("skyspecs", "breezy", "skyspecs", "SkySpecs", False, "États-Unis"),
+    ("seesai", "zoho_eu", "sees", "sees.ai", False, "Royaume-Uni"),
+    ("emesent", "lever", "Emesent", "Emesent", False, "Australie"),
+    ("fotokite", "bamboohr", "fotokite", "Fotokite", False, "Suisse"),
+    ("voliro", "bamboohr", "voliroar", "Voliro", False, "Suisse"),
+    ("propeller", "workable", "propeller", "Propeller", False, "Australie"),
+    ("aerobotics", "bamboohr", "aerobotics", "Aerobotics", False, "Afrique du Sud"),
+    ("woolpert", "greenhouse", "woolpert", "Woolpert", True, "États-Unis"),   # géomatique : lidar, photogrammétrie, drone
 )
 ATS_URLS = {
     "greenhouse": "https://boards-api.greenhouse.io/v1/boards/{slug}/jobs",
@@ -285,6 +323,7 @@ ATS_URLS = {
     "bamboohr": "https://{slug}.bamboohr.com/careers/list",
     # API publique du site carrières Zoho Recruit (celle du widget d'offres)
     "zoho": "https://{slug}.zohorecruit.in/recruit/v2/public/Job_Openings?pagename=Careers",
+    "zoho_eu": "https://{slug}.zohorecruit.eu/recruit/v2/public/Job_Openings?pagename=Careers",
     "pinpoint": "https://{slug}.pinpointhq.com/postings.json",
     "breezy": "https://{slug}.breezy.hr/json",
 }
@@ -334,6 +373,8 @@ TED_QUERY = ('(FT~"drone" OR FT~"drones" OR FT~"dron" OR FT~"drohne*" OR FT~"UAV
              'OR FT~"lidar" OR FT~"photogramm*" OR FT~"fotogramm*" OR FT~"orthophoto*" OR FT~"ortofoto*" '
              'OR FT~"aerial imagery" OR FT~"aerial survey*" OR FT~"aerial inspection*" OR FT~"imagerie aérienne" '
              'OR FT~"prises de vues aériennes" OR FT~"inspection aérienne" OR FT~"télépilot*" OR FT~"luftbild*" '
+             'OR FT~"drona" OR FT~"drony" OR FT~"dronów" OR FT~"droni" OR FT~"dronů" OR FT~"uncrewed" '
+             'OR FT~"fotogrametr*" OR FT~"ortofotomap*" OR FT~"bezzałogow*" OR FT~"drönar*" '
              'OR FT~"unmanned aircraft" OR FT~"sistema aéreo no tripulado" OR FT~"aeromobile a pilotaggio remoto") '
              'AND notice-type IN (cn-standard cn-social cn-desg pin-only)')
 BOAMP_API = ("https://boamp-datadila.opendatasoft.com/api/explore/v2.1/catalog/datasets/boamp/records"
@@ -364,8 +405,10 @@ TED_HTML_LANG = {"fra": "fr", "eng": "en", "spa": "es", "deu": "de", "ita": "it"
 # Ce qui concerne un professionnel du drone. Le mot « aérien » seul ne suffit
 # pas (ravitailleurs, fret aérien...) : il faut un terme métier.
 KEYWORDS = re.compile(
-    r"\b(drones?|dron|drones|drohnen?\w*|dr[öo]nar\w*|drone(?:pilot|operat|tekn|tjeneste|f[øo]rer|flyv|flyg)\w*|multi[ck]opter\w*|rpas|satp|uavs?|uas|unmanned (?:aircraft|aerial|air) ?(?:system|vehicle)?s?|"
-    r"aeronaves? (?:no tripulada|remotamente pilotada)s?|fotogrametr[ií]a|ortofoto\w*|levantamiento a[ée]reo|"
+    r"\b(drones?|dron|drones|dron(?:a|y|i|u|ów|ů|em|ami|ach|ech|uri\w*|elor|ei)|dronow\w*|drohnen?\w*|dr[öo]nar\w*|drone(?:pilot|operat|tekn|tjeneste|f[øo]rer|flyv|flyg)\w*|multi[ck]opter\w*|rpas|satp|uavs?|uas|(?:unmanned|uncrewed) (?:aircraft|aerial|air) ?(?:system|vehicle)?s?|"
+    r"aeronaves? (?:no tripulada|n[ãa]o tripulada|remotamente (?:pilotad|tripulad)a)s?|"
+    r"(?:veh[íi]culos?|sistemas?|ve[íi]culos?) a[ée]reos? (?:no|n[ãa]o) tripulados?|bezza[łl]ogow\w* (?:statk\w*|system\w*)|"
+    r"(?:aero)?fotogram[eé]tr\w*|aerofotograf\w*|aerolevantamento\w*|ortofoto\w*|ortomosaic\w*|levantamiento a[ée]reo|"
     r"a[ée]ronefs? (?:t[ée]l[ée]pilot|sans [ée]quipage|sans pilote)\w*|t[ée]l[ée]pilot\w*|remotely piloted\w*|"
     r"lidar|photogramm\w*|orthophoto\w*|orthoimage\w*|orthomosa\w*|"
     r"aerial (?:imagery|survey\w*|photograph\w*|mapping|inspection|lidar|thermograph\w*)|"
@@ -379,7 +422,7 @@ KEYWORDS = re.compile(
 SPECIALTY_RULES = [
     (re.compile(r"\blidar\b|\btopograf\w*|\btopograph\w*|\barpentage\b|lev[ée]s? (?:laser|de terrain|a[ée]riens?)|levantamiento\w*|\bland survey\w*|vermessung|rilievo\w*", re.I), ("topographie",)),
     (re.compile(r"photogramm\w*|fotogram\w*|mod[ée]lisation 3d|modelo 3d|\b3d model\w*", re.I), ("3d",)),
-    (re.compile(r"orthophoto\w*|ortho-?image\w*|orthomosa\w*|ortofoto\w*|cartograph\w*|cartograf\w*|\bmapping\b|imagerie a[ée]rienne|aerial imagery|luftbild\w*", re.I), ("mapping",)),
+    (re.compile(r"orthophoto\w*|ortho-?image\w*|orthomosa\w*|ortofoto\w*|cartograph\w*|cartograf\w*|\bmapping\b|imagerie a[ée]rienne|aerial imagery|luftbild\w*|aerolevantament\w*|aerofoto\w*", re.I), ("mapping",)),
     (re.compile(r"\binspection\b|\binspecci[óo]n\b|\bispezion\w*|\binspektion\w*", re.I), ("inspection",)),
     (re.compile(r"thermograph\w*|imagerie thermique|thermal imag\w*", re.I), ("thermographie",)),
     (re.compile(r"\bagricol\w*|\bagricultur\w*|\bndvi\b|\bcrop\b", re.I), ("agriculture",)),
@@ -397,6 +440,8 @@ NOISE = re.compile(r"anti-?drones?|contre les (?:drones|syst[èe]mes d.a[ée]ron
                    r"v[ée]hicule (?:de surface|terrestre) sans [ée]quipage|unmanned (?:surface|ground) vehicle|drones? navals?|"
                    r"\bvsse\b|\busv\b|\bugv\b|munitions?|lõhkepea|minendetektion|mine ?detection|"
                    r"drohnenabwehr|drohnenboot\w*|dr[öo]narskydd|dr[öo]narbek[äa]mp\w*|antidron|contradron|anti-uav|dronebestrijding|drone ?afvær|"
+                   r"bloquead\w* de sina\w*|inibidor\w* de sina\w*|ubezpiecz\w*|neutralizacj\w*|anty-?dron\w*|przeciwdron\w*|"
+                   r"seguros? aeron[áa]utic\w*|contrata[çc][ãa]o de seguro|seguro (?:de|para) (?:drone|aeronave)|"
                    r"p[óo]lizas? de seguro|seguros? de vida|contrat d.assurance|insurance polic|spectacle|pyrotechni|feu d.artifice|light show|"
                    r"uav[- ]?gc|uav 2012|uav 1989|"
                    # contre-drone et frappe, écrits autrement : « C/UAS », « CUAS », « (C-)UAS », « drone d'interception »
@@ -1635,7 +1680,7 @@ def parse_employer_board(ats: str, raw: bytes, board: str, employer: str, strict
             rows.append((j.get("jobOpeningName"), place, (j.get("atsLocation") or {}).get("country") or "",
                          f"https://{board}.bamboohr.com/careers/{j.get('id')}", "",
                          (j.get("employmentStatusLabel") or "").lower(), str(j.get("id"))))
-    elif ats == "zoho":
+    elif ats in ("zoho", "zoho_eu"):
         # pas de date de parution : la fiche vit tant qu'elle reste publiée
         for j in (json.loads(raw.decode("utf-8")).get("data") or []):
             if j.get("Publish") is False:
@@ -1664,7 +1709,7 @@ def parse_employer_board(ats: str, raw: bytes, board: str, employer: str, strict
                          it.findtext("guid") or it.findtext("link")))
     items = []
     for title, loc, hint, url, when, contract, ref in rows:
-        title = re.sub(r"\s+", " ", title or "").strip()
+        title = re.sub(r"[\s\u200b\ufeff]+", " ", title or "").strip()
         if not url or not ref or not _employer_keep(title, strict):
             continue
         country, region = _country_from_location(loc or "", hint)
@@ -1674,7 +1719,7 @@ def parse_employer_board(ats: str, raw: bytes, board: str, employer: str, strict
             if country == "Canada" and not anywhere:
                 region = normalize_region(loc or "")[0]
         published = _iso_date(when or "")
-        city = (loc or "").split(",")[0].strip() if loc and not anywhere else ""
+        city = (loc or "").split(",")[0].strip(" .-") if loc and not anywhere else ""
         if city and _country_from_location(city)[0]:   # « USA », « India » : un pays, pas une ville
             city = ""
         items.append({
@@ -1725,7 +1770,9 @@ LINK_OK = (200, 202, 203, 301, 302, 303, 307, 308)
 LINK_TIMEOUT = 20
 # Adzuna répond 403 à tout robot sur ses pages de redirection : l'API (30 jours
 # glissants) et la date de fin de la fiche font foi, pas le contrôle du lien.
-LINK_CHECK_SKIP = ("adzuna", "aubepilot")   # aubepilot : nos propres fiches /emplois/<id>
+# Le PNCP (Brésil) coupe une connexion sur deux, pages comprises : sa recherche
+# « recebendo proposta » et la date limite font foi, un échec ne prouve rien.
+LINK_CHECK_SKIP = ("adzuna", "aubepilot", "pncp")   # aubepilot : nos propres fiches /emplois/<id>
 
 
 def link_status(url: str) -> int:
@@ -1875,7 +1922,9 @@ def collect(verify: bool = True) -> dict:
     for name, fn in (("canadabuys", lambda c: collect_canadabuys(c)), ("seao", lambda c: collect_seao(c, state)),
                      ("ted", collect_ted), ("boamp", collect_boamp), ("contractsfinder", collect_contractsfinder),
                      ("austender", collect_austender), ("gets", collect_gets), ("secop", collect_secop),
-                     ("samgov", collect_samgov), ("jobbank", collect_jobbank), ("adzuna", collect_adzuna),
+                     ("samgov", collect_samgov),
+                     *((n, (lambda c, f=f: f(c, state)) if n == "placsp" else f) for n, f in _world().COLLECTORS),
+                     ("jobbank", collect_jobbank), ("adzuna", collect_adzuna),
                      ("usajobs", collect_usajobs), ("arbeitsagentur", collect_arbeitsagentur), ("jobtech", collect_jobtech),
                      ("employers", collect_employers)):
         try:

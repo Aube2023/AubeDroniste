@@ -82,7 +82,7 @@ def test_titre_coupe_proprement():
 
 def test_politique_nomme_l_annonce_fermee(client):
     h = H.unescape(client.get("/confidentialite").get_data(as_text=True))
-    assert "dernière annonce de la plateforme" in h and "Version 1.19" in h
+    assert "dernière annonce de la plateforme" in h and "Version 1.20" in h
 
 
 def test_langue_de_l_annonce_reconnue():

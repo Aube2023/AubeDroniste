@@ -95,11 +95,26 @@ UPDATES_LANGS = ("fr", "en", "es")
 # Version du site affichee dans le pied de page et en tete de /nouveautes :
 # la date de la derniere mise a jour visible. A changer avec chaque nouvelle
 # entree ci-dessous.
-VERSION = "2026.12.27"
-VERSION_DATE = "2026-12-27"
+VERSION = "2026.12.29"
+VERSION_DATE = "2026-12-29"
 
 _UPDATES = [
     ("2026-12", {"fr": "Décembre 2026", "en": "December 2026", "es": "Diciembre de 2026"}, [
+        {"fr": "Des albums pour ses réalisations : un pilote regroupe les photos et vidéos d'un même chantier, et la "
+               "galerie comme sa fiche montrent un album bien rangé au lieu de photos en vrac. Un album se crée depuis "
+               "Mon portfolio, ou directement en envoyant ses photos.",
+         "en": "Albums for your work: a pilot groups the photos and videos of one job, and the gallery and the profile "
+               "show one tidy album instead of scattered photos. Create an album from My portfolio, or right when you "
+               "upload your photos.",
+         "es": "Álbumes para sus trabajos: un piloto agrupa las fotos y los vídeos de un mismo trabajo, y la galería y "
+               "su perfil muestran un álbum ordenado en lugar de fotos sueltas. Un álbum se crea desde Mi portafolio, "
+               "o al subir las fotos."},
+        {"fr": "Plus d'appels d'offres et d'emplois : les portails publics de l'Espagne, du Brésil, des Pays-Bas, de la "
+               "Pologne et de la Suisse, la Banque mondiale et le PNUD s'ajoutent, avec quinze employeurs du drone de plus.",
+         "en": "More tenders and jobs: the public portals of Spain, Brazil, the Netherlands, Poland and Switzerland, the "
+               "World Bank and UNDP are now included, along with fifteen more drone employers.",
+         "es": "Más licitaciones y empleos: se suman los portales públicos de España, Brasil, Países Bajos, Polonia y "
+               "Suiza, el Banco Mundial y el PNUD, además de quince empleadores más del sector de los drones."},
         {"fr": "Le Hangar : chaque pilote, entreprise et école a maintenant son hangar en 3D, à son nom. On y "
                "choisit le décor, on y voit ses drones, on y range ses projets, et on peut l'ouvrir au public pour se "
                "faire connaître (dans Mon espace). Les comptes vérifiés y reçoivent le forfait Pro d'AubeSite "

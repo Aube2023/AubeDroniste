@@ -4589,7 +4589,7 @@ def public_portfolio(kind: str = "", limit: int = 120) -> list:
     """Pieces de portfolio de tous les pilotes, les plus recentes d'abord.
     `kind` : 'image', 'video' ou '' (tout)."""
     sql = (
-        "SELECT i.id, i.title, i.kind, i.stored_filename, i.mime_type, "
+        "SELECT i.id, i.title, i.kind, i.stored_filename, i.mime_type, i.album_id, i.sort_order, "
         "       u.id AS pilot_id, u.full_name, u.avatar_path, u.city, u.lang AS src_lang, "
         "       COALESCE(p.kind, 'pro') AS pilot_kind, p.business_name "
         + _PUBLIC_PORTFOLIO_FROM
@@ -4676,18 +4676,19 @@ def add_portfolio_item(*, pilot_user_id: int, title: str, description: str,
                        kind: str, original_filename: str,
                        stored_filename: str, mime_type: Optional[str],
                        size_bytes: int,
-                       thumb_filename: Optional[str] = None) -> int:
+                       thumb_filename: Optional[str] = None,
+                       album_id: Optional[int] = None) -> int:
     cur = db.execute(
         "INSERT INTO pilot_portfolio_items "
         "(pilot_user_id, title, description, kind, original_filename, "
-        " stored_filename, mime_type, size_bytes, thumb_filename, sort_order) "
-        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, "
+        " stored_filename, mime_type, size_bytes, thumb_filename, album_id, sort_order) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, "
         " (SELECT COALESCE(MIN(sort_order), 0) - 1 FROM pilot_portfolio_items "
         "  WHERE pilot_user_id=? AND sort_order > -1000000))",
         (pilot_user_id, title.strip()[:200] or None,
          description.strip()[:2000] or None,
          kind, original_filename[:255], stored_filename[:255],
-         mime_type, int(size_bytes), thumb_filename, pilot_user_id),
+         mime_type, int(size_bytes), thumb_filename, album_id, pilot_user_id),
     )
     return cur.lastrowid or 0
 
@@ -6016,7 +6017,8 @@ def export_user_data(user_id: int) -> dict:
         "website_preview": rows("SELECT * FROM site_previews WHERE pilot_user_id=?", (user_id,)),
         "packages": rows("SELECT * FROM pilot_packages WHERE pilot_user_id=?", (user_id,)),
         "portfolio": rows("SELECT id, title, description, kind, original_filename, size_bytes, "
-                          "created_at FROM pilot_portfolio_items WHERE pilot_user_id=?", (user_id,)),
+                          "created_at, album_id FROM pilot_portfolio_items WHERE pilot_user_id=?", (user_id,)),
+        "portfolio_albums": rows("SELECT * FROM portfolio_albums WHERE pilot_user_id=?", (user_id,)),
         "missions_published": rows("SELECT * FROM missions WHERE client_user_id=?", (user_id,)),
         "bids": rows("SELECT * FROM bids WHERE pilot_user_id=?", (user_id,)),
         "bookings": rows("SELECT * FROM bookings WHERE client_user_id=? OR pilot_user_id=?",
@@ -6078,7 +6080,8 @@ def delete_account(user_id: int) -> dict:
         db.execute("UPDATE bids SET status='withdrawn' WHERE pilot_user_id=? AND status='pending'",
                    (user_id,), commit=False)
         for table in ("pilot_certifications", "pilot_drones", "pilot_specialties",
-                      "pilot_territories", "pilot_packages", "pilot_portfolio_items", "site_previews"):
+                      "pilot_territories", "pilot_packages", "pilot_portfolio_items", "portfolio_albums",
+                      "site_previews"):
             db.execute(f"DELETE FROM {table} WHERE pilot_user_id=?", (user_id,), commit=False)
         for table in ("hangar_items", "hangars"):
             db.execute(f"DELETE FROM {table} WHERE user_id=?", (user_id,), commit=False)
@@ -6238,7 +6241,9 @@ def localize_opportunities(items: list, lang: str) -> list:
     titre et le lien dans les langues de l'Union (colonne i18n) ; sinon le
     français a sa version et les autres langues lisent l'anglais."""
     import json as _json
+    import opportunities_monde
     fr = (lang == "fr")
+    world = {code: src["name"] for code, src in opportunities_monde.SOURCES.items()}
     # Offres déposées par les employeurs : fiche servie par AubePilot, logo du compte.
     logos = {}
     if any(o.get("source") == "aubepilot" for o in items):
@@ -6261,7 +6266,8 @@ def localize_opportunities(items: list, lang: str) -> list:
                              "secop": "SECOP II", "samgov": "SAM.gov",
                              "jobbank": "Guichet-Emplois" if fr else "Job Bank", "adzuna": "Adzuna", "usajobs": "USAJOBS",
                              "arbeitsagentur": "Bundesagentur für Arbeit", "jobtech": "Arbetsförmedlingen",
-                             "employers": "page carrières de l'employeur" if fr else "employer careers page"}.get(o.get("source"), o.get("source"))
+                             "employers": "page carrières de l'employeur" if fr else "employer careers page",
+                             **world}.get(o.get("source"), o.get("source"))
         o["source_url"] = {"jobbank": "https://www.guichetemplois.gc.ca/" if fr else "https://www.jobbank.gc.ca/",
                            "adzuna": "https://www.adzuna.com/"}.get(o.get("source"), "")   # attribution demandée par ces sources
         if o.get("source") == "aubepilot":

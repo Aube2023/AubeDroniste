@@ -30,6 +30,7 @@ import db
 import drone_photos
 import forfaits
 import adsb
+import albums
 import geocode
 import geoip
 import i18n
@@ -1140,6 +1141,9 @@ def _sitemap_entries() -> list:
     all_langs = tuple(i18n.SUPPORTED)
     for p in services.sitemap_pilots():
         entries.append((f"/pilotes/{p['id']}", str(p.get("lastmod") or "")[:10], "0.7", "weekly", all_langs))
+    for a in albums.sitemap():
+        entries.append((f"/pilotes/{a['pilot_user_id']}/albums/{a['id']}", str(a.get("lastmod") or "")[:10],
+                        "0.5", "monthly", all_langs))
     for m in services.sitemap_missions():
         entries.append((f"/missions/{m['id']}", str(m.get("lastmod") or "")[:10], "0.6", "weekly", all_langs))
     for p in job_posts.sitemap_posts():
@@ -1325,17 +1329,24 @@ def gallery():
     tant qu'elle est vide ; les onglets ?type= sont des variantes."""
     lang = getattr(g, "lang", i18n.DEFAULT)
     kind = request.args.get("type", "")
-    if kind not in ("image", "video"):
+    if kind not in ("image", "video", "album"):
         kind = ""
     counts = services.public_portfolio_counts()
-    pg = _pages(counts[kind or "all"], GALLERY_PER_PAGE)
-    items = services.public_portfolio(kind=kind, limit=LIST_MAX)[pg["start"]:pg["stop"]]
+    entries = services.public_portfolio(kind=kind if kind != "album" else "", limit=LIST_MAX)
+    # « Tout » : les pièces d'un même album tiennent en une seule carte (albums.py).
+    grouped = albums.group(entries) if kind in ("", "album") else entries
+    counts["album"] = sum("album" in e for e in grouped) if kind in ("", "album") else len(albums.sitemap())
+    if kind == "album":
+        grouped = [e for e in grouped if "album" in e]
+    pg = _pages(len(grouped), GALLERY_PER_PAGE)
+    items = grouped[pg["start"]:pg["stop"]]
+    autotranslate.localize_titles([e.get("album") or e for e in items], lang)
     page_seo = seo.simple_page(lang, title_key="gallery.title", description_key="gallery.description",
                                robots=None if counts["all"] else "noindex, follow")
     if kind or pg["page"] > 1:
         page_seo = seo.query_variant(page_seo)
     return render_template(
-        "gallery.html", items=autotranslate.localize_titles(items, lang),
+        "gallery.html", items=items,
         kind=kind, pg=pg,
         counts=counts, seo=page_seo,
     )
@@ -2212,9 +2223,13 @@ def pilot_detail(user_id):
     site = site_preview.for_profile(profile, reveal or profile.get("kind") in config.ORG_KINDS)
     if site:
         g.frame_src = site["frame_src"]
+    portfolio = autotranslate.localize_titles(services.list_portfolio_items(user_id), _page_lang, profile.get("lang"))
+    pilot_albums, loose = albums.split(user_id, portfolio)
+    autotranslate.localize_titles(pilot_albums, _page_lang, profile.get("lang"))
     return render_template(
         "pilot_detail.html",
         pilot=profile,
+        albums=pilot_albums, loose=loose,
         site=site,
         hangar_open=config.HANGAR_ENABLED and hangar.get(user_id)["is_public"],
         pilot_unpayable=_pilot_unpayable(user_id),
@@ -2235,8 +2250,7 @@ def pilot_detail(user_id):
         contribution_min=int(config.CONTRIBUTION_MIN), contribution_max=int(config.CONTRIBUTION_MAX),
         masked_name=masked,
         packages=packages,
-        portfolio=autotranslate.localize_titles(services.list_portfolio_items(user_id),
-                                                getattr(g, "lang", i18n.DEFAULT), profile.get("lang")),
+        portfolio=portfolio,
         my_review_booking=services.reviewable_booking_for(viewer_id, user_id),
         view_token=_profile_view_token(user_id),
         feed_posts=feed.list_posts(viewer_id, author_id=user_id, limit=3, comments_per_post=0),
@@ -2274,6 +2288,34 @@ def _service_cards(packages, profile):
         p["from_price"] = forfaits.from_price(p)
         p["image"] = imgs[i % len(imgs)]
     return packages
+
+
+@app.route("/pilotes/<int:user_id>/albums/<int:album_id>")
+def album_page(user_id, album_id):
+    """Page publique d'un album de réalisations (albums.py)."""
+    profile = services.get_pilot_profile(user_id)
+    if not profile or profile.get("role") not in ("pilot", "both"):
+        abort(404)
+    lang = getattr(g, "lang", i18n.DEFAULT)
+    items = autotranslate.localize_titles(services.list_portfolio_items(user_id), lang, profile.get("lang"))
+    # Le pilote voit aussi un album resté à une seule photo ; le public, non.
+    mine = getattr(g, "user", None) and g.user["id"] == user_id
+    shown = albums.for_pilot(user_id, items) if mine else albums.split(user_id, items)[0]
+    autotranslate.localize_titles(shown, lang, profile.get("lang"))
+    album = next((a for a in shown if a["id"] == album_id), None)
+    if not album:
+        abort(404)
+    autotranslate.localize_fields([album], ("description",), lang, profile.get("lang"))
+    cover = album["cover"] if album["cover"] and album["cover"]["kind"] == "image" else None
+    name = services.public_name(profile)
+    return render_template(
+        "album.html", pilot=profile, pilot_name=name, album=album,
+        others=[a for a in shown if a["id"] != album_id and a["count"] >= albums.MIN_ITEMS][:6],
+        seo=seo.album_page(
+            lang, title=album["title_shown"], pilot_name=name, description=album["description_tr"]["text"],
+            image=seo.CANONICAL_BASE + "/media/" + cover["stored_filename"] if cover else None,
+            path=f"/pilotes/{user_id}/albums/{album_id}", count=album["count"]),
+    )
 
 
 @app.route("/pilotes/<int:user_id>/services/<int:package_id>")
@@ -4627,7 +4669,7 @@ def _ensure_web_video(stored_rel, fallback_mime="application/octet-stream"):
 PORTFOLIO_IMG_SIDE = 3000
 
 
-def _save_portfolio_file(user, f, *, title="", description="", default_title=False):
+def _save_portfolio_file(user, f, *, title="", description="", default_title=False, album_id=None):
     """Enregistre une piece du portfolio. Retourne None, ou le motif du refus :
     (cle fl.portfolio_*, variables du texte), a completer du nom du fichier."""
     ext = f.filename.rsplit(".", 1)[-1].lower() if "." in f.filename else ""
@@ -4678,6 +4720,7 @@ def _save_portfolio_file(user, f, *, title="", description="", default_title=Fal
     services.add_portfolio_item(
         pilot_user_id=user["id"], title=title, description=description, kind=kind,
         original_filename=f.filename, stored_filename=stored, mime_type=mime, size_bytes=size,
+        album_id=album_id,
     )
     return None
 
@@ -4698,8 +4741,9 @@ def pilot_portfolio():
             flash(i18n.t("fl.no_file_selected", getattr(g, "lang", i18n.DEFAULT)), "error")
             return redirect(url_for("pilot_portfolio"))
         added, refused = 0, []
+        album_id = albums.named(user["id"], request.form.get("album"))
         for idx, f in enumerate(files[:20]):
-            err = _save_portfolio_file(user, f,
+            err = _save_portfolio_file(user, f, album_id=album_id,
                                        title=(request.form.get("title") or "").strip() if idx == 0 else "",
                                        description=(request.form.get("description") or "").strip() if idx == 0 else "",
                                        default_title=len(files) > 1)
@@ -4711,17 +4755,60 @@ def pilot_portfolio():
             flash(i18n.t("fl.portfolio_added", getattr(g, "lang", i18n.DEFAULT), n=added), "success")
         for msg in refused[:5]:
             flash(msg, "error")
+        albums.drop_if_empty(album_id, user["id"])
         return redirect(url_for("pilot_portfolio"))
 
+    items = services.list_portfolio_items(user["id"])
+    my_albums = albums.for_pilot(user["id"], items)
     return render_template(
         "pilot_portfolio.html",
-        items=services.list_portfolio_items(user["id"]),
+        items=items, albums=my_albums, album_names={a["id"]: a["title"] for a in my_albums},
         upload_refusals=[diagnostic.message(r, getattr(g, "lang", i18n.DEFAULT))
                          for r in diagnostic.recent_for_user(user["id"])],
         max_mb=MAX_PORTFOLIO_MB,
         max_videos=MAX_PORTFOLIO_VIDEOS,
         video_count=services.count_portfolio_items(user["id"], "video"),
     )
+
+
+@app.route("/espace/pilote/albums/nouveau", methods=["GET", "POST"], endpoint="album_new")
+@app.route("/espace/pilote/albums/<int:album_id>/modifier", methods=["GET", "POST"], endpoint="album_edit")
+@auth.login_required
+def album_form(album_id=None):
+    """Créer ou modifier un album : un nom, un mot, des photos à cocher."""
+    user, lang = g.user, getattr(g, "lang", i18n.DEFAULT)
+    if user["role"] not in ("pilot", "both"):
+        abort(403)
+    album = albums.get(album_id, user["id"]) if album_id else None
+    if album_id and not album:
+        abort(404)
+    form, picked = album or {"title": "", "description": ""}, set()
+    if request.method == "POST":
+        form = {k: request.form.get(k) or "" for k in ("title", "description")}
+        picked = {int(i) for i in request.form.getlist("items") if i.isdigit()}
+        saved = albums.save(user["id"], form["title"], form["description"], picked, album_id)
+        if saved:
+            flash(i18n.t("album.saved", lang), "success")
+            _ping_index([f"/pilotes/{user['id']}/albums/{saved}", "/realisations"])
+            return redirect(url_for("album_page", user_id=user["id"], album_id=saved))
+        flash(i18n.t("album.need", lang), "error")
+    items = services.list_portfolio_items(user["id"])
+    if album and request.method == "GET":
+        picked = {it["id"] for it in items if it["album_id"] == album_id}
+    return render_template(
+        "album_edit.html", album=album, items=items, picked=picked,
+        form={k: form.get(k) or "" for k in ("title", "description")},
+        names={a["id"]: a["title"] for a in albums.for_pilot(user["id"], [])},
+    )
+
+
+@app.route("/espace/pilote/albums/<int:album_id>/supprimer", methods=["POST"])
+@auth.login_required
+def album_delete(album_id):
+    if not albums.delete(album_id, g.user["id"]):
+        abort(404)
+    flash(i18n.t("album.deleted", getattr(g, "lang", i18n.DEFAULT)), "info")
+    return redirect(url_for("pilot_portfolio"))
 
 
 @app.route("/espace/pilote/portfolio/<int:item_id>/modifier", methods=["POST"])
